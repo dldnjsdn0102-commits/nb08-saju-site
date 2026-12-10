@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dldnjsdn0102-commits.github.io/nb08-saju-site/sitemap.xml

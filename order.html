@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your birth details — Korean Saju Reading</title>
+<meta name="description" content="A 28-page personal Korean Saju (Four Pillars) reading in plain English, calculated from your exact birth time and place: your eight characters, five-element balance, ten-year cycles and 2027 month by month. PDF + phone version.">
+<link rel="canonical" href="https://dldnjsdn0102-commits.github.io/nb08-saju-site/order.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:title" content="Your birth details — Korean Saju Reading"><meta property="og:description" content="A 28-page personal Korean Saju (Four Pillars) reading in plain English, calculated from your exact birth time and place: your eight characters, five-element balance, ten-year cycles and 2027 month by month. PDF + phone version."><meta property="og:url" content="https://dldnjsdn0102-commits.github.io/nb08-saju-site/order.html"><meta property="og:image" content="https://dldnjsdn0102-commits.github.io/nb08-saju-site/img/mockup.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;600;700&display=swap">
+<style>
+/* VOICE: calm, plain English  IDEA: one short form, then a confirm card  COLOUR: paper + deep indigo + five-element dots  TYPE: system sans 18px  LAYOUT: single column, 560px max */
+:root{color-scheme:light dark;--bg:light-dark(#f6f3ec,#1b1a22);--card:light-dark(#fffdf8,#25232e);--ink:light-dark(#26221d,#eee8dc);--mut:light-dark(#655d52,#b5ac9d);--line:light-dark(#d8d0c0,#3d3948);--ac:light-dark(#2f2a5a,#b9b2f2);--acink:light-dark(#fff,#16141f);--warn:light-dark(#8a4a00,#ffc27a);--ok:light-dark(#1f6b3a,#8fe0a8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+main{max-width:560px;margin:0 auto;padding:20px 16px 48px}
+.proto{font-size:15px;background:light-dark(#fff3d6,#3a2f12);color:var(--warn);border-radius:10px;padding:10px 12px;margin:0 0 16px}
+h1{font-size:clamp(28px,7vw,36px);line-height:1.15;margin:4px 0 8px;text-wrap:balance}
+.lead{color:var(--mut);margin:0 0 18px}
+.dots{display:flex;gap:6px;margin:0 0 10px}.dots i{width:12px;height:12px;border-radius:50%;display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 16px;margin:0 0 16px}
+label,.lab{display:block;font-weight:650;margin:0 0 6px}
+.hint{display:block;font-weight:400;color:var(--mut);font-size:16px;margin-top:2px}
+.f{margin:0 0 20px}.f:last-child{margin-bottom:0}
+input,select{font:inherit;font-size:18px;width:100%;min-height:52px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+input:focus,select:focus{outline:3px solid color-mix(in srgb,var(--ac) 40%,transparent);border-color:var(--ac)}
+.row{display:grid;grid-template-columns:1.3fr .8fr 1fr;gap:8px}
+.chk{display:flex;align-items:center;gap:10px;min-height:48px;margin-top:8px;font-weight:500;cursor:pointer}
+.chk input{width:24px;height:24px;min-height:0;flex:none}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg label{display:flex;align-items:center;justify-content:center;min-height:52px;border:1.5px solid var(--line);border-radius:12px;font-weight:500;cursor:pointer;margin:0}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg input:checked+span{font-weight:700}.seg label:has(input:checked){border-color:var(--ac);background:color-mix(in srgb,var(--ac) 12%,transparent)}
+.seg label:has(input:focus-visible){outline:3px solid color-mix(in srgb,var(--ac) 40%,transparent)}
+
+.list{position:absolute;left:0;right:0;top:100%;z-index:5;background:var(--card);border:1.5px solid var(--ac);border-radius:12px;margin:4px 0 0;padding:4px;list-style:none;max-height:300px;overflow:auto;box-shadow:0 8px 24px rgb(0 0 0/.15)}
+.list li{padding:10px 12px;border-radius:8px;cursor:pointer;min-height:48px}
+.list li[aria-selected=true],.list li:hover{background:color-mix(in srgb,var(--ac) 14%,transparent)}
+.list small{display:block;color:var(--mut);font-size:15px}
+.tz{font-size:16px;color:var(--ok);margin-top:6px;min-height:1.4em}
+.note{font-size:16px;background:color-mix(in srgb,var(--ac) 8%,transparent);border-radius:10px;padding:10px 12px;margin-top:10px}
+.err{color:light-dark(#a3261b,#ff9b8f);font-size:16px;margin-top:6px}
+button{font:inherit;font-weight:700;min-height:56px;width:100%;border-radius:14px;border:0;background:var(--ac);color:var(--acink);font-size:19px;cursor:pointer}
+button.sec{background:transparent;color:var(--ac);border:1.5px solid var(--ac);font-weight:600;font-size:17px;min-height:48px}
+.sum dt{color:var(--mut);font-size:15px;margin-top:10px}.sum dd{margin:0;font-weight:600}
+ol.next{padding-left:22px;margin:6px 0 0}ol.next li{margin:4px 0}
+.fine{font-size:15px;color:var(--mut)}
+[hidden]{display:none!important}
+
+/* v0.2 design standard (12/10 22시): depth + same gold/plum as sales page */
+body{background:radial-gradient(520px 360px at 100% 0%,light-dark(rgba(201,163,90,.22),rgba(201,163,90,.12)),transparent 70%),radial-gradient(480px 420px at 0% 100%,light-dark(rgba(92,70,150,.10),rgba(92,70,150,.25)),transparent 70%),var(--bg);min-height:100vh}
+h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;letter-spacing:.005em;line-height:1.08;font-size:clamp(36px,6vw,46px)}h1 em{font-style:italic;font-weight:500;color:var(--gold,#9a7631)}
+.dots{display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 5px;border-radius:999px;background:light-dark(#2d2640,#2d2640);color:#f4efe6;font:600 14px/1 system-ui,sans-serif;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 4px 12px rgba(0,0,0,.18)}
+.dots i{display:none}
+.dots::before{content:"";width:24px;height:24px;border-radius:50%;background:conic-gradient(#3e8e5c 0 72deg,#d0573f 72deg 144deg,#c18f3e 144deg 216deg,#8a93a3 216deg 288deg,#2f6fa8 288deg 360deg);box-shadow:inset 0 0 0 4px #2d2640,0 0 0 1px rgba(201,163,90,.7)}
+.dots::after{content:"Korean Saju Reading"}
+.card{border-color:light-dark(#e6dccb,#3d3948);box-shadow:inset 0 1px 0 light-dark(#fff,rgba(255,255,255,.06)),0 2px 4px rgba(40,30,60,.06),0 14px 32px rgba(40,30,60,.10)}
+input,select{box-shadow:inset 0 2px 3px rgba(40,30,20,.08);background:light-dark(#faf7f1,#1f1d27)}
+.seg label{background:linear-gradient(180deg,var(--card),light-dark(#f4efe6,#211f2a));box-shadow:inset 0 1px 0 light-dark(#fff,rgba(255,255,255,.06)),0 3px 0 var(--line),0 6px 12px rgba(40,30,60,.06);transition:transform .15s ease,box-shadow .15s ease}
+.seg label:has(input:checked){transform:translateY(3px);box-shadow:inset 0 2px 4px rgba(40,30,60,.15),0 0 0 var(--line)}
+button{background:linear-gradient(180deg,#e3c27e 0%,#c9a35a 55%,#b48c43 100%);color:#241d31;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 0 rgba(0,0,0,.12),0 5px 0 #8c6a2c,0 10px 22px rgba(0,0,0,.18);transition:transform .15s ease,box-shadow .15s ease}
+button:active{transform:translateY(4px);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 1px 0 #8c6a2c}
+button.sec{background:linear-gradient(180deg,var(--card),light-dark(#f4efe6,#211f2a));box-shadow:inset 0 1px 0 light-dark(#fff,rgba(255,255,255,.06)),0 3px 0 var(--line)}
+button:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){button,.seg label{transition:none}}
+</style></head><body><main>
+
+<section id="s1">
+<div class="dots" aria-hidden="true"><i style="background:#3f8f4e"></i><i style="background:#c8463b"></i><i style="background:#c9962c"></i><i style="background:#9aa3ad"></i><i style="background:#2f6fa8"></i></div>
+<h1>Your Korean Saju Report</h1>
+<p class="lead">A 28-page reading built from your own birth chart — your eight characters, five elements, 10-year cycles and a month-by-month 2027. Takes 1 minute.</p>
+
+<form id="form" class="card" novalidate>
+ <div class="f"><label for="nm">First name <span class="hint">Printed on the cover. A nickname is fine.</span></label>
+  <input id="nm" autocomplete="given-name" maxlength="30" placeholder="e.g. Mina"><div class="err" id="e-nm" hidden></div></div>
+
+ <div class="f"><span class="lab" id="dl">Date of birth</span>
+  <div class="row" role="group" aria-labelledby="dl">
+   <select id="mo" aria-label="Month"><option value="">Month</option></select>
+   <select id="dd" aria-label="Day"><option value="">Day</option></select>
+   <input id="yy" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="Year" aria-label="Year">
+  </div><div class="err" id="e-date" hidden></div></div>
+
+ <div class="f"><label for="tm">Time of birth <span class="hint">Local time where you were born. Check a birth certificate if you can.</span></label>
+  <input id="tm" type="time">
+  <label class="chk"><input type="checkbox" id="unk"> I don't know my birth time</label>
+  <div class="note" id="unknote" hidden>No problem. We'll build your chart from 6 of your 8 characters (year, month and day). Your elements, 10-year cycles and 2027 months are all still calculated for you. If you find your time later, reply to your delivery email within 30 days and we'll re-run it for free.</div>
+  <div class="err" id="e-time" hidden></div></div>
+
+ <div class="f ac"><label for="city">Place of birth <span class="hint">Start typing a city. We work out the time zone and daylight saving for you.</span></label>
+  <div style="position:relative"><input id="city" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="clist" autocomplete="off" placeholder="e.g. Seoul, New York, Sydney">
+  <ul class="list" id="clist" role="listbox" hidden></ul></div>
+  <div class="tz" id="tz" aria-live="polite"></div>
+  <label class="chk"><input type="checkbox" id="nocity"> My city isn't listed</label>
+  <div id="manual" hidden>
+   <select id="tzsel" aria-label="Time zone"></select>
+   <div class="hint">Pick the nearest big city's time zone. We'll use its longitude — accurate to within a few minutes for most people.</div>
+  </div>
+  <div class="err" id="e-city" hidden></div></div>
+
+ <div class="f"><span class="lab" id="sl">Sex at birth <span class="hint">Used only to set the direction of your 10-year cycles, as in traditional Saju.</span></span>
+  <div class="seg" role="radiogroup" aria-labelledby="sl">
+   <label><input type="radio" name="sx" value="F"><span>Female</span></label>
+   <label><input type="radio" name="sx" value="M"><span>Male</span></label>
+  </div><div class="err" id="e-sx" hidden></div></div>
+
+ <button type="submit">Check my details</button>
+</form>
+<p class="fine">For reflection and entertainment. Not medical, legal or financial advice.</p>
+</section>
+
+<section id="s2" hidden>
+<h1>Is this right?</h1>
+<p class="lead">Your whole chart depends on these. One minute to check saves a wrong report.</p>
+<div class="card"><dl class="sum" id="sum"></dl></div>
+<button class="sec" id="edit" type="button">Edit details</button>
+<div style="height:12px"></div>
+<button id="pay" type="button">Continue to secure checkout</button>
+<div style="height:12px"></div>
+<button class="sec" id="free" type="button">See my free 1-page preview first</button>
+<p class="fine" id="payinfo">Card or PayPal through Gumroad. Your details carry over — no retyping.</p>
+<div class="card"><span class="lab">What happens next</span>
+ <ol class="next"><li>Enter your email and pay on the next page.</li>
+ <li>Your PDF arrives by email within about an hour, with a phone-friendly version link. It's also on the Gumroad receipt page.</li>
+ <li>Didn't get it? Check spam, or reply to the receipt — we answer within 24 hours.</li></ol></div>
+</section>
+
+<script src="cities.js"></script>
+<script src="nb08mini.js"></script><script src="miniluxe.js"></script>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+// [name, country, IANA zone, longitude]. 85 curated + cities.js (5,236 cities, pop 20k+, city-timezones MIT / Natural Earth).
+const C=[["Seoul","South Korea","Asia/Seoul",126.98],["Busan","South Korea","Asia/Seoul",129.08],["Incheon","South Korea","Asia/Seoul",126.71],["Daegu","South Korea","Asia/Seoul",128.6],["Gwangju","South Korea","Asia/Seoul",126.85],["Daejeon","South Korea","Asia/Seoul",127.38],["Jeju","South Korea","Asia/Seoul",126.53],
+["Tokyo","Japan","Asia/Tokyo",139.69],["Osaka","Japan","Asia/Tokyo",135.5],["Beijing","China","Asia/Shanghai",116.4],["Shanghai","China","Asia/Shanghai",121.47],["Hong Kong","Hong Kong","Asia/Hong_Kong",114.17],["Taipei","Taiwan","Asia/Taipei",121.56],["Singapore","Singapore","Asia/Singapore",103.82],["Kuala Lumpur","Malaysia","Asia/Kuala_Lumpur",101.69],["Manila","Philippines","Asia/Manila",120.98],["Cebu","Philippines","Asia/Manila",123.89],["Jakarta","Indonesia","Asia/Jakarta",106.85],["Bangkok","Thailand","Asia/Bangkok",100.5],["Ho Chi Minh City","Vietnam","Asia/Ho_Chi_Minh",106.63],["Hanoi","Vietnam","Asia/Bangkok",105.85],["Mumbai","India","Asia/Kolkata",72.88],["Delhi","India","Asia/Kolkata",77.21],["Dubai","United Arab Emirates","Asia/Dubai",55.27],
+["New York","USA","America/New_York",-74.01],["Los Angeles","USA","America/Los_Angeles",-118.24],["Chicago","USA","America/Chicago",-87.63],["Houston","USA","America/Chicago",-95.37],["Dallas","USA","America/Chicago",-96.8],["Phoenix","USA","America/Phoenix",-112.07],["Philadelphia","USA","America/New_York",-75.17],["San Francisco","USA","America/Los_Angeles",-122.42],["San Diego","USA","America/Los_Angeles",-117.16],["Seattle","USA","America/Los_Angeles",-122.33],["Boston","USA","America/New_York",-71.06],["Washington, D.C.","USA","America/New_York",-77.04],["Atlanta","USA","America/New_York",-84.39],["Miami","USA","America/New_York",-80.19],["Denver","USA","America/Denver",-104.99],["Honolulu","USA","Pacific/Honolulu",-157.86],["Anchorage","USA","America/Anchorage",-149.9],
+["Toronto","Canada","America/Toronto",-79.38],["Vancouver","Canada","America/Vancouver",-123.12],["Montreal","Canada","America/Toronto",-73.57],["Calgary","Canada","America/Edmonton",-114.07],["Mexico City","Mexico","America/Mexico_City",-99.13],["São Paulo","Brazil","America/Sao_Paulo",-46.63],["Rio de Janeiro","Brazil","America/Sao_Paulo",-43.17],["Buenos Aires","Argentina","America/Argentina/Buenos_Aires",-58.38],["Santiago","Chile","America/Santiago",-70.67],["Lima","Peru","America/Lima",-77.04],["Bogotá","Colombia","America/Bogota",-74.07],
+["London","United Kingdom","Europe/London",-0.13],["Manchester","United Kingdom","Europe/London",-2.24],["Dublin","Ireland","Europe/Dublin",-6.26],["Paris","France","Europe/Paris",2.35],["Berlin","Germany","Europe/Berlin",13.4],["Munich","Germany","Europe/Berlin",11.58],["Madrid","Spain","Europe/Madrid",-3.7],["Barcelona","Spain","Europe/Madrid",2.17],["Rome","Italy","Europe/Rome",12.5],["Milan","Italy","Europe/Rome",9.19],["Amsterdam","Netherlands","Europe/Amsterdam",4.9],["Brussels","Belgium","Europe/Brussels",4.35],["Zurich","Switzerland","Europe/Zurich",8.54],["Vienna","Austria","Europe/Vienna",16.37],["Stockholm","Sweden","Europe/Stockholm",18.07],["Oslo","Norway","Europe/Oslo",10.75],["Copenhagen","Denmark","Europe/Copenhagen",12.57],["Helsinki","Finland","Europe/Helsinki",24.94],["Warsaw","Poland","Europe/Warsaw",21.01],["Lisbon","Portugal","Europe/Lisbon",-9.14],["Athens","Greece","Europe/Athens",23.73],["Istanbul","Turkey","Europe/Istanbul",28.98],["Moscow","Russia","Europe/Moscow",37.62],
+["Sydney","Australia","Australia/Sydney",151.21],["Melbourne","Australia","Australia/Melbourne",144.96],["Brisbane","Australia","Australia/Brisbane",153.03],["Perth","Australia","Australia/Perth",115.86],["Adelaide","Australia","Australia/Adelaide",138.6],["Auckland","New Zealand","Pacific/Auckland",174.76],
+["Cairo","Egypt","Africa/Cairo",31.24],["Lagos","Nigeria","Africa/Lagos",3.38],["Nairobi","Kenya","Africa/Nairobi",36.82],["Johannesburg","South Africa","Africa/Johannesburg",28.05]];
+try{(window.NB08_CITIES||[]).forEach(c=>C.push(c))}catch(e){}
+const ZL={};C.forEach(c=>{if(!(c[2] in ZL))ZL[c[2]]=c});
+const M=["January","February","March","April","May","June","July","August","September","October","November","December"];
+$('mo').innerHTML+=M.map((m,i)=>`<option value="${i+1}">${m}</option>`).join('');
+$('dd').innerHTML+=Array.from({length:31},(_,i)=>`<option>${i+1}</option>`).join('');
+$('tzsel').innerHTML='<option value="">Choose time zone…</option>'+Object.keys(ZL).sort().map(z=>`<option value="${z}">${z.replace(/_/g,' ')} (${ZL[z][0]})</option>`).join('');
+let place=null,act=-1,items=[];
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
+// UTC offset (minutes) of zone at a local wall time; also whether DST applied (compare Jan/Jul min)
+function off(zone,y,mo,d,h,mi){
+ const guess=Date.UTC(y,mo-1,d,h,mi);
+ const f=new Intl.DateTimeFormat('en-US',{timeZone:zone,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric'});
+ const p=t=>{const o={};f.formatToParts(new Date(t)).forEach(x=>o[x.type]=+x.value);return Date.UTC(o.year,o.month-1,o.day,o.hour,o.minute)};
+ let o1=(p(guess)-guess)/6e4;let o2=(p(guess-o1*6e4)-(guess-o1*6e4))/6e4;return o2;}
+const fmtOff=m=>'UTC'+(m<0?'−':'+')+Math.floor(Math.abs(m)/60)+(Math.abs(m)%60?':'+String(Math.abs(m)%60).padStart(2,'0'):'');
+function dstNote(zone,y,mo,d,h,mi){const o=off(zone,y,mo,d,h,mi),a=off(zone,y,1,15,12,0),b=off(zone,y,7,15,12,0);return {o,dst:a!==b&&o===Math.max(a,b)}}
+function render(){const q=norm($('city').value);items=q.length<2?[]:C.filter(c=>norm(c[0]).startsWith(q)||norm(c[0]+' '+c[1]).includes(q)).slice(0,8);
+ const L=$('clist');act=-1;if(!items.length){L.hidden=true;$('city').setAttribute('aria-expanded','false');if(q.length>=2&&!place)$('tz').textContent='No match yet — keep typing, or tick "My city isn’t listed".';return}
+ L.innerHTML=items.map((c,i)=>`<li role="option" id="o${i}" data-i="${i}">${c[0]}<small>${c[1]}</small></li>`).join('');L.hidden=false;$('city').setAttribute('aria-expanded','true');$('tz').textContent=''}
+function pick(c){place={name:c[0],country:c[1],zone:c[2],lon:c[3]};$('city').value=c[0]+', '+c[1];$('clist').hidden=true;$('city').setAttribute('aria-expanded','false');showTz()}
+function showTz(){if(!place){$('tz').textContent='';return}const y=+$('yy').value,mo=+$('mo').value,d=+$('dd').value;
+ if(y>1900&&mo&&d){const [h,mi]=($('tm').value||'12:00').split(':').map(Number);const r=dstNote(place.zone,y,mo,d,h,mi);$('tz').textContent='✓ '+place.zone.replace(/_/g,' ')+' · '+fmtOff(r.o)+' on that date'+(r.dst?' (daylight saving was on — handled)':'')}
+ else $('tz').textContent='✓ '+place.zone.replace(/_/g,' ')+' — exact offset shown once your date is in'}
+$('city').addEventListener('input',()=>{place=null;render()});
+$('city').addEventListener('keydown',e=>{const L=$('clist');if(L.hidden)return;if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();act=(act+(e.key==='ArrowDown'?1:-1)+items.length)%items.length;[...L.children].forEach((li,i)=>li.setAttribute('aria-selected',i===act));$('city').setAttribute('aria-activedescendant','o'+act)}else if(e.key==='Enter'&&act>=0){e.preventDefault();pick(items[act])}else if(e.key==='Escape'){L.hidden=true}});
+$('clist').addEventListener('mousedown',e=>{const li=e.target.closest('li');if(li){e.preventDefault();pick(items[+li.dataset.i])}});
+document.addEventListener('click',e=>{if(!e.target.closest('.ac'))$('clist').hidden=true});
+['yy','mo','dd','tm'].forEach(id=>$(id).addEventListener('change',showTz));
+$('unk').addEventListener('change',()=>{const u=$('unk').checked;$('tm').disabled=u;$('tm').hidden=u;$('unknote').hidden=!u;showTz()});
+$('nocity').addEventListener('change',()=>{$('manual').hidden=!$('nocity').checked});
+$('tzsel').addEventListener('change',()=>{const z=$('tzsel').value;if(z){const c=ZL[z];place={name:'(nearest) '+c[0],country:c[1],zone:z,lon:c[3]};$('city').value='Near '+c[0]+', '+c[1];showTz()}});
+function err(id,msg){const e=$(id);e.hidden=!msg;e.textContent=msg||'';return !msg}
+$('form').addEventListener('submit',e=>{e.preventDefault();
+ const y=+$('yy').value,mo=+$('mo').value,d=+$('dd').value,now=new Date().getFullYear();
+ let ok=true,first=null;const chk=(c,id,msg,f)=>{if(!err(id,c?'':msg)){ok=false;first=first||f}};
+ chk($('nm').value.trim(),'e-nm','Type a first name or nickname — it goes on the cover.','nm');
+ const dim=new Date(y,mo,0).getDate();
+ chk(mo&&d&&y>=1920&&y<=now&&d<=dim,'e-date',!mo||!d||!y?'Please choose month and day, and type the 4-digit year.':(y<1920||y>now?'Year should be between 1920 and '+now+'.':M[mo-1]+' '+y+' has only '+dim+' days.'),'mo');
+ chk($('unk').checked||$('tm').value,'e-time','Enter your birth time, or tick "I don’t know my birth time".','tm');
+ chk(place,'e-city','Pick your city from the list, or tick "My city isn’t listed" and choose a time zone.','city');
+ const sx=document.querySelector('input[name=sx]:checked');chk(sx,'e-sx','Choose one — it only sets the direction of your 10-year cycles.','sl');
+ if(!ok){const el=$(first);el&&el.scrollIntoView({block:'center',behavior:'smooth'});return}
+ const unk=$('unk').checked,[h,mi]=(unk?'12:00':$('tm').value).split(':').map(Number),r=dstNote(place.zone,y,mo,d,h,mi);
+ const tstr=unk?'Unknown — chart uses year, month and day (6 of 8 characters)':new Date(2000,0,1,h,mi).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})+' local time';
+ const nm=$('nm').value.trim();
+ $('sum').innerHTML=`<dt>Name on cover</dt><dd>${nm.replace(/[<>&]/g,'')}</dd><dt>Born</dt><dd>${d} ${M[mo-1]} ${y}</dd><dt>Time</dt><dd>${tstr}</dd><dt>Place</dt><dd>${place.name}, ${place.country}</dd><dt>Time zone used</dt><dd>${place.zone.replace(/_/g,' ')} · ${fmtOff(r.o)}${r.dst?' — daylight saving applied':''}</dd><dt>10-year cycles</dt><dd>${sx.value==='F'?'Female':'Male'} reading</dd>`;
+ // Compact code for the Gumroad custom field (prefilled via URL parameter at launch)
+ const code=[y,String(mo).padStart(2,'0'),String(d).padStart(2,'0')].join('-')+'|'+(unk?'unknown':$('tm').value)+'|'+place.zone+'|'+place.lon+'|'+sx.value+'|'+nm.replace(/\|/g,'');
+ $('pay').dataset.code=code;
+ $('s1').hidden=true;$('s2').hidden=false;window.scrollTo({top:0});$('s2').querySelector('h1').focus?.()});
+$('edit').addEventListener('click',()=>{$('s2').hidden=true;$('s1').hidden=false;window.scrollTo({top:0})});
+function preview(code){try{let h=NB08Mini.build(code);if(window.NB08MiniLuxe)h=NB08MiniLuxe(h);document.open();document.write(h);document.close();window.scrollTo(0,0)}catch(e){$('payinfo').textContent='Sorry, the preview could not be made ('+e.message+'). Please check your details.'}}
+$('free').addEventListener('click',()=>preview($('pay').dataset.code));
+if(location.hash==='#free'){const b=document.querySelector('#form button[type=submit]');b.textContent='Show my free preview';$('form').addEventListener('submit',()=>{if(!$('s2').hidden&&$('pay').dataset.code)preview($('pay').dataset.code)})}
+// 출시 때 Gumroad 상품 주소만 넣으면 결제로 넘어감(커스텀 필드 'order'를 URL 파라미터로 미리 채움). 비어 있으면 시제품 안내만.
+const CHECKOUT_URL='https://deloshop.gumroad.com/l/korean-saju-reading', ORDER_PARAM='order';
+$('pay').addEventListener('click',()=>{const code=$('pay').dataset.code;if(CHECKOUT_URL&&code){location.href=CHECKOUT_URL+(CHECKOUT_URL.includes('?')?'&':'?')+ORDER_PARAM+'='+encodeURIComponent(code);return}$('payinfo').textContent='Checkout could not open. Please email deloshopdelo@gmail.com and we will help.'});
+})();
+</script></main><footer style="text-align:center;font:15px/1.6 Inter,system-ui,sans-serif;color:#7d7385;padding:22px 16px 32px">DELO · Korean Saju Reading · For reflection and entertainment only — not a prediction and not medical, legal or financial advice.<br><a href="policy.html" style="color:inherit">Refunds &amp; privacy</a> · <a href="mailto:deloshopdelo@gmail.com" style="color:inherit">deloshopdelo@gmail.com</a></footer></body></html>

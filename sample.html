@@ -1,0 +1,67 @@
+<!DOCTYPE html><html lang="en"><head><meta name="robots" content="noindex"><link rel="icon" href="favicon.svg" type="image/svg+xml"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mina — Free Saju preview</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;color:#2b2420;background:#f7f1e6;font-size:18px;line-height:1.5}
+.pg{max-width:760px;margin:0 auto;padding:28px 22px;background:#fffaf1;min-height:100vh;border-left:6px solid #b8903a}
+.k{font:600 14px/1.3 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8a6a2a}
+h1{font-size:30px;line-height:1.2;margin:6px 0 4px}.who{font:16px system-ui,sans-serif;color:#6b5d50;margin-bottom:18px}
+.chart{display:flex;gap:8px;justify-content:space-between;margin:14px 0 6px}.col{flex:1;text-align:center}
+.lab{font:600 14px system-ui,sans-serif;color:#6b5d50;margin-bottom:6px}.t{height:62px;border-radius:10px;color:#fff;font-size:34px;line-height:62px;margin-bottom:6px;font-family:'Noto Serif CJK KR','Noto Serif CJK SC',serif}
+.t.q{background:#e8dfd0;color:#8a7a68}.sub{font:14px/1.3 system-ui,sans-serif;color:#6b5d50}
+.card{background:#fff;border:1px solid #eadfcb;border-radius:14px;padding:16px 18px;margin:14px 0}
+.card h2{font-size:20px;margin:0 0 6px}.bar{display:flex;align-items:center;gap:10px;margin:6px 0;font:16px system-ui,sans-serif}
+.bl{width:60px}.bt{flex:1;height:14px;background:#f0e8da;border-radius:7px;overflow:hidden}.bt i{display:block;height:100%}
+.lock li{margin:4px 0}.cta{display:block;text-align:center;background:#2b2420;color:#fff;text-decoration:none;font:600 18px system-ui,sans-serif;padding:16px;border-radius:12px;margin:18px 0 10px;min-height:48px}
+.fine{font:14px/1.45 system-ui,sans-serif;color:#7a6d60}
+@media print{body{background:#fff;font-size:14.5px;line-height:1.42}.pg{min-height:auto;border:0;padding:0;max-width:none}h1{font-size:26px}.who{margin-bottom:8px}.t{height:50px;line-height:50px;font-size:28px;margin-bottom:4px}.card{padding:10px 14px;margin:9px 0;break-inside:avoid}.card h2{font-size:17px}.bar{margin:3px 0;font-size:14px}.cta{padding:10px;margin:10px 0 6px}.fine{font-size:12px}@page{size:A4;margin:12mm}}
+/* v0.2 depth */
+@media screen{body{background:radial-gradient(600px 400px at 100% 0%,#efe2c6,transparent 70%),#f4ecdd}
+.pg{box-shadow:0 0 0 1px #eadfcb,0 20px 50px rgba(80,60,30,.12)}
+.k{display:inline-flex;align-items:center;gap:8px}.k::before{content:"";width:22px;height:22px;border-radius:50%;background:conic-gradient(#2f7d4f 0 72deg,#c8452f 72deg 144deg,#a8782a 144deg 216deg,#6b7280 216deg 288deg,#24508f 288deg 360deg);box-shadow:inset 0 0 0 4px #fffaf1,0 0 0 1px #b8903a}
+.t{background-image:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0) 48%,rgba(0,0,0,.14));box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(0,0,0,.18),0 4px 10px rgba(60,40,20,.22);text-shadow:0 1px 2px rgba(0,0,0,.3)}
+.t.q{box-shadow:inset 0 2px 4px rgba(0,0,0,.12);text-shadow:none;background-image:none}
+.card{box-shadow:inset 0 1px 0 #fff,0 2px 4px rgba(80,60,30,.06),0 10px 24px rgba(80,60,30,.09)}
+.bt{box-shadow:inset 0 1px 3px rgba(0,0,0,.12)}.bt i{background-image:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 55%);box-shadow:inset 0 -1px 0 rgba(0,0,0,.15)}
+.cta{background:linear-gradient(180deg,#e3c27e,#c9a35a 55%,#b48c43);color:#241d31;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 5px 0 #8c6a2c,0 10px 22px rgba(0,0,0,.2);transition:transform .15s ease,box-shadow .15s ease}
+.cta:active{transform:translateY(4px);box-shadow:0 1px 0 #8c6a2c}}
+@media (prefers-reduced-motion:reduce){.cta{transition:none}}
+</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;600&display=swap"><style>/* miniluxe v0.1 */
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#221c2e;font-size:18px;line-height:1.6}
+h1,.card h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;letter-spacing:.005em;color:#221c2e}
+h1{font-size:38px;line-height:1.08;margin:10px 0 6px}h1 em{font-style:italic;font-weight:500;color:#9a7631}
+.card h2{font-size:25px;line-height:1.15;margin:0 0 8px}
+.k,.lab,.sub,.who,.bar,.fine,.cta{font-family:Inter,system-ui,sans-serif}
+.k{font-size:14px;letter-spacing:.16em;color:#9a7631}.who{font-size:16px;color:#6a6070}
+.lab{font-size:14px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:#7d7385}
+@media screen{body{background:radial-gradient(700px 420px at 100% 0%,#efe4cc,transparent 70%),#f1ebdf}
+.pg{background:#fbf7ef;border-left:0;outline:1px solid #d9c59a;outline-offset:-10px;box-shadow:0 0 0 1px #e4d7bd,0 24px 60px rgba(40,30,20,.14);padding:34px 26px}
+.pg::before{content:"";display:block;height:1px;margin:0 0 18px;background:linear-gradient(90deg,transparent,#b8903a 20%,#b8903a 80%,transparent)}
+.t{font-family:"Noto Serif CJK KR","Noto Serif CJK SC",serif;background-image:none!important;text-shadow:none!important;border:1.5px solid transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 2px 6px rgba(40,30,20,.08)!important;height:64px;line-height:61px}
+.t.q{background:#f2ede4!important;border-color:#d8cfc0;color:#9a8f80}
+.card{background:#fffdf8;border:1px solid #e6dac2;border-radius:14px;box-shadow:inset 0 1px 0 #fff,0 10px 26px rgba(40,30,20,.07)!important}
+.card h2::after{content:"";display:block;width:46px;height:1px;margin-top:8px;background:#b8903a}
+.bt{height:10px;background:#efe8da}.bt i{background-image:none!important;box-shadow:none!important;opacity:.85}
+.cta{background:linear-gradient(180deg,#2c2440,#221c2e)!important;color:#f3e6c4!important;font-weight:600;letter-spacing:.02em;border:1px solid #b8903a;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 4px 0 #120e19,0 12px 26px rgba(20,15,30,.25)!important}
+.cta:active{transform:translateY(3px);box-shadow:0 1px 0 #120e19!important}
+.fine{color:#6f6676}}
+@media screen{.t[style*="#2f7d4f"]{background:#edf4ef!important;border-color:#9cc3a8;color:#2b6e46}}
+@media screen{.t[style*="#c8452f"]{background:#f8ece8!important;border-color:#dfa596;color:#b03c28}}
+@media screen{.t[style*="#a8782a"]{background:#f6efe2!important;border-color:#d3b47c;color:#8f6420}}
+@media screen{.t[style*="#6b7280"]{background:#eff0f2!important;border-color:#aeb3bc;color:#545b67}}
+@media screen{.t[style*="#24508f"]{background:#eaf0f7!important;border-color:#98b0d2;color:#24508f}}
+</style></head><body><div class="pg">
+<div class="k">Korean Saju · Free preview</div>
+<h1>The Four Pillars of <em>Mina</em></h1>
+<div class="who">Born 1991-03-05 at 08:20 · Asia/Seoul · Year of the Goat</div>
+<div class="chart"><div class="col"><div class="lab">Hour</div><div class="t" style="background:#a8782a">戊</div><div class="t" style="background:#a8782a">辰</div><div class="sub">Earth · Dragon</div></div><div class="col"><div class="lab">Day</div><div class="t" style="background:#2f7d4f">甲</div><div class="t" style="background:#a8782a">戌</div><div class="sub">Wood · Dog</div></div><div class="col"><div class="lab">Month</div><div class="t" style="background:#6b7280">庚</div><div class="t" style="background:#2f7d4f">寅</div><div class="sub">Metal · Tiger</div></div><div class="col"><div class="lab">Year</div><div class="t" style="background:#6b7280">辛</div><div class="t" style="background:#a8782a">未</div><div class="sub">Metal · Goat</div></div></div>
+<div class="card"><h2>You: Yang Wood</h2>Your Day Master — the character at the heart of your chart — is <b>甲</b>, a tall tree — steady, principled, and happiest when you are growing toward something.</div>
+<div class="card"><h2>Your five-element balance</h2><div class="bar"><span class="bl">Wood</span><span class="bt"><i style="width:25%;background:#2f7d4f"></i></span><b>2</b></div><div class="bar"><span class="bl">Fire</span><span class="bt"><i style="width:0%;background:#c8452f"></i></span><b>0</b></div><div class="bar"><span class="bl">Earth</span><span class="bt"><i style="width:50%;background:#a8782a"></i></span><b>4</b></div><div class="bar"><span class="bl">Metal</span><span class="bt"><i style="width:25%;background:#6b7280"></i></span><b>2</b></div><div class="bar"><span class="bl">Water</span><span class="bt"><i style="width:0%;background:#24508f"></i></span><b>0</b></div>
+<p style="margin:10px 0 0"><b>Earth</b> leads with 4 of 8 characters — stability, care and follow-through come naturally to you. Fire and Water do not appear in your chart at all — in Saju, these are often read as areas (visibility, passion and expression; reflection, learning and flexibility) you build through habits and people rather than by default.</p></div>
+<div class="card"><h2>Your 10-year cycle in 2027</h2>In 2027 (age 36) you are in the <b>甲午</b> cycle (Wood over Fire), which began in 2021. Your next cycle, <b>乙未</b>, starts in 2031.</div>
+<div class="card lock"><h2>In your full 28-page reading</h2><ul>
+<li>What each of your four pillars says about you — work, relationships, inner life</li>
+<li>All of your 10-year cycles on one timeline, and what the 甲午 cycle asks of you</li>
+<li>2027 month by month — 12 pages, each built from your own chart</li>
+<li>Reflection questions and a plain-English guide to reading your chart</li></ul></div>
+<a class="cta" href="order.html">Get my full reading</a>
+<p class="fine">For reflection and entertainment only — not a prediction, and not medical, legal or financial advice. Calculated with solar-term boundaries and your birthplace's local solar time.</p>
+</div></body></html>

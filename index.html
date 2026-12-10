@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Korean Saju Reading — your Four Pillars in plain English (28-page PDF)</title>
+<meta name="description" content="A 28-page personal Korean Saju (Four Pillars) reading in plain English, calculated from your exact birth time and place: your eight characters, five-element balance, ten-year cycles and 2027 month by month. PDF + phone version.">
+<link rel="canonical" href="https://dldnjsdn0102-commits.github.io/nb08-saju-site/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:title" content="Korean Saju Reading — your Four Pillars in plain English (28-page PDF)"><meta property="og:description" content="A 28-page personal Korean Saju (Four Pillars) reading in plain English, calculated from your exact birth time and place: your eight characters, five-element balance, ten-year cycles and 2027 month by month. PDF + phone version."><meta property="og:url" content="https://dldnjsdn0102-commits.github.io/nb08-saju-site/"><meta property="og:image" content="https://dldnjsdn0102-commits.github.io/nb08-saju-site/img/mockup.webp">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;600;700&family=Noto+Serif+KR:wght@700&display=swap">
+<style>
+/* VOICE: calm, warm, honest — a well-made booklet, not a horoscope ad
+   IDEA: the page behaves like the report's own cover and pages laid on a table
+   PICTURE: the real cover + swipeable real sample pages
+   COLOUR and TYPE: plum #2d2640 ground, cream #faf6ef paper, gold #c9a35a; Source Serif 4
+   LAYOUT: hero (title + cover) → gallery → contents → steps → trust → FAQ → buy */
+:root{color-scheme:light dark;--plum:#2d2640;--paper:light-dark(#faf6ef,#1f1a2c);--ink:light-dark(#2b2433,#f1ebdf);--mute:light-dark(#6d6577,#b9b0c4);--gold:#c9a35a;--line:light-dark(#e6dfd2,#3a3350);--card:light-dark(#fff,#2a2439)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit}
+.draft{background:#f3e3b8;color:#4a3a12;font:15px/1.4 system-ui,sans-serif;padding:8px max(5vw,16px);text-align:center}
+.band{padding:clamp(32px,5vw,72px) max(5vw,18px)}
+.wrap{max-width:1080px;margin:0 auto}
+.hero{background:var(--plum);color:#f4efe6}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,64px);align-items:center}
+.kicker{color:var(--gold);font-size:16px;margin:0 0 10px}
+h1{font-size:clamp(36px,5.4vw,56px);line-height:1.06;margin:0 0 18px;text-wrap:balance;font-weight:700}
+h2,.trust h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;letter-spacing:.005em}h2{font-size:clamp(32px,4vw,44px);line-height:1.08;margin:0 0 18px;text-wrap:balance}
+.lead{font-size:20px;color:#ddd5e6;margin:0 0 26px;max-width:34em}
+.cover{width:100%;max-width:400px;justify-self:center;border-radius:10px;box-shadow:0 24px 60px rgba(0,0,0,.45);transform:rotate(1.5deg)}
+.buy{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border-radius:12px;background:var(--gold);color:#241d31;font-weight:700;font-size:19px;text-decoration:none;border:0}
+.buy:focus-visible,.nav button:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.ghost{display:inline-flex;align-items:center;min-height:48px;margin-left:14px;color:#f4efe6;font-size:17px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin:22px 0 0;padding:0;list-style:none;color:#cfc6da;font-size:16px}
+.facts b{color:#fff}
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 16px;scrollbar-width:thin}
+.gal figure{flex:0 0 min(78vw,320px);margin:0;scroll-snap-align:start}
+.gal img{width:100%;border-radius:8px;border:1px solid var(--line);box-shadow:0 8px 24px rgba(40,30,60,.12);display:block}
+.gal figcaption{font-size:16px;color:var(--mute);margin-top:8px}
+.nav{display:flex;gap:10px;margin-top:6px}
+.nav button{min-width:48px;min-height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+.note{font-size:16px;color:var(--mute)}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:0;padding:0;list-style:none}
+.toc li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.toc b{display:block;font-size:19px}
+.toc span{color:var(--mute);font-size:16px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;counter-reset:s;margin:0;padding:0;list-style:none}
+.steps li{counter-increment:s;border-top:2px solid var(--gold);padding-top:14px}
+.steps li::before{content:counter(s);display:block;font-size:34px;font-weight:700;color:var(--gold);line-height:1}
+.steps b{display:block;font-size:20px;margin:8px 0 4px}
+.alt{background:light-dark(#f3ede2,#241f33)}
+.trust{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.trust h3{font-size:25px;margin:0 0 6px}
+.trust p{margin:0}
+details{border-bottom:1px solid var(--line);padding:6px 0}
+summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:600;font-size:19px}
+details p{margin:4px 0 14px}
+.end{background:var(--plum);color:#f4efe6;text-align:center}
+.end p{color:#ddd5e6}
+.price{font-size:44px;font-weight:700;color:var(--gold);margin:6px 0}
+footer{font-size:15px;color:var(--mute);text-align:center;padding:24px 18px 40px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.cover{max-width:290px;order:-1}.steps,.trust{grid-template-columns:1fr}.ghost{margin:10px 0 0}}
+@media(prefers-reduced-motion:no-preference){.cover{transition:transform .4s}.cover:hover{transform:rotate(0)}}
+
+/* v0.2 design standard (12/10 22:00): sharp + depth */
+img{height:auto}
+.hero{position:relative;overflow:hidden;background:radial-gradient(700px 420px at 85% 20%,rgba(201,163,90,.22),transparent 70%),radial-gradient(600px 500px at 0% 100%,rgba(92,70,150,.55),transparent 70%),linear-gradient(160deg,#352c4d 0%,#231d34 100%)}
+.hero::after{content:"";position:absolute;inset:auto -10% -1px;height:60px;background:linear-gradient(transparent,rgba(0,0,0,.18));pointer-events:none}
+.brand{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border-radius:999px;background:rgba(255,255,255,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 4px 14px rgba(0,0,0,.25);font:600 15px/1 Inter,system-ui,sans-serif;letter-spacing:.02em;color:#f4efe6;margin:0 0 16px}
+.mark{width:28px;height:28px;border-radius:50%;background:conic-gradient(#3e8e5c 0 72deg,#d0573f 72deg 144deg,#c18f3e 144deg 216deg,#8a93a3 216deg 288deg,#2f6fa8 288deg 360deg);box-shadow:inset 0 0 0 5px #2a2340,0 0 0 1px rgba(201,163,90,.7)}
+.cover{box-shadow:0 2px 0 rgba(255,255,255,.08),0 30px 70px rgba(0,0,0,.55),0 0 0 1px rgba(201,163,90,.35)}
+.buy{background:linear-gradient(180deg,#e3c27e 0%,#c9a35a 55%,#b48c43 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 0 rgba(0,0,0,.12),0 6px 0 #8c6a2c,0 12px 24px rgba(0,0,0,.28);transition:transform .15s ease,box-shadow .15s ease;position:relative;top:0}
+.buy:active{transform:translateY(5px);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 1px 0 #8c6a2c,0 4px 10px rgba(0,0,0,.25)}
+.ctas{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
+.ctas .ghost{margin:0}
+.gal img{border:0;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 2px 4px rgba(40,30,60,.10),0 14px 30px rgba(40,30,60,.18)}
+.nav button{background:linear-gradient(180deg,var(--card),light-dark(#f1ebe0,#221c30));box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 3px 0 var(--line),0 6px 14px rgba(40,30,60,.12);transition:transform .15s ease}
+.nav button:active{transform:translateY(3px);box-shadow:0 0 0 var(--line)}
+.toc li,.freebox{border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 2px 4px rgba(40,30,60,.06),0 10px 24px rgba(40,30,60,.08);background:linear-gradient(180deg,var(--card),light-dark(#fcf9f3,#262036))}
+.toc li{border-left:4px solid var(--gold)}
+.steps li{background:var(--card);border-radius:14px;padding:18px;border-top:0;box-shadow:inset 0 3px 0 var(--gold),0 8px 20px rgba(40,30,60,.08)}
+.trust>div{background:var(--card);border-radius:14px;padding:18px;box-shadow:0 8px 20px rgba(40,30,60,.08)}
+.end{background:radial-gradient(600px 300px at 50% 0%,rgba(201,163,90,.2),transparent 70%),linear-gradient(160deg,#352c4d,#231d34)}
+.price{text-shadow:0 2px 12px rgba(201,163,90,.35)}
+@media(max-width:760px){.cover{max-width:200px;transform:rotate(1.5deg)}.hero .wrap{gap:22px}h1{font-size:34px}}
+@media(prefers-reduced-motion:reduce){.buy,.nav button{transition:none}}
+
+/* luxe v0.9: hero mockup (booklet + phone) and serif headline, same type pair as the report */
+.mock{width:118%;max-width:none;height:auto;justify-self:center;margin:-4% -9% -6% -9%;filter:drop-shadow(0 6px 18px rgba(0,0,0,.25))}
+.hero h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;letter-spacing:.005em;line-height:1.02;font-size:clamp(38px,5.2vw,60px)}
+@media(max-width:760px){.mock{width:112%;margin:4px -6% -10px}.hero h1{font-size:38px}}
+</style></head><body>
+
+<header class="band hero"><div class="wrap">
+<div>
+<div class="brand"><span class="mark" aria-hidden="true"></span>Korean Saju Reading</div>
+<p class="kicker">Korean Four Pillars · 사주</p>
+<h1>Your Saju reading, built from the minute you were born</h1>
+<p class="lead">A 28-page personal PDF: your eight characters, your five-element balance, your ten-year luck cycles and 2027 month by month — written in plain English, made for your phone and for print.</p>
+<div class="ctas"><a class="buy" href="order.html">Get my reading — <span class="p">$19</span></a><a class="ghost" href="#samples">See 5 real pages ↓</a><a class="ghost" href="#free">Free 1-page preview ↓</a></div>
+<ul class="facts"><li><b>28</b> pages</li><li><b>12</b> pages on 2027</li><li>Phone version included</li><li>Birth time unknown? Still works</li></ul>
+</div>
+<img class="mock" src="img/mockup.webp" alt="A sample reading for Mina, born 5 March 1991 in Seoul: the printed booklet cover with her four pillars chart, and the phone version open at the five elements page" width="1200" height="900">
+</div></header>
+
+<section class="band" id="samples"><div class="wrap">
+<h2>Five real pages from one reading</h2>
+<p class="note">Sample made for a fictional person, Mina (born Seoul, 1991). Every reading is generated from your own birth data, so your pages will say different things.</p>
+<div class="gal" id="gal">
+<figure><img src="img/l-a1.jpg" alt="Cover with the four pillars chart" loading="lazy" width="840" height="1191"><figcaption>1 · Your chart on the cover</figcaption></figure>
+<figure><img src="img/l-a2.jpg" alt="Your reading in three lines" loading="lazy" width="840" height="1191"><figcaption>2 · Your reading in three lines</figcaption></figure>
+<figure><img src="img/l-a3.jpg" alt="Five elements cycle diagram with counts" loading="lazy" width="840" height="1191"><figcaption>5 · Your five elements</figcaption></figure>
+<figure><img src="img/l-a5.jpg" alt="Timeline of ten-year luck cycles" loading="lazy" width="840" height="1191"><figcaption>11 · Your ten-year cycles</figcaption></figure>
+<figure><img src="img/l-a6.jpg" alt="First month page of 2027" loading="lazy" width="840" height="1191"><figcaption>14 · 2027, month 1 of 12</figcaption></figure>
+</div>
+<div class="nav"><button type="button" id="prev" aria-label="Previous page">‹</button><button type="button" id="next" aria-label="Next page">›</button></div>
+</div></section>
+
+<section class="band" id="free" style="padding-top:0"><div class="wrap freebox" style="max-width:760px;border-radius:14px;padding:22px">
+<h2 style="margin-bottom:8px">Not sure yet? Start free</h2>
+<p style="margin:0 0 14px">Get a 1-page preview of your own chart — your four pillars, your Day Master, your five-element balance and the ten-year cycle you're in for 2027. No payment needed.</p>
+<a class="buy" href="order.html#free">See my free preview</a>
+<p class="note" style="margin:12px 0 0">Enter your birth details and your page appears instantly — calculated in your browser, nothing is sent. Want an example first? <a href="sample.html">See Mina's preview</a>.</p>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+<h2>What's inside</h2>
+<ul class="toc">
+<li><b>Your chart at a glance</b><span>Three lines on who you are, your balance and your 2027 — right after the cover.</span></li>
+<li><b>Your eight characters</b><span>The four pillars of your birth year, month, day and hour, drawn as a chart.</span></li>
+<li><b>Your Day Master and five elements</b><span>Which element is "you", what is strong, what is missing.</span></li>
+<li><b>Ten Gods and each pillar</b><span>How the parts of your chart relate, pillar by pillar.</span></li>
+<li><b>Combinations and clashes</b><span>The patterns that are specific to your chart.</span></li>
+<li><b>Ten-year luck cycles</b><span>A timeline of your decades, with the one you are in now.</span></li>
+<li><b>2027, month by month</b><span>12 pages, each dated to the real solar-term month, with what it suits and what to watch.</span></li>
+<li><b>Questions for reflection + method</b><span>Prompts to think with, and exactly how your chart was calculated.</span></li>
+</ul>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>How it works</h2>
+<ol class="steps">
+<li><b>Enter your birth details</b>Date, time (or tick "I don't know"), and the city you were born in. Time zone and daylight saving are filled in for you.</li>
+<li><b>Pay securely</b>Checkout is handled by Gumroad. Your details carry over, so you don't type them twice.</li>
+<li><b>Get your PDF by email</b>Your reading is generated for you and emailed with a phone-friendly version.</li>
+</ol>
+</div></section>
+
+<section class="band alt"><div class="wrap trust">
+<div><h3>Calculated, not guessed</h3><p>Pillars follow the exact moment of each solar term. Our calendar engine was checked against published astronomical tables on 30 test births, including births right on a term boundary and near midnight — all 30 matched.</p></div>
+<div><h3>Born abroad? Handled</h3><p>We convert your local birth time using the time-zone history of your city, including past daylight-saving rules, and use local solar time for your hour pillar.</p></div>
+<div><h3>No birth time? Still useful</h3><p>Your year, month and day pillars are complete. We leave the hour pillar open and say so clearly, instead of guessing.</p></div>
+<div><h3>Fair refund</h3><p>If something is wrong with your file or your birth data, we regenerate it for free. If you're not happy, ask for a refund within 7 days of purchase.</p></div>
+</div></section>
+
+<section class="band"><div class="wrap" style="max-width:760px">
+<h2>Questions</h2>
+<details><summary>Is this a prediction of my future?</summary><p>No. Saju is a traditional Korean way of describing tendencies and timing. This reading is for reflection and entertainment. It is not medical, legal, financial or psychological advice, and it should not be used to make such decisions.</p></details>
+<details><summary>How is this different from a Western birth chart?</summary><p>Saju uses the Chinese solar calendar: four pillars (year, month, day, hour), each with a heavenly stem and an earthly branch, read through the five elements and ten-year luck cycles.</p></details>
+<details><summary>How long until I get it?</summary><p>Your reading is generated automatically after payment and sent to the email you use at checkout. It usually arrives within about an hour. If it hasn't, check spam, then reply to your receipt.</p></details>
+<details><summary>What happens to my birth data?</summary><p>It is used only to create your reading and to resend it if needed. We don't sell it or share it.</p></details>
+<details><summary>Can I read it on my phone?</summary><p>Yes. You get the print PDF plus a phone version with larger text that scrolls without zooming.</p></details>
+</div></section>
+
+<section class="band end"><div class="wrap">
+<h2>Your chart, in your hands</h2>
+<p class="price"><span class="p">$19</span></p>
+<p>28 pages · phone version · 7-day refund</p>
+<a class="buy" href="order.html">Get my reading</a>
+</div></section>
+<footer style="text-align:center;font:15px/1.6 Inter,system-ui,sans-serif;color:#7d7385;padding:22px 16px 32px">DELO · Korean Saju Reading · For reflection and entertainment only — not a prediction and not medical, legal or financial advice.<br><a href="guide/" style="color:inherit">Free guides</a> · <a href="policy.html" style="color:inherit">Refunds &amp; privacy</a> · <a href="mailto:deloshopdelo@gmail.com" style="color:inherit">deloshopdelo@gmail.com</a></footer>
+<script>{
+const g=document.getElementById('gal');
+const step=d=>{const f=g.querySelector('figure');g.scrollBy({left:d*(f.offsetWidth+16),behavior:'smooth'})};
+document.getElementById('prev').addEventListener('click',()=>step(-1));
+document.getElementById('next').addEventListener('click',()=>step(1));
+g.tabIndex=0;g.setAttribute('aria-label','Sample pages');
+g.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+}</script>
+</body></html>
