@@ -7,7 +7,7 @@
 <meta property="og:type" content="website"><meta property="og:title" content="Korean Saju Reading — your Four Pillars in plain English (28-page PDF)"><meta property="og:description" content="A 28-page personal Korean Saju (Four Pillars) reading in plain English, calculated from your exact birth time and place: your eight characters, five-element balance, ten-year cycles and 2027 month by month. PDF + phone version."><meta property="og:url" content="https://dldnjsdn0102-commits.github.io/nb08-saju-site/"><meta property="og:image" content="https://dldnjsdn0102-commits.github.io/nb08-saju-site/img/mockup.webp">
 <meta name="twitter:card" content="summary_large_image">
 
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;600;700&family=Noto+Serif+KR:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;1,400&family=Manrope:wght@600;700&family=Inter:wght@400;600;700&family=Noto+Serif+KR:wght@700&display=swap">
 <style>
 /* VOICE: calm, warm, honest — a well-made booklet, not a horoscope ad
    IDEA: the page behaves like the report's own cover and pages laid on a table
@@ -90,18 +90,62 @@ img{height:auto}
 .mock{width:118%;max-width:none;height:auto;justify-self:center;margin:-4% -9% -6% -9%;filter:drop-shadow(0 6px 18px rgba(0,0,0,.25))}
 .hero h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;letter-spacing:.005em;line-height:1.02;font-size:clamp(38px,5.2vw,60px)}
 @media(max-width:760px){.mock{width:112%;margin:4px -6% -10px}.hero h1{font-size:38px}}
+
+/* rt v1.0 (12/12) — Red Thread design system (Stitch 'NB08 Red Thread', 디자인 프로세스 v2): ink lacquer, cinnabar, teal patina, moonlight; one brand with the character reports */
+:root{color-scheme:dark;--ink0:#0a0b0e;--ink1:#121316;--ink2:#1b1b1f;--moon:#f2e8d5;--moon2:#cfc5b4;--cin:#c83228;--cin2:#e0473b;--teal:#2a6f68;--teal2:#90d3ca;--paper:#121316;--ink:#ece4d4;--mute:#b7ad9c;--gold:#c83228;--line:rgba(242,232,213,.12);--card:#1b1b1f;--plum:#121316}
+body{background:radial-gradient(900px 600px at 100% 0%,rgba(42,111,104,.18),transparent 60%),var(--ink1);font-size:18px}
+h2{font-family:'Noto Serif',Georgia,serif;font-weight:600;letter-spacing:-.01em;color:var(--moon)}
+.eyebrow{font:600 13px/1 Manrope,Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--teal2);margin:0 0 10px}
+.hero{background:linear-gradient(180deg,rgba(10,11,14,.55),rgba(10,11,14,.92) 70%,var(--ink1)),url(img/archive-bg.webp) center 30%/cover;color:var(--moon)}
+.hero::after{display:none}
+.hero h1{font-family:'Noto Serif',Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.12;font-size:clamp(34px,4.6vw,54px);color:var(--moon);text-shadow:0 2px 24px rgba(0,0,0,.6)}
+.kicker{color:var(--teal2);font:600 14px/1.2 Manrope,Inter,sans-serif;letter-spacing:.08em}
+.lead{color:var(--moon2);font-family:'Noto Serif',Georgia,serif;font-size:19px}
+.brand{background:var(--cin);color:#ffe8e5;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 6px 18px rgba(200,50,40,.35);padding:7px 14px;border-radius:6px;font:700 14px/1 Manrope,Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.mark{display:none}
+.buy{background:linear-gradient(180deg,#e0473b 0%,#c83228 55%,#a9261e 100%);color:#fff4ee;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -2px 0 rgba(0,0,0,.18),0 5px 0 #7d1a14,0 14px 30px rgba(200,50,40,.35)}
+.buy:active{box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 1px 0 #7d1a14,0 4px 10px rgba(0,0,0,.3)}
+.ghost{color:var(--teal2)}
+.facts{color:var(--moon2)}.facts b{color:var(--moon)}
+.buy:focus-visible,.nav button:focus-visible,summary:focus-visible{outline-color:var(--teal2)}
+/* lacquer frame + red thread around the real mockup */
+.stage{position:relative;justify-self:center;width:100%;max-width:520px}
+.lacquer{position:relative;border-radius:22px;padding:14px;background:linear-gradient(145deg,#2a1513,#0d0e11 55%,#14201f);box-shadow:inset 0 1px 0 rgba(242,232,213,.18),inset 0 0 0 1px rgba(200,50,40,.35),0 30px 70px rgba(0,0,0,.7),0 0 60px rgba(200,50,40,.12)}
+.lacquer .mock{width:100%;margin:0;filter:none;border-radius:12px;display:block}
+.lacquer{z-index:1}.thread{z-index:0;position:absolute;inset:-8% -6%;width:112%;height:116%;pointer-events:none;filter:drop-shadow(0 0 6px rgba(224,71,59,.65))}
+/* archivist quote card (Gemini art, Stitch variant C) */
+.guide{display:flex;gap:14px;align-items:flex-start;margin:0 0 22px;padding:16px;border-radius:16px;background:rgba(14,16,22,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(242,232,213,.08),0 16px 40px rgba(0,0,0,.55);max-width:34em}
+.guide img{width:76px;height:76px;flex:0 0 76px;border-radius:12px;object-fit:cover;object-position:50% 18%;box-shadow:0 0 0 1px rgba(200,50,40,.5),0 8px 18px rgba(0,0,0,.5)}
+.guide p{margin:0;font:italic 17px/1.5 'Noto Serif',Georgia,serif;color:var(--moon)}
+.guide b{display:block;font:700 14px/1 Manrope,Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--teal2);font-style:normal;margin:0 0 6px}
+/* surfaces */
+.alt{background:linear-gradient(180deg,#0f1013,#15161a)}
+.toc li,.freebox,.steps li,.trust>div{background:linear-gradient(180deg,rgba(31,31,35,.92),rgba(20,21,25,.92));border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(242,232,213,.07),0 16px 40px rgba(0,0,0,.5)}
+.toc li{border-left:3px solid var(--teal)}
+.toc b{color:var(--moon);font-family:'Noto Serif',Georgia,serif;font-weight:600}
+.steps li{box-shadow:inset 0 3px 0 var(--cin),0 16px 40px rgba(0,0,0,.5)}
+.steps li::before{color:#fff4ee;background:radial-gradient(circle at 35% 30%,#e0473b,#a9261e);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:700 20px/1 Manrope,Inter,sans-serif;box-shadow:0 0 0 4px rgba(200,50,40,.18),0 8px 18px rgba(200,50,40,.35)}
+.steps b{color:var(--moon)}
+.trust h3{font-family:'Noto Serif',Georgia,serif;color:var(--moon)}
+.gal img{box-shadow:0 0 0 1px rgba(242,232,213,.10),0 18px 40px rgba(0,0,0,.6)}
+.nav button{background:linear-gradient(180deg,#26272b,#17181b);color:var(--moon);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(242,232,213,.1),0 3px 0 #000,0 8px 18px rgba(0,0,0,.4)}
+details{border-color:var(--line)}summary{color:var(--moon)}
+.end{background:radial-gradient(600px 300px at 50% 0%,rgba(200,50,40,.22),transparent 70%),linear-gradient(180deg,#15161a,#0a0b0e)}
+.price{color:var(--moon);text-shadow:0 2px 18px rgba(200,50,40,.45);font-family:'Noto Serif',Georgia,serif}
+@media(max-width:760px){.stage{max-width:340px;order:0;margin:10px auto 0}.hero h1{font-size:33px}.guide{padding:12px;gap:12px;margin-bottom:18px}.guide img{width:56px;height:56px;flex-basis:56px}.guide p{font-size:16px}.lead{font-size:18px}}
 </style></head><body>
 
 <header class="band hero"><div class="wrap">
 <div>
 <div class="brand"><span class="mark" aria-hidden="true"></span>Korean Saju Reading</div>
+<div class="guide"><img src="img/archivist.webp" alt="" width="480" height="452"><p><b>The Archivist</b>“Your birth minute holds a quiet map — four pillars, eight characters. I simply read it back to you, page by page.”</p></div>
 <p class="kicker">Korean Four Pillars · 사주</p>
 <h1>Your Saju reading, built from the minute you were born</h1>
 <p class="lead">A 28-page personal PDF: your eight characters, your five-element balance, your ten-year luck cycles and 2027 month by month — written in plain English, made for your phone and for print.</p>
 <div class="ctas"><a class="buy" href="order.html">Get my reading — <span class="p">$19</span></a><a class="ghost" href="#samples">See 5 real pages ↓</a><a class="ghost" href="#free">Free 1-page preview ↓</a></div>
 <ul class="facts"><li><b>28</b> pages</li><li><b>12</b> pages on 2027</li><li>Phone version included</li><li>Birth time unknown? Still works</li></ul>
 </div>
-<img class="mock" src="img/mockup.webp" alt="A sample reading for Mina, born 5 March 1991 in Seoul: the printed booklet cover with her four pillars chart, and the phone version open at the five elements page" width="1200" height="900">
+<div class="stage"><div class="lacquer"><img class="mock" src="img/mockup.webp" alt="A sample reading for Mina, born 5 March 1991 in Seoul: the printed booklet cover with her four pillars chart, and the phone version open at the five elements page" width="1200" height="900"></div><svg class="thread" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 70 C 20 40, 40 105, 62 62 S 92 8, 99 30" fill="none" stroke="#e0473b" stroke-width="2.6" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="M0 22 C 25 6, 55 36, 75 16 S 98 4, 100 12" fill="none" stroke="#c83228" stroke-opacity=".55" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg></div>
 </div></header>
 
 <section class="band" id="samples"><div class="wrap">

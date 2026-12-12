@@ -8,7 +8,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="noindex">
 
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;1,400&family=Manrope:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;600;700&display=swap">
 <style>
 /* VOICE: calm, plain English  IDEA: one short form, then a confirm card  COLOUR: paper + deep indigo + five-element dots  TYPE: system sans 18px  LAYOUT: single column, 560px max */
 :root{color-scheme:light dark;--bg:light-dark(#f6f3ec,#1b1a22);--card:light-dark(#fffdf8,#25232e);--ink:light-dark(#26221d,#eee8dc);--mut:light-dark(#655d52,#b5ac9d);--line:light-dark(#d8d0c0,#3d3948);--ac:light-dark(#2f2a5a,#b9b2f2);--acink:light-dark(#fff,#16141f);--warn:light-dark(#8a4a00,#ffc27a);--ok:light-dark(#1f6b3a,#8fe0a8)}
@@ -65,6 +65,25 @@ button:active{transform:translateY(4px);box-shadow:inset 0 1px 0 rgba(255,255,25
 button.sec{background:linear-gradient(180deg,var(--card),light-dark(#f4efe6,#211f2a));box-shadow:inset 0 1px 0 light-dark(#fff,rgba(255,255,255,.06)),0 3px 0 var(--line)}
 button:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){button,.seg label{transition:none}}
+
+/* rt v1.0 (12/12) — Red Thread (same tokens as home rt v1.0) */
+:root{color-scheme:dark;--bg:#121316;--card:rgba(27,27,31,.92);--ink:#ece4d4;--mut:#b7ad9c;--line:rgba(242,232,213,.16);--ac:#c83228;--acink:#fff4ee;--ok:#90d3ca;--warn:#ffc27a;--gold:#e0473b}
+body{background:linear-gradient(180deg,rgba(10,11,14,.70),#121316 520px),url(img/archive-bg.webp) center top/100% auto no-repeat,#121316}
+h1{font-family:'Noto Serif',Georgia,serif;font-weight:600;letter-spacing:-.015em;color:#f2e8d5;text-shadow:0 2px 20px rgba(0,0,0,.6)}h1 em{color:#e0473b}
+.lead{color:#cfc5b4}
+.dots{background:#c83228;color:#ffe8e5;border-radius:6px;padding:7px 14px;font:700 14px/1 Manrope,Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 6px 18px rgba(200,50,40,.35)}
+.dots::before{display:none}
+.card{background:linear-gradient(180deg,rgba(31,31,35,.94),rgba(20,21,25,.94));border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(242,232,213,.08),0 16px 40px rgba(0,0,0,.55)}
+label,.lab{color:#f2e8d5}
+input,select{background:rgba(10,11,14,.85);border-color:rgba(242,232,213,.18);color:#f2e8d5;box-shadow:inset 0 2px 6px rgba(0,0,0,.5)}
+input:focus,select:focus{border-color:#2a6f68;outline:3px solid rgba(144,211,202,.35)}
+.seg label{background:linear-gradient(180deg,#26272b,#17181b);border-color:rgba(242,232,213,.16);box-shadow:inset 0 1px 0 rgba(242,232,213,.08),0 3px 0 #000,0 8px 16px rgba(0,0,0,.4)}
+.seg label:has(input:checked){border-color:#c83228;background:linear-gradient(180deg,rgba(200,50,40,.28),rgba(200,50,40,.12));box-shadow:inset 0 0 0 1px rgba(224,71,59,.5),0 0 18px rgba(200,50,40,.25)}
+.list{background:#1b1b1f;border-color:#2a6f68}
+.note{background:rgba(42,111,104,.18);border:1px solid rgba(42,111,104,.35)}
+button{background:linear-gradient(180deg,#e0473b 0%,#c83228 55%,#a9261e 100%);color:#fff4ee;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -2px 0 rgba(0,0,0,.18),0 5px 0 #7d1a14,0 14px 30px rgba(200,50,40,.3)}
+button.sec{background:transparent;color:#90d3ca;border:1.5px solid #2a6f68;box-shadow:none}
+.proto{background:rgba(255,194,122,.12)}
 </style></head><body><main>
 
 <section id="s1">
