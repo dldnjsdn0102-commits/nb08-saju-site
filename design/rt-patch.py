@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# rt-patch.py v1.2 (12/12 41회차: 홈에 Pinterest 확인 메타 p:domain_verify 보장 — 이미 있으면 그대로) / v1.1 표지 썸네일 / v1.0 (12/12, NB08 A) — Red Thread 디자인(기준 v3 + 프로세스 v2)을 판매 사이트 빌드 결과(dist)에 덧입힘.
+# rt-patch.py v1.3 (12/12 42회차: 가이드 21쪽·목록을 홈과 같은 Red Thread로 — 빨간 브랜드 배지, Noto Serif·Manrope, 본문 목록은 카드로 안 바꿈, 옅은 인라인 색 보정) / v1.2 (12/12 41회차: 홈에 Pinterest 확인 메타 p:domain_verify 보장 — 이미 있으면 그대로) / v1.1 표지 썸네일 / v1.0 (12/12, NB08 A) — Red Thread 디자인(기준 v3 + 프로세스 v2)을 판매 사이트 빌드 결과(dist)에 덧입힘.
 # 사용: python3 rt-patch.py <dist 폴더>   (site-build.js 뒤에 실행; 두 번 실행해도 한 번만 적용)
 # 필요 그림: dist/img/archive-bg.webp, dist/img/archivist.webp (아티팩트 1be7d392 img/ — Gemini 33장 bg-archive-1·scribe-talk-1에서 자름)
 import sys,os,re
@@ -24,11 +24,19 @@ def patch_order(s):
     k=s.rfind('</style>'); s=s[:k]+ORDER_CSS+s[k:]
     s=s.replace('family=Cormorant+Garamond','family=Noto+Serif:ital,wght@0,400;0,600;1,400&family=Manrope:wght@600;700&family=Cormorant+Garamond',1)
     return s.replace('content="#2d2640"','content="#0a0b0e"')
+GUIDE_CSS13="\n/* rt v1.3 guides (12/12) — same brand as home: red badge, Noto Serif headings, Manrope labels, Inter body */\nbody{font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;font-size:18px}\nh1{font-family:'Noto Serif',Georgia,serif;font-weight:600;letter-spacing:-.02em;color:#f2e8d5;text-shadow:0 2px 24px rgba(0,0,0,.6)}\nh2,h3{font-weight:600;letter-spacing:-.01em}\n.brand{display:inline-flex;align-items:center;background:#c83228;color:#ffe8e5;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 6px 18px rgba(200,50,40,.35);padding:8px 14px;border-radius:6px;font:700 14px/1 Manrope,Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;margin-bottom:16px}\n.brand i{display:none}\n.k{display:inline-block;background:#c83228;color:#ffe8e5;padding:8px 14px;border-radius:6px;font:700 14px/1 Manrope,Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 6px 18px rgba(200,50,40,.35)}\n.answer{background:linear-gradient(180deg,rgba(31,31,35,.97),rgba(20,21,25,.97))}.answer p{color:#ece4d4}\n.lbl,.answer .lbl{font-family:Manrope,Inter,sans-serif;letter-spacing:.14em;color:#90d3ca}\n.cta{font:700 18px/1.2 Manrope,Inter,sans-serif;letter-spacing:.02em;border-radius:12px}.cta small{font-family:Inter,sans-serif;color:#ffe2dc}\n.note,.col{color:#b7ad9c}\n.card{box-shadow:inset 0 1px 0 rgba(242,232,213,.07),0 16px 40px rgba(0,0,0,.5)}\n.tbl td{color:#e6dccb}.tbl th,.tbl td{border-bottom-color:rgba(242,232,213,.12)}\nmain li,.wrap li{background:none;border:0;box-shadow:none}\nmain>ul>li{background:linear-gradient(180deg,rgba(31,31,35,.95),rgba(20,21,25,.95));border:1px solid var(--line);border-left:3px solid #2a6f68;box-shadow:inset 0 1px 0 rgba(242,232,213,.07),0 16px 40px rgba(0,0,0,.5)}\nmain>ul>li a b{font-family:'Noto Serif',Georgia,serif;font-weight:600;color:#f2e8d5}\nsummary{color:#f2e8d5}\n.end h2{color:#f2e8d5}.end p{color:#cfc5b4}\n"
+INLINE_FIX=(('style="color:#e2c27f"','style="color:#90d3ca"'),('style="color:#2f5b98"','style="color:#8fb4ea"'),('style="color:#3f8a5a"','style="color:#8fd1a4"'),('style="color:#6d727f"','style="color:#c3c7d0"'),('style="color:#a97d2c"','style="color:#e6c27a"'),('style="color:#b9432f"','style="color:#f08a78"'))
 def patch_guide(s,depth):
-    if '/* rt v1.0' in s: return s
-    css=GUIDE_CSS.replace('../img/','../'*depth+'img/')
-    k=s.rfind('</style>'); s=s[:k]+css+s[k:]
-    s=re.sub(r'(fonts.googleapis.com/css2\?)',r'\1family=Noto+Serif:wght@400;600&',s,count=1)
+    if '/* rt v1.3 guides' in s: return s
+    if '/* rt v1.0' not in s:
+        css=GUIDE_CSS.replace('../img/','../'*depth+'img/')
+        k=s.rfind('</style>'); s=s[:k]+css+s[k:]
+        s=re.sub(r'(fonts.googleapis.com/css2\?)',r'\1family=Noto+Serif:wght@400;600&',s,count=1)
+    k=s.rfind('</style>'); s=s[:k]+GUIDE_CSS13+s[k:]
+    if 'family=Manrope' not in s: s=re.sub(r'(fonts.googleapis.com/css2\?)',r'\1family=Manrope:wght@600;700&family=Inter:wght@400;600&',s,count=1)
+    s=s.replace('<i aria-hidden="true"></i>DELO · Korean Saju</a>','<i aria-hidden="true"></i>Korean Saju Reading</a>')
+    for a,b in INLINE_FIX: s=s.replace(a,b)
+    if '<meta name="theme-color"' not in s: s=s.replace('<meta charset="utf-8">','<meta charset="utf-8"><meta name="theme-color" content="#0a0b0e">',1)
     return s.replace('content="#2d2640"','content="#0a0b0e"')
 # rt v1.1 (12/12 39회차): phone first screen shows the product — small cover thumbnail beside the lead (desktop keeps the big mockup)
 PEEK_CSS="/* rt v1.1 */\n.peek{display:none}\n.buy .p{margin-left:.32em}\n@media(max-width:760px){.peek{display:block;float:right;width:116px;height:auto;margin:6px 2px 10px 16px;border-radius:5px;transform:rotate(2.5deg);box-shadow:0 0 0 3px #1a0d0c,0 0 0 4.5px rgba(224,71,59,.75),0 0 22px rgba(200,50,40,.35),0 16px 30px rgba(0,0,0,.65)}.ctas{clear:both}}\n"
