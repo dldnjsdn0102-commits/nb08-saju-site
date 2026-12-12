@@ -84,12 +84,51 @@ input:focus,select:focus{border-color:#2a6f68;outline:3px solid rgba(144,211,202
 button{background:linear-gradient(180deg,#e0473b 0%,#c83228 55%,#a9261e 100%);color:#fff4ee;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -2px 0 rgba(0,0,0,.18),0 5px 0 #7d1a14,0 14px 30px rgba(200,50,40,.3)}
 button.sec{background:transparent;color:#90d3ca;border:1.5px solid #2a6f68;box-shadow:none}
 .proto{background:rgba(255,194,122,.12)}
-</style></head><body><main>
+.pick{display:grid;gap:10px;margin:0 0 18px}
+.pick label{display:grid;grid-template-columns:auto 1fr auto;gap:4px 12px;align-items:start;border:1.5px solid var(--line);border-radius:14px;padding:14px;background:var(--card);cursor:pointer;margin:0;font-weight:400}
+.pick label:has(input:checked){border-color:var(--ac);background:color-mix(in srgb,var(--ac) 10%,var(--card))}
+.pick label:has(input:focus-visible){outline:3px solid color-mix(in srgb,var(--ac) 40%,transparent)}
+.pick input{width:22px;height:22px;min-height:0;margin:3px 0 0;accent-color:var(--ac)}
+.pick b{font-size:19px}.pick .pr{font-weight:800;font-size:20px;white-space:nowrap}
+.pick small{grid-column:2/4;color:var(--mut);font-size:16px;line-height:1.45}
+/* v3 (12/13): ladder + pick 3 + partner */
+.pick label.best{border:2px solid var(--ac);box-shadow:0 0 0 4px rgba(200,50,40,.15)}
+.pick .tag{display:inline-block;vertical-align:2px;margin-left:6px;background:var(--ac);color:#fff;font:700 13px/1 Manrope,Inter,sans-serif;letter-spacing:.06em;padding:5px 8px;border-radius:999px}
+.pick label.soon{opacity:.62}.pick label.soon .pr::after{content:" · soon";font-weight:600;font-size:15px;color:var(--mut)}
+.pick.one label:not(:has(input:checked)){display:none}
+.allr{display:none;background:transparent;border:0;box-shadow:none;color:#90d3ca;text-decoration:underline;font-weight:600;font-size:17px;min-height:48px;width:auto;padding:0 4px;margin:-8px 0 14px}.pick.one+.allr{display:inline-block}
+.p3{display:grid;gap:2px}.p3 .chk{margin-top:0}
+.ptitle{font-family:'Noto Serif',Georgia,serif;font-size:24px;font-weight:600;color:#f2e8d5;border-top:1px solid var(--line);padding-top:18px;margin:4px 0 4px}
+.sum dt.sec{color:#e0473b;font-weight:700;font-size:16px;margin-top:16px;text-transform:uppercase;letter-spacing:.08em}
+</style><style>/* q-site-16px (사업기획 방 06:1x) */.tag{font-size:16px!important}.fine,footer,footer a{font-size:16px!important}footer a{display:inline-block;min-height:44px;line-height:44px}</style>
+</head><body><main>
 
 <section id="s1">
 <div class="dots" aria-hidden="true"><i style="background:#3f8f4e"></i><i style="background:#c8463b"></i><i style="background:#c9962c"></i><i style="background:#9aa3ad"></i><i style="background:#2f6fa8"></i></div>
-<h1>Your Korean Saju Report</h1>
-<p class="lead">A 28-page reading built from your own birth chart — your eight characters, five elements, 10-year cycles and a month-by-month 2027. Takes 1 minute.</p>
+<h1 id="ph">Your Korean Saju Report</h1>
+<p class="lead" id="pl">A 28-page reading built from your own birth chart — your eight characters, five elements, 10-year cycles and a month-by-month 2027. Takes 1 minute.</p>
+<fieldset class="pick" id="pick" style="border:0;padding:0"><legend class="lab">Choose your reading</legend>
+ <label><input type="radio" name="prod" value="glance"><b>2027 at a Glance</b><span class="pr">$3</span><small>Your Fire Goat year on one screen: your chart, your 2027 theme and your brightest months. Read in a few minutes.</small></label>
+ <label><input type="radio" name="prod" value="love"><b>Love</b><span class="pr">$14</span><small>How you love, who you pull in, your partner seat and your 2027 love map.</small></label>
+ <label><input type="radio" name="prod" value="wealth"><b>Wealth &amp; Money</b><span class="pr">$14</span><small>How you earn, where money leaks and your 2027 money calendar.</small></label>
+ <label><input type="radio" name="prod" value="career"><b>Career &amp; Work</b><span class="pr">$14</span><small>Your working style, titles and path, and your 2027 career calendar.</small></label>
+ <label><input type="radio" name="prod" value="business"><b>Business &amp; Startup</b><span class="pr">$14</span><small>Your founder type, engine and partners, and your 2027 business calendar.</small></label>
+ <label><input type="radio" name="prod" value="year"><b>2027 Year Ahead</b><span class="pr">$14</span><small>The Fire Goat year for you, month by month, with a twelve-month planner.</small></label>
+ <label><input type="radio" name="prod" value="compat"><b>Compatibility</b><span class="pr">$14</span><small>Two charts read together: your core, your seats and your 2027 together. Needs both people's birth details.</small></label>
+ <label class="best"><input type="radio" name="prod" value="pick3"><b>Pick any 3 <span class="tag">Best value</span></b><span class="pr">$24</span><small>Three deep readings of your choice: $8 each instead of $14.</small></label>
+ <label><input type="radio" name="prod" value="everything"><b>Everything</b><span class="pr">$39</span><small>All six deep readings, the 28-page PDF reading and your 2027 planner. Bought separately: $103.</small></label>
+ <label><input type="radio" name="prod" value="pdf" checked><b>Full 28-page PDF report</b><span class="pr">$19</span><small>Your whole chart in one PDF: eight characters, five elements, 10-year cycles and a month-by-month 2027.</small></label>
+</fieldset>
+<button type="button" class="allr" id="allr">See all readings</button>
+<div class="card" id="p3box" role="group" aria-labelledby="p3l" hidden style="margin:0 0 16px"><div class="lab" id="p3l" style="font-size:20px;margin:0 0 8px">Your 3 readings <span class="hint" id="p3n">Tick exactly 3.</span></div>
+ <div class="p3">
+ <label class="chk"><input type="checkbox" name="p3" value="love"> Love</label>
+ <label class="chk"><input type="checkbox" name="p3" value="wealth"> Wealth &amp; Money</label>
+ <label class="chk"><input type="checkbox" name="p3" value="career"> Career &amp; Work</label>
+ <label class="chk"><input type="checkbox" name="p3" value="business"> Business &amp; Startup</label>
+ <label class="chk"><input type="checkbox" name="p3" value="year"> 2027 Year Ahead</label>
+ <label class="chk"><input type="checkbox" name="p3" value="compat"> Compatibility (needs a second person)</label>
+ </div><div class="err" id="e-p3" hidden></div></div>
 
 <form id="form" class="card" novalidate>
  <div class="f"><label for="nm">First name <span class="hint">Printed on the cover. A nickname is fine.</span></label>
@@ -125,6 +164,17 @@ button.sec{background:transparent;color:#90d3ca;border:1.5px solid #2a6f68;box-s
    <label><input type="radio" name="sx" value="M"><span>Male</span></label>
   </div><div class="err" id="e-sx" hidden></div></div>
 
+ <label class="chk" id="pwithl" hidden><input type="checkbox" id="pwith"> Add a partner for the Compatibility chapters</label>
+ <div id="pbox" hidden>
+ <div class="ptitle">The other person</div>
+ <p class="hint" style="margin:0 0 14px">Their birth details, read together with yours. Only used to make this reading.</p>
+ <div class="f"><label for="p-nm">Their first name</label><input id="p-nm" maxlength="30" placeholder="e.g. Jun"><div class="err" id="e-p-nm" hidden></div></div>
+ <div class="f"><span class="lab" id="p-dl">Their date of birth</span>
+  <div class="row" role="group" aria-labelledby="p-dl"><select id="p-mo" aria-label="Month"><option value="">Month</option></select><select id="p-dd" aria-label="Day"><option value="">Day</option></select><input id="p-yy" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="Year" aria-label="Year"></div><div class="err" id="e-p-date" hidden></div></div>
+ <div class="f"><label for="p-tm">Their time of birth</label><input id="p-tm" type="time"><label class="chk"><input type="checkbox" id="p-unk"> I don't know their birth time</label><div class="err" id="e-p-time" hidden></div></div>
+ <div class="f ac"><label for="p-city">Their place of birth</label><div style="position:relative"><input id="p-city" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="p-clist" autocomplete="off" placeholder="e.g. Busan, London"><ul class="list" id="p-clist" role="listbox" hidden></ul></div><div class="tz" id="p-tz" aria-live="polite"></div><div class="err" id="e-p-city" hidden></div></div>
+ <div class="f"><span class="lab" id="p-sl">Their sex at birth</span><div class="seg" role="radiogroup" aria-labelledby="p-sl"><label><input type="radio" name="p-sx" value="F"><span>Female</span></label><label><input type="radio" name="p-sx" value="M"><span>Male</span></label></div><div class="err" id="e-p-sx" hidden></div></div>
+ </div>
  <button type="submit">Check my details</button>
 </form>
 <p class="fine">For reflection and entertainment. Not medical, legal or financial advice.</p>
@@ -142,7 +192,7 @@ button.sec{background:transparent;color:#90d3ca;border:1.5px solid #2a6f68;box-s
 <p class="fine" id="payinfo">Card or PayPal through Gumroad. Your details carry over — no retyping.</p>
 <div class="card"><span class="lab">What happens next</span>
  <ol class="next"><li>Enter your email and pay on the next page.</li>
- <li>Your PDF arrives by email within about an hour, with a phone-friendly version link. It's also on the Gumroad receipt page.</li>
+ <li id="nx2">Your PDF arrives by email within about an hour, with a phone-friendly version link. It's also on the Gumroad receipt page.</li>
  <li>Didn't get it? Check spam, or reply to the receipt — we answer within 24 hours.</li></ol></div>
 </section>
 
@@ -214,7 +264,66 @@ function preview(code){try{let h=NB08Mini.build(code);if(window.NB08MiniLuxe)h=N
 $('free').addEventListener('click',()=>preview($('pay').dataset.code));
 if(location.hash==='#free'){const b=document.querySelector('#form button[type=submit]');b.textContent='Show my free preview';$('form').addEventListener('submit',()=>{if(!$('s2').hidden&&$('pay').dataset.code)preview($('pay').dataset.code)})}
 // 출시 때 Gumroad 상품 주소만 넣으면 결제로 넘어감(커스텀 필드 'order'를 URL 파라미터로 미리 채움). 비어 있으면 시제품 안내만.
-const CHECKOUT_URL='https://deloshop.gumroad.com/l/korean-saju-reading', ORDER_PARAM='order';
-$('pay').addEventListener('click',()=>{const code=$('pay').dataset.code;if(CHECKOUT_URL&&code){location.href=CHECKOUT_URL+(CHECKOUT_URL.includes('?')?'&':'?')+ORDER_PARAM+'='+encodeURIComponent(code);return}$('payinfo').textContent='Checkout could not open. Please email deloshopdelo@gmail.com and we will help.'});
+// order v2 (NB08 A 46회차): product picker. love/wealth url filled after the owner creates the Gumroad products (board row 155).
+// order v3 (NB08 A 51회차): 가격 사다리 전 상품. url은 대표가 Gumroad 상품을 만든 뒤 채움(보드 행 155). OPEN에 없는 상품은 'soon'(결제 안 열림).
+const NX1="Your reading link arrives by email within about an hour. It opens on any phone, no app needed.";
+const PRODUCTS={pdf:{url:'https://deloshop.gumroad.com/l/korean-saju-reading',h:'Your Korean Saju Report',l:'A 28-page reading built from your own birth chart — your eight characters, five elements, 10-year cycles and a month-by-month 2027. Takes 1 minute.',nx:"Your PDF arrives by email within about an hour, with a phone-friendly version link. It's also on the Gumroad receipt page."},
+ glance:{url:'',h:'Your 2027 at a Glance',l:'Your Fire Goat year on one screen, built from your own birth chart. Takes 1 minute.',nx:NX1},
+ love:{url:'',h:'Your Red Thread Love Reading',l:'A web reading built from your own birth chart: how you love, who you pull in, your partner seat and your 2027 love map. Takes 1 minute.',nx:NX1},
+ wealth:{url:'',h:'Your Red Thread Wealth Reading',l:'A web reading built from your own birth chart: how you earn, where money leaks and your 2027 money calendar. Takes 1 minute.',nx:NX1},
+ career:{url:'',h:'Your Red Thread Career Reading',l:'A web reading built from your own birth chart: your working style, your path and your 2027 career calendar. Takes 1 minute.',nx:NX1},
+ business:{url:'',h:'Your Red Thread Business Reading',l:'A web reading built from your own birth chart: your founder type, your engine and partners, and your 2027 business calendar. Takes 1 minute.',nx:NX1},
+ year:{url:'',h:'Your 2027 Year Ahead',l:'A web reading built from your own birth chart: the Fire Goat year for you, month by month. Takes 1 minute.',nx:NX1},
+ compat:{url:'',two:1,h:'Your Red Thread Compatibility Reading',l:'Two birth charts read together: your core, your seats and your 2027 together. Takes 2 minutes — you will need both people’s details.',nx:NX1},
+ pick3:{url:'',h:'Pick any 3 readings',l:'Choose three deep readings, then enter your birth details once. Takes 1 minute.',nx:'Your three reading links arrive by email within about an hour, as three files. They open on any phone, no app needed.'},
+ everything:{url:'',h:'Everything',l:'All six deep readings, the 28-page PDF reading and your 2027 planner, built from your own birth chart. Add a partner’s details to include the Compatibility chapters; without them those chapters are left out.',nx:'Your readings arrive by email within about an hour. They open on any phone, no app needed.'}};
+// 판매 열림 — 점검표 전 항목 ✓ 상품만(12/13 01시: PDF·Glance·Love·Wealth). 결제 주소가 비면 버튼은 'Checkout opens soon'.
+const OPEN=['pdf']; // v3.1(A 52회차, 요청 QA-12130058-5): 점검표 samples/checklist.md 판매 ✓ 상품만. 12/13 02시 웹 리포트 전부 보류(⑦) → 판매 중인 28쪽 PDF만. ✓ 나면 여기에 추가
+const SIX=['love','wealth','career','business','year','compat'];
+document.querySelectorAll('input[name=prod]').forEach(r=>{if(!OPEN.includes(r.value))r.closest('label').classList.add('soon')});
+let PROD='pdf',CHECKOUT_URL=PRODUCTS.pdf.url;const ORDER_PARAM='order';
+const picks=()=>[...document.querySelectorAll('input[name=p3]:checked')].map(x=>x.value);
+const needTwo=()=>PRODUCTS[PROD].two||(PROD==='pick3'&&picks().includes('compat'))||(PROD==='everything'&&$('pwith').checked);
+const syncTwo=()=>{$('pwithl').hidden=PROD!=='everything';$('pbox').hidden=!needTwo();const n=picks().length;$('p3n').textContent=n===3?'3 chosen ✓':'Tick exactly 3 ('+n+' chosen).'};
+const setProd=v=>{if(!PRODUCTS[v])v='pdf';PROD=v;const P=PRODUCTS[v];CHECKOUT_URL=OPEN.includes(v)?P.url:'';$('ph').textContent=P.h;$('pl').textContent=P.l;$('nx2').textContent=P.nx;
+ document.querySelectorAll('input[name=prod]').forEach(r=>{r.checked=r.value===v});$('free').hidden=v!=='pdf';$('p3box').hidden=v!=='pick3';syncTwo();
+ $('pay').textContent=CHECKOUT_URL?'Continue to secure checkout':'Checkout opens soon'};
+document.querySelectorAll('input[name=prod]').forEach(r=>r.addEventListener('change',()=>{setProd(r.value);try{history.replaceState(null,'','#'+r.value)}catch(e){}}));
+$('pwith').addEventListener('change',syncTwo);
+document.querySelectorAll('input[name=p3]').forEach(c=>c.addEventListener('change',()=>{if(picks().length>3)c.checked=false;syncTwo();err('e-p3','')}));
+// partner fields (same rules as yours)
+$('p-mo').innerHTML+=M.map((m,i)=>`<option value="${i+1}">${m}</option>`).join('');
+$('p-dd').innerHTML+=Array.from({length:31},(_,i)=>`<option>${i+1}</option>`).join('');
+let pplace=null,pitems=[];
+function prender(){const q=norm($('p-city').value);pitems=q.length<2?[]:C.filter(c=>norm(c[0]).startsWith(q)||norm(c[0]+' '+c[1]).includes(q)).slice(0,8);const L=$('p-clist');
+ if(!pitems.length){L.hidden=true;$('p-city').setAttribute('aria-expanded','false');return}
+ L.innerHTML=pitems.map((c,i)=>`<li role="option" data-i="${i}">${c[0]}<small>${c[1]}</small></li>`).join('');L.hidden=false;$('p-city').setAttribute('aria-expanded','true')}
+function ppick(c){pplace={name:c[0],country:c[1],zone:c[2],lon:c[3]};$('p-city').value=c[0]+', '+c[1];$('p-clist').hidden=true;$('p-tz').textContent='✓ '+c[2].replace(/_/g,' ')}
+$('p-city').addEventListener('input',()=>{pplace=null;$('p-tz').textContent='';prender()});
+$('p-clist').addEventListener('mousedown',e=>{const li=e.target.closest('li');if(li){e.preventDefault();ppick(pitems[+li.dataset.i])}});
+document.addEventListener('click',e=>{if(!e.target.closest('.ac'))$('p-clist').hidden=true});
+$('p-unk').addEventListener('change',()=>{const u=$('p-unk').checked;$('p-tm').disabled=u;$('p-tm').hidden=u});
+// 제출 보강: 기존 검사 뒤(캡처 단계에서 먼저) 골라 담기·상대 검사 → 실패면 막음, 성공이면 기존 처리 뒤 코드에 붙임
+$('form').addEventListener('submit',e=>{let ok=true,first=null;
+ if(PROD==='pick3'&&picks().length!==3){ok=false;err('e-p3','Tick exactly 3 readings.');first=first||'p3box'}
+ if(needTwo()){const y=+$('p-yy').value,mo=+$('p-mo').value,d=+$('p-dd').value,now=new Date().getFullYear(),dim=new Date(y,mo,0).getDate();
+  const c=(v,id,msg,f)=>{if(!err(id,v?'':msg)){ok=false;first=first||f}};
+  c($('p-nm').value.trim(),'e-p-nm','Type their first name or a nickname.','p-nm');
+  c(mo&&d&&y>=1920&&y<=now&&d<=dim,'e-p-date','Please choose their month and day, and type the 4-digit year.','p-mo');
+  c($('p-unk').checked||$('p-tm').value,'e-p-time','Enter their birth time, or tick "I don’t know their birth time".','p-tm');
+  c(pplace,'e-p-city','Pick their city from the list.','p-city');
+  c(document.querySelector('input[name=p-sx]:checked'),'e-p-sx','Choose one — it only sets the direction of their 10-year cycles.','p-sl')}
+ if(!ok){e.preventDefault();e.stopImmediatePropagation();const el=$(first);el&&el.scrollIntoView({block:'center',behavior:'smooth'})}},true);
+$('form').addEventListener('submit',()=>{if($('s2').hidden||!$('pay').dataset.code)return;let code=$('pay').dataset.code.split('||')[0].split('##')[0];
+ if(needTwo()){const y=+$('p-yy').value,mo=+$('p-mo').value,d=+$('p-dd').value,u=$('p-unk').checked,sx=document.querySelector('input[name=p-sx]:checked').value,nm=$('p-nm').value.trim();
+  code+='||'+[y,String(mo).padStart(2,'0'),String(d).padStart(2,'0')].join('-')+'|'+(u?'unknown':$('p-tm').value)+'|'+pplace.zone+'|'+pplace.lon+'|'+sx+'|'+nm.replace(/\|/g,'');
+  const tstr=u?'Unknown':$('p-tm').value+' local time';
+  $('sum').insertAdjacentHTML('beforeend',`<dt class="sec">The other person</dt><dt>Name</dt><dd>${nm.replace(/[<>&]/g,'')}</dd><dt>Born</dt><dd>${d} ${M[mo-1]} ${y}</dd><dt>Time</dt><dd>${tstr}</dd><dt>Place</dt><dd>${pplace.name}, ${pplace.country} · ${pplace.zone.replace(/_/g,' ')}</dd><dt>10-year cycles</dt><dd>${sx==='F'?'Female':'Male'} reading</dd>`)}
+ if(PROD==='pick3'){code+='##'+picks().join(',');const T={love:'Love',wealth:'Wealth & Money',career:'Career & Work',business:'Business & Startup',year:'2027 Year Ahead',compat:'Compatibility'};$('sum').insertAdjacentHTML('afterbegin',`<dt>Your 3 readings</dt><dd>${picks().map(p=>T[p]).join(' · ')}</dd>`)}
+ $('sum').insertAdjacentHTML('afterbegin',`<dt>Reading</dt><dd>${PRODUCTS[PROD].h}</dd>`);
+ $('pay').dataset.code=code});
+{const h0=(location.hash||'').slice(1);if(PRODUCTS[h0]&&h0!=='pdf')$('pick').classList.add('one');setProd(h0)}
+$('allr').addEventListener('click',()=>{$('pick').classList.remove('one')});addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(PRODUCTS[v])setProd(v)});
+$('pay').addEventListener('click',()=>{const code=$('pay').dataset.code;if(CHECKOUT_URL&&code){location.href=CHECKOUT_URL+(CHECKOUT_URL.includes('?')?'&':'?')+ORDER_PARAM+'='+encodeURIComponent(code);return}if(!CHECKOUT_URL){$('payinfo').textContent=OPEN.includes(PROD)?'Checkout for this reading opens very soon. The full 28-page report is available now.':'This reading is still being finished and is not on sale yet. The full 28-page report is available now.';return}$('payinfo').textContent='Checkout could not open. Please email deloshopdelo@gmail.com and we will help.'});
 })();
 </script></main><footer style="text-align:center;font:15px/1.6 Inter,system-ui,sans-serif;color:#7d7385;padding:22px 16px 32px">DELO · Korean Saju Reading · For reflection and entertainment only — not a prediction and not medical, legal or financial advice.<br><a href="policy.html" style="color:inherit">Refunds &amp; privacy</a> · <a href="mailto:deloshopdelo@gmail.com" style="color:inherit">deloshopdelo@gmail.com</a></footer></body></html>
