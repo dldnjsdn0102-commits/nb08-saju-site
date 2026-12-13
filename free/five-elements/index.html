@@ -262,4 +262,5 @@ $('cp').onclick=()=>{navigator.clipboard.writeText(R.share+' https://sajudelo.co
 $('again').onclick=()=>{$('res').hidden=true;scrollTo({top:0,behavior:'smooth'});};
 const cd=$('cd');cd.onpointermove=e=>{const r=cd.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;cd.style.transform='rotateY('+((px-.5)*16)+'deg) rotateX('+((.5-py)*16)+'deg)';cd.style.setProperty('--x',px*100+'%');cd.style.setProperty('--y',py*100+'%');};
 cd.onpointerleave=()=>{cd.style.transform='';};
-}</script><script id="fs16js">/* A 52회차: 카드 안 16px 미만 글씨를 16px로(큰 한자는 그대로) */(function(){var c=document.getElementById("cd");if(!c)return;new MutationObserver(function(){c.querySelectorAll("*").forEach(function(e){if(parseFloat(getComputedStyle(e).fontSize)<16)e.style.fontSize="16px"})}).observe(c,{childList:true,subtree:true})})();</script></body></html>
+}</script><script id="fs16js">/* A 52회차: 카드 안 16px 미만 글씨를 16px로(큰 한자는 그대로) */(function(){var c=document.getElementById("cd");if(!c)return;new MutationObserver(function(){c.querySelectorAll("*").forEach(function(e){if(parseFloat(getComputedStyle(e).fontSize)<16)e.style.fontSize="16px"})}).observe(c,{childList:true,subtree:true})})();</script><script src="https://sajudelo.com/v.js" defer></script>
+</body></html>

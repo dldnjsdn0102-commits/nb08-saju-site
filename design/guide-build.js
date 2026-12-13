@@ -73,7 +73,8 @@ footer{font-size:15px;color:#7d7385;text-align:center;margin-top:26px}footer a{c
 <ul>
 ${list}
 </ul>
-<footer>For reflection and entertainment only — not a prediction and not medical, legal or financial advice.<br><a href="../policy.html">Refunds &amp; privacy</a></footer></main></body></html>`);
+<footer>For reflection and entertainment only — not a prediction and not medical, legal or financial advice.<br><a href="../policy.html">Refunds &amp; privacy</a></footer></main><script src="https://sajudelo.com/v.js" defer></script>
+</body></html>`);
   // sitemap·홈 꼬리말
   const smP = path.join(OUT, 'sitemap.xml');
   let sm = fs.existsSync(smP) ? fs.readFileSync(smP, 'utf8') : `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n</urlset>\n`;
