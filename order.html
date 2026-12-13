@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Your birth details — Korean Saju Reading</title>
-<meta name="description" content="A 28-page personal Korean Saju (Four Pillars) reading in plain English, calculated from your exact birth time and place: your eight characters, five-element balance, ten-year cycles and 2027 month by month. PDF + phone version.">
+<meta name="description" content="Personal Korean Saju (Four Pillars) readings in plain English, calculated from your exact birth time and place: love, money, career, business, your 2027 and compatibility. From $3, plus a 28-page PDF. Opens on any phone.">
 <link rel="canonical" href="https://sajudelo.com/order.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta property="og:type" content="website"><meta property="og:title" content="Your birth details — Korean Saju Reading"><meta property="og:description" content="A 28-page personal Korean Saju (Four Pillars) reading in plain English, calculated from your exact birth time and place: your eight characters, five-element balance, ten-year cycles and 2027 month by month. PDF + phone version."><meta property="og:url" content="https://sajudelo.com/order.html"><meta property="og:image" content="https://sajudelo.com/img/mockup.webp">
+<meta property="og:type" content="website"><meta property="og:title" content="Your birth details — Korean Saju Reading"><meta property="og:description" content="Personal Korean Saju (Four Pillars) readings in plain English, calculated from your exact birth time and place: love, money, career, business, your 2027 and compatibility. From $3, plus a 28-page PDF. Opens on any phone."><meta property="og:url" content="https://sajudelo.com/order.html"><meta property="og:image" content="https://sajudelo.com/img/mockup.webp">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="noindex">
 
@@ -101,12 +101,13 @@ button.sec{background:transparent;color:#90d3ca;border:1.5px solid #2a6f68;box-s
 .ptitle{font-family:'Noto Serif',Georgia,serif;font-size:24px;font-weight:600;color:#f2e8d5;border-top:1px solid var(--line);padding-top:18px;margin:4px 0 4px}
 .sum dt.sec{color:#e0473b;font-weight:700;font-size:16px;margin-top:16px;text-transform:uppercase;letter-spacing:.08em}
 </style><style>/* q-site-16px (사업기획 방) */.tag{font-size:16px!important}.fine,footer,footer a{font-size:16px!important}footer a{display:inline-block;min-height:44px;line-height:44px}</style>
-</head><body><main>
+<!-- c1-choose --></head><body><main>
 
 <section id="s1">
 <div class="dots" aria-hidden="true"><i style="background:#3f8f4e"></i><i style="background:#c8463b"></i><i style="background:#c9962c"></i><i style="background:#9aa3ad"></i><i style="background:#2f6fa8"></i></div>
 <h1 id="ph">Your Korean Saju Report</h1>
 <p class="lead" id="pl">A 28-page reading built from your own birth chart — your eight characters, five elements, 10-year cycles and a month-by-month 2027. Takes 1 minute.</p>
+<div class="err" id="e-prod" role="alert" hidden></div>
 <fieldset class="pick" id="pick" style="border:0;padding:0"><legend class="lab">Choose your reading</legend>
  <label><input type="radio" name="prod" value="glance"><b>2027 at a Glance</b><span class="pr">$3</span><small>Your Fire Goat year on one screen: your chart, your 2027 theme and your brightest months. Read in a few minutes.</small></label>
  <label><input type="radio" name="prod" value="love"><b>Love</b><span class="pr">$14</span><small>How you love, who you pull in, your partner seat and your 2027 love map.</small></label>
@@ -117,7 +118,7 @@ button.sec{background:transparent;color:#90d3ca;border:1.5px solid #2a6f68;box-s
  <label><input type="radio" name="prod" value="compat"><b>Compatibility</b><span class="pr">$14</span><small>Two charts read together: your core, your seats and your 2027 together. Needs both people's birth details.</small></label>
  <label class="best"><input type="radio" name="prod" value="pick3"><b>Pick any 3 <span class="tag">Best value</span></b><span class="pr">$24</span><small>Three deep readings of your choice: $8 each instead of $14.</small></label>
  <label><input type="radio" name="prod" value="everything"><b>Everything</b><span class="pr">$39</span><small>All six deep readings, the 28-page PDF reading and your 2027 planner. Compatibility needs your partner’s birth details. Bought separately: $103.</small></label>
- <label><input type="radio" name="prod" value="pdf" checked><b>Full 28-page PDF report</b><span class="pr">$19</span><small>Your whole chart in one PDF: eight characters, five elements, 10-year cycles and a month-by-month 2027.</small></label>
+ <label><input type="radio" name="prod" value="pdf"><b>Full 28-page PDF report</b><span class="pr">$19</span><small>Your whole chart in one PDF: eight characters, five elements, 10-year cycles and a month-by-month 2027.</small></label>
 </fieldset>
 <button type="button" class="allr" id="allr">See all readings</button>
 <div class="card" id="p3box" role="group" aria-labelledby="p3l" hidden style="margin:0 0 16px"><div class="lab" id="p3l" style="font-size:20px;margin:0 0 8px">Your 3 readings <span class="hint" id="p3n">Tick exactly 3.</span></div>
@@ -281,12 +282,12 @@ const PRODUCTS={pdf:{url:'https://deloshop.gumroad.com/l/korean-saju-reading',h:
 const OPEN=['pdf','glance','love','wealth','career','business','year','compat','pick3','everything']; // 12/13 16:3x 사업기획 방: 대표 '1시간 안' 결정(행 186)·발송 깨우기 설치·Gumroad 9개 등록 완료 → 점검표 전 항목 ✓ 상품 전부 열림
 const SIX=['love','wealth','career','business','year','compat'];
 document.querySelectorAll('input[name=prod]').forEach(r=>{if(!OPEN.includes(r.value))r.closest('label').classList.add('soon')});
-let PROD='pdf',CHECKOUT_URL=PRODUCTS.pdf.url;const ORDER_PARAM='order';
+let PROD=null,CHECKOUT_URL='';/* c1: no default reading */const ORDER_PARAM='order';
 const picks=()=>[...document.querySelectorAll('input[name=p3]:checked')].map(x=>x.value);
-const needTwo=()=>PRODUCTS[PROD].two||(PROD==='pick3'&&picks().includes('compat'))||(PROD==='everything'&&$('pwith').checked);
+const needTwo=()=>!!(PROD&&PRODUCTS[PROD].two)||(PROD==='pick3'&&picks().includes('compat'))||(PROD==='everything'&&$('pwith').checked);
 const syncTwo=()=>{$('pwithl').hidden=PROD!=='everything';$('pbox').hidden=!needTwo();const n=picks().length;$('p3n').textContent=n===3?'3 chosen ✓':'Tick exactly 3 ('+n+' chosen).'};
 const setProd=v=>{if(!PRODUCTS[v])v='pdf';PROD=v;const P=PRODUCTS[v];CHECKOUT_URL=OPEN.includes(v)?P.url:'';$('ph').textContent=P.h;$('pl').textContent=P.l;$('nx2').textContent=P.nx;
- document.querySelectorAll('input[name=prod]').forEach(r=>{r.checked=r.value===v});$('free').hidden=v!=='pdf';$('p3box').hidden=v!=='pick3';syncTwo();
+ document.querySelectorAll('input[name=prod]').forEach(r=>{r.checked=r.value===v});err('e-prod','');$('pick').querySelector('legend').removeAttribute('style');$('free').hidden=v!=='pdf';$('p3box').hidden=v!=='pick3';syncTwo();
  $('pay').textContent=CHECKOUT_URL?'Continue to secure checkout':'Checkout opens soon'};
 document.querySelectorAll('input[name=prod]').forEach(r=>r.addEventListener('change',()=>{setProd(r.value);try{history.replaceState(null,'','#'+r.value)}catch(e){}}));
 $('pwith').addEventListener('change',syncTwo);
@@ -305,6 +306,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('.ac'))$('p-clist').h
 $('p-unk').addEventListener('change',()=>{const u=$('p-unk').checked;$('p-tm').disabled=u;$('p-tm').hidden=u});
 // 제출 보강: 기존 검사 뒤(캡처 단계에서 먼저) 골라 담기·상대 검사 → 실패면 막음, 성공이면 기존 처리 뒤 코드에 붙임
 $('form').addEventListener('submit',e=>{let ok=true,first=null;
+ if(!PROD){ok=false;err('e-prod','Choose a reading above first — then we check your details.');first=first||'e-prod'}
  if(PROD==='pick3'&&picks().length!==3){ok=false;err('e-p3','Tick exactly 3 readings.');first=first||'p3box'}
  if(needTwo()){const y=+$('p-yy').value,mo=+$('p-mo').value,d=+$('p-dd').value,now=new Date().getFullYear(),dim=new Date(y,mo,0).getDate();
   const c=(v,id,msg,f)=>{if(!err(id,v?'':msg)){ok=false;first=first||f}};
@@ -322,7 +324,7 @@ $('form').addEventListener('submit',()=>{if($('s2').hidden||!$('pay').dataset.co
  if(PROD==='pick3'){code+='##'+picks().join(',');const T={love:'Love',wealth:'Wealth & Money',career:'Career & Work',business:'Business & Startup',year:'2027 Year Ahead',compat:'Compatibility'};$('sum').insertAdjacentHTML('afterbegin',`<dt>Your 3 readings</dt><dd>${picks().map(p=>T[p]).join(' · ')}</dd>`)}
  $('sum').insertAdjacentHTML('afterbegin',`<dt>Reading</dt><dd>${PRODUCTS[PROD].h}</dd>`);
  $('pay').dataset.code=code});
-{const h0=(location.hash||'').slice(1);if(PRODUCTS[h0]&&h0!=='pdf')$('pick').classList.add('one');setProd(h0)}
+{const h0=(location.hash||'').slice(1),v0=h0==='free'?'pdf':h0;if(PRODUCTS[v0]){if(v0!=='pdf')$('pick').classList.add('one');setProd(v0)}else{/* c1: arrive with no reading chosen */$('ph').textContent='Choose your reading';$('pick').querySelector('legend').style.cssText='position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap';$('pl').textContent='Every reading is built from your exact birth date, time and place. Pick one below, then enter your details once. From $3.';$('free').hidden=true;$('p3box').hidden=true;syncTwo();$('pay').textContent='Continue to secure checkout'}}
 $('allr').addEventListener('click',()=>{$('pick').classList.remove('one')});addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(PRODUCTS[v])setProd(v)});
 const DCODE=(new URLSearchParams(location.search).get('code')||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,30);
 $('pay').addEventListener('click',()=>{const code=$('pay').dataset.code;if(CHECKOUT_URL&&code){location.href=CHECKOUT_URL+(DCODE?'/'+DCODE:'')+(CHECKOUT_URL.includes('?')?'&':'?')+ORDER_PARAM+'='+encodeURIComponent(code);return}if(!CHECKOUT_URL){$('payinfo').textContent=OPEN.includes(PROD)?'Checkout for this reading opens very soon. The full 28-page report is available now.':'This reading is still being finished and is not on sale yet. The full 28-page report is available now.';return}$('payinfo').textContent='Checkout could not open. Please email deloshopdelo@gmail.com and we will help.'});
