@@ -132,7 +132,7 @@ button.sec{background:transparent;color:#90d3ca;border:1.5px solid #2a6f68;box-s
  </div><div class="err" id="e-p3" hidden></div></div>
 
 <form id="form" class="card" novalidate>
- <div class="f"><label for="nm">First name <span class="hint">Printed on the cover. A nickname is fine.</span></label>
+ <div class="f"><label for="nm">First name <span class="hint">Shown at the top of your reading. A nickname is fine.</span></label>
   <input id="nm" autocomplete="given-name" maxlength="30" placeholder="e.g. Mina"><div class="err" id="e-nm" hidden></div></div>
 
  <div class="f"><span class="lab" id="dl">Date of birth</span>
@@ -245,7 +245,7 @@ function err(id,msg){const e=$(id);e.hidden=!msg;e.textContent=msg||'';return !m
 $('form').addEventListener('submit',e=>{e.preventDefault();
  const y=+$('yy').value,mo=+$('mo').value,d=+$('dd').value,now=new Date().getFullYear();
  let ok=true,first=null;const chk=(c,id,msg,f)=>{if(!err(id,c?'':msg)){ok=false;first=first||f}};
- chk($('nm').value.trim(),'e-nm','Type a first name or nickname — it goes on the cover.','nm');
+ chk($('nm').value.trim(),'e-nm','Type a first name or nickname — it goes at the top of your reading.','nm');
  const dim=new Date(y,mo,0).getDate();
  chk(mo&&d&&y>=1920&&y<=now&&d<=dim,'e-date',!mo||!d||!y?'Please choose month and day, and type the 4-digit year.':(y<1920||y>now?'Year should be between 1920 and '+now+'.':M[mo-1]+' '+y+' has only '+dim+' days.'),'mo');
  chk($('unk').checked||$('tm').value,'e-time','Enter your birth time, or tick "I don’t know my birth time".','tm');
@@ -255,7 +255,7 @@ $('form').addEventListener('submit',e=>{e.preventDefault();
  const unk=$('unk').checked,[h,mi]=(unk?'12:00':$('tm').value).split(':').map(Number),r=dstNote(place.zone,y,mo,d,h,mi);
  const tstr=unk?'Unknown — chart uses year, month and day (6 of 8 characters)':new Date(2000,0,1,h,mi).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})+' local time';
  const nm=$('nm').value.trim();
- $('sum').innerHTML=`<dt>Name on cover</dt><dd>${nm.replace(/[<>&]/g,'')}</dd><dt>Born</dt><dd>${d} ${M[mo-1]} ${y}</dd><dt>Time</dt><dd>${tstr}</dd><dt>Place</dt><dd>${place.name}, ${place.country}</dd><dt>Time zone used</dt><dd>${place.zone.replace(/_/g,' ')} · ${fmtOff(r.o)}${r.dst?' — daylight saving applied':''}</dd><dt>10-year cycles</dt><dd>${sx.value==='F'?'Female':'Male'} reading</dd>`;
+ $('sum').innerHTML=`<dt>Name on your reading</dt><dd>${nm.replace(/[<>&]/g,'')}</dd><dt>Born</dt><dd>${d} ${M[mo-1]} ${y}</dd><dt>Time</dt><dd>${tstr}</dd><dt>Place</dt><dd>${place.name}, ${place.country}</dd><dt>Time zone used</dt><dd>${place.zone.replace(/_/g,' ')} · ${fmtOff(r.o)}${r.dst?' — daylight saving applied':''}</dd><dt>10-year cycles</dt><dd>${sx.value==='F'?'Female':'Male'} reading</dd>`;
  // Compact code for the Gumroad custom field (prefilled via URL parameter at launch)
  const code=[y,String(mo).padStart(2,'0'),String(d).padStart(2,'0')].join('-')+'|'+(unk?'unknown':$('tm').value)+'|'+place.zone+'|'+place.lon+'|'+sx.value+'|'+nm.replace(/\|/g,'');
  $('pay').dataset.code=code;
@@ -330,4 +330,5 @@ const DCODE=(new URLSearchParams(location.search).get('code')||'').replace(/[^A-
 $('pay').addEventListener('click',()=>{const code=$('pay').dataset.code;if(CHECKOUT_URL&&code){location.href=CHECKOUT_URL+(DCODE?'/'+DCODE:'')+(CHECKOUT_URL.includes('?')?'&':'?')+ORDER_PARAM+'='+encodeURIComponent(code);return}if(!CHECKOUT_URL){$('payinfo').textContent=OPEN.includes(PROD)?'Checkout for this reading opens very soon. The full 28-page report is available now.':'This reading is still being finished and is not on sale yet. The full 28-page report is available now.';return}$('payinfo').textContent='Checkout could not open. Please email deloshopdelo@gmail.com and we will help.'});
 })();
 </script></main><footer style="text-align:center;font:15px/1.6 Inter,system-ui,sans-serif;color:#7d7385;padding:22px 16px 32px">DELO · Korean Saju Reading · For reflection and entertainment only — not a prediction and not medical, legal or financial advice.<br><a href="policy.html" style="color:inherit">Refunds &amp; privacy</a> · <a href="mailto:deloshopdelo@gmail.com" style="color:inherit">deloshopdelo@gmail.com</a></footer><script src="https://sajudelo.com/v.js" defer></script>
+<!-- n1-name -->
 </body></html>
