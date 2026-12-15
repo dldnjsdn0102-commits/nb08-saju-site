@@ -187,6 +187,9 @@ button.sec{background:transparent;color:#90d3ca;border:1.5px solid #2a6f68;box-s
 <div class="card"><dl class="sum" id="sum"></dl></div>
 <button class="sec" id="edit" type="button">Edit details</button>
 <div style="height:12px"></div>
+<label class="chk" id="mmw"><input type="checkbox" id="mm"> Email me my free monthly page (one email a month, unsubscribe any time)</label>
+<p class="fine" id="mmi" style="margin-top:0">Every month on the 1st, a free one-page reading for that month is added to your private reading link — with or without the email.</p>
+<div style="height:8px"></div>
 <button id="pay" type="button">Continue to secure checkout</button>
 <div style="height:12px"></div>
 <button class="sec" id="free" type="button">See my free 1-page preview first</button>
@@ -286,7 +289,7 @@ let PROD=null,CHECKOUT_URL='';/* c1: no default reading */const ORDER_PARAM='ord
 const picks=()=>[...document.querySelectorAll('input[name=p3]:checked')].map(x=>x.value);
 const needTwo=()=>!!(PROD&&PRODUCTS[PROD].two)||(PROD==='pick3'&&picks().includes('compat'))||(PROD==='everything'&&$('pwith').checked);
 const syncTwo=()=>{$('pwithl').hidden=PROD!=='everything';$('pbox').hidden=!needTwo();const n=picks().length;$('p3n').textContent=n===3?'3 chosen ✓':'Tick exactly 3 ('+n+' chosen).'};
-const setProd=v=>{if(!PRODUCTS[v])v='pdf';PROD=v;const P=PRODUCTS[v];CHECKOUT_URL=OPEN.includes(v)?P.url:'';$('ph').textContent=P.h;$('pl').textContent=P.l;$('nx2').textContent=P.nx;
+const setProd=v=>{if(!PRODUCTS[v])v='pdf';PROD=v;const P=PRODUCTS[v];if($('mmw')){$('mmw').hidden=v==='pdf';$('mmi').hidden=v==='pdf';}CHECKOUT_URL=OPEN.includes(v)?P.url:'';$('ph').textContent=P.h;$('pl').textContent=P.l;$('nx2').textContent=P.nx;
  document.querySelectorAll('input[name=prod]').forEach(r=>{r.checked=r.value===v});err('e-prod','');$('pick').querySelector('legend').removeAttribute('style');$('free').hidden=v!=='pdf';$('p3box').hidden=v!=='pick3';syncTwo();
  $('pay').textContent=CHECKOUT_URL?'Continue to secure checkout':'Checkout opens soon'};
 document.querySelectorAll('input[name=prod]').forEach(r=>r.addEventListener('change',()=>{setProd(r.value);try{history.replaceState(null,'','#'+r.value)}catch(e){}}));
@@ -327,7 +330,7 @@ $('form').addEventListener('submit',()=>{if($('s2').hidden||!$('pay').dataset.co
 {const h0=(location.hash||'').slice(1),v0=h0==='free'?'pdf':h0;if(PRODUCTS[v0]){if(v0!=='pdf')$('pick').classList.add('one');setProd(v0)}else{/* c1: arrive with no reading chosen */$('ph').textContent='Choose your reading';$('pick').querySelector('legend').style.cssText='position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap';$('pl').textContent='Every reading is built from your exact birth date, time and place. Pick one below, then enter your details once. From $3.';$('free').hidden=true;$('p3box').hidden=true;syncTwo();$('pay').textContent='Continue to secure checkout'}}
 $('allr').addEventListener('click',()=>{$('pick').classList.remove('one')});addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(PRODUCTS[v])setProd(v)});
 const DCODE=(new URLSearchParams(location.search).get('code')||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,30);
-$('pay').addEventListener('click',()=>{const code=$('pay').dataset.code;if(CHECKOUT_URL&&code){location.href=CHECKOUT_URL+(DCODE?'/'+DCODE:'')+(CHECKOUT_URL.includes('?')?'&':'?')+ORDER_PARAM+'='+encodeURIComponent(code);return}if(!CHECKOUT_URL){$('payinfo').textContent=OPEN.includes(PROD)?'Checkout for this reading opens very soon. The full 28-page report is available now.':'This reading is still being finished and is not on sale yet. The full 28-page report is available now.';return}$('payinfo').textContent='Checkout could not open. Please email deloshopdelo@gmail.com and we will help.'});
+$('pay').addEventListener('click',()=>{const code=$('pay').dataset.code+(PROD!=='pdf'&&$('mm').checked?'^m':'');if(CHECKOUT_URL&&code){location.href=CHECKOUT_URL+(DCODE?'/'+DCODE:'')+(CHECKOUT_URL.includes('?')?'&':'?')+ORDER_PARAM+'='+encodeURIComponent(code);return}if(!CHECKOUT_URL){$('payinfo').textContent=OPEN.includes(PROD)?'Checkout for this reading opens very soon. The full 28-page report is available now.':'This reading is still being finished and is not on sale yet. The full 28-page report is available now.';return}$('payinfo').textContent='Checkout could not open. Please email deloshopdelo@gmail.com and we will help.'});
 })();
 </script></main><footer style="text-align:center;font:15px/1.6 Inter,system-ui,sans-serif;color:#7d7385;padding:22px 16px 32px">DELO · Korean Saju Reading · For reflection and entertainment only — not a prediction and not medical, legal or financial advice.<br><a href="policy.html" style="color:inherit">Refunds &amp; privacy</a> · <a href="mailto:deloshopdelo@gmail.com" style="color:inherit">deloshopdelo@gmail.com</a></footer><script src="https://sajudelo.com/v.js" defer></script>
 <!-- n1-name -->
