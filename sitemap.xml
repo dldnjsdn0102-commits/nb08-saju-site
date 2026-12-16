@@ -26,4 +26,5 @@
 <url><loc>https://sajudelo.com/guide/yang-water-day-master/</loc></url>
 <url><loc>https://sajudelo.com/guide/yin-water-day-master/</loc></url>
   <url><loc>https://sajudelo.com/today/</loc><changefreq>daily</changefreq></url>
+  <url><loc>https://sajudelo.com/ja/today/</loc><changefreq>daily</changefreq></url>
 </urlset>

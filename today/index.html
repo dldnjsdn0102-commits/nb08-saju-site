@@ -2,7 +2,7 @@
 <title>Your luck today — free daily Korean saju scores · Red Thread Archive</title>
 <meta name="claude:search" content="Free daily Korean saju page: enter a birth date once and see today's flow scores for love, money, work and exams, and helpful people, each with a reason and a best two-hour window, plus a locked preview of this week and a picker for weekly or monthly readings. Dark ink and cinnabar design.">
 <meta name="description" content="Free, every day: how today's energy meets your Korean saju chart for love, money, work and helpful people — a score, the reason behind it, and your best two-hour window. No sign-up.">
-<link rel="canonical" href="https://sajudelo.com/today/">
+<link rel="canonical" href="https://sajudelo.com/today/"><link rel="alternate" hreflang="en" href="https://sajudelo.com/today/"><link rel="alternate" hreflang="ja" href="https://sajudelo.com/ja/today/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="Your luck today — free daily saju scores">
 <meta property="og:description" content="Love, money, work and helpful people: today's score, the reason, and your best hours. Free, no sign-up.">
@@ -166,7 +166,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;margin-right:14p
   <details><summary>What is the best-hours window?</summary><p>Saju splits the day into twelve two-hour blocks. We pick the block whose branch suits that topic for you, skipping the small hours.</p></details>
  </section>
 </main>
-<div class="wrap"><footer><a href="/">Red Thread Archive</a><a href="/policy.html">Privacy &amp; refunds</a><br>For reflection and entertainment. Not medical, legal or financial advice.</footer></div>
+<div class="wrap"><footer><a href="/">Red Thread Archive</a><a href="/policy.html">Privacy &amp; refunds</a><a href="/ja/today/" lang="ja">日本語</a><br>For reflection and entertainment. Not medical, legal or financial advice.</footer></div>
 
 <script src="t-engine.js"></script>
 <script>
@@ -249,8 +249,8 @@ $('shr').onclick=function(){var t=Object.keys(last).map(function(k){return NAME[
  else{try{navigator.clipboard.writeText(txt);$('shr').textContent='Copied ✓'}catch(_){}}};
 // picker
 var nm=MO[(now.getMonth()+1)%12];$('pM').textContent='Next 30 days';
-var P={m:{tiers:[[1,4.99],[2,7.99],[3,9.99],[4,11.99]],get:['A score for each of the next 30 days, with your best hours','Your 3 best days, each with the reason','2 breather days to keep light','Delivered to your email as a page you can keep']},
- w:{tiers:[[1,2.99],[2,4.99],[3,5.99],[4,6.99]],get:['Your 2 best days this week, with the best hours','A score for each of the 7 days','Delivered to your email as a page you can keep']}};
+var P={m:{tiers:[[1,4.99],[2,7.99],[3,9.99],[4,11.99]],get:['A score for each of the next 30 days, with your best hours','Your 3 best days, each with the reason','2 breather days to keep light','Opens right after checkout, as a page you can keep']},
+ w:{tiers:[[1,2.99],[2,4.99],[3,5.99],[4,6.99]],get:['Your 2 best days this week, with the best hours','A score for each of the 7 days','Opens right after checkout, as a page you can keep']}};
 var cur='m',sel=['love'];
 function setP(p){cur=p;document.querySelectorAll('[data-p]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.p===p)})}
 function draw(){var n=sel.length,T=P[cur].tiers,p=T[n-1][1],one=T[0][1];

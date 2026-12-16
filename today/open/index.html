@@ -197,13 +197,14 @@ $('kf').onsubmit=function(e){e.preventDefault();var k=keyIn.value.trim().toUpper
  fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({key:k})}).then(function(r){return r.json()}).then(function(j){
   b.disabled=false;b.textContent='Open my reading';
   if(!j.ok){$('kerr').textContent=j.why==='refunded'?'This purchase was refunded, so the reading is closed.':'We could not find that key. Please copy it again from your Gumroad receipt. If it still does not open, reply to the receipt and we will help.';return}
+  if(/\|ja\s*$/.test(j.order||'')&&location.pathname.indexOf('/ja/')<0){location.replace('/ja/today/open/#k='+k);return}
   store('rt_lic_last',k);
   var sv=load('rt_lic_'+k)||{};var o=parseOrder(j.order);
   var lic={key:k,kind:j.kind,n:j.n,date:j.date,b:sv.b||(o&&o.b),t:sv.t||(o&&o.t)};
   if(lic.t)lic.t=lic.t.slice(0,lic.n);
   if(!lic.b||!lic.t||lic.t.length<lic.n){askBirth(lic);return}
   store('rt_lic_'+k,{b:lic.b,t:lic.t});open(lic)}).catch(function(){b.disabled=false;b.textContent='Open my reading';$('kerr').textContent='We could not reach our server. Please check your connection and try again.'})};
-function parseOrder(s){var m=/^(\d{4})-(\d{2})-(\d{2})\|([FM])\|([01])\|([a-z,]+)$/.exec(String(s||'').trim());if(!m)return null;
+function parseOrder(s){var m=/^(\d{4})-(\d{2})-(\d{2})\|([FM])\|([01])\|([a-z,]+)(?:\|[a-z]{2})?$/.exec(String(s||'').trim());if(!m)return null;
  var t=m[6].split(',').filter(function(x){return NAME[x]});return {b:{y:+m[1],m:+m[2],d:+m[3],g:m[4],late:m[5]==='1'},t:t}}
 // birth form (fallback)
 var bm=$('bm'),bd=$('bd'),by=$('by'),now=new Date(),G=null,PK=[],CUR=null;

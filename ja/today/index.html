@@ -1,0 +1,280 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>今日の運勢 — 無料・毎日の韓国四柱推命スコア · Red Thread Archive</title>
+<meta name="claude:search" content="Japanese version. Free daily Korean saju page: enter a birth date once and see today's flow scores for love, money, work and exams, and helpful people, each with a reason and a best two-hour window, plus a locked preview of this week and a picker for weekly or monthly readings. Dark ink and cinnabar design.">
+<meta name="description" content="毎日無料。今日の気があなたの韓国四柱推命(サジュ)とどう重なるかを、恋愛・金運・仕事・助けてくれる人の4つでスコア化。理由と一番いい2時間もわかります。登録不要。">
+<link rel="canonical" href="https://sajudelo.com/ja/today/"><link rel="alternate" hreflang="en" href="https://sajudelo.com/today/"><link rel="alternate" hreflang="ja" href="https://sajudelo.com/ja/today/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="今日の運勢 — 無料の韓国四柱推命スコア">
+<meta property="og:description" content="恋愛・金運・仕事・助けてくれる人。今日のスコアと理由、いい時間帯。無料・登録不要。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@600&family=Noto+Sans+JP:wght@500;700&family=Noto+Serif:wght@400;600&family=Noto+Serif+KR:wght@600&family=Manrope:wght@600;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--ink0:#0a0b0e;--ink1:#121316;--card:#17181c;--moon:#f2e8d5;--moon2:#cfc5b4;--mute:#a59c8e;--cin:#c83228;--cin2:#e0473b;--teal:#2a6f68;--teal2:#90d3ca;--gold:#e2b866;--line:rgba(242,232,213,.14)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--ink1);color:var(--moon);font:18px/1.7 'Noto Serif JP','Hiragino Mincho ProN',serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:560px;margin:0 auto;padding:0 18px}
+.hero{padding:26px 0 30px;background:linear-gradient(180deg,rgba(10,11,14,.55),rgba(10,11,14,.92) 75%,var(--ink1)),url(/free/img/bg-pine.webp) center 30%/cover}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.brand{display:inline-flex;align-items:center;min-height:44px;background:var(--cin);color:#ffe8e5;padding:0 14px;border-radius:8px;font:800 16px Manrope,sans-serif;letter-spacing:.06em;text-decoration:none}
+.date{font:700 16px Manrope,sans-serif;color:var(--moon2)}
+h1{font-weight:600;font-size:clamp(34px,8.5vw,48px);line-height:1.1;margin:22px 0 10px}
+.lead{color:var(--moon2);font-size:19px;margin:0 0 20px}
+.pill{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:0;list-style:none}
+.pill li{font:700 16px Manrope,sans-serif;color:var(--teal2);background:rgba(42,111,104,.18);border:1px solid rgba(144,211,202,.3);padding:6px 12px;border-radius:999px}
+form,.panel{padding:18px;border-radius:18px;background:linear-gradient(180deg,rgba(31,31,35,.95),rgba(20,21,25,.95));border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+label,.lb{display:block;font:700 17px Manrope,sans-serif;margin:0 0 8px}
+.row{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8px}
+select{width:100%;min-height:52px;font:600 18px Manrope,sans-serif;color:var(--moon);background:rgba(10,11,14,.85);border:1px solid rgba(242,232,213,.2);border-radius:12px;padding:0 10px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0 0}
+.seg button{min-height:52px;border-radius:12px;border:1.5px solid rgba(242,232,213,.2);background:rgba(10,11,14,.6);color:var(--moon);font:700 17px Manrope,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{border-color:var(--gold);background:rgba(226,184,102,.14)}
+.why-g{font:16px/1.45 Manrope,sans-serif;color:var(--mute);margin:8px 0 0}
+.late{display:flex;gap:10px;align-items:flex-start;margin:14px 0 0;font:16px/1.45 Manrope,sans-serif;color:var(--moon2)}.late input{width:24px;height:24px;flex:none;accent-color:var(--cin)}
+.btn{display:block;width:100%;min-height:56px;margin-top:16px;border:0;border-radius:14px;font:800 19px Manrope,sans-serif;color:#fff4ee;cursor:pointer;text-align:center;text-decoration:none;line-height:56px;background:linear-gradient(180deg,#e0473b,#c83228 55%,#a9261e);box-shadow:0 5px 0 #7d1a14,0 14px 30px rgba(200,50,40,.3)}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #7d1a14}
+.btn[disabled]{background:#3a3b40;box-shadow:none;color:var(--moon2);cursor:default;transform:none}
+.ghost{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid var(--teal);color:var(--teal2);background:none;font:700 16px Manrope,sans-serif;cursor:pointer;text-decoration:none}
+.err{color:#ffc27a;font:16px Manrope,sans-serif;min-height:1.4em;margin:8px 0 0}
+.priv{font:16px/1.5 Manrope,sans-serif;color:var(--mute);margin:10px 0 0}
+section{padding:26px 0 0}
+h2{font-weight:600;font-size:26px;line-height:1.25;margin:0 0 6px}
+.sub{font:16px/1.5 Manrope,sans-serif;color:var(--mute);margin:0 0 14px}
+.who{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 14px;font:700 16px Manrope,sans-serif;color:var(--moon2)}
+.tiles{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:620px){.tiles{grid-template-columns:1fr 1fr}}
+.tile{padding:16px;border-radius:16px;background:var(--card);border:1px solid var(--line);display:grid;grid-template-columns:84px 1fr;gap:14px;align-items:start}
+.ring{position:relative;width:84px;height:84px}
+.ring svg{width:84px;height:84px;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font:800 26px Manrope,sans-serif}
+.tile h3{margin:0;font:800 18px Manrope,sans-serif}
+.tag{display:inline-block;font:700 16px Manrope,sans-serif;padding:1px 10px;border-radius:999px;margin:4px 0 6px}
+.t-hi{background:rgba(226,184,102,.18);color:var(--gold)}.t-mid{background:rgba(144,211,202,.14);color:var(--teal2)}.t-lo{background:rgba(242,232,213,.1);color:var(--moon2)}
+.tile p{margin:0;font-size:17px;line-height:1.5}
+.tile .rs{margin:8px 0 0;font:16px/1.5 Manrope,sans-serif;color:var(--mute)}
+.tile .hr{margin:8px 0 0;font:700 16px Manrope,sans-serif;color:var(--teal2)}
+.tile .more{margin-top:10px;min-height:44px}
+.share{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}
+.note{font:16px/1.55 Manrope,sans-serif;color:var(--mute);margin:14px 0 0}
+.panel{position:relative}
+.wk{position:relative;display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;height:150px;padding:10px 4px 0}
+.wk div{display:grid;grid-template-rows:1fr auto;height:100%;gap:6px;text-align:center}
+.wk i{align-self:end;display:block;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,#e0473b,#7d1a14);filter:blur(6px);opacity:.8}
+.wk span{font:700 16px Manrope,sans-serif;color:var(--moon2)}
+.veil{position:absolute;inset:0 0 30px;display:grid;place-items:center}
+.veil em{font:800 16px Manrope,sans-serif;font-style:normal;padding:8px 14px;border-radius:999px;background:rgba(10,11,14,.85);border:1px solid var(--line)}
+.picks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.picks button{min-height:52px;border-radius:12px;border:1.5px solid rgba(242,232,213,.2);background:rgba(10,11,14,.5);color:var(--moon);font:700 17px Manrope,sans-serif;cursor:pointer}
+.picks button[aria-pressed=true]{border-color:var(--gold);background:rgba(226,184,102,.14)}
+.picks button[aria-pressed=true]::before{content:"✓ ";color:var(--gold)}
+.tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;text-align:center;margin:0 0 4px}
+.tiers span{display:block;padding:6px 0;border-radius:10px;background:rgba(242,232,213,.05);font:700 17px Manrope,sans-serif;color:var(--moon2);line-height:1.35}
+.tiers span i{display:block;font-style:normal;font-size:16px;font-weight:600}
+.tiers span.on{color:var(--gold);background:rgba(226,184,102,.12)}
+.save{color:var(--gold);font-weight:800}
+ul.get{margin:10px 0 0;padding-left:22px;font:17px/1.6 Manrope,sans-serif;color:var(--moon2)}
+.shelf{display:grid;gap:10px}
+.shelf a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:64px;padding:12px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line);text-decoration:none}
+.shelf b{font:800 17px Manrope,sans-serif;display:block}.shelf small{font:16px Manrope,sans-serif;color:var(--mute)}
+.shelf em{font:800 17px Manrope,sans-serif;font-style:normal;color:var(--gold);white-space:nowrap}
+details{border-top:1px solid var(--line);padding:12px 0}
+summary{min-height:44px;display:flex;align-items:center;font:700 17px Manrope,sans-serif;cursor:pointer}
+details p{margin:6px 0 0;font:17px/1.6 Manrope,sans-serif;color:var(--moon2)}
+footer{padding:30px 0 50px;font:16px/1.6 Manrope,sans-serif;color:var(--mute)}
+footer a{display:inline-flex;align-items:center;min-height:44px;margin-right:14px}
+:focus-visible{outline:3px solid rgba(144,211,202,.6);outline-offset:2px}
+.stage{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:radial-gradient(60% 50% at 50% 45%,#3a1714,#0a0b0e 70%);opacity:0;pointer-events:none;transition:opacity .35s}
+.stage.on{opacity:1;pointer-events:auto}
+.stage .in{text-align:center;padding:24px}
+.gz{display:flex;justify-content:center;gap:18px;margin:0 0 18px}
+.gz div{width:132px;padding:14px 0 10px;border-radius:16px;background:rgba(242,232,213,.05);border:1px solid rgba(226,184,102,.35);opacity:0;transform:translateY(14px) scale(.96);transition:all .6s cubic-bezier(.2,.7,.2,1)}
+.gz div.on{opacity:1;transform:none}
+.gz b{display:block;white-space:nowrap;font:600 48px/1.1 'Noto Serif KR','Noto Serif',serif;color:var(--gold)}
+.gz small{display:block;font:700 16px Manrope,sans-serif;color:var(--moon2);margin-top:4px}
+.stage p{margin:0;font:700 18px/1.5 Manrope,sans-serif;color:var(--moon2);min-height:3em}
+.vs{font:800 16px Manrope,sans-serif;letter-spacing:.14em;color:var(--cin2);margin:0 0 14px}
+.pillar{display:grid;gap:4px;padding:12px 16px;border-radius:14px;background:rgba(226,184,102,.07);border:1px solid rgba(226,184,102,.25);margin:0 0 14px;font:700 16px/1.45 Manrope,sans-serif;color:var(--moon2)}
+.pillar b{font:600 28px 'Noto Serif KR','Noto Serif',serif;color:var(--gold);letter-spacing:.06em}
+.tile{opacity:0;transform:translateY(16px);transition:opacity .5s,transform .5s cubic-bezier(.2,.7,.2,1)}
+.tile.on{opacity:1;transform:none}
+.ring circle+circle{transition:stroke-dasharray 1.1s cubic-bezier(.2,.7,.2,1)}
+@media (prefers-reduced-motion:reduce){.tile,.gz div,.stage,.ring circle+circle{transition:none}}
+body,button,select,input{font-family:'Noto Sans JP','Hiragino Sans',sans-serif}h1,h2,.bd h3{font-family:'Noto Serif JP','Hiragino Mincho ProN',serif}*{word-break:normal;line-break:strict;overflow-wrap:anywhere}</style></head><body>
+<header class="hero"><div class="wrap">
+ <div class="top"><a class="brand" href="/ja/today/">RED THREAD</a><span class="date" id="dt"></span></div>
+ <h1>今日の運勢</h1>
+ <p class="lead">今日の気が、あなたの韓国四柱推命(サジュ)とどう重なるか。恋愛・金運・仕事・助けてくれる人の4つを、スコアと理由、一番いい2時間で。</p>
+ <ul class="pill"><li>毎日無料</li><li>登録不要</li><li>何度見ても同じ結果</li></ul>
+ <form id="f" novalidate>
+  <span class="lb" id="lb">生年月日</span>
+  <div class="row" role="group" aria-labelledby="lb"><select id="y" aria-label="年"></select><select id="m" aria-label="月"></select><select id="d" aria-label="日"></select></div>
+  <span class="lb" style="margin-top:16px">性別</span>
+  <div class="seg" style="margin-top:0" role="group" aria-label="Gender"><button type="button" data-g="F" aria-pressed="false">女性</button><button type="button" data-g="M" aria-pressed="false">男性</button></div>
+  <p class="why-g">四柱推命では、恋愛の星の見方が女性と男性で違うためお聞きしています。</p>
+  <label class="late"><input type="checkbox" id="late"> 23時〜0時の間に生まれた（四柱推命では翌日として数えます）</label>
+  <button class="btn" type="submit">今日を見る</button>
+  <p class="err" id="err" role="alert"></p>
+  <p class="priv">生年月日はこのブラウザの中だけに保存され、明日また開くと覚えています。私たちのサーバーには送られません。</p>
+ </form>
+</div></header>
+
+<div class="stage" id="stg" aria-live="polite"><div class="in"><p class="vs">今日を読み解いています</p><div class="gz"><div id="g1"><b></b><small>今日</small></div><div id="g2"><b></b><small>あなたの日柱</small></div></div><p id="stx"></p></div></div>
+<main class="wrap" id="out" hidden>
+ <section>
+  <div class="who"><span id="whoTxt"></span><button class="ghost" type="button" id="edit">変更</button></div>
+  <h2 id="h2day">今日</h2>
+  <div class="pillar"><span id="pTx"></span><b id="pGz"></b></div>
+  <p class="sub">スコアは12〜96。たいていの日は40〜50台で、62以上は「明るい日」です。</p>
+  <div class="tiles" id="tiles"></div>
+  <div class="share"><button class="ghost" type="button" id="shr">今日の結果をシェア</button><button class="ghost" type="button" id="tmr">明日を見る</button></div>
+  <p class="note">これは「四柱推命の流れのスコア」です。今日の日柱が、あなたの命式の対応する場所とどれだけ合うかを表します。確率や予言ではなく、低い日はひと息つく日というだけです。参考・お楽しみとしてご覧ください。</p>
+ </section>
+
+ <section>
+  <h2 id="wkH">今週、恋愛のいい日</h2>
+  <p class="sub" id="wkS"></p>
+  <div class="panel"><div class="wk" id="wk"></div><div class="veil"><em>ロック中・一番いい2日と時間帯</em></div></div>
+ </section>
+
+ <section id="pick">
+  <h2>見たいものを選ぶ</h2>
+  <p class="sub">1つでも4つ全部でも。たくさん選ぶほど1つあたりが安くなります。</p>
+  <div class="panel">
+   <div class="seg" style="margin:0" role="group" aria-label="Period"><button type="button" data-p="m" aria-pressed="true" id="pM"></button><button type="button" data-p="w" aria-pressed="false">今週</button></div>
+   <ul class="get" id="get"></ul>
+   <div class="picks" id="picks"><button type="button" data-t="love" aria-pressed="true">恋愛</button><button type="button" data-t="money" aria-pressed="false">金運</button><button type="button" data-t="work" aria-pressed="false">仕事・試験</button><button type="button" data-t="helper" aria-pressed="false">助けてくれる人</button></div>
+   <div class="tiers" id="tiers"></div>
+   <a class="btn" id="buy" href="#" rel="noopener">いい日を受け取る</a>
+   <p class="note" id="pNote" style="text-align:center"></p>
+  </div>
+ </section>
+
+ <section>
+  <h2>もっと深く</h2>
+  <p class="sub">命式全体から書く、本格リーディング（英語）。</p>
+  <div class="shelf">
+   <a href="/spouse/"><span><b>未来の結婚相手</b><small>14の特徴・出会う時期・AIの似顔絵</small></span><em>$14</em></a>
+   <a href="/order.html#love"><span><b>恋愛リーディング</b><small>あなたの愛し方と必要なもの</small></span><em>$14</em></a>
+   <a href="/order.html"><span><b>すべてのリーディング</b><small>仕事・お金・相性・2027年</small></span><em>›</em></a>
+  </div>
+ </section>
+
+ <section>
+  <h2>スコアのしくみ</h2>
+  <details><summary>スコアは何で決まる？</summary><p>毎日にはそれぞれの柱（干と支）があります。それをあなたの命式と照らし合わせ、その日があなたにとって恋愛・お金・仕事・支えを表す五行を持っているか、支があなたの日支と合うか冲するか、「桃花」や「天乙貴人」の日かどうかを見て、点を足したり引いたりします。</p></details>
+  <details><summary>なぜ性別を聞くの？</summary><p>伝統的な四柱推命では、パートナーを表す五行が女性と男性で違います。金運・仕事・助けてくれる人はどちらでも同じです。</p></details>
+  <details><summary>再読み込みで変わる？</summary><p>変わりません。同じ生年月日・同じ日なら、いつも同じスコアです。ランダムな要素はありません。</p></details>
+  <details><summary>いい時間帯とは？</summary><p>四柱推命では1日を2時間ずつ12に分けます。そのテーマにあなたと合う支の時間を、7時〜21時の中から選びます。</p></details>
+ </section>
+</main>
+<div class="wrap"><footer><a href="/">Red Thread Archive</a><a href="/policy.html">プライバシー・返金</a><a href="/today/">English</a><br>参考・お楽しみ用です。医療・法律・金融のアドバイスではありません。</footer></div>
+
+<script src="/today/t-engine.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var MOJ=['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
+var DNJ=['日','月','火','水','木','金','土'];
+var ELJ={Wood:'木',Fire:'火',Earth:'土',Metal:'金',Water:'水'};
+var STEMR={甲:'きのえ',乙:'きのと',丙:'ひのえ',丁:'ひのと',戊:'つちのえ',己:'つちのと',庚:'かのえ',辛:'かのと',壬:'みずのえ',癸:'みずのと'};
+var BRR={子:'ね',丑:'うし',寅:'とら',卯:'う',辰:'たつ',巳:'み',午:'うま',未:'ひつじ',申:'さる',酉:'とり',戌:'いぬ',亥:'い'};
+function gzJ(gz){return gz+'（'+STEMR[gz[0]]+BRR[gz[1]]+'）'}
+function hoursJ(h){var a=h.split('~').map(Number);return a[0]+'時〜'+(a[1]%24||24)+'時'}
+
+var MO=['January','February','March','April','May','June','July','August','September','October','November','December'];
+var NAME={love:'恋愛',money:'金運',work:'仕事・試験',helper:'助けてくれる人'};
+var ELN=ELJ;
+var LINES={love:['心のひと息の日。無理に動かなくて大丈夫。','安定。小さく素直な言葉が届きやすい日。','あたたかい気が近くに。誘いや連絡には「はい」を。'],
+ money:['お財布のひと息の日。大きな決断は別の日に。','安定。出費はシンプルに、予定どおりに。','お金のことを整理したり、受け取るべきものを頼むのにいい日。'],
+ work:['ひと息の日。急ぐより見直しと整理を。','着実に前進。手をつけている仕事を仕上げて。','集中しやすい日。難しいことから先に。'],
+ helper:['ひと息の日。自分のペースで。','助けてくれた人に感謝を伝えるのにいい日。','誰かが手を貸してくれそう。自分から声をかけて。']};
+var WHY={stem:function(t,e){return "今日の天干が「"+e+"」、あなたの命式で"+NAME[t]+"を表す五行です"},
+ branch:function(t,e){return "今日の地支が「"+e+"」を持ち、あなたの"+NAME[t]+"の五行と同じです"},
+ harmony:function(){return "今日の地支があなたの日支と六合（相性のいい組み合わせ）です"},
+ clash:function(){return "今日の地支があなたの日支と冲するため、少し減点しています"},
+ peach:function(){return "あなたにとって桃花の日。魅力が出やすい日です"},
+ noble:function(){return "あなたの命式で天乙貴人の日です"},
+ output:function(){return "あなたの表現の気が金運を後押しします"},
+ support:function(){return "支えの気が仕事を後押しします"},
+ month:function(t,e){return "今月の気も「"+e+"」を持っています"}};
+function band(s){return s>=62?2:s>=44?1:0}
+var BT=['ひと息','安定','明るい'],BC=['t-lo','t-mid','t-hi'],BCOL=['#a59c8e','#90d3ca','#e2b866'];
+function hours(h){return hoursJ(h)}
+function ymd(dt){return [dt.getFullYear(),dt.getMonth()+1,dt.getDate()]}
+var now=new Date(),off=0,me=null;
+// form
+var y=$('y'),m=$('d'),mm=$('m');
+mm.innerHTML='<option value="">月</option>'+MOJ.map(function(n,i){return '<option value="'+(i+1)+'">'+n+'</option>'}).join('');
+m.innerHTML='<option value="">日</option>'+Array.from({length:31},function(_,i){return '<option value="'+(i+1)+'">'+(i+1)+'日</option>'}).join('');
+var yy='<option value="">年</option>';for(var i=now.getFullYear()-12;i>=1930;i--)yy+='<option value="'+i+'">'+i+'年</option>';y.innerHTML=yy;
+var g=null;document.querySelectorAll('[data-g]').forEach(function(b){b.onclick=function(){g=b.dataset.g;document.querySelectorAll('[data-g]').forEach(function(x){x.setAttribute('aria-pressed',x===b)})}});
+function input(p){return {y:p.y,m:p.m,d:p.d,h:p.late?23:12,mi:p.late?30:0,tz:'UTC',lon:0,gender:p.g,hourUnknown:!p.late}}
+$('f').onsubmit=function(e){e.preventDefault();
+ var p={y:+y.value,m:+mm.value,d:+m.value,g:g,late:$('late').checked};
+ if(!p.y||!p.m||!p.d){$('err').textContent='生まれた年・月・日を選んでください。';return}
+ var dt=new Date(p.y,p.m-1,p.d);if(dt.getMonth()!==p.m-1){$('err').textContent=p.m+'月'+p.d+'日はありません。日付を確認してください。';return}
+ if(!g){$('err').textContent='女性か男性を選んでください。';return}
+ $('err').textContent='';try{localStorage.setItem('rt_today',JSON.stringify(p))}catch(_){}
+ reveal(p)};
+$('edit').onclick=function(){$('out').hidden=true;window.scrollTo({top:0,behavior:'smooth'})};
+$('tmr').onclick=function(){off=off?0:1;show(me,false);$('tmr').textContent=off?'今日に戻る':'明日を見る'};
+var AN={子:'Rat',丑:'Ox',寅:'Tiger',卯:'Rabbit',辰:'Dragon',巳:'Snake',午:'Horse',未:'Goat',申:'Monkey',酉:'Rooster',戌:'Dog',亥:'Pig'};
+var SE={甲:'Wood',乙:'Wood',丙:'Fire',丁:'Fire',戊:'Earth',己:'Earth',庚:'Metal',辛:'Metal',壬:'Water',癸:'Water'};
+function gzName(gz){return SE[gz[0]]+' '+AN[gz[1]]}
+var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function reveal(p){var inp=input(p),D=ymd(now);var tg=window.TIMING.today(inp,'love',D).gz,mg=window.TIMING.pillars(inp).day;
+ if(RM){show(p,true);return}
+ var st=$('stg');$('g1').querySelector('b').textContent=tg;$('g2').querySelector('b').textContent=mg;
+ $('g1').className='';$('g2').className='';$('stx').textContent='';st.classList.add('on');
+ setTimeout(function(){$('g1').className='on';$('stx').textContent="今日は"+gzJ(tg)+"の日"},250);
+ setTimeout(function(){$('g2').className='on';$('stx').textContent="あなたは"+gzJ(mg)+"の日生まれ"},1000);
+ setTimeout(function(){$('stx').textContent='今日とあなたの命式を照らし合わせています…'},1800);
+ setTimeout(function(){show(p,true);st.classList.remove('on')},2600)}
+function ring(s,c){var r=36,C=2*Math.PI*r;return '<div class="ring" aria-hidden="true"><svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="'+r+'" fill="none" stroke="rgba(242,232,213,.1)" stroke-width="8"/><circle cx="42" cy="42" r="'+r+'" fill="none" stroke="'+c+'" stroke-width="8" stroke-linecap="round" stroke-dasharray="0 '+C.toFixed(1)+'" data-to="'+(C*s/100).toFixed(1)+' '+C.toFixed(1)+'"/></svg><b>'+s+'</b></div>'}
+var last={};
+function show(p,scroll){me=p;var inp=input(p);var day=new Date(now.getFullYear(),now.getMonth(),now.getDate()+off);var D=ymd(day);
+ $('whoTxt').textContent=p.y+'年'+p.m+'月'+p.d+'日生まれ';
+ $('h2day').textContent=(off?'明日':'今日')+'、'+D[1]+'月'+D[2]+'日';
+ var best=null,html='';
+ window.TIMING.TOPICS.forEach(function(t){var r=window.TIMING.today(inp,t,D);last[t]=r;var b=band(r.s);
+  var ks=r.why.filter(function(k){return k!=='month'}),why=[];if(ks.indexOf('stem')>=0&&ks.indexOf('branch')>=0){why.push("今日の天干も地支も「"+ELN[r.el]+"」で、あなたの"+NAME[t]+"の五行です");ks=ks.filter(function(k){return k!=='stem'&&k!=='branch'})}why=why.concat(ks.map(function(k){return WHY[k](t,ELN[r.el])})).slice(0,2);
+  if(!why.length)why=['今日は「'+ELJ[SE[r.gz[0]]]+'」の日で、あなたの'+NAME[t]+'の五行「'+ELN[r.el]+'」を強めも弱めもしない、静かな日です'];
+  if(!best||r.s>best.s)best={t:t,s:r.s};
+  html+='<article class="tile">'+ring(r.s,BCOL[b])+'<div><h3>'+NAME[t]+'</h3><span class="tag '+BC[b]+'">'+BT[b]+'</span><p>'+LINES[t][b]+'</p><p class="rs">理由：'+why.join('。')+'。</p><p class="hr">いい時間帯：'+hours(r.hour)+'</p><a class="ghost more" href="#pick" data-go="'+t+'">今週の'+NAME[t]+' ›</a></div></article>'});
+ $('tiles').innerHTML=html;
+ document.querySelectorAll('[data-go]').forEach(function(a){a.onclick=function(){setP('w');sel=[a.dataset.go];draw()}});
+ // week teaser for top topic
+ var t=best.t,wk=window.TIMING.week(inp,t,ymd(now));
+ $('wkH').textContent='今週、'+NAME[t]+'のいい日';
+ $('wkS').textContent='今日いちばん強いのは'+NAME[t]+'。今週は特にいい日が2日あります。どの日の何時かは今週の運勢でわかります。';
+ var dn=DNJ;
+ $('wk').innerHTML=wk.days.map(function(x){var dd=new Date(x.date+'T12:00:00');return '<div><i style="height:'+Math.max(14,x.s)+'%"></i><span>'+dn[dd.getDay()]+'</span></div>'}).join('');
+ var pg=window.TIMING.pillars(inp).day;var A=function(w){return /^[AEIOU]/.test(w)?'an ':'a '};$('pTx').textContent=(off?'明日':'今日')+'は'+gzJ(last.love.gz)+'の日。あなたは'+gzJ(pg)+'の日生まれです。';$('pGz').textContent=last.love.gz+'  ×  '+pg;
+ draw();$('out').hidden=false;if(scroll)$('out').scrollIntoView({behavior:RM?'auto':'smooth'});
+ document.querySelectorAll('.tile').forEach(function(el,i){setTimeout(function(){el.classList.add('on');var c=el.querySelector('[data-to]');if(c)c.setAttribute('stroke-dasharray',c.dataset.to)},RM?0:120+i*140)})}
+$('shr').onclick=function(){var t=Object.keys(last).map(function(k){return NAME[k]+' '+last[k].s}).join(' · ');
+ var txt='今日の四柱推命スコア：'+t+'。無料で見られる→ sajudelo.com/ja/today';
+ if(navigator.share){navigator.share({title:'今日の運勢',text:txt,url:'https://sajudelo.com/ja/today/'}).catch(function(){})}
+ else{try{navigator.clipboard.writeText(txt);$('shr').textContent='コピーしました ✓'}catch(_){}}};
+// picker
+var nm=MO[(now.getMonth()+1)%12];$('pM').textContent='これから30日';
+var P={m:{tiers:[[1,4.99],[2,7.99],[3,9.99],[4,11.99]],get:['これから30日、毎日のスコアといい時間帯','一番いい3日とその理由','軽めに過ごしたい「ひと息の日」2日','購入後すぐに開き、いつでも見返せるページ']},
+ w:{tiers:[[1,2.99],[2,4.99],[3,5.99],[4,6.99]],get:['今週一番いい2日といい時間帯','7日間それぞれのスコア','購入後すぐに開き、いつでも見返せるページ']}};
+var cur='m',sel=['love'];
+function setP(p){cur=p;document.querySelectorAll('[data-p]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.p===p)})}
+function draw(){var n=sel.length,T=P[cur].tiers,p=T[n-1][1],one=T[0][1];
+ $('get').innerHTML=P[cur].get.map(function(x){return '<li>'+x+'</li>'}).join('');
+ $('tiers').innerHTML=T.map(function(t){return '<span class="'+(t[0]===n?'on':'')+'"><i>'+(t[0]===4?'4つ全部':t[0]+'つ')+'</i>$'+t[1]+'</span>'}).join('');
+ document.querySelectorAll('#picks button').forEach(function(b){b.setAttribute('aria-pressed',sel.indexOf(b.dataset.t)>=0)});
+ var lbl=n===4?'All 4 topics':n+' topic'+(n>1?'s':''),ord=['love','money','work','helper'].filter(function(t){return sel.indexOf(t)>=0});
+ var code=me?me.y+'-'+String(me.m).padStart(2,'0')+'-'+String(me.d).padStart(2,'0')+'|'+me.g+'|'+(me.late?1:0)+'|'+ord.join(',')+'|ja':'';
+ $('buy').href=(cur==='w'?'https://deloshop.gumroad.com/l/red-thread-this-week':'https://deloshop.gumroad.com/l/red-thread-30-days')+'?wanted=true&variant='+encodeURIComponent(lbl)+(code?'&order='+encodeURIComponent(code):'');
+ $('buy').textContent=(cur==='w'?'今週を受け取る':'30日分を受け取る')+' · $'+p;
+ $('pNote').innerHTML=n>1?'別々に買うと $'+(one*n).toFixed(2)+' · <span class="save">$'+(one*n-p).toFixed(2)+' お得</span>':'2つ以上選ぶとセット価格になります。';$('pNote').innerHTML+='<br>購入後すぐに開きます。決済はGumroad（日本円で表示）。'}
+document.querySelectorAll('[data-p]').forEach(function(b){b.onclick=function(){setP(b.dataset.p);draw()}});
+document.querySelectorAll('#picks button').forEach(function(b){b.onclick=function(){var i=sel.indexOf(b.dataset.t);if(i>=0){if(sel.length>1)sel.splice(i,1)}else sel.push(b.dataset.t);draw()}});
+draw();
+$('dt').textContent=(now.getMonth()+1)+'月'+now.getDate()+'日';
+try{var s=JSON.parse(localStorage.getItem('rt_today')||'null');if(s&&s.y){y.value=s.y;mm.value=s.m;m.value=s.d;$('late').checked=!!s.late;g=s.g;document.querySelectorAll('[data-g]').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.g===g)});show(s,false)}}catch(_){}
+})();
+</script><script src="https://sajudelo.com/v.js" defer></script>
+</body></html>
