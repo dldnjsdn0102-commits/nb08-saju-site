@@ -76,6 +76,8 @@ TODAY = [
     ('<a href="/">Red Thread Archive</a><a href="/policy.html">Privacy &amp; refunds</a><a href="/ja/today/" lang="ja">日本語</a><br>For reflection and entertainment. Not medical, legal or financial advice.',
      '<a href="/">Red Thread Archive</a><a href="/policy.html">プライバシー・返金</a><a href="/today/">English</a><br>参考・お楽しみ用です。医療・法律・金融のアドバイスではありません。'),
     ('<script src="t-engine.js"></script>', '<script src="/today/t-engine.js"></script>'),
+    ("""var CARD={lang:'en',wait:'Making your card…',btn:"Share today's card",done:'Saved ✓ link copied',title:function(o){return o?'My luck tomorrow':'My luck today'},sub:function(p){return 'Read from a Korean saju chart'},cta:'Yours free at sajudelo.com/today',foot:'A saju flow score, not a probability',date:function(D){return MO[D[1]-1]+' '+D[2]},url:'https://sajudelo.com/today/?ref=card'};""",
+     """var CARD={lang:'ja',wait:'カードを作っています…',btn:'今日の結果をシェア',done:'保存しました ✓ リンクもコピー',title:function(o){return o?'明日の私の運勢':'今日の私の運勢'},sub:function(p){return '韓国四柱推命(サジュ)で読む'},cta:'無料で見る → sajudelo.com/ja/today',foot:'四柱推命の流れのスコア（確率ではありません）',date:function(D){return D[1]+'月'+D[2]+'日'},url:'https://sajudelo.com/ja/today/?ref=card'};"""),
     # JS
     ("var $=function(i){return document.getElementById(i)};", "var $=function(i){return document.getElementById(i)};" + JS_COMMON),
     ("var NAME={love:'Love',money:'Money',work:'Work & exams',helper:'Helpful people'};", "var NAME={love:'恋愛',money:'金運',work:'仕事・試験',helper:'助けてくれる人'};"),
@@ -136,8 +138,6 @@ TODAY = [
     ("$('pTx').textContent=(off?'Tomorrow':'Today')+' is '+A(gzName(last.love.gz))+gzName(last.love.gz)+' day. You were born on '+A(gzName(pg))+gzName(pg)+' day.';",
      "$('pTx').textContent=(off?'明日':'今日')+'は'+gzJ(last.love.gz)+'の日。あなたは'+gzJ(pg)+'の日生まれです。';"),
     ("var txt='My saju day: '+t+'. Free at sajudelo.com/today';", "var txt='今日の四柱推命スコア：'+t+'。無料で見られる→ sajudelo.com/ja/today';"),
-    ("navigator.share({title:'My luck today',text:txt,url:'https://sajudelo.com/today/'})", "navigator.share({title:'今日の運勢',text:txt,url:'https://sajudelo.com/ja/today/'})"),
-    ("$('shr').textContent='Copied ✓'", "$('shr').textContent='コピーしました ✓'"),
     ("$('pM').textContent='Next 30 days';", "$('pM').textContent='これから30日';"),
     ("get:['A score for each of the next 30 days, with your best hours','Your 3 best days, each with the reason','2 breather days to keep light','Opens right after checkout, as a page you can keep']",
      "get:['これから30日、毎日のスコアといい時間帯','一番いい3日とその理由','軽めに過ごしたい「ひと息の日」2日','購入後すぐに開き、いつでも見返せるページ']"),

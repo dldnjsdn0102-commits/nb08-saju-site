@@ -1,0 +1,251 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>友だち相性チェック｜無料の韓国四柱推命 · Red Thread Archive</title>
+<meta name="claude:search" content="Japanese version. Free Korean saju friend chemistry check, English and Japanese: make an invite link with your birth date, your friend adds theirs, and both see a chemistry score with a type, three reasons from your day pillars, and the best day this week to meet, plus a 9:16 share card.">
+<meta name="description" content="リンクを送って友だちが生年月日を入れるだけ。韓国四柱推命(サジュ)で、ふたりの相性スコア・タイプ・理由・今週会うのにいい日がわかります。無料・登録不要。">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="https://sajudelo.com/friends/"><link rel="alternate" hreflang="ja" href="https://sajudelo.com/ja/friends/">
+<meta property="og:title" content="私たち、相性いい？ 韓国四柱推命の友だち相性">
+<meta property="og:description" content="ふたりの生年月日から相性スコア。20秒・無料。">
+<meta property="og:image" content="https://sajudelo.com/friends/og-ja.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600&family=Noto+Serif+KR:wght@600&family=Noto+Serif+JP:wght@600&family=Noto+Sans+JP:wght@500;700;800&family=Manrope:wght@600;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--ink1:#121316;--card:#17181c;--moon:#f2e8d5;--moon2:#cfc5b4;--mute:#a59c8e;--cin:#c83228;--teal:#2a6f68;--teal2:#90d3ca;--gold:#e2b866;--line:rgba(242,232,213,.14)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--ink1);color:var(--moon);font:18px/1.6 'Noto Serif',Georgia,serif;overflow-x:clip}
+html[lang=ja] .type,html[lang=ja] h1,html[lang=ja] h2{font-family:'Noto Serif JP','Hiragino Mincho ProN',serif}html[lang=ja] body{font-family:'Noto Serif JP','Hiragino Mincho ProN',serif;line-break:strict}
+.s{font-family:Manrope,sans-serif}html[lang=ja] .s,html[lang=ja] button,html[lang=ja] select,html[lang=ja] input{font-family:'Noto Sans JP','Hiragino Sans',sans-serif}
+a{color:inherit}.wrap{max-width:560px;margin:0 auto;padding:0 18px}
+.hero{padding:24px 0 28px;background:linear-gradient(180deg,rgba(10,11,14,.5),rgba(10,11,14,.93) 75%,var(--ink1)),url(/free/img/bg-pine.webp) center 30%/cover}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.brand{display:inline-flex;align-items:center;min-height:44px;background:var(--cin);color:#ffe8e5;padding:0 14px;border-radius:8px;font:800 16px Manrope,sans-serif;letter-spacing:.06em;text-decoration:none}
+.lang{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);font-weight:700;font-size:16px;text-decoration:none}
+h1{font-weight:600;font-size:clamp(34px,8.5vw,48px);line-height:1.12;margin:20px 0 10px}
+.lead{color:var(--moon2);font-size:19px;margin:0 0 18px}
+.inv{display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:16px;background:rgba(226,184,102,.1);border:1px solid rgba(226,184,102,.35);margin:0 0 16px;font-weight:700;font-size:17px}
+.inv b{font:600 30px 'Noto Serif KR',serif;color:var(--gold);white-space:nowrap;flex:none}
+.panel{padding:18px;border-radius:18px;background:linear-gradient(180deg,rgba(31,31,35,.95),rgba(20,21,25,.95));border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+label,.lb{display:block;font-weight:700;font-size:17px;margin:0 0 8px}
+.row{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8px}
+select,input[type=text]{width:100%;min-height:52px;font-weight:600;font-size:18px;color:var(--moon);background:rgba(10,11,14,.85);border:1px solid rgba(242,232,213,.2);border-radius:12px;padding:0 12px}
+.late{display:flex;gap:10px;align-items:flex-start;margin:14px 0 0;font-size:16px;line-height:1.45;color:var(--moon2)}.late input{width:24px;height:24px;flex:none;accent-color:var(--cin)}
+.btn{display:block;width:100%;min-height:56px;margin-top:16px;border:0;border-radius:14px;font-weight:800;font-size:19px;color:#fff4ee;cursor:pointer;text-align:center;text-decoration:none;line-height:56px;background:linear-gradient(180deg,#e0473b,#c83228 55%,#a9261e);box-shadow:0 5px 0 #7d1a14,0 14px 30px rgba(200,50,40,.3)}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #7d1a14}
+.ghost{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 16px;border-radius:12px;border:1.5px solid var(--teal);color:var(--teal2);background:none;font-weight:700;font-size:16px;cursor:pointer;text-decoration:none}
+.err{color:#ffc27a;font-size:16px;min-height:1.4em;margin:8px 0 0}
+.note{font-size:16px;line-height:1.55;color:var(--mute);margin:12px 0 0}
+.or{display:block;margin:14px 0 0;text-align:center;font-size:16px;color:var(--teal2);min-height:44px;line-height:44px;cursor:pointer;background:none;border:0;width:100%;font-weight:700}
+section{padding:26px 0 0}h2{font-weight:600;font-size:26px;line-height:1.25;margin:0 0 8px}
+.linkbox{display:flex;gap:8px;margin-top:12px}.linkbox input{flex:1;font-size:16px}
+.acts{display:grid;gap:10px;margin-top:12px}
+.stage{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:radial-gradient(60% 50% at 50% 45%,#3a1714,#0a0b0e 70%);opacity:0;pointer-events:none;transition:opacity .35s}
+.stage.on{opacity:1;pointer-events:auto}.stage .in{text-align:center;padding:24px}
+.duo{display:flex;justify-content:center;align-items:center;gap:14px;margin:0 0 18px}
+.duo div{width:118px;padding:14px 0 10px;border-radius:16px;background:rgba(242,232,213,.05);border:1px solid rgba(226,184,102,.35);opacity:0;transform:translateY(14px);transition:all .6s cubic-bezier(.2,.7,.2,1)}
+.duo div.on{opacity:1;transform:none}
+.duo b{display:block;font:600 44px/1.1 'Noto Serif KR',serif;color:var(--gold)}.duo small{display:block;font-weight:700;font-size:16px;color:var(--moon2);margin-top:4px}
+.duo i{font-style:normal;font-size:34px;color:#e0473b;opacity:0;transition:opacity .5s}.duo i.on{opacity:1}
+.stage p{margin:0;font-weight:700;font-size:18px;color:var(--moon2);min-height:3em}
+.vs{font-weight:800;font-size:16px;letter-spacing:.14em;color:#e0473b;margin:0 0 14px}
+.res{text-align:center;padding:22px 18px}
+.ring{position:relative;width:220px;height:220px;margin:6px auto 10px}.ring svg{width:220px;height:220px;transform:rotate(-90deg)}
+.ring circle+circle{transition:stroke-dasharray 1.4s cubic-bezier(.2,.7,.2,1)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font:800 64px Manrope,sans-serif}
+.ring small{position:absolute;left:0;right:0;bottom:46px;font-weight:700;font-size:16px;color:var(--gold)}
+.type{font-family:'Noto Serif',Georgia,serif;font-weight:600;font-size:30px;line-height:1.25;margin:4px 0 6px}
+.tline{font-size:18px;color:var(--moon2);margin:0 0 6px}
+.why{display:grid;gap:10px;text-align:left;margin-top:16px}
+.why div{padding:14px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:17px;line-height:1.55}
+.why div em{display:block;font-style:normal;font-weight:800;font-size:16px;color:var(--teal2);margin-bottom:2px}
+.meet{margin-top:12px;padding:16px;border-radius:16px;background:linear-gradient(150deg,#2a1d12,#17181c 60%);border:1px solid rgba(226,184,102,.35);text-align:left}
+.meet em{font-style:normal;font-weight:800;font-size:16px;color:var(--gold);letter-spacing:.08em}
+.meet b{display:block;font-weight:600;font-size:24px;margin:2px 0}
+.meet span{font-size:16px;color:var(--moon2)}
+.shelf{display:grid;gap:10px}
+.shelf a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:64px;padding:12px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line);text-decoration:none}
+.shelf b{font-weight:800;font-size:17px;display:block}.shelf small{font-size:16px;color:var(--mute)}.shelf em{font-style:normal;font-weight:800;font-size:17px;color:var(--gold);white-space:nowrap}
+footer{padding:30px 0 50px;font-size:16px;line-height:1.6;color:var(--mute)}footer a{display:inline-flex;align-items:center;min-height:44px;margin-right:14px}
+:focus-visible{outline:3px solid rgba(144,211,202,.6);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.stage,.duo div,.ring circle+circle{transition:none}}
+</style></head><body>
+<header class="hero"><div class="wrap">
+ <div class="top"><a class="brand" id="home" href="/today/">RED THREAD</a><a class="lang s" id="lang" href="/ja/friends/">日本語</a></div>
+ <h1 id="h1"></h1>
+ <p class="lead" id="lead"></p>
+ <div class="inv s" id="inv" hidden><b id="invGz"></b><span id="invTx"></span></div>
+ <form class="panel s" id="f" novalidate>
+  <div id="nameBox"><label for="nm" id="nmL"></label><input type="text" id="nm" maxlength="16" autocomplete="off"><p class="note" id="nmN" style="margin:6px 0 14px"></p></div>
+  <span class="lb" id="bL"></span>
+  <div class="row" role="group" aria-labelledby="bL"><select id="y"></select><select id="m"></select><select id="d"></select></div>
+  <label class="late"><input type="checkbox" id="late"> <span id="lateL"></span></label>
+  <div id="twoBox" hidden>
+   <span class="lb" id="b2L" style="margin-top:16px"></span>
+   <div class="row" role="group" aria-labelledby="b2L"><select id="y2"></select><select id="m2"></select><select id="d2"></select></div>
+  </div>
+  <button class="btn" type="submit" id="go"></button>
+  <p class="err" id="err" role="alert"></p>
+  <button class="or" type="button" id="both"></button>
+  <p class="note" id="priv"></p>
+ </form>
+</div></header>
+<div class="stage" id="stg" aria-live="polite"><div class="in"><p class="vs" id="vs"></p><div class="duo"><div id="g1"><b></b><small></small></div><i id="hx">✕</i><div id="g2"><b></b><small></small></div></div><p id="stx"></p></div></div>
+<main class="wrap s">
+ <section id="share" hidden>
+  <div class="panel">
+   <h2 id="shH"></h2><p class="note" id="shN" style="margin-top:0"></p>
+   <div class="linkbox"><input type="text" id="lnk" readonly aria-label="Invite link"></div>
+   <div class="acts"><button class="btn" type="button" id="send" style="margin-top:0"></button><button class="ghost" type="button" id="copy"></button></div>
+  </div>
+ </section>
+ <section id="out" hidden>
+  <div class="panel res">
+   <div class="ring"><svg viewBox="0 0 220 220"><circle cx="110" cy="110" r="92" fill="none" stroke="rgba(242,232,213,.1)" stroke-width="18"/><circle id="arc" cx="110" cy="110" r="92" fill="none" stroke="url(#gg)" stroke-width="18" stroke-linecap="round" stroke-dasharray="0 578"/><defs><linearGradient id="gg"><stop offset="0" stop-color="#ffe6b0"/><stop offset="1" stop-color="#c9953f"/></linearGradient></defs></svg><b id="sc">0</b><small id="scL"></small></div>
+   <div class="type" id="type"></div><p class="tline" id="tline"></p>
+   <div class="why" id="why"></div>
+   <div class="meet" id="meet"></div>
+   <div class="acts"><button class="btn" type="button" id="card"></button><button class="ghost" type="button" id="again"></button></div>
+   <p class="note" id="rnote"></p>
+  </div>
+ </section>
+ <section id="more" hidden>
+  <h2 id="moreH"></h2>
+  <div class="shelf" id="shelf"></div>
+ </section>
+</main>
+<div class="wrap s"><footer id="foot"></footer></div>
+<script src="/today/t-engine.js"></script><script src="/today/card.js"></script>
+<script>
+(function(){
+var JA=/^\/ja\//.test(location.pathname);document.documentElement.lang=JA?'ja':'en';
+var $=function(i){return document.getElementById(i)};
+var T=JA?{
+ title:'友だち相性チェック｜無料の韓国四柱推命',h1:'私たち、相性いい？',lead:'リンクを送って、友だちが生年月日を入れるだけ。ふたりの日柱から、相性スコアとタイプ、今週会うのにいい日がわかります。無料・登録不要。',
+ invTx:function(n){return (n||'友だち')+'さんが、あなたとの相性を知りたがっています'},h1inv:function(n){return (n||'友だち')+'さんとの相性'},leadinv:'あなたの生年月日を入れると、ふたりの相性がすぐにわかります。',
+ nmL:'あなたの名前（任意）',nmN:'友だちの画面に表示されます。ニックネームでもOK。',bL:'あなたの生年月日',b2L:'友だちの生年月日',lateL:'23時〜0時の間に生まれた',
+ go:'招待リンクを作る',goInv:'相性を見る',goBoth:'相性を見る',both:'友だちの生年月日がわかる → ここでふたり分入れる',bothBack:'← 招待リンクを作るに戻る',
+ priv:'リンクに入るのは生年月日（と入れた場合は名前）だけ。私たちのサーバーには保存しません。',
+ e1:'生まれた年・月・日を選んでください。',e2:function(m,d){return m+'月'+d+'日はありません。'},e3:'友だちの生年月日も選んでください。',
+ shH:'リンクを友だちに送ってください',shN:'友だちが開いて生年月日を入れると、ふたりの相性が表示されます。',send:'友だちに送る',copy:'リンクをコピー',copied:'コピーしました ✓',
+ shareTxt:'私たち、相性いい？ 20秒でわかる韓国四柱推命の友だち相性 →',
+ vs:'ふたりの柱を照らし合わせています',you:'あなた',friend:'友だち',stx1:function(a){return 'あなたは'+a+'の日生まれ'},stx2:function(b){return '友だちは'+b+'の日生まれ'},stx3:'ふたりの五行を合わせています…',
+ scL:'相性スコア',types:[['学び合う正反対','違うからこそ、お互いに一番の先生になれる二人。'],['一緒に育つ二人','時間をかけるほど、いい関係になっていくタイプ。'],['支え合う二人','言葉が少なくても通じる、安定のコンビ。'],['火花と燃料','会うと元気が出る、刺激し合うコンビ。'],['魂の双子','考えなくても合う、めったにない組み合わせ。']],
+ r:{same:function(e){return ['同じ「'+e+'」の二人','価値観が似ていて、説明しなくても伝わります。']},gen:function(a,b,e1,e2){return ['「'+e1+'」が「'+e2+'」を育てる',a+'が'+b+'を自然に後押しする関係です。']},ctrl:function(a,b,e1,e2){return ['「'+e1+'」が「'+e2+'」を整える',a+'が'+b+'に刺激とけじめをくれる関係。ぶつかる日もありますが、成長も早い二人です。']},
+  liuhe:['日支が六合','ふたりの日支は、十二支の中でも特に仲のいい組み合わせ「六合」です。'],sanhe:['日支が三合のなかま','同じチームに入る支どうし。目標が同じだと強いです。'],clash:['日支が冲','向きが正反対の支。だからこそ、自分にない視点をくれます。'],samez:['日支が同じ','生活のリズムが似ていて、一緒にいて楽な二人。'],plain:['日支はおだやか','特別な引っぱり合いはなく、自然体でいられる関係です。'],
+  yh:['生まれ年も相性よし','年の支も合っていて、家族ぐるみでもうまくいきやすいです。'],yc:['生まれ年はぶつかりやすい','年の支は冲。最初の印象と、仲良くなってからの印象が変わるタイプ。']},
+ meetH:'今週ふたりで会うなら',meetS:function(h){return 'ふたりのスコアが一番そろう日・いい時間帯 '+h},
+ card:'相性カードを保存・シェア',again:'別の友だちとも見る',rnote:'四柱推命の流れのスコアで、確率ではありません。',
+ cardT:'私たちの相性',cardSub:function(a,b){return a+' × '+b},cardCta:'無料で見る → sajudelo.com/ja/friends',cardFoot:'韓国四柱推命・ふたりの日柱から',
+ moreH:'こちらもどうぞ',shelf:[['/ja/today/','今日の運勢・無料','恋愛・金運・仕事・助けてくれる人','無料'],['/ja/today/#pick','今週・30日のいい日','購入後すぐ開けます','¥480〜']],
+ foot:'<a href="/ja/today/">今日の運勢</a><a href="/policy.html">プライバシー</a><a href="/friends/">English</a><br>参考・お楽しみ用です。',
+ mo:function(i){return (i+1)+'月'},dd:function(i){return (i+1)+'日'},yy:function(y){return y+'年'},ph:['年','月','日'],
+ day:function(d){return (d.getMonth()+1)+'月'+d.getDate()+'日（'+'日月火水木金土'[d.getDay()]+'）'},hr:function(h){var a=h.split('~').map(Number);return a[0]+'時〜'+a[1]+'時'},
+ el:{Wood:'木',Fire:'火',Earth:'土',Metal:'金',Water:'水'},nameDef:'あなた'
+}:{
+ title:'Friend chemistry — free Korean saju match · Red Thread Archive',h1:'Are we a match?',lead:'Send a link, your friend adds their birthday, and you both see your chemistry score, your duo type and the best day this week to meet — read from your Korean saju day pillars. Free, no sign-up.',
+ invTx:function(n){return (n||'Your friend')+' wants to check your chemistry'},h1inv:function(n){return 'You × '+(n||'your friend')},leadinv:'Add your birth date and see your chemistry right away.',
+ nmL:'Your name (optional)',nmN:'Shown to your friend. A nickname is fine.',bL:'Your birth date',b2L:"Your friend's birth date",lateL:'I was born between 11 pm and midnight',
+ go:'Make my invite link',goInv:'See our chemistry',goBoth:'See our chemistry',both:"I know my friend's birthday → enter both here",bothBack:'← Back to making an invite link',
+ priv:'The link holds only your birth date (and name, if you add one). Nothing is stored on our server.',
+ e1:'Please choose your year, month and day.',e2:function(m,d){return MO[m-1]+' does not have '+d+' days.'},e3:"Please choose your friend's birth date too.",
+ shH:'Send this link to a friend',shN:'When they open it and add their birthday, you both see your chemistry.',send:'Send to a friend',copy:'Copy link',copied:'Copied ✓',
+ shareTxt:'Are we a match? 20-second Korean saju friend chemistry →',
+ vs:'MATCHING YOUR PILLARS',you:'You',friend:'Friend',stx1:function(a){return 'You were born on '+a+' day'},stx2:function(b){return 'Your friend was born on '+b+' day'},stx3:'Blending your five elements…',
+ scL:'Chemistry',types:[['Opposites that teach',"Different on purpose — you're each other's best teacher."],['Growing together','The kind of bond that gets better the longer it runs.'],['Steady anchors','You get each other without many words.'],['Spark & fuel','You leave every meet-up with more energy.'],['Soul twins','A rare match that just clicks.']],
+ r:{same:function(e){return ['Both '+e,'You share an element, so your values line up without explaining.']},gen:function(a,b,e1,e2){return [e1+' feeds '+e2,a+' naturally lifts '+(b==='You'?'you':b)+' up.']},ctrl:function(a,b,e1,e2){return [e1+' shapes '+e2,a+' pushes '+(b==='You'?'you':b)+' to grow. Some days you clash, but you grow fast together.']},
+  liuhe:['Your day branches are a six-harmony pair','Of the twelve branches, yours are one of the six best-matched pairs.'],sanhe:['Your day branches are on the same team','They belong to one three-harmony group — strong when you share a goal.'],clash:['Your day branches clash','Opposite directions — which is why you show each other what you miss.'],samez:['Same day branch','Similar daily rhythm; easy to be around each other.'],plain:['Calm day branches','No strong pull either way — you can just be yourselves.'],
+  yh:['Your birth years get along too','Your year branches pair up, so families and friend groups tend to mix well.'],yc:['Your birth years clash','First impressions may differ from how close you become.']},
+ meetH:'BEST DAY TO MEET THIS WEEK',meetS:function(h){return 'When both your scores line up best · best hours '+h},
+ card:'Save & share our card',again:'Check with another friend',rnote:'A saju flow score, not a probability.',
+ cardT:'Our chemistry',cardSub:function(a,b){return a+' × '+b},cardCta:'Free: sajudelo.com/friends',cardFoot:'Read from two Korean saju day pillars',
+ moreH:'More for you',shelf:[['/today/','Your luck today, free','Love, money, work, helpful people','Free'],['/today/#pick','Your best days: week or 30 days','Opens right after checkout','from $2.99']],
+ foot:'<a href="/today/">Your luck today</a><a href="/policy.html">Privacy</a><a href="/ja/friends/" lang="ja">日本語</a><br>For reflection and entertainment.',
+ mo:function(i){return MO[i]},dd:function(i){return String(i+1)},yy:function(y){return String(y)},ph:['Year','Month','Day'],
+ day:function(d){return ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][d.getDay()]+', '+MO[d.getMonth()]+' '+d.getDate()},hr:function(h){var a=h.split('~').map(Number);function f(x){x%=24;return (x%12||12)+(x<12?' am':' pm')}return f(a[0])+' – '+f(a[1])},
+ el:{Wood:'Wood',Fire:'Fire',Earth:'Earth',Metal:'Metal',Water:'Water'},nameDef:'You'
+};
+var MO=['January','February','March','April','May','June','July','August','September','October','November','December'];
+var GAN_EL={甲:'Wood',乙:'Wood',丙:'Fire',丁:'Fire',戊:'Earth',己:'Earth',庚:'Metal',辛:'Metal',壬:'Water',癸:'Water'};
+var EL=['Wood','Fire','Earth','Metal','Water'];
+var LIUHE={子:'丑',丑:'子',寅:'亥',亥:'寅',卯:'戌',戌:'卯',辰:'酉',酉:'辰',巳:'申',申:'巳',午:'未',未:'午'};
+var CLASH={子:'午',午:'子',丑:'未',未:'丑',寅:'申',申:'寅',卯:'酉',酉:'卯',辰:'戌',戌:'辰',巳:'亥',亥:'巳'};
+var SANHE=['申子辰','亥卯未','寅午戌','巳酉丑'];
+var AN={子:'Rat',丑:'Ox',寅:'Tiger',卯:'Rabbit',辰:'Dragon',巳:'Snake',午:'Horse',未:'Goat',申:'Monkey',酉:'Rooster',戌:'Dog',亥:'Pig'};
+var STEMR={甲:'きのえ',乙:'きのと',丙:'ひのえ',丁:'ひのと',戊:'つちのえ',己:'つちのと',庚:'かのえ',辛:'かのと',壬:'みずのえ',癸:'みずのと'},BRR={子:'ね',丑:'うし',寅:'とら',卯:'う',辰:'たつ',巳:'み',午:'うま',未:'ひつじ',申:'さる',酉:'とり',戌:'いぬ',亥:'い'};
+function gzName(gz){if(JA)return gz+'（'+STEMR[gz[0]]+BRR[gz[1]]+'）';var n=GAN_EL[gz[0]]+' '+AN[gz[1]];return (/^[AEIOU]/.test(n)?'an ':'a ')+n}
+var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.title=T.title;
+// selects
+function fill(y,m,d){var o='<option value="">'+T.ph[0]+'</option>',now=new Date();for(var i=now.getFullYear()-8;i>=1930;i--)o+='<option value="'+i+'">'+T.yy(i)+'</option>';y.innerHTML=o;
+ m.innerHTML='<option value="">'+T.ph[1]+'</option>'+MO.map(function(_,i){return '<option value="'+(i+1)+'">'+T.mo(i)+'</option>'}).join('');
+ d.innerHTML='<option value="">'+T.ph[2]+'</option>'+Array.from({length:31},function(_,i){return '<option value="'+(i+1)+'">'+T.dd(i)+'</option>'}).join('');
+ y.setAttribute('aria-label',T.ph[0]);m.setAttribute('aria-label',T.ph[1]);d.setAttribute('aria-label',T.ph[2])}
+fill($('y'),$('m'),$('d'));fill($('y2'),$('m2'),$('d2'));
+['nmL','nmN','bL','b2L','lateL','priv','shH','shN','send','copy','vs','scL','card','again','rnote','moreH'].forEach(function(k){if($(k))$(k).textContent=T[k]});
+$('foot').innerHTML=T.foot;$('lang').href=JA?'/friends/'+location.hash:'/ja/friends/'+location.hash;$('lang').textContent=JA?'English':'日本語';$('home').href=JA?'/ja/today/':'/today/';
+$('shelf').innerHTML=T.shelf.map(function(s){return '<a href="'+s[0]+'"><span><b>'+s[1]+'</b><small>'+s[2]+'</small></span><em>'+s[3]+'</em></a>'}).join('');
+// invite decode
+function enc(o){return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function dec(s){try{s=s.replace(/-/g,'+').replace(/_/g,'/');return JSON.parse(decodeURIComponent(escape(atob(s))))}catch(e){return null}}
+var INV=null,mode='make';var hm=(location.hash.match(/i=([A-Za-z0-9_-]+)/)||[])[1];if(hm){INV=dec(hm);if(!INV||!/^\d{8}$/.test(INV.d))INV=null}
+function ui(){var inv=!!INV;$('inv').hidden=!inv;$('nameBox').hidden=inv||mode==='both';$('twoBox').hidden=mode!=='both';$('both').hidden=inv;
+ $('h1').textContent=inv?T.h1inv(INV.n):T.h1;$('lead').textContent=inv?T.leadinv:T.lead;
+ $('go').textContent=inv?T.goInv:mode==='both'?T.goBoth:T.go;$('both').textContent=mode==='both'?T.bothBack:T.both;
+ if(inv){$('invTx').textContent=T.invTx(INV.n);$('invGz').textContent=pillar(toB(INV)).day}}
+function toB(o){return {y:+o.d.slice(0,4),m:+o.d.slice(4,6),d:+o.d.slice(6,8),late:!!o.l}}
+function inp(b){return {y:b.y,m:b.m,d:b.d,h:b.late?23:12,mi:b.late?30:0,tz:'UTC',lon:0,gender:'F',hourUnknown:!b.late}}
+function pillar(b){return window.TIMING.pillars(inp(b))}
+$('both').onclick=function(){mode=mode==='both'?'make':'both';ui()};
+function read(y,m,d,late){var b={y:+y.value,m:+m.value,d:+d.value,late:!!late};if(!b.y||!b.m||!b.d)return {e:1};if(new Date(b.y,b.m-1,b.d).getMonth()!==b.m-1)return {e:2,b:b};return {b:b}}
+function ds(b){return b.y+String(b.m).padStart(2,'0')+String(b.d).padStart(2,'0')}
+try{var sv=JSON.parse(localStorage.getItem('rt_today')||'null');if(sv&&sv.y){$('y').value=sv.y;$('m').value=sv.m;$('d').value=sv.d;$('late').checked=!!sv.late}}catch(_){}
+$('f').onsubmit=function(e){e.preventDefault();var r=read($('y'),$('m'),$('d'),$('late').checked);
+ if(r.e){$('err').textContent=r.e===1?T.e1:T.e2(r.b.m,r.b.d);return}
+ if(mode==='both'){var r2=read($('y2'),$('m2'),$('d2'),false);if(r2.e){$('err').textContent=r2.e===1?T.e3:T.e2(r2.b.m,r2.b.d);return}$('err').textContent='';reveal(r.b,r2.b,T.you,T.friend);return}
+ $('err').textContent='';
+ if(INV){reveal(toB(INV),r.b,INV.n||T.friend,T.you);return}
+ var n=$('nm').value.trim().slice(0,16),code=enc({d:ds(r.b),l:r.b.late?1:0,n:n});
+ var url=location.origin+(JA?'/ja/friends/':'/friends/')+'?ref=invite#i='+code;$('lnk').value=url;$('share').hidden=false;$('share').scrollIntoView({behavior:RM?'auto':'smooth'});
+ $('send').onclick=function(){if(navigator.share)navigator.share({text:T.shareTxt,url:url}).catch(function(){});else cp(url,$('send'))};$('copy').onclick=function(){cp(url,$('copy'))}};
+function cp(u,b){try{var p=navigator.clipboard.writeText(u);p.then(function(){b.textContent=T.copied}).catch(function(){$('lnk').select()})}catch(_){$('lnk').select()}}
+// chemistry
+function rel(a,b){var ia=EL.indexOf(a),ib=EL.indexOf(b);if(ia===ib)return 'same';if((ia+1)%5===ib)return 'gen';if((ib+1)%5===ia)return 'genr';if((ia+2)%5===ib)return 'ctrl';return 'ctrlr'}
+function chem(A,B,na,nb){var pa=pillar(A),pb=pillar(B),da=pa.day,db=pb.day,ea=GAN_EL[da[0]],eb=GAN_EL[db[0]],s=57,why=[];
+ var r=rel(ea,eb);
+ if(r==='same'){s+=12;why.push(T.r.same(T.el[ea]))}
+ else if(r==='gen'){s+=16;why.push(T.r.gen(na,nb,T.el[ea],T.el[eb]))}
+ else if(r==='genr'){s+=16;why.push(T.r.gen(nb,na,T.el[eb],T.el[ea]))}
+ else if(r==='ctrl'){s+=2;why.push(T.r.ctrl(na,nb,T.el[ea],T.el[eb]))}
+ else {s+=2;why.push(T.r.ctrl(nb,na,T.el[eb],T.el[ea]))}
+ var za=da[1],zb=db[1];
+ if(LIUHE[za]===zb){s+=20;why.push(T.r.liuhe)}else if(za!==zb&&SANHE.some(function(g){return g.indexOf(za)>=0&&g.indexOf(zb)>=0})){s+=14;why.push(T.r.sanhe)}
+ else if(CLASH[za]===zb){s-=8;why.push(T.r.clash)}else if(za===zb){s+=8;why.push(T.r.samez)}else why.push(T.r.plain);
+ var ya=pa.year[1],yb=pb.year[1];if(LIUHE[ya]===yb||(ya!==yb&&SANHE.some(function(g){return g.indexOf(ya)>=0&&g.indexOf(yb)>=0}))){s+=6;why.push(T.r.yh)}else if(CLASH[ya]===yb){s-=4;why.push(T.r.yc)}
+ s+=((da.charCodeAt(0)+db.charCodeAt(0)+da.charCodeAt(1)+db.charCodeAt(1))%7)-3; // 같은 쌍은 늘 같은 값, 점수 뭉침 방지
+ s=Math.max(38,Math.min(97,s));var t=s>=88?4:s>=78?3:s>=68?2:s>=56?1:0;
+ // best day this week: 두 사람 helper 점수 합이 가장 높은 날
+ var now=new Date(),D=[now.getFullYear(),now.getMonth()+1,now.getDate()],wa=window.TIMING.week(inp(A),'helper',D).days,wb=window.TIMING.week(inp(B),'helper',D).days,bi=0,bs=-1;
+ for(var i=0;i<7;i++){var v=wa[i].s+wb[i].s;if(v>bs){bs=v;bi=i}}
+ return {s:s,t:t,why:why.slice(0,3),meet:wa[bi].date,hour:wa[bi].hour,da:da,db:db}}
+var LAST=null;
+function reveal(A,B,na,nb){var c=chem(A,B,na,nb);LAST={c:c,na:na,nb:nb};
+ if(RM){show();return}
+ var st=$('stg');$('g1').querySelector('b').textContent=c.da;$('g1').querySelector('small').textContent=na;$('g2').querySelector('b').textContent=c.db;$('g2').querySelector('small').textContent=nb;
+ $('g1').className='';$('g2').className='';$('hx').className='';$('stx').textContent='';st.classList.add('on');
+ setTimeout(function(){$('g1').className='on';$('stx').textContent=JA?na+'は'+gzName(c.da)+'の日生まれ':na+': '+gzName(c.da).replace(/^an? /,'')+' day'},250);
+ setTimeout(function(){$('g2').className='on';$('stx').textContent=JA?nb+'は'+gzName(c.db)+'の日生まれ':nb+': '+gzName(c.db).replace(/^an? /,'')+' day'},1000);
+ setTimeout(function(){$('hx').className='on';$('stx').textContent=T.stx3},1700);
+ setTimeout(function(){show();st.classList.remove('on')},2500)}
+function show(){var c=LAST.c;$('out').hidden=false;$('more').hidden=false;$('share').hidden=true;
+ $('type').textContent=T.types[c.t][0];$('tline').textContent=T.types[c.t][1];
+ $('why').innerHTML=c.why.map(function(w){return '<div><em>'+w[0]+'</em>'+w[1]+'</div>'}).join('');
+ var md=new Date(c.meet+'T12:00:00');$('meet').innerHTML='<em>'+T.meetH+'</em><b>'+T.day(md)+'</b><span>'+T.meetS(T.hr(c.hour))+'</span>';
+ $('out').scrollIntoView({behavior:RM?'auto':'smooth'});var sc=$('sc'),n=0,step=function(){n=Math.min(c.s,n+Math.ceil(c.s/30));sc.textContent=n;if(n<c.s)requestAnimationFrame(step)};
+ setTimeout(function(){$('arc').setAttribute('stroke-dasharray',(578*c.s/100).toFixed(1)+' 578');if(RM)sc.textContent=c.s;else step()},RM?0:150);
+ try{if(window.gtag);}catch(_){}}
+$('card').onclick=function(){var c=LAST.c,b=$('card');b.textContent='…';var now=new Date();
+ window.RTCard.make({lang:JA?'ja':'en',mark:'緣',date:JA?(now.getMonth()+1)+'月'+now.getDate()+'日':MO[now.getMonth()]+' '+now.getDate(),title:T.cardT,sub:T.cardSub(LAST.na,LAST.nb),big:{value:c.s,label:T.scL,type:T.types[c.t][0],line:T.types[c.t][1]},cta:T.cardCta,foot:T.cardFoot})
+ .then(function(blob){b.textContent=T.card;window.RTCard.share(blob,'our-chemistry.png',T.shareTxt,location.origin+(JA?'/ja/friends/':'/friends/')+'?ref=card',b,T.copied)}).catch(function(){b.textContent=T.card})};
+$('again').onclick=function(){INV=null;mode='make';history.replaceState(null,'',location.pathname);$('out').hidden=true;$('more').hidden=true;ui();window.scrollTo({top:0,behavior:RM?'auto':'smooth'})};
+ui();
+})();
+</script><script src="https://sajudelo.com/v.js" defer></script>
+</body></html>

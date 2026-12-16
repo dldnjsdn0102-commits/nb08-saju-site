@@ -168,7 +168,7 @@ body,button,select,input{font-family:'Noto Sans JP','Hiragino Sans',sans-serif}h
 </main>
 <div class="wrap"><footer><a href="/">Red Thread Archive</a><a href="/policy.html">プライバシー・返金</a><a href="/today/">English</a><br>参考・お楽しみ用です。医療・法律・金融のアドバイスではありません。</footer></div>
 
-<script src="/today/t-engine.js"></script>
+<script src="/today/t-engine.js"></script><script src="/today/card.js"></script>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)};
@@ -251,10 +251,12 @@ function show(p,scroll){me=p;var inp=input(p);var day=new Date(now.getFullYear()
  var pg=window.TIMING.pillars(inp).day;var A=function(w){return /^[AEIOU]/.test(w)?'an ':'a '};$('pTx').textContent=(off?'明日':'今日')+'は'+gzJ(last.love.gz)+'の日。あなたは'+gzJ(pg)+'の日生まれです。';$('pGz').textContent=last.love.gz+'  ×  '+pg;
  draw();$('out').hidden=false;if(scroll)$('out').scrollIntoView({behavior:RM?'auto':'smooth'});
  document.querySelectorAll('.tile').forEach(function(el,i){setTimeout(function(){el.classList.add('on');var c=el.querySelector('[data-to]');if(c)c.setAttribute('stroke-dasharray',c.dataset.to)},RM?0:120+i*140)})}
+var CARD={lang:'ja',wait:'カードを作っています…',btn:'今日の結果をシェア',done:'保存しました ✓ リンクもコピー',title:function(o){return o?'明日の私の運勢':'今日の私の運勢'},sub:function(p){return '韓国四柱推命(サジュ)で読む'},cta:'無料で見る → sajudelo.com/ja/today',foot:'四柱推命の流れのスコア（確率ではありません）',date:function(D){return D[1]+'月'+D[2]+'日'},url:'https://sajudelo.com/ja/today/?ref=card'};
 $('shr').onclick=function(){var t=Object.keys(last).map(function(k){return NAME[k]+' '+last[k].s}).join(' · ');
  var txt='今日の四柱推命スコア：'+t+'。無料で見られる→ sajudelo.com/ja/today';
- if(navigator.share){navigator.share({title:'今日の運勢',text:txt,url:'https://sajudelo.com/ja/today/'}).catch(function(){})}
- else{try{navigator.clipboard.writeText(txt);$('shr').textContent='コピーしました ✓'}catch(_){}}};
+ var btn=$('shr');btn.textContent=CARD.wait;var day=new Date(now.getFullYear(),now.getMonth(),now.getDate()+off);
+ window.RTCard.make({lang:CARD.lang,date:CARD.date(ymd(day)),title:CARD.title(off),sub:CARD.sub(me),rows:window.TIMING.TOPICS.map(function(k){var b=band(last[k].s);return {label:NAME[k],score:last[k].s,color:BCOL[b],hint:BT[b]+' · '+hours(last[k].hour)}}),cta:CARD.cta,foot:CARD.foot})
+ .then(function(blob){btn.textContent=CARD.btn;window.RTCard.share(blob,'my-luck-today.png',txt,CARD.url,btn,CARD.done)}).catch(function(){btn.textContent=CARD.btn})};
 // picker
 var nm=MO[(now.getMonth()+1)%12];$('pM').textContent='これから30日';
 var P={m:{tiers:[[1,780],[2,1280],[3,1480],[4,1780]],get:['これから30日、毎日のスコアといい時間帯','一番いい3日とその理由','軽めに過ごしたい「ひと息の日」2日','購入後すぐに開き、いつでも見返せるページ']},
