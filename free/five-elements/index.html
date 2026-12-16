@@ -58,7 +58,7 @@ h2{font-size:26px;line-height:1.2;margin:28px 0 8px}
 footer{text-align:center;font:15px/1.6 Manrope,sans-serif;color:#9a9184;padding:20px 16px 36px}footer a{color:inherit}
 .up{border:1px solid rgba(242,232,213,.18);border-radius:16px;padding:16px;margin:12px 0;background:rgba(20,21,25,.7)}.up p{margin:6px 0;font-size:17px}.upt{display:flex;justify-content:space-between;gap:10px;font-size:19px!important}.upt span{font-weight:800}.up .btn{margin-top:8px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style><style id="fs16">/* A 52회차(QA-12130058-6): 390px 본문·라벨 16px 이상 */.brand,.who,.who em,.note,footer,footer a{font-size:16px!important}main small{font-size:16px!important}</style><style id="tap44">/* A 53회차(QA-12130215-2): 누르는 곳 44px 이상 */.brand{display:inline-flex!important;align-items:center;min-height:44px}footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px}label.late{display:flex;align-items:center;gap:10px;min-height:44px}label.late input{width:24px;height:24px;flex:none}</style></head><body>
+</style><style id="fs16">/* A 52회차(QA-12130058-6): 390px 본문·라벨 16px 이상 */.brand,.who,.who em,.note,footer,footer a{font-size:16px!important}main small{font-size:16px!important}</style><style id="tap44">/* A 53회차(QA-12130215-2): 누르는 곳 44px 이상 */.brand{display:inline-flex!important;align-items:center;min-height:44px}footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px}label.late{display:flex;align-items:center;gap:10px;min-height:44px}label.late input{width:24px;height:24px;flex:none}</style><style id="sh1css">.shg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.shg .btn{margin-top:8px;font-size:17px;padding:0 4px}</style></head><body>
 <header class="hero"><div class="wrap">
 <a class="brand" href="https://sajudelo.com/">Korean Saju</a>
 <h1>Which element leads your chart?</h1>
@@ -83,7 +83,7 @@ footer{text-align:center;font:15px/1.6 Manrope,sans-serif;color:#9a9184;padding:
 <h2>Share your card</h2>
 <p style="color:var(--moon2);margin:0">Press and hold the image to save it, or copy the line below.</p>
 <img id="shot" alt="Your five-element share card">
-<button class="btn ghost" id="cp" type="button">Copy share line</button>
+<!-- sh1-share --><div class="shb" id="shb"><button class="btn" id="sh-img" type="button">Share my card image</button><div class="shg"><a class="btn ghost" id="sh-wa" target="_blank" rel="noopener">WhatsApp</a><a class="btn ghost" id="sh-x" target="_blank" rel="noopener">X</a><a class="btn ghost" id="sh-line" target="_blank" rel="noopener">LINE</a></div></div><button class="btn ghost" id="cp" type="button">Copy share line</button>
 <h2>See all eight characters</h2>
 <p style="color:var(--moon2)">This count uses six of your eight characters, the ones your birth date gives. A free 1-page chart adds your hour pillar from your birth time, so the balance covers all eight.</p>
 <a class="btn" href="https://sajudelo.com/order.html#free">Get my free 1-page chart</a>
@@ -258,9 +258,27 @@ $('f').onsubmit=e=>{e.preventDefault();const y=+$('y').value,m=+$('m').value,d=+
  Promise.all([document.fonts?document.fonts.ready:0,$('gimg').decode?$('gimg').decode().catch(()=>0):0]).then(shareImg);$('res').scrollIntoView({behavior:'smooth'});say(0);};
 $('nx').onclick=()=>{if(step<R.lines.length-1)say(++step);else finish();};
 $('sk').onclick=()=>{clearTimeout(timer);$('bub').innerHTML='<small>Kkebi</small>'+R.lines.map(esc).join(' ');finish();};
-$('cp').onclick=()=>{navigator.clipboard.writeText(R.share+' https://sajudelo.com/free/five-elements/').then(()=>{$('cp').textContent='Copied';},()=>{$('cp').textContent=R.share;});};
+$('cp').onclick=()=>{sh1b('copy');navigator.clipboard.writeText(R.share+' '+sh1u('copy')).then(()=>{$('cp').textContent='Copied';},()=>{$('cp').textContent=R.share;});};
 $('again').onclick=()=>{$('res').hidden=true;scrollTo({top:0,behavior:'smooth'});};
 const cd=$('cd');cd.onpointermove=e=>{const r=cd.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;cd.style.transform='rotateY('+((px-.5)*16)+'deg) rotateX('+((.5-py)*16)+'deg)';cd.style.setProperty('--x',px*100+'%');cd.style.setProperty('--y',py*100+'%');};
 cd.onpointerleave=()=>{cd.style.transform='';};
 }</script><script id="fs16js">/* A 52회차: 카드 안 16px 미만 글씨를 16px로(큰 한자는 그대로) */(function(){var c=document.getElementById("cd");if(!c)return;new MutationObserver(function(){c.querySelectorAll("*").forEach(function(e){if(parseFloat(getComputedStyle(e).fontSize)<16)e.style.fontSize="16px"})}).observe(c,{childList:true,subtree:true})})();</script><script src="https://sajudelo.com/v.js" defer></script>
-</body></html>
+<script id="sh1js">/* sh1-share: share bar + beacons (NB08 A 97회차) */
+var SH1_SLUG='five-elements';
+function sh1u(ch){return 'https://sajudelo.com/free/'+SH1_SLUG+'/?ref=share-'+ch;}
+function sh1b(ch){try{var u='https://delo-reading.deloshopdelo.workers.dev/v?h='+encodeURIComponent(location.hostname)+'&p='+encodeURIComponent('/share/'+SH1_SLUG+'/'+ch)+'&r=&u=share-'+ch;if(navigator.sendBeacon)navigator.sendBeacon(u);else{var i=new Image();i.src=u;}}catch(e){}}
+function sh1t(){return (typeof R!=='undefined'&&R&&R.share)?R.share:'My Korean saju card. What\'s yours?';}
+function sh1set(){var t=sh1t();
+ document.getElementById('sh-wa').href='https://wa.me/?text='+encodeURIComponent(t+' '+sh1u('wa'));
+ document.getElementById('sh-x').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(t)+'&url='+encodeURIComponent(sh1u('x'));
+ document.getElementById('sh-line').href='https://social-plugins.line.me/lineit/share?url='+encodeURIComponent(sh1u('line'))+'&text='+encodeURIComponent(t);}
+['wa','x','line'].forEach(function(c){var a=document.getElementById('sh-'+c);a.addEventListener('pointerdown',sh1set);a.addEventListener('focus',sh1set);a.addEventListener('click',function(){sh1set();sh1b(c);});});
+sh1set();
+document.getElementById('sh-img').onclick=function(){var b=this,img=document.getElementById('shot');sh1b('img');
+ var t=sh1t()+' '+sh1u('img');
+ if(!img||!img.src){return;}
+ fetch(img.src).then(function(r){return r.blob();}).then(function(bl){var f=new File([bl],'my-saju-card.png',{type:bl.type||'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){return navigator.share({files:[f],text:t});}
+  var a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='my-saju-card.png';document.body.appendChild(a);a.click();a.remove();b.textContent='Image saved — post it to your story';
+ }).catch(function(){});};
+</script></body></html>
