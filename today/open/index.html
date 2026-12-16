@@ -1,0 +1,276 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Open your reading — Red Thread Archive</title>
+<meta name="claude:search" content="Delivery page for Red Thread weekly and 30-day Korean saju luck readings: paste a Gumroad license key to open your best days per topic, with reasons, best hours, a day-by-day chart or calendar, and an add-to-calendar file.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600&family=Noto+Serif+KR:wght@600&family=Manrope:wght@600;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--ink1:#121316;--card:#17181c;--moon:#f2e8d5;--moon2:#cfc5b4;--mute:#a59c8e;--cin:#c83228;--cin2:#e0473b;--teal:#2a6f68;--teal2:#90d3ca;--gold:#e2b866;--line:rgba(242,232,213,.14)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--ink1);color:var(--moon);font:18px/1.6 'Noto Serif',Georgia,serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:600px;margin:0 auto;padding:0 18px}
+.hero{padding:24px 0 26px;background:linear-gradient(180deg,rgba(10,11,14,.5),rgba(10,11,14,.93) 75%,var(--ink1)),url(/free/img/bg-pine.webp) center 30%/cover}
+.brand{display:inline-flex;align-items:center;min-height:44px;background:var(--cin);color:#ffe8e5;padding:0 14px;border-radius:8px;font:800 16px Manrope,sans-serif;letter-spacing:.06em;text-decoration:none}
+h1{font-weight:600;font-size:clamp(32px,8vw,46px);line-height:1.12;margin:20px 0 8px}
+.lead{color:var(--moon2);font-size:19px;margin:0 0 18px}
+.panel{padding:18px;border-radius:18px;background:linear-gradient(180deg,rgba(31,31,35,.95),rgba(20,21,25,.95));border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+label,.lb{display:block;font:700 17px Manrope,sans-serif;margin:0 0 8px}
+input[type=text]{width:100%;min-height:56px;font:700 18px/1 Manrope,monospace;letter-spacing:.04em;color:var(--moon);background:rgba(10,11,14,.85);border:1px solid rgba(242,232,213,.22);border-radius:12px;padding:0 14px;text-transform:uppercase}
+select{width:100%;min-height:52px;font:600 18px Manrope,sans-serif;color:var(--moon);background:rgba(10,11,14,.85);border:1px solid rgba(242,232,213,.2);border-radius:12px;padding:0 10px}
+.row{display:grid;grid-template-columns:1.3fr .8fr 1fr;gap:8px}
+.btn{display:block;width:100%;min-height:56px;margin-top:14px;border:0;border-radius:14px;font:800 19px Manrope,sans-serif;color:#fff4ee;cursor:pointer;text-align:center;text-decoration:none;line-height:56px;background:linear-gradient(180deg,#e0473b,#c83228 55%,#a9261e);box-shadow:0 5px 0 #7d1a14,0 14px 30px rgba(200,50,40,.3)}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #7d1a14}
+.btn[disabled]{opacity:.6}
+.ghost{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid var(--teal);color:var(--teal2);background:none;font:700 16px Manrope,sans-serif;cursor:pointer;text-decoration:none}
+.err{color:#ffc27a;font:16px/1.5 Manrope,sans-serif;min-height:1.4em;margin:10px 0 0}
+.help{font:16px/1.55 Manrope,sans-serif;color:var(--mute);margin:12px 0 0}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg button,.picks button{min-height:52px;border-radius:12px;border:1.5px solid rgba(242,232,213,.2);background:rgba(10,11,14,.6);color:var(--moon);font:700 17px Manrope,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true],.picks button[aria-pressed=true]{border-color:var(--gold);background:rgba(226,184,102,.14)}
+.picks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.picks button[aria-pressed=true]::before{content:"✓ ";color:var(--gold)}
+.late{display:flex;gap:10px;align-items:flex-start;margin:14px 0 0;font:16px/1.45 Manrope,sans-serif;color:var(--moon2)}.late input{width:24px;height:24px;flex:none;accent-color:var(--cin)}
+section{padding:26px 0 0}
+h2{font-weight:600;font-size:26px;line-height:1.25;margin:0 0 6px}
+.sub{font:16px/1.5 Manrope,sans-serif;color:var(--mute);margin:0 0 14px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px;padding:0;list-style:none}
+.meta li{font:700 16px Manrope,sans-serif;color:var(--teal2);background:rgba(42,111,104,.18);border:1px solid rgba(144,211,202,.3);padding:6px 12px;border-radius:999px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;position:sticky;top:0;z-index:5;background:linear-gradient(180deg,var(--ink1) 80%,transparent)}
+.tabs button{flex:none;min-height:48px;padding:0 16px;border-radius:999px;border:1.5px solid rgba(242,232,213,.2);background:var(--card);color:var(--moon);font:800 17px Manrope,sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--gold);color:#1b1610;border-color:var(--gold)}
+.best{display:grid;gap:12px}
+.bd{position:relative;padding:18px;border-radius:18px;background:linear-gradient(150deg,#2a1d12,#17181c 60%);border:1px solid rgba(226,184,102,.35);overflow:hidden;opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s cubic-bezier(.2,.7,.2,1)}
+.bd.on{opacity:1;transform:none}
+.bd .rk{padding-right:76px;font:800 16px Manrope,sans-serif;letter-spacing:.12em;color:var(--gold)}
+.bd h3{padding-right:76px;margin:4px 0 2px;font:600 28px/1.2 'Noto Serif',serif}
+.bd .sc{position:absolute;right:16px;top:16px;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:800 24px Manrope,sans-serif;color:#1b1610;background:radial-gradient(circle at 35% 30%,#ffe6b0,#e2b866 60%,#b8873a)}
+.bd .hr{font:800 17px Manrope,sans-serif;color:var(--teal2);margin:6px 0}
+.bd p{margin:6px 0 0;font-size:17px;line-height:1.55;padding-right:6px}
+.bd .why{font:16px/1.5 Manrope,sans-serif;color:var(--moon2)}
+.bars{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;height:190px;padding:8px 2px 0}
+.bars div{display:grid;grid-template-rows:auto 1fr auto;height:100%;gap:4px;text-align:center}
+.bars b{font:800 16px Manrope,sans-serif;color:var(--moon2)}
+.bars i{align-self:end;display:block;border-radius:8px 8px 3px 3px;height:0;transition:height .9s cubic-bezier(.2,.7,.2,1)}
+.bars span{font:700 16px Manrope,sans-serif;color:var(--mute);line-height:1.25}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.cal .h{font:700 16px Manrope,sans-serif;color:var(--mute);text-align:center}
+.cal button{aspect-ratio:1;min-height:44px;border-radius:10px;border:1px solid transparent;font:800 16px Manrope,sans-serif;color:var(--moon);cursor:pointer;display:grid;place-items:center;padding:0;line-height:1}
+.cal button[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+.b0{background:rgba(242,232,213,.06)}.b1{background:rgba(144,211,202,.22)}.b2{background:linear-gradient(180deg,#f0cd82,#c9953f);color:#1b1610!important}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0 0;font:16px Manrope,sans-serif;color:var(--mute)}
+.legend i{display:inline-block;width:16px;height:16px;border-radius:5px;vertical-align:-2px;margin-right:6px}
+.day{margin:12px 0 0;padding:14px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line);font:16px/1.55 Manrope,sans-serif;color:var(--moon2)}
+.day b{color:var(--moon);font-size:17px}
+.low{display:grid;gap:8px}
+.low div{padding:12px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line);font:16px/1.5 Manrope,sans-serif;color:var(--moon2)}
+.low b{color:var(--moon)}
+.acts{display:grid;gap:10px}
+.note{font:16px/1.55 Manrope,sans-serif;color:var(--mute);margin:14px 0 0}
+.shelf{display:grid;gap:10px}
+.shelf a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:64px;padding:12px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line);text-decoration:none}
+.shelf b{font:800 17px Manrope,sans-serif;display:block}.shelf small{font:16px Manrope,sans-serif;color:var(--mute)}
+.shelf em{font:800 17px Manrope,sans-serif;font-style:normal;color:var(--gold);white-space:nowrap}
+footer{padding:30px 0 50px;font:16px/1.6 Manrope,sans-serif;color:var(--mute)}
+footer a{display:inline-flex;align-items:center;min-height:44px;margin-right:14px}
+.spin{display:inline-block;width:20px;height:20px;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:sp 1s linear infinite;vertical-align:-4px;margin-right:8px}
+@keyframes sp{to{transform:rotate(360deg)}}
+:focus-visible{outline:3px solid rgba(144,211,202,.6);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.bd,.bars i{transition:none}}
+</style></head><body>
+<header class="hero"><div class="wrap">
+ <a class="brand" href="/today/">RED THREAD</a>
+ <h1 id="h1">Open your reading</h1>
+ <p class="lead" id="lead">Paste the license key from your Gumroad receipt. Your best days appear in a few seconds.</p>
+ <form class="panel" id="kf" novalidate>
+  <label for="key">License key</label>
+  <input type="text" id="key" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX">
+  <button class="btn" type="submit" id="go">Open my reading</button>
+  <p class="err" id="kerr" role="alert"></p>
+  <p class="help">Where is it? In the email from Gumroad and on your purchase page, under "License key". It looks like four blocks of 8 letters and numbers.</p>
+ </form>
+</div></header>
+
+<main class="wrap">
+ <form class="panel" id="bf" hidden novalidate style="margin-top:22px">
+  <h2 style="margin-bottom:4px">One last step</h2>
+  <p class="sub" id="bsub">Tell us your birth date and pick your topics. We keep it in this browser only.</p>
+  <span class="lb" id="blb">Your birth date</span>
+  <div class="row" role="group" aria-labelledby="blb"><select id="bm" aria-label="Month"></select><select id="bd" aria-label="Day"></select><select id="by" aria-label="Year"></select></div>
+  <span class="lb" style="margin-top:14px">You are</span>
+  <div class="seg" role="group" aria-label="Gender"><button type="button" data-g="F" aria-pressed="false">A woman</button><button type="button" data-g="M" aria-pressed="false">A man</button></div>
+  <label class="late"><input type="checkbox" id="blate"> I was born between 11 pm and midnight</label>
+  <span class="lb" style="margin-top:14px" id="tlb">Your topics</span>
+  <div class="picks" id="bpicks"><button type="button" data-t="love" aria-pressed="false">Love</button><button type="button" data-t="money" aria-pressed="false">Money</button><button type="button" data-t="work" aria-pressed="false">Work &amp; exams</button><button type="button" data-t="helper" aria-pressed="false">Helpful people</button></div>
+  <button class="btn" type="submit">Show my days</button>
+  <p class="err" id="berr" role="alert"></p>
+ </form>
+
+ <div id="out" hidden>
+  <section style="padding-top:18px">
+   <ul class="meta" id="meta"></ul>
+   <p class="sub" id="pill"></p>
+   <div class="tabs" role="tablist" id="tabs"></div>
+  </section>
+  <section style="padding-top:8px">
+   <h2 id="bh">Your best days</h2>
+   <p class="sub" id="bs"></p>
+   <div class="best" id="best"></div>
+  </section>
+  <section>
+   <h2 id="ch">Every day at a glance</h2>
+   <p class="sub" id="cs"></p>
+   <div class="panel" id="chart"></div>
+   <div class="day" id="dayd" aria-live="polite"></div>
+  </section>
+  <section>
+   <h2>Breather days</h2>
+   <p class="sub">Not bad days — just days to keep this area light.</p>
+   <div class="low" id="low"></div>
+  </section>
+  <section>
+   <h2>Keep it close</h2>
+   <div class="acts">
+    <button class="btn" type="button" id="ics" style="margin-top:0">Add best days to my calendar</button>
+    <button class="ghost" type="button" id="cp">Copy a link to this reading</button>
+   </div>
+   <p class="note">The calendar file adds each best day at its best hours, for every topic in this reading. It works with iPhone, Android and Google Calendar.</p>
+  </section>
+  <section>
+   <h2>How to read this</h2>
+   <p class="note" style="margin-top:0">Each day has its own pillar — a stem and a branch. We check it against your chart: does the day carry the element that stands for this topic for you, does its branch pair with your day branch or clash with it, and is it a peach-blossom or noble-helper day. Scores run 12–96; most days sit in the 40s and 50s, and 62+ is a bright day. This is a saju flow score, not a probability or a prediction. For reflection and fun.</p>
+  </section>
+  <section>
+   <h2>More for you</h2>
+   <div class="shelf">
+    <a href="/today/"><span><b>Today, free</b><small>Come back every day for today's scores</small></span><em>Free</em></a>
+    <a href="/today/#pick" id="upsell"><span><b>Add topics or the next 30 days</b><small>The more you pick, the less each costs</small></span><em>›</em></a>
+    <a href="/spouse/"><span><b>Your Future Partner</b><small>14 traits, when you may meet, an AI portrait</small></span><em>$14</em></a>
+   </div>
+  </section>
+ </div>
+</main>
+<div class="wrap"><footer>Questions or something looks wrong? Reply to your Gumroad receipt and we will fix it.<br><a href="/policy.html">Privacy &amp; refunds</a><a href="/today/">Today, free</a><br>For reflection and entertainment. Not medical, legal or financial advice.</footer></div>
+
+<script src="../t-engine.js"></script>
+<script>
+(function(){
+var API='https://delo-reading.deloshopdelo.workers.dev/lic';
+var $=function(i){return document.getElementById(i)};
+var MO=['January','February','March','April','May','June','July','August','September','October','November','December'];
+var MS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+var DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],DL=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+var NAME={love:'Love',money:'Money',work:'Work & exams',helper:'Helpful people'};
+var ORDER=['love','money','work','helper'];
+var SE={甲:'Wood',乙:'Wood',丙:'Fire',丁:'Fire',戊:'Earth',己:'Earth',庚:'Metal',辛:'Metal',壬:'Water',癸:'Water'};
+var AN={子:'Rat',丑:'Ox',寅:'Tiger',卯:'Rabbit',辰:'Dragon',巳:'Snake',午:'Horse',未:'Goat',申:'Monkey',酉:'Rooster',戌:'Dog',亥:'Pig'};
+var DO={love:'A good day for a first message, a date, or saying what you feel.',money:'A good day to negotiate, send an invoice, or sort a money decision.',work:'A good day for an interview, an exam, a pitch, or deep focus.',helper:'A good day to ask for advice, a favor or an introduction.'};
+var LOWTIP={love:'Keep plans easy and expectations light.',money:'Hold off on big purchases or signing.',work:'Review and tidy instead of starting something big.',helper:'Lean on your own rhythm today.'};
+var WHY={stem:function(t,e){return "the day's stem is "+e+", your "+NAME[t].toLowerCase()+" element"},
+ branch:function(t,e){return "the day's branch carries "+e+", your "+NAME[t].toLowerCase()+" element"},
+ harmony:function(){return "the day's branch pairs with your own day branch"},
+ clash:function(){return "the day's branch clashes with your day branch"},
+ peach:function(){return "a peach-blossom day for you"},
+ noble:function(){return "a noble-helper day in your chart"},
+ output:function(){return "your creative energy feeds money"},
+ support:function(){return "support energy backs your work"},
+ month:function(t,e){return "the month's energy also carries "+e}};
+function why(r,t){var ks=r.why.slice(),w=[];if(ks.indexOf('stem')>=0&&ks.indexOf('branch')>=0){w.push("both the day's stem and branch carry "+r.el+", your "+NAME[t].toLowerCase()+" element");ks=ks.filter(function(k){return k!=='stem'&&k!=='branch'})}w=w.concat(ks.map(function(k){return WHY[k](t,r.el)}));if(!w.length)w=['the day runs on '+SE[r.gz[0]]+' and neither feeds nor blocks your '+r.el+' '+NAME[t].toLowerCase()+' element'];var s=w.join('; ');return s.charAt(0).toUpperCase()+s.slice(1)+'.'}
+function band(s){return s>=62?2:s>=44?1:0}
+function hours(h){var a=h.split('~').map(Number);function f(x){x=x%24;return (x%12||12)+(x<12?' am':' pm')}return f(a[0])+' – '+f(a[1])}
+function dObj(s){var p=s.split('-').map(Number);return new Date(p[0],p[1]-1,p[2])}
+function nice(s){var d=dObj(s);return DL[d.getDay()]+', '+MO[d.getMonth()]+' '+d.getDate()}
+function gzName(gz){return SE[gz[0]]+' '+AN[gz[1]]}
+function an(w){return /^[AEIOU]/.test(w)?'an ':'a '}
+var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function store(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}}
+function load(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(_){return null}}
+
+// key form
+var keyIn=$('key');
+var hk=(location.hash.match(/k=([A-Za-z0-9-]+)/)||[])[1];
+var lastKey=load('rt_lic_last');
+if(hk)keyIn.value=hk.toUpperCase();else if(lastKey)keyIn.value=lastKey;
+$('kf').onsubmit=function(e){e.preventDefault();var k=keyIn.value.trim().toUpperCase().replace(/\s+/g,'');
+ if(!/^[A-Z0-9]{8}(-[A-Z0-9]{8}){3}$/.test(k)){$('kerr').textContent='That does not look like a license key yet. It is four blocks of 8 letters and numbers, joined by dashes.';return}
+ $('kerr').textContent='';var b=$('go');b.disabled=true;b.innerHTML='<span class="spin"></span>Checking your key…';
+ fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({key:k})}).then(function(r){return r.json()}).then(function(j){
+  b.disabled=false;b.textContent='Open my reading';
+  if(!j.ok){$('kerr').textContent=j.why==='refunded'?'This purchase was refunded, so the reading is closed.':'We could not find that key. Please copy it again from your Gumroad receipt. If it still does not open, reply to the receipt and we will help.';return}
+  store('rt_lic_last',k);
+  var sv=load('rt_lic_'+k)||{};var o=parseOrder(j.order);
+  var lic={key:k,kind:j.kind,n:j.n,date:j.date,b:sv.b||(o&&o.b),t:sv.t||(o&&o.t)};
+  if(lic.t)lic.t=lic.t.slice(0,lic.n);
+  if(!lic.b||!lic.t||lic.t.length<lic.n){askBirth(lic);return}
+  store('rt_lic_'+k,{b:lic.b,t:lic.t});open(lic)}).catch(function(){b.disabled=false;b.textContent='Open my reading';$('kerr').textContent='We could not reach our server. Please check your connection and try again.'})};
+function parseOrder(s){var m=/^(\d{4})-(\d{2})-(\d{2})\|([FM])\|([01])\|([a-z,]+)$/.exec(String(s||'').trim());if(!m)return null;
+ var t=m[6].split(',').filter(function(x){return NAME[x]});return {b:{y:+m[1],m:+m[2],d:+m[3],g:m[4],late:m[5]==='1'},t:t}}
+// birth form (fallback)
+var bm=$('bm'),bd=$('bd'),by=$('by'),now=new Date(),G=null,PK=[],CUR=null;
+bm.innerHTML='<option value="">Month</option>'+MO.map(function(n,i){return '<option value="'+(i+1)+'">'+n+'</option>'}).join('');
+bd.innerHTML='<option value="">Day</option>'+Array.from({length:31},function(_,i){return '<option>'+(i+1)+'</option>'}).join('');
+var yy='<option value="">Year</option>';for(var i=now.getFullYear()-12;i>=1930;i--)yy+='<option>'+i+'</option>';by.innerHTML=yy;
+document.querySelectorAll('[data-g]').forEach(function(b){b.onclick=function(){G=b.dataset.g;document.querySelectorAll('[data-g]').forEach(function(x){x.setAttribute('aria-pressed',x===b)})}});
+document.querySelectorAll('#bpicks button').forEach(function(b){b.onclick=function(){var t=b.dataset.t,i=PK.indexOf(t);if(i>=0)PK.splice(i,1);else{if(PK.length>=CUR.n)PK.shift();PK.push(t)}document.querySelectorAll('#bpicks button').forEach(function(x){x.setAttribute('aria-pressed',PK.indexOf(x.dataset.t)>=0)})}});
+function askBirth(lic){CUR=lic;var s=load('rt_today');
+ if(lic.b){var b=lic.b;by.value=b.y;bm.value=b.m;bd.value=b.d;G=b.g;$('blate').checked=b.late}else if(s&&s.y){by.value=s.y;bm.value=s.m;bd.value=s.d;G=s.g;$('blate').checked=!!s.late}
+ document.querySelectorAll('[data-g]').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.g===G)});
+ PK=(lic.t||[]).slice(0,lic.n);if(lic.n===4)PK=ORDER.slice();
+ document.querySelectorAll('#bpicks button').forEach(function(x){x.setAttribute('aria-pressed',PK.indexOf(x.dataset.t)>=0)});
+ $('tlb').textContent=lic.n===4?'Your topics (all 4 included)':'Pick your '+lic.n+' topic'+(lic.n>1?'s':'');
+ $('bf').hidden=false;$('bf').scrollIntoView({behavior:RM?'auto':'smooth'})}
+$('bf').onsubmit=function(e){e.preventDefault();var b={y:+by.value,m:+bm.value,d:+bd.value,g:G,late:$('blate').checked};
+ if(!b.y||!b.m||!b.d){$('berr').textContent='Please choose your month, day and year.';return}
+ if(new Date(b.y,b.m-1,b.d).getMonth()!==b.m-1){$('berr').textContent=MO[b.m-1]+' does not have '+b.d+' days.';return}
+ if(!G){$('berr').textContent='Please choose woman or man.';return}
+ if(PK.length!==CUR.n){$('berr').textContent='Please pick '+CUR.n+' topic'+(CUR.n>1?'s':'')+'.';return}
+ $('berr').textContent='';CUR.b=b;CUR.t=ORDER.filter(function(t){return PK.indexOf(t)>=0});store('rt_lic_'+CUR.key,{b:b,t:CUR.t});$('bf').hidden=true;open(CUR)};
+
+// reading
+var R=null;
+function open(lic){R=lic;var b=lic.b,inp={y:b.y,m:b.m,d:b.d,h:b.late?23:12,mi:b.late?30:0,tz:'UTC',lon:0,gender:b.g,hourUnknown:!b.late};
+ var sd=lic.date?new Date(lic.date):new Date();if(isNaN(sd))sd=new Date();var start=[sd.getFullYear(),sd.getMonth()+1,sd.getDate()];
+ var N=lic.kind==='week'?7:30;R.N=N;R.data={};
+ lic.t.forEach(function(t){R.data[t]=window.TIMING.days(inp,t,start,N)});
+ var end=dObj(R.data[lic.t[0]][N-1].date),st=dObj(R.data[lic.t[0]][0].date);
+ $('h1').textContent=N===7?'Your week, read from your chart':'Your next 30 days, read from your chart';
+ $('lead').textContent=MS[st.getMonth()]+' '+st.getDate()+' – '+MS[end.getMonth()]+' '+end.getDate()+' · born '+MO[b.m-1]+' '+b.d+', '+b.y;
+ $('kf').hidden=true;
+ var pg=window.TIMING.pillars(inp).day;
+ $('meta').innerHTML=lic.t.map(function(t){return '<li>'+NAME[t]+'</li>'}).join('')+'<li>'+(N===7?'7 days':'30 days')+'</li>';
+ $('pill').textContent='You were born on '+an(gzName(pg))+gzName(pg)+' day ('+pg+'). Every day below is read against that pillar.';
+ $('tabs').innerHTML=lic.t.length>1?lic.t.map(function(t,i){return '<button role="tab" aria-selected="'+(i===0)+'" data-tab="'+t+'">'+NAME[t]+'</button>'}).join(''):'';
+ $('tabs').hidden=lic.t.length<2;
+ document.querySelectorAll('[data-tab]').forEach(function(b){b.onclick=function(){document.querySelectorAll('[data-tab]').forEach(function(x){x.setAttribute('aria-selected',x===b)});topic(b.dataset.tab)}});
+ $('upsell').href='/today/#pick';
+ $('out').hidden=false;history.replaceState(null,'','#k='+lic.key);
+ topic(lic.t[0]);window.scrollTo({top:0})}
+function sorted(L){return L.slice().sort(function(a,c){return c.s-a.s||a.date.localeCompare(c.date)})}
+function topic(t){var L=R.data[t],N=R.N,top=sorted(L),k=N===7?2:3,best=top.slice(0,k),low=top.slice(-2).reverse();
+ $('bh').textContent='Your best '+(k===2?'2':'3')+' days for '+NAME[t].toLowerCase();
+ $('bs').textContent=N===7?'Out of the next 7 days.':'Out of the next 30 days.';
+ $('best').innerHTML=best.map(function(x,i){return '<article class="bd"><div class="sc">'+x.s+'</div><div class="rk">'+['BEST DAY','SECOND BEST','THIRD BEST'][i]+'</div><h3>'+nice(x.date)+'</h3><div class="hr">Best hours: '+hours(x.hour)+'</div><p>'+DO[t]+'</p><p class="why">Why: '+why(x,t)+'</p></article>'}).join('');
+ document.querySelectorAll('.bd').forEach(function(el,i){setTimeout(function(){el.classList.add('on')},RM?0:80+i*160)});
+ $('ch').textContent=N===7?'All 7 days':'Your 30-day calendar';
+ $('cs').textContent=N===7?'Tap a day to see its score and best hours.':'Gold = bright, teal = steady, dark = breather. Tap any day.';
+ var col=['#5a5550','#90d3ca','#e2b866'];
+ if(N===7){$('chart').innerHTML='<div class="bars">'+L.map(function(x,i){var d=dObj(x.date);return '<div role="button" tabindex="0" data-i="'+i+'" style="cursor:pointer"><b>'+x.s+'</b><i data-h="'+x.s+'" style="background:'+col[band(x.s)]+'"></i><span>'+DN[d.getDay()]+'<br>'+d.getDate()+'</span></div>'}).join('')+'</div>';
+  setTimeout(function(){document.querySelectorAll('.bars i').forEach(function(i){i.style.height=i.dataset.h+'%'})},RM?0:60)}
+ else{var f=dObj(L[0].date).getDay(),h=DN.map(function(d){return '<div class="h">'+d.slice(0,2)+'</div>'}).join('');for(var j=0;j<f;j++)h+='<div></div>';
+  h+=L.map(function(x,i){var d=dObj(x.date);return '<button type="button" class="b'+band(x.s)+'" data-i="'+i+'" aria-label="'+nice(x.date)+', score '+x.s+'">'+d.getDate()+'</button>'}).join('');
+  $('chart').innerHTML='<div class="cal">'+h+'</div><div class="legend"><span><i style="background:#e2b866"></i>Bright 62+</span><span><i style="background:rgba(144,211,202,.5)"></i>Steady</span><span><i style="background:rgba(242,232,213,.15)"></i>Breather</span></div>'}
+ function pick(i){var x=L[i];document.querySelectorAll('#chart [data-i]').forEach(function(e){e.setAttribute('aria-pressed',+e.dataset.i===i)});
+  $('dayd').innerHTML='<b>'+nice(x.date)+' · '+x.s+' · '+['Breather','Steady','Bright'][band(x.s)]+'</b><br>Best hours: '+hours(x.hour)+'<br>'+why(x,t)}
+ document.querySelectorAll('#chart [data-i]').forEach(function(e){e.onclick=function(){pick(+e.dataset.i)};e.onkeydown=function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();pick(+e.dataset.i)}}});
+ pick(L.indexOf(best[0]));
+ $('low').innerHTML=low.map(function(x){return '<div><b>'+nice(x.date)+' · '+x.s+'</b><br>'+LOWTIP[t]+'</div>'}).join('')}
+$('ics').onclick=function(){var ev=[],k=R.N===7?2:3;
+ R.t.forEach(function(t){sorted(R.data[t]).slice(0,k).forEach(function(x){var h=x.hour.split('~').map(Number),d=x.date.replace(/-/g,''),p=function(n){return String(n%24).padStart(2,'0')};
+  ev.push(['BEGIN:VEVENT','UID:'+d+'-'+t+'-'+R.key.slice(0,8)+'@sajudelo.com','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART:'+d+'T'+p(h[0])+'0000','DTEND:'+d+'T'+(h[1]===24||h[1]===0?'235900':p(h[1])+'0000'),'SUMMARY:Best day for '+NAME[t].toLowerCase()+' ('+x.s+')','DESCRIPTION:'+DO[t].replace(/,/g,'\\,')+' Red Thread · sajudelo.com/today/','END:VEVENT'].join('\r\n'))})});
+ var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Red Thread Archive//Luck Days//EN','CALSCALE:GREGORIAN'].concat(ev,['END:VCALENDAR']).join('\r\n');
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='red-thread-best-days.ics';document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},500);$('ics').textContent='Calendar file downloaded ✓'};
+$('cp').onclick=function(){var u='https://sajudelo.com/today/open/#k='+R.key;try{navigator.clipboard.writeText(u).then(function(){$('cp').textContent='Link copied ✓'})}catch(_){prompt('Copy this link',u)}};
+if(keyIn.value&&(hk||load('rt_lic_'+keyIn.value)))$('kf').requestSubmit();
+})();
+</script><script src="https://sajudelo.com/v.js" defer></script>
+</body></html>
