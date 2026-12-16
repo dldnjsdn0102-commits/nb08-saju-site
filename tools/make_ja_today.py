@@ -144,12 +144,20 @@ TODAY = [
     ("get:['Your 2 best days this week, with the best hours','A score for each of the 7 days','Opens right after checkout, as a page you can keep']",
      "get:['今週一番いい2日といい時間帯','7日間それぞれのスコア','購入後すぐに開き、いつでも見返せるページ']"),
     ("(t[0]===4?'All 4':t[0]+' topic'+(t[0]>1?'s':''))", "(t[0]===4?'4つ全部':t[0]+'つ')"),
-    ("$('buy').textContent=(cur==='w'?'Get my week':'Get my 30 days')+' · $'+p;", "$('buy').textContent=(cur==='w'?'今週を受け取る':'30日分を受け取る')+' · $'+p;"),
+    ("$('buy').textContent=(cur==='w'?'Get my week':'Get my 30 days')+' · $'+p;", "$('buy').textContent=(cur==='w'?'今週を受け取る':'30日分を受け取る')+' · ¥'+p.toLocaleString();"),
     ("$('pNote').innerHTML=n>1?'Bought one by one: $'+(one*n).toFixed(2)+' · <span class=\"save\">you save $'+(one*n-p).toFixed(2)+'</span>':'Pick 2 or more and the bundle price applies.';$('pNote').innerHTML+='<br>Opens right after checkout. Secure checkout by Gumroad.'",
-     "$('pNote').innerHTML=n>1?'別々に買うと $'+(one*n).toFixed(2)+' · <span class=\"save\">$'+(one*n-p).toFixed(2)+' お得</span>':'2つ以上選ぶとセット価格になります。';$('pNote').innerHTML+='<br>購入後すぐに開きます。決済はGumroad（日本円で表示）。'"),
+     "$('pNote').innerHTML=n>1?'別々に買うと ¥'+(one*n).toLocaleString()+' · <span class=\"save\">¥'+(one*n-p).toLocaleString()+' お得</span>':'2つ以上選ぶとセット価格になります。';$('pNote').innerHTML+='<br>購入後すぐに開きます。決済はGumroad（日本円で表示）。'"),
     ("'|'+ord.join(','):'';", "'|'+ord.join(',')+'|ja':'';"),
     ("$('dt').textContent=MO[now.getMonth()]+' '+now.getDate();", "$('dt').textContent=(now.getMonth()+1)+'月'+now.getDate()+'日';"),
     ('<a href="/spouse/">', '<a href="/spouse/">'),
+]
+
+TODAY += [
+    ("var P={m:{tiers:[[1,4.99],[2,7.99],[3,9.99],[4,11.99]]", "var P={m:{tiers:[[1,780],[2,1280],[3,1480],[4,1780]]"),
+    ("w:{tiers:[[1,2.99],[2,4.99],[3,5.99],[4,6.99]]", "w:{tiers:[[1,480],[2,780],[3,880],[4,980]]"),
+    ("'</i>$'+t[1]+'</span>'", "'</i>¥'+t[1].toLocaleString()+'</span>'"),
+    ("var lbl=n===4?'All 4 topics':n+' topic'+(n>1?'s':'')", "var lbl=n===4?'4つ全部':n+'つ'"),
+    ("(cur==='w'?'https://deloshop.gumroad.com/l/red-thread-this-week':'https://deloshop.gumroad.com/l/red-thread-30-days')", "(cur==='w'?'https://deloshop.gumroad.com/l/red-thread-this-week-ja':'https://deloshop.gumroad.com/l/red-thread-30-days-ja')"),
 ]
 
 OPEN = [

@@ -257,19 +257,19 @@ $('shr').onclick=function(){var t=Object.keys(last).map(function(k){return NAME[
  else{try{navigator.clipboard.writeText(txt);$('shr').textContent='コピーしました ✓'}catch(_){}}};
 // picker
 var nm=MO[(now.getMonth()+1)%12];$('pM').textContent='これから30日';
-var P={m:{tiers:[[1,4.99],[2,7.99],[3,9.99],[4,11.99]],get:['これから30日、毎日のスコアといい時間帯','一番いい3日とその理由','軽めに過ごしたい「ひと息の日」2日','購入後すぐに開き、いつでも見返せるページ']},
- w:{tiers:[[1,2.99],[2,4.99],[3,5.99],[4,6.99]],get:['今週一番いい2日といい時間帯','7日間それぞれのスコア','購入後すぐに開き、いつでも見返せるページ']}};
+var P={m:{tiers:[[1,780],[2,1280],[3,1480],[4,1780]],get:['これから30日、毎日のスコアといい時間帯','一番いい3日とその理由','軽めに過ごしたい「ひと息の日」2日','購入後すぐに開き、いつでも見返せるページ']},
+ w:{tiers:[[1,480],[2,780],[3,880],[4,980]],get:['今週一番いい2日といい時間帯','7日間それぞれのスコア','購入後すぐに開き、いつでも見返せるページ']}};
 var cur='m',sel=['love'];
 function setP(p){cur=p;document.querySelectorAll('[data-p]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.p===p)})}
 function draw(){var n=sel.length,T=P[cur].tiers,p=T[n-1][1],one=T[0][1];
  $('get').innerHTML=P[cur].get.map(function(x){return '<li>'+x+'</li>'}).join('');
- $('tiers').innerHTML=T.map(function(t){return '<span class="'+(t[0]===n?'on':'')+'"><i>'+(t[0]===4?'4つ全部':t[0]+'つ')+'</i>$'+t[1]+'</span>'}).join('');
+ $('tiers').innerHTML=T.map(function(t){return '<span class="'+(t[0]===n?'on':'')+'"><i>'+(t[0]===4?'4つ全部':t[0]+'つ')+'</i>¥'+t[1].toLocaleString()+'</span>'}).join('');
  document.querySelectorAll('#picks button').forEach(function(b){b.setAttribute('aria-pressed',sel.indexOf(b.dataset.t)>=0)});
- var lbl=n===4?'All 4 topics':n+' topic'+(n>1?'s':''),ord=['love','money','work','helper'].filter(function(t){return sel.indexOf(t)>=0});
+ var lbl=n===4?'4つ全部':n+'つ',ord=['love','money','work','helper'].filter(function(t){return sel.indexOf(t)>=0});
  var code=me?me.y+'-'+String(me.m).padStart(2,'0')+'-'+String(me.d).padStart(2,'0')+'|'+me.g+'|'+(me.late?1:0)+'|'+ord.join(',')+'|ja':'';
- $('buy').href=(cur==='w'?'https://deloshop.gumroad.com/l/red-thread-this-week':'https://deloshop.gumroad.com/l/red-thread-30-days')+'?wanted=true&variant='+encodeURIComponent(lbl)+(code?'&order='+encodeURIComponent(code):'');
- $('buy').textContent=(cur==='w'?'今週を受け取る':'30日分を受け取る')+' · $'+p;
- $('pNote').innerHTML=n>1?'別々に買うと $'+(one*n).toFixed(2)+' · <span class="save">$'+(one*n-p).toFixed(2)+' お得</span>':'2つ以上選ぶとセット価格になります。';$('pNote').innerHTML+='<br>購入後すぐに開きます。決済はGumroad（日本円で表示）。'}
+ $('buy').href=(cur==='w'?'https://deloshop.gumroad.com/l/red-thread-this-week-ja':'https://deloshop.gumroad.com/l/red-thread-30-days-ja')+'?wanted=true&variant='+encodeURIComponent(lbl)+(code?'&order='+encodeURIComponent(code):'');
+ $('buy').textContent=(cur==='w'?'今週を受け取る':'30日分を受け取る')+' · ¥'+p.toLocaleString();
+ $('pNote').innerHTML=n>1?'別々に買うと ¥'+(one*n).toLocaleString()+' · <span class="save">¥'+(one*n-p).toLocaleString()+' お得</span>':'2つ以上選ぶとセット価格になります。';$('pNote').innerHTML+='<br>購入後すぐに開きます。決済はGumroad（日本円で表示）。'}
 document.querySelectorAll('[data-p]').forEach(function(b){b.onclick=function(){setP(b.dataset.p);draw()}});
 document.querySelectorAll('#picks button').forEach(function(b){b.onclick=function(){var i=sel.indexOf(b.dataset.t);if(i>=0){if(sel.length>1)sel.splice(i,1)}else sel.push(b.dataset.t);draw()}});
 draw();
