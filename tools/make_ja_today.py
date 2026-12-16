@@ -73,7 +73,7 @@ TODAY = [
      '<summary>再読み込みで変わる？</summary><p>変わりません。同じ生年月日・同じ日なら、いつも同じスコアです。ランダムな要素はありません。</p>'),
     ('<summary>What is the best-hours window?</summary><p>Saju splits the day into twelve two-hour blocks. We pick the block whose branch suits that topic for you, skipping the small hours.</p>',
      '<summary>いい時間帯とは？</summary><p>四柱推命では1日を2時間ずつ12に分けます。そのテーマにあなたと合う支の時間を、7時〜21時の中から選びます。</p>'),
-    ('<a href="/">Red Thread Archive</a><a href="/policy.html">Privacy &amp; refunds</a><br>For reflection and entertainment. Not medical, legal or financial advice.',
+    ('<a href="/">Red Thread Archive</a><a href="/policy.html">Privacy &amp; refunds</a><a href="/ja/today/" lang="ja">日本語</a><br>For reflection and entertainment. Not medical, legal or financial advice.',
      '<a href="/">Red Thread Archive</a><a href="/policy.html">プライバシー・返金</a><a href="/today/">English</a><br>参考・お楽しみ用です。医療・法律・金融のアドバイスではありません。'),
     ('<script src="t-engine.js"></script>', '<script src="/today/t-engine.js"></script>'),
     # JS
