@@ -1,0 +1,77 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><title>붉은실 미래 배우자 사주 — 생년월일로 보는 미래 배우자 얼굴</title>
+<meta name="description" content="생년월일로 보는 미래 배우자. 사주가 끌어당기는 사람 14가지와 미래 배우자 얼굴. 9,900원.">
+<style>
+:root{color-scheme:dark;--bg:#0b0a0d;--ink:#f4ead8;--mut:#cfc3b0;--red:#e0574a;--btn:#c0322b;--line:rgba(244,234,216,.16);--card:#17151a;--err:#ff9b8f}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(110% 45% at 15% 0,#3a1416 0,#0b0a0d 62%) no-repeat,#0b0a0d;color:var(--ink);font:18px/1.7 'Apple SD Gothic Neo','Pretendard','Noto Sans KR',system-ui,sans-serif}
+.in{max-width:560px;margin:0 auto;padding:24px max(5vw,18px) 60px}
+.kick{color:var(--red);font-weight:800;letter-spacing:.06em;font-size:16px;margin:8px 0}
+h1{font-size:clamp(30px,8vw,40px);line-height:1.25;margin:0 0 12px;font-weight:800}
+h2{font-size:24px;margin:28px 0 10px}
+.lead{color:#e3d8c6;margin:0 0 20px}
+.f{margin:0 0 18px}label,.lb{display:block;font-weight:700;margin:0 0 6px;font-size:17px}
+input,select{width:100%;min-height:52px;font-size:18px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+input:focus,select:focus{outline:3px solid var(--red);outline-offset:1px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chk{display:flex;align-items:flex-start;gap:10px;min-height:44px;font-weight:400;font-size:16px}.chk input{width:24px;min-height:24px;flex:0 0 24px;margin-top:3px;accent-color:var(--btn)}
+.hint{font-size:16px;color:var(--mut);margin:4px 0 0}.err{color:var(--err);font-size:16px;margin-top:4px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 18px}
+.list{margin:0;padding-left:20px}.list li{margin:0 0 4px}
+.buy{width:100%;min-height:60px;border:0;border-radius:14px;background:var(--btn);color:#fff;font-weight:800;font-size:20px;cursor:pointer}
+.buy[disabled]{opacity:.6}
+.price{font-size:24px;font-weight:800;margin:0 0 6px}
+.fine{font-size:15px;color:#bdb19e;margin:12px 0 0}
+footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;font-size:14px;color:#a99f8f;line-height:1.7}
+a{color:#ffb8ad}
+</style></head><body><div class="in">
+<p class="kick">붉은실 · 미래 배우자 사주</p>
+<h1>붉은 실 끝에 있는<br>그 사람, 보여 드릴게요</h1>
+<p class="lead">태어난 날과 시각으로 내 사주가 끌어당기는 사람을 읽고, 미래 배우자 얼굴까지 그려 드려요.</p>
+<div class="box"><p class="lb">받게 되는 것</p><ul class="list">
+<li>미래 배우자 얼굴 (상대 성별·외모 직접 선택)</li><li>외모 인상·키·성격·MBTI 경향 등 14가지 특징</li><li>처음 만나는 시기·결혼하기 좋은 시기·앞으로 1년 연애 흐름</li></ul></div>
+<form id="f" novalidate>
+<div class="f"><label for="nm">이름(닉네임도 돼요)</label><input id="nm" maxlength="24" autocomplete="nickname" placeholder="예: 지민"><div class="err" id="e-nm" hidden></div></div>
+<div class="f"><label for="bd">생년월일 (양력)</label><input id="bd" type="date" min="1930-01-01" max="2012-12-31" value="1995-01-01"><div class="err" id="e-bd" hidden></div></div>
+<div class="f"><label for="bt">태어난 시각</label><input id="bt" type="time" value="12:00"><label class="chk"><input type="checkbox" id="bu"> 시각을 몰라요</label><p class="hint">몰라도 괜찮아요. 아는 만큼 읽어 드려요.</p></div>
+<div class="f"><label for="bp">태어난 곳</label><select id="bp"><option value="">골라 주세요</option><option value="126.98">서울</option><option value="129.08">부산</option><option value="128.6">대구</option><option value="126.71">인천</option><option value="126.85">광주</option><option value="127.38">대전</option><option value="129.31">울산</option><option value="127.29">세종</option><option value="127.01">경기</option><option value="127.73">강원</option><option value="127.49">충북</option><option value="126.8">충남</option><option value="127.15">전북</option><option value="126.46">전남</option><option value="128.73">경북</option><option value="128.69">경남</option><option value="126.53">제주</option><option value="x">해외</option></select><div class="err" id="e-bp" hidden></div></div>
+<div class="f"><label for="sx">내 성별</label><select id="sx"><option value="F">여성</option><option value="M">남성</option></select></div>
+<div class="box"><p class="lb" style="margin-bottom:10px">미래 배우자 얼굴 설정</p>
+<div class="row"><div><label for="spg">상대 성별</label><select id="spg"><option value="">선택</option><option value="m">남성</option><option value="w">여성</option><option value="x">상관없음</option></select></div>
+<div><label for="spa">상대 외모</label><select id="spa"><option value="">선택</option><option value="eastasian">동아시아</option><option value="seasian">동남아시아</option><option value="southasian">남아시아</option><option value="white">백인</option><option value="black">흑인</option><option value="latino">라틴계</option><option value="mena">중동계</option><option value="mixed">혼혈</option></select></div></div>
+<div class="err" id="e-sp" hidden></div><p class="hint">얼굴은 AI가 사주 풀이로 그린 가상의 인물이에요. 실제 사람이 아니에요.</p></div>
+<div class="f"><label for="em">결과 받을 이메일</label><input id="em" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com"><div class="err" id="e-em" hidden></div></div>
+<div class="f"><label for="ph">결제 안내 받을 휴대폰 번호</label><input id="ph" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01012345678"><div class="err" id="e-ph" hidden></div></div>
+<label class="chk"><input type="checkbox" id="ag"><span>결제 후 바로 만들어지는 디지털 콘텐츠라 결과를 보낸 뒤에는 청약철회가 제한돼요. 입력을 잘못했다면 무료로 다시 만들어 드려요. <a href="/ko/info/">환불 규정·개인정보 처리</a>에 동의합니다.</span></label>
+<div class="err" id="e-ag" hidden></div>
+<p class="price" style="margin-top:14px">9,900원</p>
+<button class="buy" id="go" type="submit">결제하고 결과 받기</button>
+<p class="fine" id="msg">결제 후 1시간 안에 이메일로 결과 링크를 보내 드려요(얼굴 그림은 늦어도 당일). 재미로 보는 사주예요.</p>
+</form>
+<footer><a href="/ko/info/">사업자 정보·환불 규정·개인정보 처리</a><br>상호 DELO(델로) · 대표 이원우 · 사업자등록번호 814-17-02064<br>통신판매업 신고 제2026-성남분당A-0348호<br>주소 경기도 성남시 분당구 매화로 51, 302-317<br>전화 070-8065-7025 · 이메일 deloshopdelo@gmail.com · 결제대행 페이앱</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);const W='https://maeumscore-pay.deloshopdelo.workers.dev';
+$('bu').addEventListener('change',e=>{$('bt').disabled=e.target.checked});
+const er=(id,m)=>{const e=$(id);e.textContent=m||'';e.hidden=!m};
+$('f').addEventListener('submit',async ev=>{ev.preventDefault();['e-nm','e-bd','e-bp','e-sp','e-em','e-ph','e-ag'].forEach(i=>er(i));
+ const nm=$('nm').value.trim().replace(/[|~^]/g,''),bd=$('bd').value,bp=$('bp').value,g=$('spg').value,a=$('spa').value,em=$('em').value.trim(),ph=$('ph').value.replace(/\D/g,'');let bad=null;
+ if(bp==='x'){location.href='/order.html?ref=ko-order#spouse';return}
+ if(!nm){er('e-nm','이름을 적어 주세요.');bad=bad||'nm'}
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(bd)){er('e-bd','생년월일을 넣어 주세요.');bad=bad||'bd'}
+ if(!bp){er('e-bp','태어난 곳을 골라 주세요.');bad=bad||'bp'}
+ if(!g||!a){er('e-sp','상대 성별과 외모를 골라 주세요.');bad=bad||(g?'spa':'spg')}
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){er('e-em','결과 받을 이메일을 확인해 주세요.');bad=bad||'em'}
+ if(!/^01\d{8,9}$/.test(ph)){er('e-ph','휴대폰 번호를 확인해 주세요.');bad=bad||'ph'}
+ if(!$('ag').checked){er('e-ag','동의에 체크해 주세요.');bad=bad||'ag'}
+ if(bad){$(bad).focus();return}
+ const t=$('bu').checked?'unknown':($('bt').value||'12:00');
+ const code=bd+'|'+t+'|Asia/Seoul|'+bp+'|'+$('sx').value+'|'+nm+'~sp:'+g+'.'+a;
+ const q=new URLSearchParams(location.search),ref=q.get('ref')||q.get('utm_source')||'';
+ try{const V='https://delo-reading.deloshopdelo.workers.dev/v?h='+encodeURIComponent(location.hostname)+'&p='+encodeURIComponent('/out/ko-spouse')+'&r='+encodeURIComponent(document.referrer||'')+'&u='+encodeURIComponent(ref);navigator.sendBeacon?navigator.sendBeacon(V):(new Image().src=V)}catch(e){}
+ $('go').disabled=true;$('msg').textContent='결제창을 여는 중…';
+ try{const r=await fetch(W+'/pay/start',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({plan:'spouse_ko',phone:ph,email:em,code})});const j=await r.json();
+  if(j.ok&&j.payurl){try{localStorage.setItem('sp_ko_o',j.order)}catch(e){}location.href=j.payurl;return}
+  $('msg').textContent=j.err==='email'?'이메일을 확인해 주세요.':j.err==='phone'?'휴대폰 번호를 확인해 주세요.':'결제창을 열지 못했어요. 잠시 뒤 다시 눌러 주세요.'}
+ catch(e){$('msg').textContent='연결이 불안정해요. 잠시 뒤 다시 눌러 주세요.'}
+ $('go').disabled=false;
+});
+</script></body></html>
