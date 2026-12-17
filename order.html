@@ -290,7 +290,7 @@ const PRODUCTS={pdf:{url:'https://deloshop.gumroad.com/l/korean-saju-reading',h:
  pick3:{url:'https://deloshop.gumroad.com/l/red-thread-pick-3',h:'Pick any 3 readings',l:'Choose three deep readings, then enter your birth details once. Takes 1 minute.',nx:'Your three reading links arrive by email within about an hour, as three files. They open on any phone, no app needed.'},
  everything:{url:'https://deloshop.gumroad.com/l/red-thread-everything',h:'Everything',l:'All six deep readings, the 28-page PDF reading and your 2027 planner, built from your own birth chart. Add a partner’s details to include the Compatibility chapters; without them those chapters are left out.',nx:'Your readings arrive by email within about an hour. They open on any phone, no app needed.'}};
 // 판매 열림 — 점검표 전 항목 ✓ 상품만(12/13 01시: PDF·Glance·Love·Wealth). 결제 주소가 비면 버튼은 'Checkout opens soon'.
-const OPEN=['pdf','glance','love','wealth','career','business','year','compat','pick3','everything']; // 12/13 16:3x 사업기획 방: 대표 '1시간 안' 결정(행 186)·발송 깨우기 설치·Gumroad 9개 등록 완료 → 점검표 전 항목 ✓ 상품 전부 열림
+const OPEN=['pdf','glance','love','wealth','career','business','year','compat','pick3','everything','spouse']; // 12/13 16:3x 사업기획 방: 대표 '1시간 안' 결정(행 186)·발송 깨우기 설치·Gumroad 9개 등록 완료 → 점검표 전 항목 ✓ 상품 전부 열림
 const SIX=['love','wealth','career','business','year','compat'];
 document.querySelectorAll('input[name=prod]').forEach(r=>{if(!OPEN.includes(r.value))r.closest('label').classList.add('soon')});
 let PROD=null,CHECKOUT_URL='';/* c1: no default reading */const ORDER_PARAM='order';
