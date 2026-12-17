@@ -148,7 +148,21 @@ footer a{display:inline-flex;align-items:center;min-height:44px;margin-right:14p
   </div>
  </section>
 
- <section>
+ <style>
+.spx{display:block;text-decoration:none;color:var(--moon);background:linear-gradient(160deg,#2a1214,#17181c 60%);border:1.5px solid var(--cin);border-radius:20px;overflow:hidden;margin:6px 0 4px}
+.spx .im{position:relative;aspect-ratio:16/10;background:#111 center/cover no-repeat}
+.spx .im::after{content:"";position:absolute;inset:0;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);background:rgba(10,8,8,.25)}
+.spx .im span{position:absolute;z-index:1;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(200,50,40,.92);color:#fff;font-weight:800;font-size:17px;padding:10px 16px;border-radius:999px;white-space:nowrap}
+.spx .tx{padding:16px 18px 18px}.spx b{display:block;font-size:22px;line-height:1.3}.spx p{margin:6px 0 12px;color:#d9cfbf;font-size:17px;line-height:1.5}
+.spx i{display:flex;justify-content:center;align-items:center;min-height:52px;border-radius:14px;background:var(--cin);color:#fff;font-style:normal;font-weight:800;font-size:18px}
+.spx small{display:block;margin-top:8px;color:var(--mute);font-size:14px;text-align:center}
+</style><section id="spx">
+  <a class="spx" href="/spouse/?ref=today_card">
+    <div class="im" style="background-image:url(/img/sp-sample-en.jpg)"><span>Tap to see their face</span></div>
+    <div class="tx"><b>Who's at the end of your red thread?</b><p>Your chart describes the person you're drawn to — 14 traits, when you may meet, and a portrait of their face.</p><i>See my future partner · $14</i><small>Portrait is AI-drawn from your reading · not a real person</small></div>
+  </a>
+</section>
+<section>
   <h2>Go deeper</h2>
   <p class="sub">Full readings, written for your whole chart.</p>
   <div class="shelf">
