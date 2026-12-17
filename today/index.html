@@ -155,11 +155,12 @@ footer a{display:inline-flex;align-items:center;min-height:44px;margin-right:14p
 .spx .im span{position:absolute;z-index:1;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(200,50,40,.92);color:#fff;font-weight:800;font-size:17px;padding:10px 16px;border-radius:999px;white-space:nowrap}
 .spx .tx{padding:16px 18px 18px}.spx b{display:block;font-size:22px;line-height:1.3}.spx p{margin:6px 0 12px;color:#d9cfbf;font-size:17px;line-height:1.5}
 .spx i{display:flex;justify-content:center;align-items:center;min-height:52px;border-radius:14px;background:var(--cin);color:#fff;font-style:normal;font-weight:800;font-size:18px}
+.spx .seat{display:inline-block;margin:0 0 10px;padding:8px 14px;border-radius:999px;background:rgba(200,50,40,.18);border:1px solid var(--cin);font-size:17px;font-weight:700;color:#ffd9d2}
 .spx small{display:block;margin-top:8px;color:var(--mute);font-size:14px;text-align:center}
 </style><section id="spx">
   <a class="spx" href="/spouse/?ref=today_card">
     <div class="im" style="background-image:url(/img/sp-sample-en.jpg)"><span>Tap to see their face</span></div>
-    <div class="tx"><b>Who's at the end of your red thread?</b><p>Your chart describes the person you're drawn to — 14 traits, when you may meet, and a portrait of their face.</p><i>See my future partner · $14</i><small>Portrait is AI-drawn from your reading · not a real person</small></div>
+    <div class="tx"><span class="seat" id="seat" hidden></span><b>Who's at the end of your red thread?</b><p>Your chart describes the person you're drawn to — 14 traits, when you may meet, and a portrait of their face.</p><i>See my future partner · $14</i><small>Portrait is AI-drawn from your reading · not a real person</small></div>
   </a>
 </section>
 <section>
@@ -237,7 +238,8 @@ function reveal(p){var inp=input(p),D=ymd(now);var tg=window.TIMING.today(inp,'l
  setTimeout(function(){show(p,true);st.classList.remove('on')},2600)}
 function ring(s,c){var r=36,C=2*Math.PI*r;return '<div class="ring" aria-hidden="true"><svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="'+r+'" fill="none" stroke="rgba(242,232,213,.1)" stroke-width="8"/><circle cx="42" cy="42" r="'+r+'" fill="none" stroke="'+c+'" stroke-width="8" stroke-linecap="round" stroke-dasharray="0 '+C.toFixed(1)+'" data-to="'+(C*s/100).toFixed(1)+' '+C.toFixed(1)+'"/></svg><b>'+s+'</b></div>'}
 var last={};
-function show(p,scroll){me=p;var inp=input(p);var day=new Date(now.getFullYear(),now.getMonth(),now.getDate()+off);var D=ymd(day);
+function setSeat(inp){try{var b=window.TIMING.pillars(inp).day[1],E={子:'Water',丑:'Earth',寅:'Wood',卯:'Wood',辰:'Earth',巳:'Fire',午:'Fire',未:'Earth',申:'Metal',酉:'Metal',戌:'Earth',亥:'Water'},x=$('seat');x.textContent='Your spouse seat: '+b+' '+AN[b]+' ('+E[b]+')';x.hidden=false}catch(e){}}
+function show(p,scroll){me=p;var inp=input(p);setSeat(inp);var day=new Date(now.getFullYear(),now.getMonth(),now.getDate()+off);var D=ymd(day);
  $('whoTxt').textContent='Born '+MO[p.m-1]+' '+p.d+', '+p.y;
  $('h2day').textContent=(off?'Tomorrow':'Today')+', '+MO[D[1]-1]+' '+D[2];
  var best=null,html='';
