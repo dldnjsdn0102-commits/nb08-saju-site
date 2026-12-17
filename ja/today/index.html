@@ -155,11 +155,12 @@ body,button,select,input{font-family:'Noto Sans JP','Hiragino Sans',sans-serif}h
 .spx .im span{position:absolute;z-index:1;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(200,50,40,.92);color:#fff;font-weight:800;font-size:17px;padding:10px 16px;border-radius:999px;white-space:nowrap}
 .spx .tx{padding:16px 18px 18px}.spx b{display:block;font-size:22px;line-height:1.3}.spx p{margin:6px 0 12px;color:#d9cfbf;font-size:17px;line-height:1.5}
 .spx i{display:flex;justify-content:center;align-items:center;min-height:52px;border-radius:14px;background:var(--cin);color:#fff;font-style:normal;font-weight:800;font-size:18px}
+.spx .seat{display:inline-block;margin:0 0 10px;padding:8px 14px;border-radius:999px;background:rgba(200,50,40,.18);border:1px solid var(--cin);font-size:17px;font-weight:700;color:#ffd9d2}
 .spx small{display:block;margin-top:8px;color:var(--mute);font-size:14px;text-align:center}
 </style><section id="spx">
   <a class="spx" href="/ja/order/?ref=today_card">
     <div class="im" style="background-image:url(/img/sp-sample-ea.jpg)"><span>タップで顔を見る</span></div>
-    <div class="tx"><b>あなたの赤い糸の先にいる人は？</b><p>命式が引き寄せる相手を14項目で。出会う時期と、その人の顔まで。</p><i>未来のパートナーを見る · ¥1,980</i><small>似顔絵はAIが鑑定から描いた架空の人物です</small></div>
+    <div class="tx"><span class="seat" id="seat" hidden></span><b>あなたの赤い糸の先にいる人は？</b><p>命式が引き寄せる相手を14項目で。出会う時期と、その人の顔まで。</p><i>未来のパートナーを見る · ¥1,980</i><small>似顔絵はAIが鑑定から描いた架空の人物です</small></div>
   </a>
 </section>
 <section>
@@ -245,7 +246,8 @@ function reveal(p){var inp=input(p),D=ymd(now);var tg=window.TIMING.today(inp,'l
  setTimeout(function(){show(p,true);st.classList.remove('on')},2600)}
 function ring(s,c){var r=36,C=2*Math.PI*r;return '<div class="ring" aria-hidden="true"><svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="'+r+'" fill="none" stroke="rgba(242,232,213,.1)" stroke-width="8"/><circle cx="42" cy="42" r="'+r+'" fill="none" stroke="'+c+'" stroke-width="8" stroke-linecap="round" stroke-dasharray="0 '+C.toFixed(1)+'" data-to="'+(C*s/100).toFixed(1)+' '+C.toFixed(1)+'"/></svg><b>'+s+'</b></div>'}
 var last={};
-function show(p,scroll){me=p;var inp=input(p);var day=new Date(now.getFullYear(),now.getMonth(),now.getDate()+off);var D=ymd(day);
+function setSeat(inp){try{var b=window.TIMING.pillars(inp).day[1],J={子:'ねずみ・水',丑:'うし・土',寅:'とら・木',卯:'うさぎ・木',辰:'たつ・土',巳:'へび・火',午:'うま・火',未:'ひつじ・土',申:'さる・金',酉:'とり・金',戌:'いぬ・土',亥:'いのしし・水'},x=$('seat');x.textContent='あなたの配偶者の座：'+b+'（'+J[b]+'）';x.hidden=false}catch(e){}}
+function show(p,scroll){me=p;var inp=input(p);setSeat(inp);var day=new Date(now.getFullYear(),now.getMonth(),now.getDate()+off);var D=ymd(day);
  $('whoTxt').textContent=p.y+'年'+p.m+'月'+p.d+'日生まれ';
  $('h2day').textContent=(off?'明日':'今日')+'、'+D[1]+'月'+D[2]+'日';
  var best=null,html='';
