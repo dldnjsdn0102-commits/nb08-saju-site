@@ -1,1 +1,314 @@
-<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=/ja/order/"><title>ご注文フォーム</title><script>location.replace('/ja/order/'+location.search)</script></head><body><a href="/ja/order/">ご注文フォームへ</a></body></html>
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>生年月日の入力 — 韓国四柱推命 Red Thread</title>
+<meta name="description" content="韓国の四柱推命（サジュ）鑑定のお申し込み。生年月日・生まれた時刻・生まれた場所を入力すると、あなたの命式から鑑定をつくってメールでお届けします。">
+<link rel="canonical" href="https://sajudelo.com/ja/order.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:title" content="生年月日の入力 — 韓国四柱推命 Red Thread"><meta property="og:url" content="https://sajudelo.com/ja/order.html">
+<meta name="robots" content="noindex">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;1,400&family=Manrope:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;600;700&family=Noto+Serif+JP:wght@400;600&family=Noto+Sans+JP:wght@500;700&display=swap">
+<style>/* ja1 */body,button,input,select,textarea{font-family:"Noto Sans JP",Inter,system-ui,sans-serif!important}h1,.ptitle{font-family:"Noto Serif JP",serif!important;font-style:normal!important;letter-spacing:0}h1 em{font-style:normal!important}.lead,.hint,small{line-break:strict;word-break:normal}#pick label small{display:block}.sum dt{font-size:16px!important}</style>
+<style>
+/* VOICE: calm, plain English  IDEA: one short form, then a confirm card  COLOUR: paper + deep indigo + five-element dots  TYPE: system sans 18px  LAYOUT: single column, 560px max */
+:root{color-scheme:light dark;--bg:light-dark(#f6f3ec,#1b1a22);--card:light-dark(#fffdf8,#25232e);--ink:light-dark(#26221d,#eee8dc);--mut:light-dark(#655d52,#b5ac9d);--line:light-dark(#d8d0c0,#3d3948);--ac:light-dark(#2f2a5a,#b9b2f2);--acink:light-dark(#fff,#16141f);--warn:light-dark(#8a4a00,#ffc27a);--ok:light-dark(#1f6b3a,#8fe0a8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+main{max-width:560px;margin:0 auto;padding:20px 16px 48px}
+.proto{font-size:15px;background:light-dark(#fff3d6,#3a2f12);color:var(--warn);border-radius:10px;padding:10px 12px;margin:0 0 16px}
+h1{font-size:clamp(28px,7vw,36px);line-height:1.15;margin:4px 0 8px;text-wrap:balance}
+.lead{color:var(--mut);margin:0 0 18px}
+.dots{display:flex;gap:6px;margin:0 0 10px}.dots i{width:12px;height:12px;border-radius:50%;display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 16px;margin:0 0 16px}
+label,.lab{display:block;font-weight:650;margin:0 0 6px}
+.hint{display:block;font-weight:400;color:var(--mut);font-size:16px;margin-top:2px}
+.f{margin:0 0 20px}.f:last-child{margin-bottom:0}
+input,select{font:inherit;font-size:18px;width:100%;min-height:52px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+input:focus,select:focus{outline:3px solid color-mix(in srgb,var(--ac) 40%,transparent);border-color:var(--ac)}
+.row{display:grid;grid-template-columns:1.3fr .8fr 1fr;gap:8px}
+.chk{display:flex;align-items:center;gap:10px;min-height:48px;margin-top:8px;font-weight:500;cursor:pointer}
+.chk input{width:24px;height:24px;min-height:0;flex:none}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg label{display:flex;align-items:center;justify-content:center;min-height:52px;border:1.5px solid var(--line);border-radius:12px;font-weight:500;cursor:pointer;margin:0}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg input:checked+span{font-weight:700}.seg label:has(input:checked){border-color:var(--ac);background:color-mix(in srgb,var(--ac) 12%,transparent)}
+.seg label:has(input:focus-visible){outline:3px solid color-mix(in srgb,var(--ac) 40%,transparent)}
+
+.list{position:absolute;left:0;right:0;top:100%;z-index:5;background:var(--card);border:1.5px solid var(--ac);border-radius:12px;margin:4px 0 0;padding:4px;list-style:none;max-height:300px;overflow:auto;box-shadow:0 8px 24px rgb(0 0 0/.15)}
+.list li{padding:10px 12px;border-radius:8px;cursor:pointer;min-height:48px}
+.list li[aria-selected=true],.list li:hover{background:color-mix(in srgb,var(--ac) 14%,transparent)}
+.list small{display:block;color:var(--mut);font-size:15px}
+.tz{font-size:16px;color:var(--ok);margin-top:6px;min-height:1.4em}
+.note{font-size:16px;background:color-mix(in srgb,var(--ac) 8%,transparent);border-radius:10px;padding:10px 12px;margin-top:10px}
+.err{color:light-dark(#a3261b,#ff9b8f);font-size:16px;margin-top:6px}
+button{font:inherit;font-weight:700;min-height:56px;width:100%;border-radius:14px;border:0;background:var(--ac);color:var(--acink);font-size:19px;cursor:pointer}
+button.sec{background:transparent;color:var(--ac);border:1.5px solid var(--ac);font-weight:600;font-size:17px;min-height:48px}
+.sum dt{color:var(--mut);font-size:15px;margin-top:10px}.sum dd{margin:0;font-weight:600}
+ol.next{padding-left:22px;margin:6px 0 0}ol.next li{margin:4px 0}
+.fine{font-size:15px;color:var(--mut)}
+[hidden]{display:none!important}
+
+/* v0.2 design standard (12/10 22시): depth + same gold/plum as sales page */
+body{background:radial-gradient(520px 360px at 100% 0%,light-dark(rgba(201,163,90,.22),rgba(201,163,90,.12)),transparent 70%),radial-gradient(480px 420px at 0% 100%,light-dark(rgba(92,70,150,.10),rgba(92,70,150,.25)),transparent 70%),var(--bg);min-height:100vh}
+h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;letter-spacing:.005em;line-height:1.08;font-size:clamp(36px,6vw,46px)}h1 em{font-style:italic;font-weight:500;color:var(--gold,#9a7631)}
+.dots{display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 5px;border-radius:999px;background:light-dark(#2d2640,#2d2640);color:#f4efe6;font:600 14px/1 system-ui,sans-serif;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 4px 12px rgba(0,0,0,.18)}
+.dots i{display:none}
+.dots::before{content:"";width:24px;height:24px;border-radius:50%;background:conic-gradient(#3e8e5c 0 72deg,#d0573f 72deg 144deg,#c18f3e 144deg 216deg,#8a93a3 216deg 288deg,#2f6fa8 288deg 360deg);box-shadow:inset 0 0 0 4px #2d2640,0 0 0 1px rgba(201,163,90,.7)}
+.dots::after{content:"韓国四柱推命 Red Thread"}
+.card{border-color:light-dark(#e6dccb,#3d3948);box-shadow:inset 0 1px 0 light-dark(#fff,rgba(255,255,255,.06)),0 2px 4px rgba(40,30,60,.06),0 14px 32px rgba(40,30,60,.10)}
+input,select{box-shadow:inset 0 2px 3px rgba(40,30,20,.08);background:light-dark(#faf7f1,#1f1d27)}
+.seg label{background:linear-gradient(180deg,var(--card),light-dark(#f4efe6,#211f2a));box-shadow:inset 0 1px 0 light-dark(#fff,rgba(255,255,255,.06)),0 3px 0 var(--line),0 6px 12px rgba(40,30,60,.06);transition:transform .15s ease,box-shadow .15s ease}
+.seg label:has(input:checked){transform:translateY(3px);box-shadow:inset 0 2px 4px rgba(40,30,60,.15),0 0 0 var(--line)}
+button{background:linear-gradient(180deg,#e3c27e 0%,#c9a35a 55%,#b48c43 100%);color:#241d31;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 0 rgba(0,0,0,.12),0 5px 0 #8c6a2c,0 10px 22px rgba(0,0,0,.18);transition:transform .15s ease,box-shadow .15s ease}
+button:active{transform:translateY(4px);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 1px 0 #8c6a2c}
+button.sec{background:linear-gradient(180deg,var(--card),light-dark(#f4efe6,#211f2a));box-shadow:inset 0 1px 0 light-dark(#fff,rgba(255,255,255,.06)),0 3px 0 var(--line)}
+button:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){button,.seg label{transition:none}}
+
+/* rt v1.0 (12/12) — Red Thread (same tokens as home rt v1.0) */
+:root{color-scheme:dark;--bg:#121316;--card:rgba(27,27,31,.92);--ink:#ece4d4;--mut:#b7ad9c;--line:rgba(242,232,213,.16);--ac:#c83228;--acink:#fff4ee;--ok:#90d3ca;--warn:#ffc27a;--gold:#e0473b}
+body{background:linear-gradient(180deg,rgba(10,11,14,.70),#121316 520px),url(img/archive-bg.webp) center top/100% auto no-repeat,#121316}
+h1{font-family:'Noto Serif',Georgia,serif;font-weight:600;letter-spacing:-.015em;color:#f2e8d5;text-shadow:0 2px 20px rgba(0,0,0,.6)}h1 em{color:#e0473b}
+.lead{color:#cfc5b4}
+.dots{background:#c83228;color:#ffe8e5;border-radius:6px;padding:7px 14px;font:700 14px/1 Manrope,Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 6px 18px rgba(200,50,40,.35)}
+.dots::before{display:none}
+.card{background:linear-gradient(180deg,rgba(31,31,35,.94),rgba(20,21,25,.94));border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(242,232,213,.08),0 16px 40px rgba(0,0,0,.55)}
+label,.lab{color:#f2e8d5}
+input,select{background:rgba(10,11,14,.85);border-color:rgba(242,232,213,.18);color:#f2e8d5;box-shadow:inset 0 2px 6px rgba(0,0,0,.5)}
+input:focus,select:focus{border-color:#2a6f68;outline:3px solid rgba(144,211,202,.35)}
+.seg label{background:linear-gradient(180deg,#26272b,#17181b);border-color:rgba(242,232,213,.16);box-shadow:inset 0 1px 0 rgba(242,232,213,.08),0 3px 0 #000,0 8px 16px rgba(0,0,0,.4)}
+.seg label:has(input:checked){border-color:#c83228;background:linear-gradient(180deg,rgba(200,50,40,.28),rgba(200,50,40,.12));box-shadow:inset 0 0 0 1px rgba(224,71,59,.5),0 0 18px rgba(200,50,40,.25)}
+.list{background:#1b1b1f;border-color:#2a6f68}
+.note{background:rgba(42,111,104,.18);border:1px solid rgba(42,111,104,.35)}
+button{background:linear-gradient(180deg,#e0473b 0%,#c83228 55%,#a9261e 100%);color:#fff4ee;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -2px 0 rgba(0,0,0,.18),0 5px 0 #7d1a14,0 14px 30px rgba(200,50,40,.3)}
+button.sec{background:transparent;color:#90d3ca;border:1.5px solid #2a6f68;box-shadow:none}
+.proto{background:rgba(255,194,122,.12)}
+.pick{display:grid;gap:10px;margin:0 0 18px}
+.pick label{display:grid;grid-template-columns:auto 1fr auto;gap:4px 12px;align-items:start;border:1.5px solid var(--line);border-radius:14px;padding:14px;background:var(--card);cursor:pointer;margin:0;font-weight:400}
+.pick label:has(input:checked){border-color:var(--ac);background:color-mix(in srgb,var(--ac) 10%,var(--card))}
+.pick label:has(input:focus-visible){outline:3px solid color-mix(in srgb,var(--ac) 40%,transparent)}
+.pick input{width:22px;height:22px;min-height:0;margin:3px 0 0;accent-color:var(--ac)}
+.pick b{font-size:19px}.pick .pr{font-weight:800;font-size:20px;white-space:nowrap}
+.pick small{grid-column:2/4;color:var(--mut);font-size:16px;line-height:1.45}
+/* v3 (12/13): ladder + pick 3 + partner */
+.pick label.best{border:2px solid var(--ac);box-shadow:0 0 0 4px rgba(200,50,40,.15)}
+.pick .tag{display:inline-block;vertical-align:2px;margin-left:6px;background:var(--ac);color:#fff;font:700 13px/1 Manrope,Inter,sans-serif;letter-spacing:.06em;padding:5px 8px;border-radius:999px}
+.pick label.soon{opacity:.62}.pick label.soon .pr::after{content:" · soon";font-weight:600;font-size:15px;color:var(--mut)}
+.pick.one label:not(:has(input:checked)){display:none}
+.allr{display:none;background:transparent;border:0;box-shadow:none;color:#90d3ca;text-decoration:underline;font-weight:600;font-size:17px;min-height:48px;width:auto;padding:0 4px;margin:-8px 0 14px}.pick.one+.allr{display:inline-block}
+.p3{display:grid;gap:2px}.p3 .chk{margin-top:0}
+.ptitle{font-family:'Noto Serif',Georgia,serif;font-size:24px;font-weight:600;color:#f2e8d5;border-top:1px solid var(--line);padding-top:18px;margin:4px 0 4px}
+.sum dt.sec{color:#e0473b;font-weight:700;font-size:16px;margin-top:16px;text-transform:uppercase;letter-spacing:.08em}
+</style><style>/* q-site-16px (사업기획 방) */.tag{font-size:16px!important}.fine,footer,footer a{font-size:16px!important}footer a{display:inline-block;min-height:44px;line-height:44px}</style>
+<!-- c1-choose --></head><body><main>
+
+<section id="s1">
+<div class="dots" aria-hidden="true"><i style="background:#3f8f4e"></i><i style="background:#c8463b"></i><i style="background:#c9962c"></i><i style="background:#9aa3ad"></i><i style="background:#2f6fa8"></i></div>
+<h1 id="ph">鑑定のお申し込み</h1>
+<p class="lead" id="pl">生年月日・生まれた時刻・場所から、あなたの命式を計算します。入力は1分ほどです。</p>
+<div class="err" id="e-prod" role="alert" hidden></div>
+<fieldset class="pick" id="pick" style="border:0;padding:0"><legend class="lab">鑑定を選ぶ</legend> <label><input type="radio" name="prod" value="year"><b>2027年の年運</b><span class="pr" data-ab="year">¥1,980</span><small>丁未（ひのとひつじ）の2027年が、あなたの8文字にどう当たるか。月ごとの流れと、動きやすい月・慎重にしたい月。</small></label> <label><input type="radio" name="prod" value="lovecompat"><b>恋愛＋相性セット</b><span class="pr">¥3,980</span><small>あなたの恋愛の型と2027年の恋愛の流れ、そしてお相手との相性。お相手の生年月日が必要です。</small></label> <label><input type="radio" name="prod" value="spouse"><b>未来のパートナー診断 <span class="tag">New</span></b><span class="pr">¥1,980</span><small>命式が引き寄せる人の14の特徴、出会う時期と場所、そして見た目をあなたが選べるAI肖像。</small></label> </fieldset>
+<button type="button" class="allr" id="allr" hidden>ほかの鑑定</button>
+<div id="p3box" hidden></div><div id="e-p3" hidden></div><div id="p3n" hidden></div>
+
+<form id="form" class="card" novalidate>
+ <div class="f"><label for="nm">お名前 <span class="hint">鑑定のいちばん上に表示されます。ニックネームでもかまいません。</span></label>
+  <input id="nm" autocomplete="given-name" maxlength="30" placeholder="例：みな"><div class="err" id="e-nm" hidden></div></div>
+
+ <div class="f"><span class="lab" id="dl">生年月日</span>
+  <div class="row" role="group" aria-labelledby="dl">
+   <input id="yy" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="西暦（例：1996）" aria-label="年"> <select id="mo" aria-label="月"><option value="">月</option></select> <select id="dd" aria-label="日"><option value="">日</option></select>
+  </div><div class="err" id="e-date" hidden></div></div>
+
+ <div class="f"><label for="tm">生まれた時刻 <span class="hint">生まれた場所の時刻です。母子手帳の出生時刻を見るのがいちばん確実です。</span></label>
+  <input id="tm" type="time">
+  <label class="chk"><input type="checkbox" id="unk"> 生まれた時刻がわからない</label>
+  <div class="note" id="unknote" hidden>大丈夫です。年・月・日の6文字で命式をつくります（8文字のうち時柱だけ空けます）。五行や2027年の月ごとの流れはそのまま計算します。あとで時刻がわかったら、届いたメールに30日以内に返信いただければ無料で作り直します。</div>
+  <div class="err" id="e-time" hidden></div></div>
+
+ <div class="f ac"><label for="city">生まれた場所 <span class="hint">市区町村名を入力して一覧から選んでください（例：東京、大阪、札幌）。時差とサマータイムは自動で計算します。</span></label>
+  <div style="position:relative"><input id="city" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="clist" autocomplete="off" placeholder="例：東京、大阪、ソウル">
+  <ul class="list" id="clist" role="listbox" hidden></ul></div>
+  <div class="tz" id="tz" aria-live="polite"></div>
+  <label class="chk"><input type="checkbox" id="nocity"> 一覧に見つからない</label>
+  <div id="manual" hidden>
+   <select id="tzsel" aria-label="Time zone"></select>
+   <div class="hint">いちばん近い大きな都市のタイムゾーンを選んでください。その都市の経度を使います（多くの場合、誤差は数分以内です）。</div>
+  </div>
+  <div class="err" id="e-city" hidden></div></div>
+
+ <div class="f"><span class="lab" id="sl">性別（出生時） <span class="hint">四柱推命の伝統どおり、10年ごとの大運の進む向きを決めるためだけに使います。</span></span>
+  <div class="seg" role="radiogroup" aria-labelledby="sl">
+   <label><input type="radio" name="sx" value="F"><span>女性</span></label> <label><input type="radio" name="sx" value="M"><span>男性</span></label>
+  </div><div class="err" id="e-sx" hidden></div></div>
+
+<div id="spbox" hidden><!-- sp1-ja -->
+ <div class="ptitle">AI肖像</div>
+ <p class="hint" style="margin:0 0 14px">肖像はAIが描く架空の人物で、実在の顔や予言ではありません。見た目はあなたが選び、命式が雰囲気とスタイルを加えます。</p>
+ <div class="f"><label for="sp-g">思い浮かべる人</label><select id="sp-g"><option value="">選んでください</option><option value="m">男性</option><option value="w">女性</option><option value="x">どちらでも（おまかせ）</option></select><div class="err" id="e-sp-g" hidden></div></div>
+ <div class="f"><label for="sp-a">見た目</label><select id="sp-a"><option value="">選んでください</option><option value="eastasian">東アジア系</option><option value="southasian">南アジア系</option><option value="seasian">東南アジア系</option><option value="black">ブラック</option><option value="white">白人系</option><option value="latino">ラテン系</option><option value="mena">中東・北アフリカ系</option><option value="mixed">ミックス</option></select><div class="err" id="e-sp-a" hidden></div></div>
+</div>
+ <label class="chk" id="pwithl" hidden><input type="checkbox" id="pwith"> お相手を追加</label>
+ <div id="pbox" hidden>
+ <div class="ptitle">お相手</div>
+ <p class="hint" style="margin:0 0 14px">あなたの命式と重ねて読みます。この鑑定をつくるためだけに使います。</p>
+ <div class="f"><label for="p-nm">お相手のお名前</label><input id="p-nm" maxlength="30" placeholder="例：じゅん"><div class="err" id="e-p-nm" hidden></div></div>
+ <div class="f"><span class="lab" id="p-dl">お相手の生年月日</span>
+  <div class="row" role="group" aria-labelledby="p-dl"><input id="p-yy" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="西暦" aria-label="年"><select id="p-mo" aria-label="月"><option value="">月</option></select><select id="p-dd" aria-label="日"><option value="">日</option></select></div><div class="err" id="e-p-date" hidden></div></div>
+ <div class="f"><label for="p-tm">お相手の生まれた時刻</label><input id="p-tm" type="time"><label class="chk"><input type="checkbox" id="p-unk"> お相手の時刻がわからない</label><div class="err" id="e-p-time" hidden></div></div>
+ <div class="f ac"><label for="p-city">お相手の生まれた場所</label><div style="position:relative"><input id="p-city" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="p-clist" autocomplete="off" placeholder="例：福岡、ソウル"><ul class="list" id="p-clist" role="listbox" hidden></ul></div><div class="tz" id="p-tz" aria-live="polite"></div><div class="err" id="e-p-city" hidden></div></div>
+ <div class="f"><span class="lab" id="p-sl">お相手の性別（出生時）</span><div class="seg" role="radiogroup" aria-labelledby="p-sl"><label><input type="radio" name="p-sx" value="F"><span>女性</span></label><label><input type="radio" name="p-sx" value="M"><span>男性</span></label></div><div class="err" id="e-p-sx" hidden></div></div>
+ </div>
+ <button type="submit">入力内容を確認する</button>
+</form>
+<p class="fine">自分をふり返るための読みものです。予言や、医療・法律・投資の助言ではありません。</p>
+</section>
+
+<section id="s2" hidden>
+<h1>この内容でよろしいですか？</h1>
+<p class="lead">命式はすべてこの情報で決まります。1分の確認で、まちがった鑑定を防げます。</p>
+<div class="card"><dl class="sum" id="sum"></dl></div>
+<button class="sec" id="edit" type="button">入力をなおす</button>
+<div style="height:12px"></div>
+<label class="chk" id="mmw" hidden><input type="checkbox" id="mm"></label>
+<p class="fine" id="mmi" hidden></p>
+<div style="height:8px"></div>
+<button id="pay" type="button">お支払いへ進む</button>
+<div style="height:12px"></div>
+<button class="sec" id="free" type="button" hidden></button>
+<p class="fine" id="payinfo">決済はGumroad（米国）で、カードまたはPayPal。カード明細には米ドル換算額が表示されます。入力した内容はそのまま引き継がれます。</p><p class="warn" style="border-left:4px solid #c83228;padding:10px 14px;background:rgba(200,50,40,.12);border-radius:8px;font-weight:700">デジタル商品のため、お届け後の返品・返金はお受けしていません。入力ミスは、届いたメールへの返信で無料で作り直します。</p>
+<div class="card"><span class="lab">このあとの流れ</span>
+ <ol class="next"><li>次のページでメールアドレスを入力し、お支払い。</li> <li id="nx2"></li> <li>届かないときは迷惑メールフォルダを確認するか、領収メールに返信してください。24時間以内にお返事します。</li></ol></div>
+</section>
+
+<script src="/ja/cities-ja.js"></script> <script src="/cities.js"></script>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+// [name, country, IANA zone, longitude]. 85 curated + cities.js (5,236 cities, pop 20k+, city-timezones MIT / Natural Earth).
+const C=[["Seoul","South Korea","Asia/Seoul",126.98],["Busan","South Korea","Asia/Seoul",129.08],["Incheon","South Korea","Asia/Seoul",126.71],["Daegu","South Korea","Asia/Seoul",128.6],["Gwangju","South Korea","Asia/Seoul",126.85],["Daejeon","South Korea","Asia/Seoul",127.38],["Jeju","South Korea","Asia/Seoul",126.53],
+["Tokyo","Japan","Asia/Tokyo",139.69],["Osaka","Japan","Asia/Tokyo",135.5],["Beijing","China","Asia/Shanghai",116.4],["Shanghai","China","Asia/Shanghai",121.47],["Hong Kong","Hong Kong","Asia/Hong_Kong",114.17],["Taipei","Taiwan","Asia/Taipei",121.56],["Singapore","Singapore","Asia/Singapore",103.82],["Kuala Lumpur","Malaysia","Asia/Kuala_Lumpur",101.69],["Manila","Philippines","Asia/Manila",120.98],["Cebu","Philippines","Asia/Manila",123.89],["Jakarta","Indonesia","Asia/Jakarta",106.85],["Bangkok","Thailand","Asia/Bangkok",100.5],["Ho Chi Minh City","Vietnam","Asia/Ho_Chi_Minh",106.63],["Hanoi","Vietnam","Asia/Bangkok",105.85],["Mumbai","India","Asia/Kolkata",72.88],["Delhi","India","Asia/Kolkata",77.21],["Dubai","United Arab Emirates","Asia/Dubai",55.27],
+["New York","USA","America/New_York",-74.01],["Los Angeles","USA","America/Los_Angeles",-118.24],["Chicago","USA","America/Chicago",-87.63],["Houston","USA","America/Chicago",-95.37],["Dallas","USA","America/Chicago",-96.8],["Phoenix","USA","America/Phoenix",-112.07],["Philadelphia","USA","America/New_York",-75.17],["San Francisco","USA","America/Los_Angeles",-122.42],["San Diego","USA","America/Los_Angeles",-117.16],["Seattle","USA","America/Los_Angeles",-122.33],["Boston","USA","America/New_York",-71.06],["Washington, D.C.","USA","America/New_York",-77.04],["Atlanta","USA","America/New_York",-84.39],["Miami","USA","America/New_York",-80.19],["Denver","USA","America/Denver",-104.99],["Honolulu","USA","Pacific/Honolulu",-157.86],["Anchorage","USA","America/Anchorage",-149.9],
+["Toronto","Canada","America/Toronto",-79.38],["Vancouver","Canada","America/Vancouver",-123.12],["Montreal","Canada","America/Toronto",-73.57],["Calgary","Canada","America/Edmonton",-114.07],["Mexico City","Mexico","America/Mexico_City",-99.13],["São Paulo","Brazil","America/Sao_Paulo",-46.63],["Rio de Janeiro","Brazil","America/Sao_Paulo",-43.17],["Buenos Aires","Argentina","America/Argentina/Buenos_Aires",-58.38],["Santiago","Chile","America/Santiago",-70.67],["Lima","Peru","America/Lima",-77.04],["Bogotá","Colombia","America/Bogota",-74.07],
+["London","United Kingdom","Europe/London",-0.13],["Manchester","United Kingdom","Europe/London",-2.24],["Dublin","Ireland","Europe/Dublin",-6.26],["Paris","France","Europe/Paris",2.35],["Berlin","Germany","Europe/Berlin",13.4],["Munich","Germany","Europe/Berlin",11.58],["Madrid","Spain","Europe/Madrid",-3.7],["Barcelona","Spain","Europe/Madrid",2.17],["Rome","Italy","Europe/Rome",12.5],["Milan","Italy","Europe/Rome",9.19],["Amsterdam","Netherlands","Europe/Amsterdam",4.9],["Brussels","Belgium","Europe/Brussels",4.35],["Zurich","Switzerland","Europe/Zurich",8.54],["Vienna","Austria","Europe/Vienna",16.37],["Stockholm","Sweden","Europe/Stockholm",18.07],["Oslo","Norway","Europe/Oslo",10.75],["Copenhagen","Denmark","Europe/Copenhagen",12.57],["Helsinki","Finland","Europe/Helsinki",24.94],["Warsaw","Poland","Europe/Warsaw",21.01],["Lisbon","Portugal","Europe/Lisbon",-9.14],["Athens","Greece","Europe/Athens",23.73],["Istanbul","Turkey","Europe/Istanbul",28.98],["Moscow","Russia","Europe/Moscow",37.62],
+["Sydney","Australia","Australia/Sydney",151.21],["Melbourne","Australia","Australia/Melbourne",144.96],["Brisbane","Australia","Australia/Brisbane",153.03],["Perth","Australia","Australia/Perth",115.86],["Adelaide","Australia","Australia/Adelaide",138.6],["Auckland","New Zealand","Pacific/Auckland",174.76],
+["Cairo","Egypt","Africa/Cairo",31.24],["Lagos","Nigeria","Africa/Lagos",3.38],["Nairobi","Kenya","Africa/Nairobi",36.82],["Johannesburg","South Africa","Africa/Johannesburg",28.05]];
+try{(window.NB08_CITIES_JA||[]).slice().reverse().forEach(c=>C.unshift(c));(window.NB08_CITIES||[]).forEach(c=>C.push(c))}catch(e){}
+const ZL={};C.forEach(c=>{if(!(c[2] in ZL))ZL[c[2]]=c});
+const M=["1月","2月","3月","4月","5月","6月","7月","8月","9月","10月","11月","12月"];
+$('mo').innerHTML+=M.map((m,i)=>`<option value="${i+1}">${m}</option>`).join('');
+$('dd').innerHTML+=Array.from({length:31},(_,i)=>`<option>${i+1}</option>`).join('');
+$('tzsel').innerHTML='<option value="">タイムゾーンを選ぶ…</option>'+Object.keys(ZL).sort().map(z=>`<option value="${z}">${z.replace(/_/g,' ')} (${ZL[z][0]})</option>`).join('');
+let place=null,act=-1,items=[];
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
+// UTC offset (minutes) of zone at a local wall time; also whether DST applied (compare Jan/Jul min)
+function off(zone,y,mo,d,h,mi){
+ const guess=Date.UTC(y,mo-1,d,h,mi);
+ const f=new Intl.DateTimeFormat('en-US',{timeZone:zone,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric'});
+ const p=t=>{const o={};f.formatToParts(new Date(t)).forEach(x=>o[x.type]=+x.value);return Date.UTC(o.year,o.month-1,o.day,o.hour,o.minute)};
+ let o1=(p(guess)-guess)/6e4;let o2=(p(guess-o1*6e4)-(guess-o1*6e4))/6e4;return o2;}
+const fmtOff=m=>'UTC'+(m<0?'−':'+')+Math.floor(Math.abs(m)/60)+(Math.abs(m)%60?':'+String(Math.abs(m)%60).padStart(2,'0'):'');
+function dstNote(zone,y,mo,d,h,mi){const o=off(zone,y,mo,d,h,mi),a=off(zone,y,1,15,12,0),b=off(zone,y,7,15,12,0);return {o,dst:a!==b&&o===Math.max(a,b)}}
+function render(){const q=norm($('city').value);items=q.length<2?[]:C.filter(c=>norm(c[0]).startsWith(q)||norm(c[0]+' '+c[1]).includes(q)).slice(0,8);
+ const L=$('clist');act=-1;if(!items.length){L.hidden=true;$('city').setAttribute('aria-expanded','false');if(q.length>=2&&!place)$('tz').textContent='まだ見つかりません。続けて入力するか「一覧に見つからない」にチェックしてください。';return}
+ L.innerHTML=items.map((c,i)=>`<li role="option" id="o${i}" data-i="${i}">${c[0]}<small>${c[1]}</small></li>`).join('');L.hidden=false;$('city').setAttribute('aria-expanded','true');$('tz').textContent=''}
+function pick(c){place={name:c[0],country:c[1],zone:c[2],lon:c[3]};$('city').value=c[0]+'（'+c[1]+'）';$('clist').hidden=true;$('city').setAttribute('aria-expanded','false');showTz()}
+function showTz(){if(!place){$('tz').textContent='';return}const y=+$('yy').value,mo=+$('mo').value,d=+$('dd').value;
+ if(y>1900&&mo&&d){const [h,mi]=($('tm').value||'12:00').split(':').map(Number);const r=dstNote(place.zone,y,mo,d,h,mi);$('tz').textContent='✓ '+place.zone.replace(/_/g,' ')+' · '+fmtOff(r.o)+'（その日の時差）'+(r.dst?' サマータイム期間のため補正しました':'')}
+ else $('tz').textContent='✓ '+place.zone.replace(/_/g,' ')+' — 生年月日を入れると正確な時差を表示します'}
+$('city').addEventListener('input',()=>{place=null;render()});
+$('city').addEventListener('keydown',e=>{const L=$('clist');if(L.hidden)return;if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();act=(act+(e.key==='ArrowDown'?1:-1)+items.length)%items.length;[...L.children].forEach((li,i)=>li.setAttribute('aria-selected',i===act));$('city').setAttribute('aria-activedescendant','o'+act)}else if(e.key==='Enter'&&act>=0){e.preventDefault();pick(items[act])}else if(e.key==='Escape'){L.hidden=true}});
+$('clist').addEventListener('mousedown',e=>{const li=e.target.closest('li');if(li){e.preventDefault();pick(items[+li.dataset.i])}});
+document.addEventListener('click',e=>{if(!e.target.closest('.ac'))$('clist').hidden=true});
+['yy','mo','dd','tm'].forEach(id=>$(id).addEventListener('change',showTz));
+$('unk').addEventListener('change',()=>{const u=$('unk').checked;$('tm').disabled=u;$('tm').hidden=u;$('unknote').hidden=!u;showTz()});
+$('nocity').addEventListener('change',()=>{$('manual').hidden=!$('nocity').checked});
+$('tzsel').addEventListener('change',()=>{const z=$('tzsel').value;if(z){const c=ZL[z];place={name:'(nearest) '+c[0],country:c[1],zone:z,lon:c[3]};$('city').value=c[0]+'付近（'+c[1]+'）';showTz()}});
+function err(id,msg){const e=$(id);e.hidden=!msg;e.textContent=msg||'';return !msg}
+$('form').addEventListener('submit',e=>{e.preventDefault();
+ const y=+$('yy').value,mo=+$('mo').value,d=+$('dd').value,now=new Date().getFullYear();
+ let ok=true,first=null;const chk=(c,id,msg,f)=>{if(!err(id,c?'':msg)){ok=false;first=first||f}};
+ chk($('nm').value.trim(),'e-nm','お名前かニックネームを入力してください（鑑定のいちばん上に表示されます）。','nm');
+ const dim=new Date(y,mo,0).getDate();
+ chk(mo&&d&&y>=1920&&y<=now&&d<=dim,'e-date',!mo||!d||!y?'西暦4けたの年と、月・日を選んでください。':(y<1920||y>now?'年は1920〜'+now+'の間で入力してください。':y+'年'+M[mo-1]+'は'+dim+'日までです。'),'mo');
+ chk($('unk').checked||$('tm').value,'e-time','生まれた時刻を入力するか「生まれた時刻がわからない」にチェックしてください。','tm');
+ chk(place,'e-city','一覧から場所を選ぶか「一覧に見つからない」にチェックしてタイムゾーンを選んでください。','city');
+ const sx=document.querySelector('input[name=sx]:checked');chk(sx,'e-sx','どちらかを選んでください（大運の向きを決めるためだけに使います）。','sl');
+ if(!ok){const el=$(first);el&&el.scrollIntoView({block:'center',behavior:'smooth'});return}
+ const unk=$('unk').checked,[h,mi]=(unk?'12:00':$('tm').value).split(':').map(Number),r=dstNote(place.zone,y,mo,d,h,mi);
+ const tstr=unk?'不明 — 年・月・日の6文字で計算します':$('tm').value+'（現地時刻）';
+ const nm=$('nm').value.trim();
+ $('sum').innerHTML=`<dt>鑑定に表示するお名前</dt><dd>${nm.replace(/[<>&]/g,'')}</dd><dt>生年月日</dt><dd>${y}年${mo}月${d}日</dd><dt>時刻</dt><dd>${tstr}</dd><dt>場所</dt><dd>${place.name}（${place.country}）</dd><dt>使うタイムゾーン</dt><dd>${place.zone.replace(/_/g,' ')} · ${fmtOff(r.o)}${r.dst?' — サマータイム補正あり':''}</dd><dt>大運の向き</dt><dd>${sx.value==='F'?'女性':'男性'}として計算</dd>`;
+ // Compact code for the Gumroad custom field (prefilled via URL parameter at launch)
+ const code=[y,String(mo).padStart(2,'0'),String(d).padStart(2,'0')].join('-')+'|'+(unk?'unknown':$('tm').value)+'|'+place.zone+'|'+place.lon+'|'+sx.value+'|'+nm.replace(/\|/g,'');
+ $('pay').dataset.code=code;
+ $('s1').hidden=true;$('s2').hidden=false;window.scrollTo({top:0});$('s2').querySelector('h1').focus?.()});
+$('edit').addEventListener('click',()=>{$('s2').hidden=true;$('s1').hidden=false;window.scrollTo({top:0})});
+function preview(code){try{let h=NB08Mini.build(code);if(window.NB08MiniLuxe)h=NB08MiniLuxe(h);document.open();document.write(h);document.close();window.scrollTo(0,0)}catch(e){$('payinfo').textContent='プレビューを作れませんでした（'+e.message+'）。'}}
+$('free').addEventListener('click',()=>preview($('pay').dataset.code));
+if(false){const b=document.querySelector('#form button[type=submit]');b.textContent='Show my free preview';$('form').addEventListener('submit',()=>{if(!$('s2').hidden&&$('pay').dataset.code)preview($('pay').dataset.code)})}
+// 출시 때 Gumroad 상품 주소만 넣으면 결제로 넘어감(커스텀 필드 'order'를 URL 파라미터로 미리 채움). 비어 있으면 시제품 안내만.
+// order v2 (NB08 A 46회차): product picker. love/wealth url filled after the owner creates the Gumroad products (board row 155).
+// order v3 (NB08 A 51회차): 가격 사다리 전 상품. url은 대표가 Gumroad 상품을 만든 뒤 채움(보드 행 155). OPEN에 없는 상품은 'soon'(결제 안 열림).
+const NX1='鑑定のリンクが、ふつう1時間ほどでメールに届きます。スマホでそのまま読めます（アプリ不要）。';
+/* ja-ab: 단품 가격 A/B — a ¥1,980 / b ¥1,480 (대표 승인 12/16 09:28, 행 293). ?p=a|b 로 고정 가능, 처음 배정은 기기에 저장 */
+const AB=(()=>{let v='';try{v=(new URLSearchParams(location.search).get('p')||'').toLowerCase();if(v!=='a'&&v!=='b')v=localStorage.getItem('nb08jaab')||'';if(v!=='a'&&v!=='b')v=Math.random()<.5?'a':'b';localStorage.setItem('nb08jaab',v)}catch(e){v=v==='b'?'b':'a'}return v})();
+document.querySelectorAll('[data-ab=year]').forEach(e=>e.textContent=AB==='b'?'¥1,480':'¥1,980');
+const PRODUCTS={year:{url:'https://deloshop.gumroad.com/l/red-thread-ja-year'+(AB==='b'?'-b':''),h:'2027年の年運',l:'あなたの命式から、2027年（丁未）の流れを月ごとに読みます。入力は1分ほどです。',nx:NX1},
+ spouse:{url:'https://deloshop.gumroad.com/l/red-thread-ja-future-partner',sp:1,h:'未来のパートナー診断',l:'あなたの命式が引き寄せる人の見た目・性格・出会う時期と場所など14項目と、見た目をあなたが選べるAI肖像。内省とお楽しみのための鑑定です。入力は1分ほど。',nx:'鑑定のリンクは1日ほどでAI肖像と一緒にメールに届きます。アプリ不要、スマホでそのまま開けます。'},/* sp1-ja */
+ lovecompat:{url:'https://deloshop.gumroad.com/l/red-thread-ja-love-compat',two:1,h:'恋愛＋相性セット',l:'あなたの恋愛の型と2027年の恋愛の流れ、そしてお相手との相性。ふたり分の生年月日を入力します（2分ほど）。',nx:'恋愛と相性、ふたつの鑑定のリンクが、ふつう1時間ほどでメールに届きます。'}};
+// 판매 열림 — 점검표 전 항목 ✓ 상품만(12/13 01시: PDF·Glance·Love·Wealth). 결제 주소가 비면 버튼은 'Checkout opens soon'.
+const OPEN=['year','spouse']; // 12/17: 恋愛＋相性은 파이프라인 일본어 연결 전이라 닫음, 미래 배우자 열림 // 12/13 16:3x 사업기획 방: 대표 '1시간 안' 결정(행 186)·발송 깨우기 설치·Gumroad 9개 등록 완료 → 점검표 전 항목 ✓ 상품 전부 열림
+const SIX=['love','wealth','career','business','year','compat'];
+document.querySelectorAll('input[name=prod]').forEach(r=>{if(!OPEN.includes(r.value))r.closest('label').classList.add('soon')});
+let PROD=null,CHECKOUT_URL='';/* c1: no default reading */const ORDER_PARAM='order';
+const picks=()=>[...document.querySelectorAll('input[name=p3]:checked')].map(x=>x.value);
+const needTwo=()=>!!(PROD&&PRODUCTS[PROD].two)||(PROD==='pick3'&&picks().includes('compat'))||(PROD==='everything'&&$('pwith').checked);
+const syncTwo=()=>{$('pwithl').hidden=PROD!=='everything';$('pbox').hidden=!needTwo();};
+const setProd=v=>{if(!PRODUCTS[v])v='year';PROD=v;const P=PRODUCTS[v];if($('mmw')){$('mmw').hidden=true;$('mmi').hidden=true;}CHECKOUT_URL=OPEN.includes(v)?P.url:'';$('ph').textContent=P.h;$('pl').textContent=P.l;$('nx2').textContent=P.nx;
+ document.querySelectorAll('input[name=prod]').forEach(r=>{r.checked=r.value===v});err('e-prod','');$('pick').querySelector('legend').removeAttribute('style');$('free').hidden=true;$('p3box').hidden=v!=='pick3';$('spbox').hidden=v!=='spouse';syncTwo();
+ $('pay').textContent=CHECKOUT_URL?'お支払いへ進む':'まもなく受付開始'};
+document.querySelectorAll('input[name=prod]').forEach(r=>r.addEventListener('change',()=>{setProd(r.value);try{history.replaceState(null,'','#'+r.value)}catch(e){}}));
+$('pwith').addEventListener('change',syncTwo);
+document.querySelectorAll('input[name=p3]').forEach(c=>c.addEventListener('change',()=>{if(picks().length>3)c.checked=false;syncTwo();err('e-p3','')}));
+// partner fields (same rules as yours)
+$('p-mo').innerHTML+=M.map((m,i)=>`<option value="${i+1}">${m}</option>`).join('');
+$('p-dd').innerHTML+=Array.from({length:31},(_,i)=>`<option>${i+1}</option>`).join('');
+let pplace=null,pitems=[];
+function prender(){const q=norm($('p-city').value);pitems=q.length<2?[]:C.filter(c=>norm(c[0]).startsWith(q)||norm(c[0]+' '+c[1]).includes(q)).slice(0,8);const L=$('p-clist');
+ if(!pitems.length){L.hidden=true;$('p-city').setAttribute('aria-expanded','false');return}
+ L.innerHTML=pitems.map((c,i)=>`<li role="option" data-i="${i}">${c[0]}<small>${c[1]}</small></li>`).join('');L.hidden=false;$('p-city').setAttribute('aria-expanded','true')}
+function ppick(c){pplace={name:c[0],country:c[1],zone:c[2],lon:c[3]};$('p-city').value=c[0]+'（'+c[1]+'）';$('p-clist').hidden=true;$('p-tz').textContent='✓ '+c[2].replace(/_/g,' ')}
+$('p-city').addEventListener('input',()=>{pplace=null;$('p-tz').textContent='';prender()});
+$('p-clist').addEventListener('mousedown',e=>{const li=e.target.closest('li');if(li){e.preventDefault();ppick(pitems[+li.dataset.i])}});
+document.addEventListener('click',e=>{if(!e.target.closest('.ac'))$('p-clist').hidden=true});
+$('p-unk').addEventListener('change',()=>{const u=$('p-unk').checked;$('p-tm').disabled=u;$('p-tm').hidden=u});
+// 제출 보강: 기존 검사 뒤(캡처 단계에서 먼저) 골라 담기·상대 검사 → 실패면 막음, 성공이면 기존 처리 뒤 코드에 붙임
+$('form').addEventListener('submit',e=>{let ok=true,first=null;
+ if(!PROD){ok=false;err('e-prod','先に上で鑑定を選んでください。');first=first||'e-prod'}
+ if(PROD==='pick3'&&picks().length!==3){ok=false;err('e-p3','');first=first||'p3box'}
+ if(needTwo()){const y=+$('p-yy').value,mo=+$('p-mo').value,d=+$('p-dd').value,now=new Date().getFullYear(),dim=new Date(y,mo,0).getDate();
+  const c=(v,id,msg,f)=>{if(!err(id,v?'':msg)){ok=false;first=first||f}};
+  c($('p-nm').value.trim(),'e-p-nm','お相手のお名前かニックネームを入力してください。','p-nm');
+  c(mo&&d&&y>=1920&&y<=now&&d<=dim,'e-p-date','お相手の西暦4けたの年と、月・日を選んでください。','p-mo');
+  c($('p-unk').checked||$('p-tm').value,'e-p-time','お相手の時刻を入力するか「お相手の時刻がわからない」にチェックしてください。','p-tm');
+  c(pplace,'e-p-city','お相手の生まれた場所を一覧から選んでください。','p-city');
+  c(document.querySelector('input[name=p-sx]:checked'),'e-p-sx','どちらかを選んでください。','p-sl')}
+ if(!ok){e.preventDefault();e.stopImmediatePropagation();const el=$(first);el&&el.scrollIntoView({block:'center',behavior:'smooth'})}},true);
+$('form').addEventListener('submit',()=>{if($('s2').hidden||!$('pay').dataset.code)return;let code=$('pay').dataset.code.split('||')[0].split('##')[0];
+ if(needTwo()){const y=+$('p-yy').value,mo=+$('p-mo').value,d=+$('p-dd').value,u=$('p-unk').checked,sx=document.querySelector('input[name=p-sx]:checked').value,nm=$('p-nm').value.trim();
+  code+='||'+[y,String(mo).padStart(2,'0'),String(d).padStart(2,'0')].join('-')+'|'+(u?'unknown':$('p-tm').value)+'|'+pplace.zone+'|'+pplace.lon+'|'+sx+'|'+nm.replace(/\|/g,'');
+  const tstr=u?'不明':$('p-tm').value+'（現地時刻）';
+  $('sum').insertAdjacentHTML('beforeend',`<dt class="sec">お相手</dt><dt>お名前</dt><dd>${nm.replace(/[<>&]/g,'')}</dd><dt>生年月日</dt><dd>${y}年${mo}月${d}日</dd><dt>時刻</dt><dd>${tstr}</dd><dt>場所</dt><dd>${pplace.name}（${pplace.country}）· ${pplace.zone.replace(/_/g,' ')}</dd><dt>大運の向き</dt><dd>${sx==='F'?'女性':'男性'}として計算</dd>`)}
+ if(PROD==='lovecompat')code+='##love,compat';
+ $('sum').insertAdjacentHTML('afterbegin',`<dt>鑑定</dt><dd>${PRODUCTS[PROD].h}${PROD==='year'?(AB==='b'?' · ¥1,480':' · ¥1,980'):PROD==='spouse'?' · ¥1,980':' · ¥3,980'}</dd>`);
+ $('pay').dataset.code=code});
+{const h0=(location.hash||'').slice(1),v0=h0==='love-compat'?'lovecompat':h0;if(PRODUCTS[v0]){setProd(v0)}else{/* c1: arrive with no reading chosen */$('ph').textContent='鑑定を選ぶ';$('pick').querySelector('legend').style.cssText='position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap';$('pl').textContent='どの鑑定も、生年月日・時刻・場所から計算します。下から選んで、入力は一度だけ。';$('free').hidden=true;$('p3box').hidden=true;syncTwo();$('pay').textContent='お支払いへ進む'}}
+$('allr').addEventListener('click',()=>{$('pick').classList.remove('one')});addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(PRODUCTS[v])setProd(v)});
+const DCODE=(new URLSearchParams(location.search).get('code')||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,30);
+$('pay').addEventListener('click',()=>{if(PROD==='spouse'){const g=$('sp-g').value,a=$('sp-a').value;if(!g||!a){$('edit').click();setTimeout(()=>{err(!g?'e-sp-g':'e-sp-a','肖像のために選んでください。');(!g?$('sp-g'):$('sp-a')).focus()},50);return}}const code=$('pay').dataset.code+(PROD==='spouse'&&$('pay').dataset.code?'~sp:'+$('sp-g').value+'.'+$('sp-a').value:'');if(CHECKOUT_URL&&code){/* out1: 결제 클릭 1회 기록(v.js는 <a>만 셈) */try{const q=new URLSearchParams(location.search),U=new URL(CHECKOUT_URL),W='https://delo-reading.deloshopdelo.workers.dev/v?h='+encodeURIComponent(location.hostname)+'&p='+encodeURIComponent('/out/'+U.hostname+U.pathname.slice(0,60))+'&r='+encodeURIComponent(document.referrer||'')+'&u='+encodeURIComponent(q.get('utm_source')||q.get('ref')||'');navigator.sendBeacon?navigator.sendBeacon(W):(new Image().src=W)}catch(e){}location.href=CHECKOUT_URL+(DCODE?'/'+DCODE:'')+(CHECKOUT_URL.includes('?')?'&':'?')+ORDER_PARAM+'='+encodeURIComponent(code);return}if(!CHECKOUT_URL){$('payinfo').textContent='この鑑定はまもなく受付を始めます。';return}$('payinfo').textContent='お支払いページを開けませんでした。help@deloshop.co.kr までご連絡ください。'});
+})();
+</script></main><footer style="text-align:center;font:15px/1.6 Inter,system-ui,sans-serif;color:#7d7385;padding:22px 16px 32px">DELO（デロ）· 韓国四柱推命 Red Thread · 自分をふり返るための読みものです。<br><a href="/ja/tokushoho/" style="color:inherit">特定商取引法に基づく表記</a> · <a href="/policy.html" style="color:inherit">プライバシー</a> · <a href="mailto:help@deloshop.co.kr" style="color:inherit">help@deloshop.co.kr</a></footer><script src="https://sajudelo.com/v.js" defer></script>
+<!-- n1-name --><!-- ja-order v1 -->
+</body></html>
