@@ -1,0 +1,244 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>오늘의 운세 — 무료 매일 사주 점수 · 붉은실</title>
+<meta name="claude:search" content="Korean version. Free daily Korean saju page: enter a birth date once and see today's flow scores for love, money, work and exams, and helpful people, each with a reason and a best two-hour window, plus a locked preview of this week and a picker for weekly or monthly readings. Dark ink and cinnabar design.">
+<meta name="description" content="매일 무료. 오늘의 기운이 내 사주와 어떻게 만나는지 연애·재물·일·귀인 4가지 점수로. 이유와 가장 좋은 2시간까지. 가입 없이.">
+<link rel="canonical" href="https://sajudelo.com/ko/today/"><link rel="alternate" hreflang="ko" href="https://sajudelo.com/ko/today/"><link rel="alternate" hreflang="en" href="https://sajudelo.com/today/"><link rel="alternate" hreflang="ja" href="https://sajudelo.com/ja/today/"><link rel="alternate" hreflang="en" href="https://sajudelo.com/today/"><link rel="alternate" hreflang="ja" href="https://sajudelo.com/ja/today/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="오늘의 운세 — 무료 사주 점수">
+<meta property="og:description" content="연애·재물·일·귀인. 오늘의 점수와 이유, 좋은 시간대. 무료·가입 없이.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700;800&family=Noto+Serif:wght@400;600&family=Noto+Serif+KR:wght@600&family=Manrope:wght@600;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--ink0:#0a0b0e;--ink1:#121316;--card:#17181c;--moon:#f2e8d5;--moon2:#cfc5b4;--mute:#a59c8e;--cin:#c83228;--cin2:#e0473b;--teal:#2a6f68;--teal2:#90d3ca;--gold:#e2b866;--line:rgba(242,232,213,.14)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--ink1);color:var(--moon);font:18px/1.7 'Noto Sans KR','Apple SD Gothic Neo',sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:560px;margin:0 auto;padding:0 18px}
+.hero{padding:26px 0 30px;background:linear-gradient(180deg,rgba(10,11,14,.55),rgba(10,11,14,.92) 75%,var(--ink1)),url(/free/img/bg-pine.webp) center 30%/cover}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.brand{display:inline-flex;align-items:center;min-height:44px;background:var(--cin);color:#ffe8e5;padding:0 14px;border-radius:8px;font:800 16px Manrope,sans-serif;letter-spacing:.06em;text-decoration:none}
+.date{font:700 16px Manrope,sans-serif;color:var(--moon2)}
+h1{font-weight:600;font-size:clamp(34px,8.5vw,48px);line-height:1.1;margin:22px 0 10px}
+.lead{color:var(--moon2);font-size:19px;margin:0 0 20px}
+.pill{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:0;list-style:none}
+.pill li{font:700 16px Manrope,sans-serif;color:var(--teal2);background:rgba(42,111,104,.18);border:1px solid rgba(144,211,202,.3);padding:6px 12px;border-radius:999px}
+form,.panel{padding:18px;border-radius:18px;background:linear-gradient(180deg,rgba(31,31,35,.95),rgba(20,21,25,.95));border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+label,.lb{display:block;font:700 17px Manrope,sans-serif;margin:0 0 8px}
+.row{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8px}
+select{width:100%;min-height:52px;font:600 18px Manrope,sans-serif;color:var(--moon);background:rgba(10,11,14,.85);border:1px solid rgba(242,232,213,.2);border-radius:12px;padding:0 10px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0 0}
+.seg button{min-height:52px;border-radius:12px;border:1.5px solid rgba(242,232,213,.2);background:rgba(10,11,14,.6);color:var(--moon);font:700 17px Manrope,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{border-color:var(--gold);background:rgba(226,184,102,.14)}
+.why-g{font:16px/1.45 Manrope,sans-serif;color:var(--mute);margin:8px 0 0}
+.late{display:flex;gap:10px;align-items:flex-start;margin:14px 0 0;font:16px/1.45 Manrope,sans-serif;color:var(--moon2)}.late input{width:24px;height:24px;flex:none;accent-color:var(--cin)}
+.btn{display:block;width:100%;min-height:56px;margin-top:16px;border:0;border-radius:14px;font:800 19px Manrope,sans-serif;color:#fff4ee;cursor:pointer;text-align:center;text-decoration:none;line-height:56px;background:linear-gradient(180deg,#e0473b,#c83228 55%,#a9261e);box-shadow:0 5px 0 #7d1a14,0 14px 30px rgba(200,50,40,.3)}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #7d1a14}
+.btn[disabled]{background:#3a3b40;box-shadow:none;color:var(--moon2);cursor:default;transform:none}
+.ghost{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid var(--teal);color:var(--teal2);background:none;font:700 16px Manrope,sans-serif;cursor:pointer;text-decoration:none}
+.err{color:#ffc27a;font:16px Manrope,sans-serif;min-height:1.4em;margin:8px 0 0}
+.priv{font:16px/1.5 Manrope,sans-serif;color:var(--mute);margin:10px 0 0}
+section{padding:26px 0 0}
+h2{font-weight:600;font-size:26px;line-height:1.25;margin:0 0 6px}
+.sub{font:16px/1.5 Manrope,sans-serif;color:var(--mute);margin:0 0 14px}
+.who{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 14px;font:700 16px Manrope,sans-serif;color:var(--moon2)}
+.tiles{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:620px){.tiles{grid-template-columns:1fr 1fr}}
+.tile{padding:16px;border-radius:16px;background:var(--card);border:1px solid var(--line);display:grid;grid-template-columns:84px 1fr;gap:14px;align-items:start}
+.ring{position:relative;width:84px;height:84px}
+.ring svg{width:84px;height:84px;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font:800 26px Manrope,sans-serif}
+.tile h3{margin:0;font:800 18px Manrope,sans-serif}
+.tag{display:inline-block;font:700 16px Manrope,sans-serif;padding:1px 10px;border-radius:999px;margin:4px 0 6px}
+.t-hi{background:rgba(226,184,102,.18);color:var(--gold)}.t-mid{background:rgba(144,211,202,.14);color:var(--teal2)}.t-lo{background:rgba(242,232,213,.1);color:var(--moon2)}
+.tile p{margin:0;font-size:17px;line-height:1.5}
+.tile .rs{margin:8px 0 0;font:16px/1.5 Manrope,sans-serif;color:var(--mute)}
+.tile .hr{margin:8px 0 0;font:700 16px Manrope,sans-serif;color:var(--teal2)}
+.tile .more{margin-top:10px;min-height:44px}
+.share{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}
+.note{font:16px/1.55 Manrope,sans-serif;color:var(--mute);margin:14px 0 0}
+.panel{position:relative}
+.wk{position:relative;display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;height:150px;padding:10px 4px 0}
+.wk div{display:grid;grid-template-rows:1fr auto;height:100%;gap:6px;text-align:center}
+.wk i{align-self:end;display:block;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,#e0473b,#7d1a14);filter:blur(6px);opacity:.8}
+.wk span{font:700 16px Manrope,sans-serif;color:var(--moon2)}
+.veil{position:absolute;inset:0 0 30px;display:grid;place-items:center}
+.veil em{font:800 16px Manrope,sans-serif;font-style:normal;padding:8px 14px;border-radius:999px;background:rgba(10,11,14,.85);border:1px solid var(--line)}
+.picks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.picks button{min-height:52px;border-radius:12px;border:1.5px solid rgba(242,232,213,.2);background:rgba(10,11,14,.5);color:var(--moon);font:700 17px Manrope,sans-serif;cursor:pointer}
+.picks button[aria-pressed=true]{border-color:var(--gold);background:rgba(226,184,102,.14)}
+.picks button[aria-pressed=true]::before{content:"✓ ";color:var(--gold)}
+.tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;text-align:center;margin:0 0 4px}
+.tiers span{display:block;padding:6px 0;border-radius:10px;background:rgba(242,232,213,.05);font:700 17px Manrope,sans-serif;color:var(--moon2);line-height:1.35}
+.tiers span i{display:block;font-style:normal;font-size:16px;font-weight:600}
+.tiers span.on{color:var(--gold);background:rgba(226,184,102,.12)}
+.save{color:var(--gold);font-weight:800}
+ul.get{margin:10px 0 0;padding-left:22px;font:17px/1.6 Manrope,sans-serif;color:var(--moon2)}
+.shelf{display:grid;gap:10px}
+.shelf a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:64px;padding:12px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line);text-decoration:none}
+.shelf b{font:800 17px Manrope,sans-serif;display:block}.shelf small{font:16px Manrope,sans-serif;color:var(--mute)}
+.shelf em{font:800 17px Manrope,sans-serif;font-style:normal;color:var(--gold);white-space:nowrap}
+details{border-top:1px solid var(--line);padding:12px 0}
+summary{min-height:44px;display:flex;align-items:center;font:700 17px Manrope,sans-serif;cursor:pointer}
+details p{margin:6px 0 0;font:17px/1.6 Manrope,sans-serif;color:var(--moon2)}
+footer{padding:30px 0 50px;font:16px/1.6 Manrope,sans-serif;color:var(--mute)}
+footer a{display:inline-flex;align-items:center;min-height:44px;margin-right:14px}
+:focus-visible{outline:3px solid rgba(144,211,202,.6);outline-offset:2px}
+.stage{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:radial-gradient(60% 50% at 50% 45%,#3a1714,#0a0b0e 70%);opacity:0;pointer-events:none;transition:opacity .35s}
+.stage.on{opacity:1;pointer-events:auto}
+.stage .in{text-align:center;padding:24px}
+.gz{display:flex;justify-content:center;gap:18px;margin:0 0 18px}
+.gz div{width:132px;padding:14px 0 10px;border-radius:16px;background:rgba(242,232,213,.05);border:1px solid rgba(226,184,102,.35);opacity:0;transform:translateY(14px) scale(.96);transition:all .6s cubic-bezier(.2,.7,.2,1)}
+.gz div.on{opacity:1;transform:none}
+.gz b{display:block;white-space:nowrap;font:600 48px/1.1 'Noto Serif KR','Noto Serif',serif;color:var(--gold)}
+.gz small{display:block;font:700 16px Manrope,sans-serif;color:var(--moon2);margin-top:4px}
+.stage p{margin:0;font:700 18px/1.5 Manrope,sans-serif;color:var(--moon2);min-height:3em}
+.vs{font:800 16px Manrope,sans-serif;letter-spacing:.14em;color:var(--cin2);margin:0 0 14px}
+.pillar{display:grid;gap:4px;padding:12px 16px;border-radius:14px;background:rgba(226,184,102,.07);border:1px solid rgba(226,184,102,.25);margin:0 0 14px;font:700 16px/1.45 Manrope,sans-serif;color:var(--moon2)}
+.pillar b{font:600 28px 'Noto Serif KR','Noto Serif',serif;color:var(--gold);letter-spacing:.06em}
+.tile{opacity:0;transform:translateY(16px);transition:opacity .5s,transform .5s cubic-bezier(.2,.7,.2,1)}
+.tile.on{opacity:1;transform:none}
+.ring circle+circle{transition:stroke-dasharray 1.1s cubic-bezier(.2,.7,.2,1)}
+@media (prefers-reduced-motion:reduce){.tile,.gz div,.stage,.ring circle+circle{transition:none}}
+body,button,select,input{font-family:'Noto Sans KR','Apple SD Gothic Neo',sans-serif}h1,h2,.bd h3{font-family:'Noto Serif KR',serif}*{word-break:keep-all;overflow-wrap:anywhere}</style></head><body>
+<header class="hero"><div class="wrap">
+ <div class="top"><a class="brand" href="/ko/today/">붉은실</a><span class="date" id="dt"></span></div>
+ <h1>오늘의 운세</h1>
+ <p class="lead">오늘의 기운이 내 사주와 어떻게 만나는지. 연애·재물·일·귀인 4가지를 점수와 이유, 가장 좋은 2시간으로 알려 드려요.</p>
+ <ul class="pill"><li>매일 무료</li><li>가입 없이</li><li>몇 번을 봐도 같은 결과</li></ul>
+ <form id="f" novalidate>
+  <span class="lb" id="lb">생년월일 (양력)</span>
+  <div class="row" role="group" aria-labelledby="lb"><select id="y" aria-label="년"></select><select id="m" aria-label="월"></select><select id="d" aria-label="일"></select></div>
+  <span class="lb" style="margin-top:16px">성별</span>
+  <div class="seg" style="margin-top:0" role="group" aria-label="Gender"><button type="button" data-g="F" aria-pressed="false">여성</button><button type="button" data-g="M" aria-pressed="false">남성</button></div>
+  <p class="why-g">사주에서는 연애 별을 보는 법이 여성과 남성이 달라서 여쭤봐요.</p>
+  <label class="late"><input type="checkbox" id="late"> 밤 11시~12시 사이에 태어났어요 (사주에서는 다음 날로 봐요)</label>
+  <button class="btn" type="submit">오늘 운세 보기</button>
+  <p class="err" id="err" role="alert"></p>
+  <p class="priv">생년월일은 이 브라우저 안에만 저장돼서 내일 다시 열면 기억해요. 저희 서버로는 보내지 않아요.</p>
+ </form>
+</div></header>
+
+<div class="stage" id="stg" aria-live="polite"><div class="in"><p class="vs">오늘을 읽고 있어요</p><div class="gz"><div id="g1"><b></b><small>오늘</small></div><div id="g2"><b></b><small>내 일주</small></div></div><p id="stx"></p></div></div>
+<main class="wrap" id="out" hidden>
+ <section>
+  <div class="who"><span id="whoTxt"></span><button class="ghost" type="button" id="edit">바꾸기</button></div>
+  <h2 id="h2day">오늘</h2>
+  <div class="pillar"><span id="pTx"></span><b id="pGz"></b></div>
+  <p class="sub">점수는 12~96. 대부분의 날은 40~50점대이고, 62점 이상은 "밝은 날"이에요.</p>
+  <div class="tiles" id="tiles"></div>
+  <div class="share"><button class="ghost" type="button" id="shr">오늘 결과 공유</button><button class="ghost" type="button" id="tmr">내일 보기</button></div>
+  <p class="note">이건 "사주 흐름 점수"예요. 오늘의 일진이 내 사주의 맞는 자리와 얼마나 어울리는지를 나타내요. 확률이 아니에요. 낮은 날은 그냥 쉬어 가는 날이에요.</p>
+ </section>
+
+ <style>
+.spx{display:block;text-decoration:none;color:var(--moon);background:linear-gradient(160deg,#2a1214,#17181c 60%);border:1.5px solid var(--cin);border-radius:20px;overflow:hidden;margin:6px 0 4px}
+.spx .im{position:relative;aspect-ratio:16/10;background:#111 center/cover no-repeat}
+.spx .im::after{content:"";position:absolute;inset:0;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);background:rgba(10,8,8,.25)}
+.spx .im span{position:absolute;z-index:1;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(200,50,40,.92);color:#fff;font-weight:800;font-size:17px;padding:10px 16px;border-radius:999px;white-space:nowrap}
+.spx .tx{padding:16px 18px 18px}.spx b{display:block;font-size:22px;line-height:1.3}.spx p{margin:6px 0 12px;color:#d9cfbf;font-size:17px;line-height:1.5}
+.spx i{display:flex;justify-content:center;align-items:center;min-height:52px;border-radius:14px;background:var(--cin);color:#fff;font-style:normal;font-weight:800;font-size:18px}
+.spx .seat{display:inline-block;margin:0 0 10px;padding:8px 14px;border-radius:999px;background:rgba(200,50,40,.18);border:1px solid var(--cin);font-size:17px;font-weight:700;color:#ffd9d2}
+.spx small{display:block;margin-top:8px;color:var(--mute);font-size:14px;text-align:center}
+</style><section id="spx">
+  <a class="spx" href="/ko/?ref=today_card">
+    <div class="im" style="background-image:url(/img/sp-sample-ea.jpg)"><span>눌러서 얼굴 보기</span></div>
+    <div class="tx"><span class="seat" id="seat" hidden></span><b>내가 결혼할 사람은 어떤 사람일까?</b><p>사주로 보는 미래 배우자 14가지. 만나는 시기와 미래 배우자 얼굴까지.</p><i>미래 배우자 보기 · 9,900원</i><small>초상은 사주 해석으로 AI가 그린 가상 인물이에요</small></div>
+  </a>
+</section>
+ <section>
+  <h2>점수는 이렇게 나와요</h2>
+  <details><summary>점수는 무엇으로 정해지나요?</summary><p>날마다 그날의 기둥(천간·지지, 일진)이 있어요. 그걸 내 사주와 맞춰 보고, 그날이 나에게 연애·재물·일·도움을 뜻하는 오행을 가졌는지, 지지가 내 일지와 합인지 충인지, 도화나 천을귀인 날인지를 보고 점수를 더하거나 빼요.</p></details>
+  <details><summary>왜 성별을 묻나요?</summary><p>전통 사주에서는 배우자를 뜻하는 오행이 여성과 남성이 달라요. 재물·일·귀인은 똑같이 봐요.</p></details>
+  <details><summary>새로고침하면 바뀌나요?</summary><p>안 바뀌어요. 같은 생년월일, 같은 날이면 늘 같은 점수예요. 무작위 요소가 없어요.</p></details>
+  <details><summary>좋은 시간대는 뭔가요?</summary><p>사주에서는 하루를 2시간씩 12개로 나눠요. 그 주제에서 나와 맞는 시간을 아침 7시~밤 9시 사이에서 골라요.</p></details>
+ </section>
+</main>
+<div class="wrap"><footer><a href="/ko/info/">사업자 정보·환불 규정</a><a href="/today/">English</a><a href="/ja/today/">日本語</a><br>참고와 재미를 위한 해석이에요. 의료·법률·금융 조언이 아니에요.<br>DELO(델로) · 대표 이원우 · 사업자등록번호 814-17-02064 · 통신판매업 제2026-성남분당A-0348호 · 경기도 성남시 분당구 매화로 51, 302-317 · 070-8065-7025 · deloshopdelo@gmail.com</footer></div>
+
+<script src="/today/t-engine.js"></script><script src="/today/card.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var MOJ=['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'];
+var DNJ=['일','월','화','수','목','금','토'];
+var ELJ={Wood:'나무',Fire:'불',Earth:'흙',Metal:'쇠',Water:'물'};
+var STEMR={甲:'갑',乙:'을',丙:'병',丁:'정',戊:'무',己:'기',庚:'경',辛:'신',壬:'임',癸:'계'};
+var BRR={子:'자',丑:'축',寅:'인',卯:'묘',辰:'진',巳:'사',午:'오',未:'미',申:'신',酉:'유',戌:'술',亥:'해'};
+function gzJ(gz){return STEMR[gz[0]]+BRR[gz[1]]+'('+gz+')'}
+function hoursJ(h){var a=h.split('~').map(Number);return a[0]+'시~'+(a[1]%24||24)+'시'}
+
+var MO=['January','February','March','April','May','June','July','August','September','October','November','December'];
+var NAME={love:'연애',money:'재물',work:'일·시험',helper:'귀인'};
+var ELN=ELJ;
+var LINES={love:['마음이 쉬어 가는 날. 억지로 움직이지 않아도 돼요.','무난한 날. 작고 솔직한 말이 잘 닿아요.','따뜻한 기운이 가까이 있어요. 약속이나 연락에는 "좋아"라고 답해 보세요.'],
+ money:['지갑이 쉬어 가는 날. 큰 결정은 다른 날에.','무난한 날. 지출은 단순하게, 계획대로.','돈 정리를 하거나 받을 것을 요청하기 좋은 날이에요.'],
+ work:['쉬어 가는 날. 서두르기보다 점검과 정리를.','꾸준히 나아가는 날. 하던 일을 마무리해 보세요.','집중이 잘되는 날. 어려운 일부터 먼저.'],
+ helper:['쉬어 가는 날. 내 속도대로.','도와준 사람에게 고마움을 전하기 좋은 날이에요.','누군가 손을 내밀어 줄 것 같아요. 먼저 말을 걸어 보세요.']};
+var WHY={stem:function(t,e){return "오늘의 천간이 "+e+" 기운으로, 내 사주에서 "+NAME[t]+"을(를) 뜻하는 오행이에요"},
+ branch:function(t,e){return "오늘의 지지가 "+e+" 기운을 가져서 내 "+NAME[t]+" 오행과 같아요"},
+ harmony:function(){return "오늘의 지지가 내 일지와 육합(잘 맞는 짝)이에요"},
+ clash:function(){return "오늘의 지지가 내 일지와 충이라 조금 감점했어요"},
+ peach:function(){return "나에게 도화 날이라 매력이 잘 드러나요"},
+ noble:function(){return "내 사주의 천을귀인 날이에요"},
+ output:function(){return "표현의 기운이 재물을 밀어 줘요"},
+ support:function(){return "도움의 기운이 일을 밀어 줘요"},
+ month:function(t,e){return "이번 달 기운도 "+e+"을(를) 가지고 있어요"}};
+function band(s){return s>=62?2:s>=44?1:0}
+var BT=['쉬어 가기','무난','밝음'],BC=['t-lo','t-mid','t-hi'],BCOL=['#a59c8e','#90d3ca','#e2b866'];
+function hours(h){return hoursJ(h)}
+function ymd(dt){return [dt.getFullYear(),dt.getMonth()+1,dt.getDate()]}
+var now=new Date(),off=0,me=null;
+// form
+var y=$('y'),m=$('d'),mm=$('m');
+mm.innerHTML='<option value="">월</option>'+MOJ.map(function(n,i){return '<option value="'+(i+1)+'">'+n+'</option>'}).join('');
+m.innerHTML='<option value="">일</option>'+Array.from({length:31},function(_,i){return '<option value="'+(i+1)+'">'+(i+1)+'일</option>'}).join('');
+var yy='<option value="">년</option>';for(var i=now.getFullYear()-12;i>=1930;i--)yy+='<option value="'+i+'">'+i+'년</option>';y.innerHTML=yy;
+var g=null;document.querySelectorAll('[data-g]').forEach(function(b){b.onclick=function(){g=b.dataset.g;document.querySelectorAll('[data-g]').forEach(function(x){x.setAttribute('aria-pressed',x===b)})}});
+function input(p){return {y:p.y,m:p.m,d:p.d,h:p.late?23:12,mi:p.late?30:0,tz:'UTC',lon:0,gender:p.g,hourUnknown:!p.late}}
+$('f').onsubmit=function(e){e.preventDefault();
+ var p={y:+y.value,m:+mm.value,d:+m.value,g:g,late:$('late').checked};
+ if(!p.y||!p.m||!p.d){$('err').textContent='태어난 년·월·일을 골라 주세요.';return}
+ var dt=new Date(p.y,p.m-1,p.d);if(dt.getMonth()!==p.m-1){$('err').textContent=p.m+'월 '+p.d+'일은 없는 날짜예요. 다시 확인해 주세요.';return}
+ if(!g){$('err').textContent='여성 또는 남성을 골라 주세요.';return}
+ $('err').textContent='';try{localStorage.setItem('rt_today',JSON.stringify(p))}catch(_){}
+ reveal(p)};
+$('edit').onclick=function(){$('out').hidden=true;window.scrollTo({top:0,behavior:'smooth'})};
+$('tmr').onclick=function(){off=off?0:1;show(me,false);$('tmr').textContent=off?'오늘로 돌아가기':'내일 보기'};
+var AN={子:'Rat',丑:'Ox',寅:'Tiger',卯:'Rabbit',辰:'Dragon',巳:'Snake',午:'Horse',未:'Goat',申:'Monkey',酉:'Rooster',戌:'Dog',亥:'Pig'};
+var SE={甲:'Wood',乙:'Wood',丙:'Fire',丁:'Fire',戊:'Earth',己:'Earth',庚:'Metal',辛:'Metal',壬:'Water',癸:'Water'};
+function gzName(gz){return SE[gz[0]]+' '+AN[gz[1]]}
+var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function reveal(p){var inp=input(p),D=ymd(now);var tg=window.TIMING.today(inp,'love',D).gz,mg=window.TIMING.pillars(inp).day;
+ if(RM){show(p,true);return}
+ var st=$('stg');$('g1').querySelector('b').textContent=tg;$('g2').querySelector('b').textContent=mg;
+ $('g1').className='';$('g2').className='';$('stx').textContent='';st.classList.add('on');
+ setTimeout(function(){$('g1').className='on';$('stx').textContent="오늘은 "+gzJ(tg)+" 날"},250);
+ setTimeout(function(){$('g2').className='on';$('stx').textContent="나는 "+gzJ(mg)+" 일주"},1000);
+ setTimeout(function(){$('stx').textContent='오늘과 내 사주를 맞춰 보는 중…'},1800);
+ setTimeout(function(){show(p,true);st.classList.remove('on')},2600)}
+function ring(s,c){var r=36,C=2*Math.PI*r;return '<div class="ring" aria-hidden="true"><svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="'+r+'" fill="none" stroke="rgba(242,232,213,.1)" stroke-width="8"/><circle cx="42" cy="42" r="'+r+'" fill="none" stroke="'+c+'" stroke-width="8" stroke-linecap="round" stroke-dasharray="0 '+C.toFixed(1)+'" data-to="'+(C*s/100).toFixed(1)+' '+C.toFixed(1)+'"/></svg><b>'+s+'</b></div>'}
+var last={};
+function setSeat(inp){try{var b=window.TIMING.pillars(inp).day[1],J={子:'쥐·물',丑:'소·흙',寅:'호랑이·나무',卯:'토끼·나무',辰:'용·흙',巳:'뱀·불',午:'말·불',未:'양·흙',申:'원숭이·쇠',酉:'닭·쇠',戌:'개·흙',亥:'돼지·물'},x=$('seat');x.textContent='내 배우자 자리: '+BRR[b]+'('+b+', '+J[b]+')';x.hidden=false}catch(e){}}
+function show(p,scroll){me=p;var inp=input(p);setSeat(inp);var day=new Date(now.getFullYear(),now.getMonth(),now.getDate()+off);var D=ymd(day);
+ $('whoTxt').textContent=p.y+'년 '+p.m+'월 '+p.d+'일생';
+ $('h2day').textContent=(off?'내일':'오늘')+', '+D[1]+'월 '+D[2]+'일';
+ var best=null,html='';
+ window.TIMING.TOPICS.forEach(function(t){var r=window.TIMING.today(inp,t,D);last[t]=r;var b=band(r.s);
+  var ks=r.why.filter(function(k){return k!=='month'}),why=[];if(ks.indexOf('stem')>=0&&ks.indexOf('branch')>=0){why.push("오늘의 천간과 지지가 모두 "+ELN[r.el]+" 기운으로, 내 "+NAME[t]+" 오행이에요");ks=ks.filter(function(k){return k!=='stem'&&k!=='branch'})}why=why.concat(ks.map(function(k){return WHY[k](t,ELN[r.el])})).slice(0,2);
+  if(!why.length)why=['오늘은 '+ELJ[SE[r.gz[0]]]+' 기운의 날로, 내 '+NAME[t]+' 오행('+ELN[r.el]+')을 세게도 약하게도 하지 않는 조용한 날이에요'];
+  if(!best||r.s>best.s)best={t:t,s:r.s};
+  html+='<article class="tile">'+ring(r.s,BCOL[b])+'<div><h3>'+NAME[t]+'</h3><span class="tag '+BC[b]+'">'+BT[b]+'</span><p>'+LINES[t][b]+'</p><p class="rs">이유: '+why.join('. ')+'.</p><p class="hr">좋은 시간: '+hours(r.hour)+'</p></div></article>'});
+ $('tiles').innerHTML=html;
+ var pg=window.TIMING.pillars(inp).day;var A=function(w){return /^[AEIOU]/.test(w)?'an ':'a '};$('pTx').textContent=(off?'내일':'오늘')+'은 '+gzJ(last.love.gz)+' 날이에요. 나는 '+gzJ(pg)+' 일주예요.';$('pGz').textContent=last.love.gz+'  ×  '+pg;
+ $('out').hidden=false;if(scroll)$('out').scrollIntoView({behavior:RM?'auto':'smooth'});
+ document.querySelectorAll('.tile').forEach(function(el,i){setTimeout(function(){el.classList.add('on');var c=el.querySelector('[data-to]');if(c)c.setAttribute('stroke-dasharray',c.dataset.to)},RM?0:120+i*140)})}
+var CARD={lang:'ko',wait:'카드 만드는 중…',btn:'오늘 결과 공유',done:'저장했어요 ✓ 링크도 복사됨',title:function(o){return o?'내일 나의 운세':'오늘 나의 운세'},sub:function(gz){return gzJ(gz)+' 날 · 사주로 읽기'},cta:'무료로 보기 → sajudelo.com/ko/today',foot:'사주 흐름 점수 (확률이 아니에요)',date:function(D){return D[1]+'월 '+D[2]+'일'},url:'https://sajudelo.com/ko/today/?ref=card'};
+$('shr').onclick=function(){var t=Object.keys(last).map(function(k){return NAME[k]+' '+last[k].s}).join(' · ');
+ var txt='오늘의 사주 점수: '+t+'. 무료로 볼 수 있어요 → sajudelo.com/ko/today';
+ var btn=$('shr');btn.textContent=CARD.wait;var day=new Date(now.getFullYear(),now.getMonth(),now.getDate()+off);
+ window.RTCard.make({lang:CARD.lang,date:CARD.date(ymd(day)),title:CARD.title(off),sub:CARD.sub(last.love.gz),rows:window.TIMING.TOPICS.map(function(k){var b=band(last[k].s);return {label:NAME[k],score:last[k].s,color:BCOL[b],hint:BT[b]+' · '+hours(last[k].hour)}}),cta:CARD.cta,foot:CARD.foot})
+ .then(function(blob){btn.textContent=CARD.btn;window.RTCard.share(blob,'my-luck-today.png',txt,CARD.url,btn,CARD.done);try{var _q=new URLSearchParams(location.search);navigator.sendBeacon('https://delo-reading.deloshopdelo.workers.dev/v?h='+encodeURIComponent(location.hostname)+'&p=/share/ko/today&r=&u='+encodeURIComponent(_q.get('utm_source')||_q.get('ref')||''))}catch(e){}}).catch(function(){btn.textContent=CARD.btn})};
+$('dt').textContent=(now.getMonth()+1)+'월 '+now.getDate()+'일';
+try{var s=JSON.parse(localStorage.getItem('rt_today')||'null');if(s&&s.y){y.value=s.y;mm.value=s.m;m.value=s.d;$('late').checked=!!s.late;g=s.g;document.querySelectorAll('[data-g]').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.g===g)});show(s,false)}}catch(_){}
+})();
+</script><script src="https://sajudelo.com/v.js" defer></script>
+</body></html>
