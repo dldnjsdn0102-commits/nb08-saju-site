@@ -1,0 +1,126 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>2027年 サジュおみくじ — 無料・韓国四柱推命 · Red Thread</title><meta name="robots" content="noindex">
+<meta name="description" content="生年月日だけで、2027年（丁未）のあなたの運勢をおみくじ形式で無料表示。韓国の四柱推命（サジュ）で読む、お正月の運だめし。">
+<meta property="og:title" content="2027年 サジュおみくじ · Red Thread"><meta property="og:description" content="生年月日だけで無料。韓国の四柱推命で引く、2027年のおみくじ。">
+<style>
+:root{color-scheme:dark;--bg:#0c0a0b;--ink:#f6ecdc;--mut:#d3c6b2;--red:#d8352a;--gold:#f0c27a;--line:rgba(246,236,220,.16);--card:#18141a;--err:#ff9b8f}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(120% 50% at 80% 0,#4a1312 0,#0c0a0b 60%) no-repeat,#0c0a0b;color:var(--ink);font:17px/1.8 'Hiragino Sans','Noto Sans JP','Yu Gothic',system-ui,sans-serif;line-break:strict}
+.in{max-width:560px;margin:0 auto;padding:24px max(5vw,18px) 60px}
+.kick{color:#ff8a7e;font-weight:800;letter-spacing:.08em;font-size:16px;margin:8px 0}
+h1{font-family:'Noto Serif JP','Hiragino Mincho ProN',serif;font-size:clamp(28px,7.6vw,38px);line-height:1.3;margin:0 0 12px;font-weight:700}
+.lead{color:#e8dcc8;margin:0 0 18px}
+.f{margin:0 0 18px}label,.lb{display:block;font-weight:700;margin:0 0 6px;font-size:17px}
+input{width:100%;min-height:52px;font-size:18px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+input:focus{outline:3px solid var(--red);outline-offset:1px}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:400;font-size:16px;margin:0}.chk input{width:24px;min-height:24px;flex:0 0 24px;accent-color:#c0322b}
+.hint{font-size:16px;color:var(--mut);margin:4px 0 0}.err{color:var(--err);font-size:16px;margin-top:4px}
+.btn{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;min-height:58px;border:0;border-radius:16px;font-weight:800;font-size:18px;cursor:pointer;text-decoration:none;color:#fff;padding:8px 16px;
+ background:linear-gradient(180deg,#e0453c,#a8261f);box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 -3px 0 rgba(0,0,0,.25) inset,0 10px 24px rgba(192,50,43,.38);transition:transform .12s}
+.btn:active{transform:translateY(2px)}
+.btn.gh{background:linear-gradient(180deg,#26202a,#141217);border:1.5px solid rgba(224,87,74,.7);box-shadow:0 1px 0 rgba(255,255,255,.12) inset,0 8px 20px rgba(0,0,0,.45);font-size:16px}
+/* おみくじ筒（3D） */
+.tube{display:flex;justify-content:center;margin:6px 0 18px;perspective:700px}
+.tb{position:relative;width:92px;height:150px;border-radius:14px 14px 10px 10px;background:linear-gradient(90deg,#7a1410 0,#c9302a 28%,#e2564a 45%,#b02720 70%,#5e0f0c 100%);
+ box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 22px 30px -10px rgba(0,0,0,.7),0 0 0 3px rgba(240,194,122,.55);transform:rotateX(8deg) rotate(-8deg)}
+.tb::before{content:'';position:absolute;left:8px;right:8px;top:-10px;height:20px;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,#2a0b0a,#5e0f0c 70%);box-shadow:0 0 0 3px rgba(240,194,122,.55)}
+.tb b{position:absolute;inset:26px 0 0;writing-mode:vertical-rl;margin:auto;font-family:'Noto Serif JP',serif;font-size:24px;color:#ffe7b5;letter-spacing:.12em;text-shadow:0 1px 0 #5e0f0c}
+.tb i{position:absolute;left:50%;top:-34px;width:8px;height:40px;margin-left:-4px;border-radius:3px;background:linear-gradient(90deg,#d8b98a,#f6e2bd,#c7a676);box-shadow:0 2px 4px rgba(0,0,0,.4);opacity:0}
+.shake .tb{animation:sh .9s ease-in-out}.shake .tb i{animation:st .9s ease-out forwards}
+@keyframes sh{0%,100%{transform:rotateX(8deg) rotate(-8deg)}20%{transform:rotateX(8deg) rotate(14deg)}40%{transform:rotateX(8deg) rotate(-18deg)}60%{transform:rotateX(8deg) rotate(12deg)}80%{transform:rotateX(8deg) rotate(-10deg)}}
+@keyframes st{0%,60%{opacity:0;transform:translateY(20px)}100%{opacity:1;transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){.shake .tb{animation:none}.shake .tb i{animation:none;opacity:1}}
+/* おみくじ札 */
+.stage{perspective:1000px;margin:8px 0 18px}
+.slip{position:relative;border-radius:10px;padding:0 0 16px;background:linear-gradient(180deg,#fbf5e8,#efe3c8);color:#2a1a12;
+ box-shadow:0 1px 0 #fff inset,0 26px 40px -14px rgba(0,0,0,.75),0 0 0 1px rgba(120,60,20,.25);transform:rotateX(6deg);transform-origin:50% 100%;animation:op .7s ease-out}
+@keyframes op{from{transform:rotateX(70deg);opacity:0}to{transform:rotateX(6deg);opacity:1}}
+.slip::after{content:'';position:absolute;inset:0;border-radius:10px;background:linear-gradient(115deg,rgba(255,255,255,.5),transparent 35%);pointer-events:none}
+.sh{background:linear-gradient(180deg,#c9302a,#9d1f19);color:#fff3dc;text-align:center;border-radius:10px 10px 0 0;padding:10px 12px;font-size:16px;letter-spacing:.1em;font-weight:700}
+.top{display:grid;grid-template-columns:96px 1fr;gap:14px;padding:16px 16px 6px;align-items:center}
+.gr{writing-mode:vertical-rl;font-family:'Noto Serif JP','Hiragino Mincho ProN',serif;font-size:52px;font-weight:800;color:#b3241c;letter-spacing:.06em;
+ margin:0 auto;padding:12px 10px;border:3px double #b3241c;border-radius:8px;background:#fffaf0;box-shadow:0 6px 14px rgba(179,36,28,.18)}
+.kw{font-family:'Noto Serif JP',serif;font-size:21px;font-weight:700;margin:0 0 6px;line-height:1.5}
+.sg{font-size:16px;color:#7a4a2a;margin:0}
+.items{margin:6px 16px 0;padding:0;border-top:1px solid rgba(120,60,20,.25)}
+.items li{list-style:none;display:grid;grid-template-columns:64px 1fr;gap:10px;padding:10px 0;border-bottom:1px dashed rgba(120,60,20,.25);font-size:16px}
+.items li b{font-family:'Noto Serif JP',serif;color:#9d1f19;font-size:17px}
+.items li.lk span{filter:blur(5px);user-select:none}
+.items li.lk b::after{content:' 🔒';font-size:13px}
+.fine{font-size:16px;color:#c8bba6;margin:12px 0 0}
+.offer{margin:18px 0 0;border-radius:18px;padding:18px 16px;background:linear-gradient(180deg,#221b20,#151215);border:1px solid rgba(240,194,122,.45);box-shadow:0 14px 30px -12px rgba(0,0,0,.6)}
+.offer h2{font-family:'Noto Serif JP',serif;font-size:21px;margin:0 0 8px}
+.offer p{margin:0 0 10px;font-size:16px}.offer ul{margin:0 0 14px;padding-left:20px;font-size:16px;color:#e8dcc8}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.toast{font-size:16px;color:var(--gold);text-align:center;min-height:24px;margin:8px 0 0}
+footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;font-size:16px;color:#ab9f8d;line-height:1.8}
+a{color:#ffb8ad}
+</style></head><body><div class="in">
+<p class="kick">Red Thread · お正月の運だめし</p>
+<h1>2027年<br>サジュおみくじ</h1>
+<p class="lead">韓国の四柱推命（サジュ）で、丁未（ひのとひつじ）の2027年があなたにどう巡るかを、おみくじの形で読みます。生年月日だけ、無料です。</p>
+<div class="tube" id="tube" aria-hidden="true"><div class="tb"><i></i><b>運だめし</b></div></div>
+<div class="f"><label for="bd">生年月日</label><input id="bd" type="date" min="1930-01-01" max="2012-12-31" value="1995-01-01"><div class="err" id="e-bd" hidden></div></div>
+<div class="f"><label class="chk"><input type="checkbox" id="late"> 夜11時〜0時のあいだに生まれた</label><p class="hint">時刻がわからなければ、そのままで大丈夫です。</p></div>
+<button class="btn" id="go" type="button">おみくじを引く（無料）</button>
+<p class="hint">登録・メール不要。生年月日はこの画面の中だけで計算し、私たちには送られません。</p>
+<div id="out" hidden style="margin-top:22px"></div>
+<footer><a href="/ja/order.html?ref=x5_omikuji#year">2027年の年運（有料鑑定）</a> · <a href="/ja/today/?ref=x5_omikuji">無料・今日の運勢</a> · <a href="/ja/tokushoho/">特定商取引法に基づく表記</a><br>これは神社・寺院のおみくじではなく、四柱推命をもとにした遊びとしての占いです。未来を保証したり、決断の代わりをするものではありません。<br>運営 DELO（韓国・個人事業者）</footer>
+</div>
+<script src="/today/t-engine.js"></script><script src="https://sajudelo.com/v.js" defer></script>
+<script>
+const $=id=>document.getElementById(id);
+const ST='甲乙丙丁戊己庚辛壬癸',BR='子丑寅卯辰巳午未申酉戌亥',ELJ=['木','木','火','火','土','土','金','金','水','水'];
+const RD=['きのえ','きのと','ひのえ','ひのと','つちのえ','つちのと','かのえ','かのと','みずのえ','みずのと'];
+/* 十神 → 点数・ひとこと・願望 */
+const GOD={
+'比肩':[1,'味方が増え、自分の足で進む年','願望　仲間と組めばかなう。ひとりで抱えこまないこと'],
+'劫財':[0,'競いながら強くなる年','願望　急がず、自分の取り分をはっきりさせればかなう'],
+'食神':[2,'好きなことが実を結ぶ年','願望　楽しみながら続けたことほど、かたちになる'],
+'傷官':[0,'殻を破って表に出る年','願望　言い方ひとつで味方が増える。鋭さは才能に変えて'],
+'偏財':[1,'人と縁が大きく動く年','願望　広げるほど機会がくる。ただし出ていくものに注意'],
+'正財':[2,'こつこつ積み上がる年','願望　小さな決まりごとを守るほど、確かにかなう'],
+'偏官':[0,'試練を力に変える年','願望　重荷に思えることが、実力になってかなう'],
+'正官':[2,'役目と信頼が定まる年','願望　名前を出して引き受けたことが、評価につながる'],
+'偏印':[1,'ひとりで深まる年','願望　ひとつに絞って掘り下げれば、思わぬ道がひらける'],
+'正印':[2,'助けと学びが入ってくる年','願望　頼ることが近道。目上・資格・書類に縁']};
+function god(d,o){const ed=Math.floor(d/2),eo=Math.floor(o/2),same=(d%2)===(o%2);const k=(eo-ed+5)%5;
+ return [['比肩','劫財'],['食神','傷官'],['偏財','正財'],['偏官','正官'],['偏印','正印']][k][same?0:1]}
+/* 日支 × 未 の関係 → 点数・恋愛 */
+function rel(b){const c=BR[b];
+ if(c==='午')return[2,'六合','恋愛　気の合う相手と自然に距離が縮まる。年の前半から動いてよし'];
+ if(c==='亥'||c==='卯')return[1,'三合','恋愛　友だちの輪の中にご縁。紹介や集まりを大切に'];
+ if(c==='未')return[1,'同じ未','恋愛　自分らしくいるほど惹きつける。無理に合わせないこと'];
+ if(c==='丑')return[-1,'冲','恋愛　すれ違いは話せばほどける。結論を急がないで'];
+ if(c==='子'||c==='戌')return[-1,c==='子'?'害':'刑','恋愛　相手の言葉を一度受け止めてから返すと、ぐっと良くなる'];
+ return[0,'平','恋愛　ゆっくり育てるご縁。季節ひとつ分、様子を見て'];}
+const GR=[[3,'大吉'],[2,'吉'],[1,'中吉'],[0,'小吉'],[-9,'末吉']];
+function calc(v,late){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v);if(!m||+m[1]<1930||+m[1]>2012)return null;
+ const P=window.TIMING.pillars({y:+m[1],m:+m[2],d:+m[3],h:late?23:12,mi:late?30:0,tz:'UTC',lon:0,hourUnknown:!late});
+ const ds=ST.indexOf(P.day[0]),db=BR.indexOf(P.day[1]);if(ds<0||db<0)return null;
+ const g=god(ds,3),r=rel(db),sc=GOD[g][0]+r[0];const gr=GR.find(x=>sc>=x[0])[1];return{ds,db,g,r,sc,gr}}
+function beacon(p){try{const q=new URLSearchParams(location.search);const u='https://delo-reading.deloshopdelo.workers.dev/v?h='+encodeURIComponent(location.hostname)+'&p='+encodeURIComponent(p)+'&r='+encodeURIComponent(document.referrer||'')+'&u='+encodeURIComponent(window.DREF||q.get('ref')||'x5_omikuji');navigator.sendBeacon?navigator.sendBeacon(u):(new Image().src=u)}catch(e){}}
+window.OM={god,rel,calc};
+function ref(){const q=new URLSearchParams(location.search);return (window.DREF||q.get('ref')||'x5_omikuji').replace(/[^a-z0-9_-]/gi,'').slice(0,40)}
+$('go').addEventListener('click',()=>{const e=$('e-bd');e.hidden=true;let R=null;
+ try{R=calc($('bd').value,$('late').checked)}catch(err){R=null}
+ if(!R){e.textContent='1930年〜2012年の生年月日を入れてください。';e.hidden=false;$('bd').focus();return}
+ const t=$('tube');t.classList.remove('shake');void t.offsetWidth;t.classList.add('shake');
+ const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;setTimeout(()=>show(R),rm?0:900);});
+function show(R){const G=GOD[R.g],me=ST[R.ds]+'（'+RD[R.ds]+'・'+ELJ[R.ds]+'）';
+ $('out').innerHTML='<div class="stage"><div class="slip"><div class="sh">二〇二七　丁未　サジュおみくじ</div>'+
+ '<div class="top"><div class="gr">'+R.gr+'</div><div><p class="kw">'+G[1]+'</p><p class="sg">あなたの日干 '+me+' に、丁の火が「'+R.g+'」として巡り、日支は未と「'+R.r[1]+'」の関係です。</p></div></div>'+
+ '<ul class="items"><li><b>願望</b><span>'+G[2].replace(/^願望　/,'')+'</span></li><li><b>恋愛</b><span>'+R.r[2].replace(/^恋愛　/,'')+'</span></li>'+
+ '<li class="lk"><b>仕事</b><span>動くのに良い月と、待つべき月がはっきり分かれる年です</span></li>'+
+ '<li class="lk"><b>金運</b><span>入る月と出ていく月の差が大きいので、春までに準備を</span></li>'+
+ '<li class="lk"><b>月ごと</b><span>一月から十二月まで、強い月と慎重にしたい月</span></li></ul></div></div>'+
+ '<p class="fine">無料のおみくじは、生まれた日の干支（日柱）と2027年の干支だけで引いたものです。有料の年運鑑定では、年・月・日（・時）の命式全体と、月ごとの巡りまで読みます。</p>'+
+ '<div class="offer"><h2>2027年の年運（有料鑑定）</h2><p>このおみくじが十二か月でどう広がるか、あなたの命式に合わせて書きます。</p><ul><li>月ごとの流れ、動きやすい月・慎重にしたい月</li><li>仕事・お金・恋愛の巡り</li><li>ふつう1時間ほどでメールに届きます（価格はご注文ページに表示）</li></ul>'+
+ '<a class="btn" id="buy" href="/ja/order.html?ref='+ref()+'#year">十二か月の流れを読む</a></div>'+
+ '<div class="row2"><button class="btn gh" id="sh" type="button">友だちにも送る</button><button class="btn gh" id="again" type="button">別の日付で引く</button></div><p class="toast" id="tt"></p>';
+ $('out').hidden=false;$('out').scrollIntoView({behavior:'smooth',block:'start'});beacon('/x/5-omikuji/preview');
+ $('buy').addEventListener('click',()=>beacon('/x/5-omikuji/cta'));
+ $('again').addEventListener('click',()=>{$('out').hidden=true;window.scrollTo({top:0,behavior:'smooth'});$('bd').focus()});
+ $('sh').addEventListener('click',async()=>{const url=location.origin+'/x/5-omikuji/?ref=x5_omikuji_r',txt='2027年のサジュおみくじ、わたしは「'+R.gr+'」でした。生年月日だけで無料で引けます →';beacon('/share/x5-omikuji');
+  try{if(navigator.share){await navigator.share({title:'2027年 サジュおみくじ',text:txt,url});return}}catch(e){return}
+  try{await navigator.clipboard.writeText(txt+' '+url);$('tt').textContent='リンクをコピーしました。友だちに貼りつけて送ってください。'}catch(e){$('tt').textContent=url}});}
+</script></body></html>
