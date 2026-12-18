@@ -31,7 +31,7 @@ function section(lang, opt) {
   const langs = D.langs.map(([k, name, href]) => k === lang ? `<span class="shp-lang is-on" lang="${k}" aria-current="page">${name}</span>` : `<a class="shp-lang" lang="${k}" href="${href}">${name}</a>`).join('');
   return `<!-- shop:start (tools/shop/build.js로 만든 구역 — 직접 고치지 말 것) -->
 <section class="shp" id="${opt.id}" data-lang="${lang}"><div class="shp-in">
-<p class="shp-kick">${esc(t.kicker)}</p><${H} class="shp-h1">${t.h1}</${H}><p class="shp-lead">${esc(t.lead)}</p>
+<div class="shp-top"><p class="shp-kick">${esc(t.kicker)}</p><nav class="shp-langs shp-langs-top" aria-label="${esc(t.langH)}">${langs}</nav></div><${H} class="shp-h1">${t.h1}</${H}><p class="shp-lead">${esc(t.lead)}</p>
 <h3 class="shp-h">${esc(t.freeH)}</h3><div class="shp-frees">${free}</div>
 <h3 class="shp-h">${esc(t.findH)}</h3><div class="shp-chips" role="group" aria-label="${esc(t.findH)}">${chips}</div>
 <h3 class="shp-h shp-sr">${esc(t.shelfH)}</h3><div class="shp-grid">
