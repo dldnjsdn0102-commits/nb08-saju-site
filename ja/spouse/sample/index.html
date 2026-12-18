@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>サンプル鑑定 — 未来のパートナー診断 · Red Thread</title>
+<!-- sr1: 미래 배우자 결과 화면 (NB08, 2026-12-16 A). 데이터 = #sp-data JSON(파이프라인이 채움) 또는 #y=..&m=.. 해시(샘플·시험용, sp-engine.js로 계산) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--bg:#0b1024;--bg2:#141b3a;--ink:#f6f1e7;--sub:#c3bdd3;--mute:#9b95b2;--red:#e2534f;--red2:#ff8a7a;--gold:#f0c27a;--line:rgba(255,255,255,.12);
+  --card:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03))}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+body{font-family:Pretendard,-apple-system,'Hiragino Sans','Noto Sans JP','Apple SD Gothic Neo','Noto Sans KR',sans-serif;color:var(--ink);
+  background:radial-gradient(120% 60% at 50% -10%,#2a1f4f 0%,transparent 60%),radial-gradient(80% 50% at 100% 30%,rgba(226,83,79,.16),transparent 60%),var(--bg);
+  min-height:100vh;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased;line-height:1.55;font-size:17px}
+:lang(ja) body,html:lang(ja) body{word-break:normal;overflow-wrap:break-word;line-break:strict}
+.wrap{max-width:520px;margin:0 auto;padding:28px 20px 60px}
+.stars{position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(1.2px 1.2px at 20% 30%,#fff8,transparent),radial-gradient(1px 1px at 70% 15%,#fff6,transparent),radial-gradient(1.4px 1.4px at 85% 60%,#fff5,transparent),radial-gradient(1px 1px at 35% 80%,#fff5,transparent),radial-gradient(1.2px 1.2px at 55% 45%,#fff4,transparent);opacity:.7}
+.brand{display:flex;align-items:center;gap:8px;color:var(--red2);font-weight:700;font-size:16px;letter-spacing:.08em}
+.brand i{width:22px;height:2px;background:var(--red);border-radius:2px;box-shadow:0 0 10px var(--red)}
+h1{font-size:30px;line-height:1.3;margin:14px 0 10px;font-weight:800;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--red2)}
+.lead{color:var(--sub);font-size:17px}
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:22px 0 6px}
+.pil{border-radius:16px;padding:12px 4px 10px;text-align:center;background:var(--card);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 10px 24px rgba(0,0,0,.35)}
+.pil b{display:block;font-size:24px;font-weight:800;letter-spacing:.06em}
+.pil span{display:block;font-size:16px;color:var(--mute);line-height:1.3}
+.pil.day{border-color:rgba(226,83,79,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 0 0 1px rgba(226,83,79,.3),0 12px 30px rgba(226,83,79,.28)}
+.pil.day span{color:var(--red2)}
+.pil.empty b{color:var(--mute)}
+.note{font-size:16px;color:var(--mute);margin-top:8px}
+.seal{position:relative;margin:26px 0 8px;border-radius:28px;overflow:hidden;aspect-ratio:1/1;box-shadow:0 30px 60px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08);background:#111;cursor:pointer}
+.seal img{width:100%;height:100%;object-fit:cover;display:block;filter:blur(26px) saturate(.6) brightness(.55);transform:scale(1.12);transition:filter 1.6s ease,transform 1.6s ease}
+.seal.open img{filter:none;transform:scale(1)}
+.seal .ph{position:absolute;inset:0;background:radial-gradient(70% 70% at 50% 40%,#3a2350,#0b1024)}
+.seal .cover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;background:radial-gradient(60% 60% at 50% 50%,rgba(226,83,79,.25),transparent 70%);transition:opacity .9s ease}
+.seal.open .cover{opacity:0;pointer-events:none}
+.knot{width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff9d8f,#c63b38 60%,#7a1f22);box-shadow:0 0 0 6px rgba(226,83,79,.18),0 0 40px rgba(226,83,79,.7),inset 0 -6px 12px rgba(0,0,0,.35),inset 0 4px 8px rgba(255,255,255,.35);animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 14px rgba(226,83,79,.08),0 0 60px rgba(226,83,79,.9),inset 0 -6px 12px rgba(0,0,0,.35),inset 0 4px 8px rgba(255,255,255,.35)}}
+.cover p{font-size:20px;font-weight:700}
+.cover small{font-size:16px;color:var(--sub)}
+.btn{appearance:none;border:0;cursor:pointer;font:inherit;font-weight:800;font-size:18px;color:#fff;min-height:54px;padding:0 26px;border-radius:999px;background:linear-gradient(180deg,#f26a62,#c8403c);box-shadow:0 10px 24px rgba(226,83,79,.45),inset 0 1px 0 rgba(255,255,255,.4),inset 0 -3px 0 rgba(0,0,0,.18);transition:transform .12s}
+.btn:active{transform:translateY(2px) scale(.98)}
+.btn.ghost{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.05));box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 8px 18px rgba(0,0,0,.3);color:var(--ink)}
+.caption{font-size:16px;color:var(--mute);text-align:center;margin-bottom:6px}
+.after{display:none}.after.show{display:block}
+.rise{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}.rise.in{opacity:1;transform:none}
+section{margin-top:34px}
+.eyebrow{font-size:16px;font-weight:700;color:var(--gold);letter-spacing:.12em}
+h2{font-size:24px;font-weight:800;margin:6px 0 14px;line-height:1.35;letter-spacing:-.01em}
+.bubble{position:relative;padding:16px 18px;border-radius:20px 20px 20px 6px;background:var(--card);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 10px 24px rgba(0,0,0,.3);font-size:17px}
+.speaker{display:flex;align-items:center;gap:10px;margin-bottom:10px;color:var(--sub);font-size:16px}
+.speaker .av{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffb4a8,#c63b38);box-shadow:0 0 14px rgba(226,83,79,.6)}
+.keys{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.key{border-radius:22px;padding:18px 16px;background:var(--card);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 14px 30px rgba(0,0,0,.35)}
+.key .k{font-size:16px;color:var(--sub);font-weight:600}
+.key .v{font-size:26px;font-weight:800;margin-top:6px;letter-spacing:-.02em;line-height:1.2}
+.key .v small{display:block;font-size:17px;font-weight:700;color:var(--sub)}
+.key.wide{grid-column:1/-1;display:flex;align-items:center;gap:18px}
+.ring{--p:60;width:104px;height:104px;flex:none;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--red2) calc(var(--p)*1%),rgba(255,255,255,.08) 0);box-shadow:0 0 30px rgba(226,83,79,.35)}
+.ring b{width:80px;height:80px;border-radius:50%;background:var(--bg2);display:grid;place-items:center;font-size:30px;font-weight:800;box-shadow:inset 0 2px 8px rgba(0,0,0,.5)}
+.key.wide p{font-size:16px;color:var(--sub)}
+.key.wide .k{color:var(--ink);font-size:18px;font-weight:800;margin-bottom:4px}
+.chart{border-radius:22px;padding:18px 14px 14px;background:var(--card);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 14px 30px rgba(0,0,0,.35)}
+.bars{display:flex;align-items:flex-end;gap:8px;height:190px;padding:0 2px}
+.bar{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;height:100%}
+.bar i{display:block;width:100%;border-radius:10px 10px 4px 4px;background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,.08));height:0;transition:height 1s cubic-bezier(.2,.8,.2,1);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.bar.hot i{background:linear-gradient(180deg,#ff9d8f,#c63b38);box-shadow:0 0 18px rgba(226,83,79,.55),inset 0 1px 0 rgba(255,255,255,.5)}
+.bar.wed i{background:linear-gradient(180deg,#ffe0a8,#c9953f);box-shadow:0 0 18px rgba(240,194,122,.5),inset 0 1px 0 rgba(255,255,255,.5)}
+.bar em{font-style:normal;font-size:16px;font-weight:800}
+.bar span{font-size:16px;color:var(--mute)}
+.legend{display:flex;gap:14px;margin-top:12px;font-size:16px;color:var(--sub);flex-wrap:wrap}
+.legend b{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:middle}
+.traits{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.trait{border-radius:18px;padding:15px 14px;background:var(--card);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 10px 22px rgba(0,0,0,.3);min-width:0}
+.trait.full{grid-column:1/-1}
+.trait:not(.full) .t{flex-direction:column-reverse;align-items:flex-start;gap:6px;overflow-wrap:normal;word-break:keep-all}
+.trait .t{display:flex;justify-content:space-between;align-items:flex-start;gap:6px;font-size:16px;color:var(--gold);font-weight:800;margin-bottom:6px;line-height:1.3}
+.trait .t small{flex:none;font-size:16px;font-weight:700;padding:1px 8px;border-radius:999px;background:rgba(226,83,79,.2);color:var(--red2)}
+.trait .t small.f{background:rgba(255,255,255,.1);color:var(--sub)}
+.trait p{font-size:17px;line-height:1.5}
+.el{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0 14px}
+.el div{text-align:center;border-radius:14px;padding:10px 0 8px;background:rgba(255,255,255,.05);border:1px solid var(--line);min-width:0}
+.el div b{display:block;font-size:22px;font-weight:800}
+.el div span{display:block;font-size:16px;color:var(--sub)}
+.el div.miss{border:1.5px dashed var(--red2);background:rgba(226,83,79,.1)}
+.el div.miss b{color:var(--red2)}
+.el div.fill{border:1.5px solid var(--gold);background:rgba(240,194,122,.12)}
+.share{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.share .btn{width:100%}
+.next{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.next a,.next div{display:block;text-decoration:none;color:var(--ink);border-radius:18px;padding:16px 14px;min-height:88px;background:var(--card);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 10px 22px rgba(0,0,0,.3)}
+.next b{display:block;font-size:17px;margin-bottom:4px}
+.next span{font-size:16px;color:var(--sub)}
+.next div{opacity:.75}
+#shareOut{margin-top:12px;display:none;text-align:center}
+#shareOut img{width:60%;max-width:260px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#shareOut p{font-size:16px;color:var(--sub);margin-top:8px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#222a4d;color:#fff;padding:12px 18px;border-radius:12px;font-size:16px;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.on{opacity:1}
+.foot{margin-top:36px;font-size:16px;color:var(--mute);line-height:1.6;border-top:1px solid var(--line);padding-top:16px}
+.foot a{color:var(--sub);display:inline-flex;align-items:center;min-height:44px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rise{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<main class="wrap" id="app"></main>
+<div class="toast" id="toast"></div>
+<!-- 파이프라인이 채움: {"lang":"en|ja|ko","name":"","birth":{"y","m","d","h","mi","place","hourUnknown"},"report":<spouseReport 결과>,"portrait":"https://…","site":"https://sajudelo.com"} -->
+<script id="sp-data" type="application/json">{"lang":"ja","name":"サンプル鑑定・ミナ","birth":{"y":1996,"m":3,"d":14,"h":8,"mi":20,"place":"ソウル","hourUnknown":false},"report":{"pillarsKo":{"year":"병자","month":"신묘","day":"경술","hour":"경진"},"spouseSex":"M","sp":{"g":"m","a":"eastasian"},"starEl":"Fire","dayBranchEl":"Earth","items":[{"k":"見た目と第一印象","v":"丸みのあるやわらかい輪郭で、あたたかく安心感のある雰囲気。明るいあたたかさも感じさせます。","basis":"saju"},{"k":"身長と体型","v":"172〜178cmくらい、健康的でバランスのいい体型","basis":"fun"},{"k":"性格","v":"慎重で責任感の強い人。言葉より行動で信頼を得ます。","basis":"saju"},{"k":"MBTIでいうと","v":"ESFPに近いタイプ（外向寄り）— 診断結果ではなく遊びの目安です","basis":"fun"},{"k":"年の差","v":"2〜5歳年上","basis":"saju"},{"k":"向いている仕事","v":"メディア・マーケティング・接客など、人前に立つ仕事","basis":"saju"},{"k":"恋愛スタイル","v":"理解して待ってくれる恋愛。悩みを最後まで聞いてくれる人です。","basis":"saju"},{"k":"出会いが開く年","v":"2027（特に夏）","basis":"saju"},{"k":"最初の出会いの時期","v":"2027年2月ごろ","basis":"saju"},{"k":"これから1年の恋愛の流れ","v":"60 / 100 — 確率ではなく、命式の流れを表す点数です","basis":"saju"},{"k":"結婚に向く時期","v":"2029年3月ごろ","basis":"saju"},{"k":"出会う場所","v":"イベント・ライブ・友人の集まり","basis":"fun"},{"k":"ぶつかりやすい点","v":"相手の気づかいが干渉に感じられるときにぶつかります。","basis":"saju"},{"k":"相性がいい理由","v":"あなたの命式に足りない「木」の気を補ってくれる人です。","basis":"saju"}],"yearly":[{"y":2027,"s":60},{"y":2028,"s":34},{"y":2029,"s":48},{"y":2030,"s":34},{"y":2031,"s":34},{"y":2032,"s":34}],"love1":60,"marry":"2029년 3월 전후","firstMeet":"2027년 2월 전후","imagePrompt":"Photorealistic portrait photo of an East Asian man in his mid 30s, soft rounded face, warm approachable presence, kind steady gaze, hints of defined striking features, wearing stylish casual jacket, at a warm evening rooftop with string lights, looking at the camera with a gentle natural smile, shoulders up framing, 85mm lens, soft natural light, shallow depth of field, attractive well-groomed youthful look, flattering natural makeup or grooming, original non-celebrity face, realistic skin texture, adult, no text, no watermark","pillars":{"year":"丙子","month":"辛卯","day":"庚戌","hour":"庚辰"},"elements":{"Wood":1,"Fire":1,"Earth":2,"Metal":3,"Water":1},"weakEl":"Wood","fightIdx":3,"fix":"「ありがとう、これは自分でやるね」とやさしく線を引けば、すぐ落ち着きます。","voice":"配偶者の座に土の気があるので、頼れて一緒にいて楽な人が入ってきます。","firstMeetYM":[2027,2],"marryYM":[2029,3],"lang":"ja"},"portrait":"/spouse/sample/portrait.jpg","site":"https://sajudelo.com"}</script>
+
+<script>
+(function(){
+'use strict';
+const L10N={
+ en:{brand:'RED THREAD · FUTURE PARTNER',h1:'At the end of your red thread is <em>that person</em>',born:(b)=>`${MON[b.m-1]} ${b.d}, ${b.y}${b.hourUnknown?' · birth time unknown':' · '+pad(b.h)+':'+pad(b.mi)}${b.place?' · '+b.place:''}`,
+  pil:{hour:'Hour',day:'Day · spouse seat',month:'Month',year:'Year'},seatNote:d=>`The red-edged pillar is your Day pillar. Its lower character, ${d[1]}, is your spouse seat. This reading comes from that seat and your spouse star.`,
+  sealP:'Your red thread has found them',sealS:'Tap to reveal the face',sealB:'Reveal the portrait',waitP:'Your portrait is being drawn',waitS:'We will email you when it is ready, within about a day. Everything below is ready now.',waitB:'Read my reading',
+  cap:'An AI-generated imaginary person drawn from your saju reading, not a real individual',speaker:'Red Thread reader',
+  kEy:'KEY NUMBERS',kH:'Your timeline with them',kMeet:'First-meeting window',kWed:'Best time to settle down',kLove:'12-month love-flow score',kLoveP:'Out of 100. A score for your chart\'s rhythm, not a probability.',ym:(y,m)=>[MON[m-1],y],
+  tEy:'TIMELINE',tH:'How strongly love energy flows in each year',lgMeet:'First-meeting year',lgWed:'Settling-down year',tNote:'Each year\'s energy is scored by how it touches your spouse seat and spouse star. It is a saju rhythm score, not a probability.',
+  wEy:'WHO',wH:'This is who they are',saju:'Saju',fun:'Fun',
+  yEy:'WHY',yH:'Why you two fit',myEl:'The five elements in your chart',why:(w,n,k)=>`${n===0?`Your chart has no ${w}.`:`${w} is the thinnest element in your chart.`} ${EXPL.en[k]}`,
+  cH:'Where you may clash',cFix:'One line that helps',
+  sEy:'SHARE',sH:'Show a friend',sSave:'Save my share card',sCopy:'Copy link',sDone:'Card saved. Post it to your story or send it to a friend.',sCopied:'Link copied',sHold:'If it did not download, press and hold the card to save it.',
+  nComp:'Your match with them',nCompS:'Check with their birthday',nBaby:'Our future baby',nBabyS:'Coming soon',
+  foot:'For adults, for reflection and entertainment. The portrait is an AI-generated imaginary person, not a real individual. <b>Saju</b> tags mark readings from your spouse seat, spouse star and yearly energies. <b>Fun</b> tags turn ideas saju does not have (height, personality type) into tendencies. The same birth details always give the same result. Nothing here is a prediction or a guarantee.',
+  card:{t:'My future partner',meet:'First meeting',wed:'Settle down',love:'Love flow',cta:'Find yours at sajudelo.com/spouse'},
+  EL:{Wood:'Wood',Fire:'Fire',Earth:'Earth',Metal:'Metal',Water:'Water'}},
+ ja:{brand:'RED THREAD · 未来のパートナー',h1:'あなたの赤い糸の先にいる<em>その人</em>',born:(b)=>`${b.y}年${b.m}月${b.d}日${b.hourUnknown?' · 出生時刻不明':' · '+pad(b.h)+':'+pad(b.mi)}${b.place?' · '+b.place:''}`,
+  pil:{hour:'時柱',day:'日柱・配偶者の座',month:'月柱',year:'年柱'},seatNote:d=>`赤い枠が日柱です。下の字「${d[1]}」が配偶者の座。この座と配偶者の星から読み解きました。`,
+  sealP:'赤い糸がその人を見つけました',sealS:'タップして顔を見てみましょう',sealB:'肖像を開く',waitP:'肖像を描いています',waitS:'1日ほどでできあがり、メールでお知らせします。下の鑑定はすぐ読めます。',waitB:'鑑定を読む',
+  cap:'鑑定をもとにAIが描いた架空の人物です・実在の人物ではありません',speaker:'Red Thread 鑑定士',
+  kEy:'KEY NUMBERS',kH:'その人との時間割',kMeet:'最初の出会いの時期',kWed:'結婚に向く時期',kLove:'これから1年の恋愛の流れ',kLoveP:'100点満点。確率ではなく、命式の流れを表す点数です。',ym:(y,m)=>[`${y}年${m}月`,'ごろ'],
+  tEy:'TIMELINE',tH:'年ごとに入ってくる縁の気',lgMeet:'出会いの年',lgWed:'結婚に向く年',tNote:'その年の気が配偶者の座・配偶者の星にどれだけ響くかを点数にしました。確率ではなく命式の流れの点数です。',
+  wEy:'WHO',wH:'その人はこんな人',saju:'四柱推命',fun:'お遊び',
+  yEy:'WHY',yH:'ふたりが合う理由',myEl:'あなたの命式の五行',why:(w,n,k)=>`${n===0?`あなたの命式には「${w}」がありません。`:`あなたの命式でいちばん少ないのは「${w}」です。`}${EXPL.ja[k]}`,
+  cH:'ぶつかりやすい点',cFix:'うまくいくひとこと',
+  sEy:'SHARE',sH:'友だちに見せる',sSave:'シェアカードを保存',sCopy:'リンクをコピー',sDone:'カードを保存しました。ストーリーや友だちに送ってみて。',sCopied:'リンクをコピーしました',sHold:'保存されない場合は、カードを長押しして保存してください。',
+  nComp:'その人との相性',nCompS:'相手の誕生日で確認',nBaby:'ふたりの子どもの顔',nBabyS:'近日公開',
+  foot:'成人向け・内省と娯楽のための鑑定です。肖像はAIが描いた架空の人物で、実在の人物ではありません。<b>四柱推命</b>の印は配偶者の座・配偶者の星・年ごとの気から読んだ項目、<b>お遊び</b>の印は四柱推命にない考え方（身長・MBTIなど）を傾向として表した項目です。同じ生年月日時なら、いつ見ても同じ結果です。予言や保証ではありません。',
+  card:{t:'私の未来のパートナー',meet:'出会い',wed:'結婚に向く時期',love:'恋愛の流れ',cta:'sajudelo.com/ja/spouse で鑑定'},
+  EL:{Wood:'木',Fire:'火',Earth:'土',Metal:'金',Water:'水'}},
+ ko:{brand:'RED THREAD · 미래 배우자 리포트',h1:'당신의 붉은 실 끝에 있는 <em>그 사람</em>',born:(b)=>`${b.y}년 ${b.m}월 ${b.d}일${b.hourUnknown?' · 태어난 시각 모름':' · '+pad(b.h)+':'+pad(b.mi)}${b.place?' · '+b.place:''}`,
+  pil:{hour:'시',day:'일 · 배우자 자리',month:'월',year:'년'},seatNote:d=>`빨간 테두리가 일주예요. 아래 글자 '${d[1]}'가 배우자 자리예요. 이 자리와 배우자 별을 읽었어요.`,
+  sealP:'붉은 실이 그 사람을 찾았어요',sealS:'눌러서 얼굴을 확인하세요',sealB:'얼굴 열어보기',waitP:'초상을 그리는 중이에요',waitS:'하루 안에 완성되면 메일로 알려 드려요. 아래 풀이는 지금 바로 읽을 수 있어요.',waitB:'풀이 먼저 보기',
+  cap:'AI가 사주 해석으로 그린 가상 인물이에요 · 실존 인물이 아니에요',speaker:'Red Thread 해석가',
+  kEy:'KEY NUMBERS',kH:'그 사람과의 시간표',kMeet:'첫 만남 예상',kWed:'결혼 적기',kLove:'1년 안 연인 지수',kLoveP:'100점 만점. 확률이 아니라 사주 흐름 점수예요.',ym:(y,m)=>[`${y}년 ${m}월`,'전후'],
+  tEy:'TIMELINE',tH:'해마다 인연 기운이 얼마나 들어올까',lgMeet:'첫 만남 해',lgWed:'결혼 적기',tNote:'해마다 들어오는 기운이 배우자 자리·배우자 별과 얼마나 맞는지 점수로 옮겼어요. 확률이 아니라 사주 흐름 점수예요.',
+  wEy:'WHO',wH:'그 사람은 이런 사람이에요',saju:'사주',fun:'재미',
+  yEy:'WHY',yH:'왜 이 사람과 잘 맞을까',myEl:'내 사주의 오행',why:(w,n,k)=>`${n===0?`내 사주에는 ${w} 기운이 비어 있어요.`:`내 사주에서 ${w} 기운이 가장 적어요.`} ${EXPL.ko[k]}`,
+  cH:'다투는 지점',cFix:'이렇게 하면 풀려요',
+  sEy:'SHARE',sH:'친구에게 보여주기',sSave:'공유 카드 저장하기',sCopy:'링크 복사',sDone:'카드를 저장했어요. 스토리에 올리거나 친구에게 보내 보세요.',sCopied:'링크를 복사했어요',sHold:'저장이 안 되면 카드를 길게 눌러 저장하세요.',
+  nComp:'이 사람과의 궁합',nCompS:'상대 생일로 확인',nBaby:'우리 아이 얼굴',nBabyS:'곧 열려요',
+  foot:"성인용, 재미와 성찰을 위한 해석이에요. 초상은 AI가 그린 가상 인물이며 실존 인물이 아니에요. <b>사주</b> 표시는 배우자 자리(일지)·배우자 별·해마다의 기운으로 해석한 항목, <b>재미</b> 표시는 사주에 없는 개념(키·MBTI 등)을 경향으로 옮긴 항목이에요. 같은 생년월일시는 언제 봐도 같은 결과가 나와요. 예언이나 보장이 아니에요.",
+  card:{t:'나의 미래 배우자',meet:'첫 만남',wed:'결혼 적기',love:'연인 지수',cta:'sajudelo.com/spouse 에서 확인'},
+  EL:{Wood:'나무',Fire:'불',Earth:'흙',Metal:'쇠',Water:'물'}}
+};
+const EXPL={
+ en:{Wood:'They bring Wood, the energy of growth and plans. With them, you finally start what you kept putting off.',Fire:'They bring Fire, the energy of warmth and expression. Life with them feels brighter and more open.',Earth:'They bring Earth, the energy of steadiness. With them, you feel grounded and able to rest.',Metal:'They bring Metal, the energy of clarity and decisions. Loose ends get tied up when they are around.',Water:'They bring Water, the energy of calm and insight. With them, you think and feel more deeply.'},
+ ja:{Wood:'その人は成長と計画の気「木」を運んでくれます。一緒にいると、先延ばしにしていたことを始められます。',Fire:'その人はぬくもりと表現の気「火」を運んでくれます。一緒にいると毎日が明るく開けます。',Earth:'その人は安定の気「土」を運んでくれます。一緒にいると地に足がつき、ほっと休めます。',Metal:'その人は明晰さと決断の気「金」を運んでくれます。そばにいると、やりかけのことが片づきます。',Water:'その人は落ち着きと洞察の気「水」を運んでくれます。一緒にいると、考えも気持ちも深まります。'},
+ ko:{Wood:'그 사람은 성장과 계획의 나무 기운을 채워 줘요. 함께 있으면 미루던 일을 시작하게 돼요.',Fire:'그 사람은 따뜻함과 표현의 불 기운을 채워 줘요. 함께 있으면 일상이 밝고 열려요.',Earth:'그 사람은 안정의 흙 기운을 채워 줘요. 함께 있으면 마음이 놓이고 쉴 수 있어요.',Metal:'그 사람은 분명함과 결단의 쇠 기운을 채워 줘요. 곁에 있으면 미뤄 둔 일이 정리돼요.',Water:'그 사람은 차분함과 통찰의 물 기운을 채워 줘요. 함께 있으면 생각도 마음도 깊어져요.'}
+};
+const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const EORD=['Wood','Fire','Earth','Metal','Water'];
+function pad(n){return String(n).padStart(2,'0')}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2200)}
+function beacon(path){try{const u=new URLSearchParams(location.search).get('ref')||'';navigator.sendBeacon&&navigator.sendBeacon('https://delo-reading.deloshopdelo.workers.dev/v',JSON.stringify({p:path,u}))}catch(e){}}
+
+// ── 데이터 읽기 ──
+function load(){
+  let D=null;
+  try{const t=document.getElementById('sp-data').textContent.trim();if(t)D=JSON.parse(t)}catch(e){D=null}
+  if(D&&D.report)return D;
+  // 해시 시험용: #y=1996&m=3&d=14&h=8&mi=20&tz=Asia/Seoul&lon=126.98&g=F&lang=en&sp=m.eastasian&place=Seoul&pt=portrait.jpg
+  const q=new URLSearchParams(location.hash.slice(1));
+  if(!q.get('y')||!window.SPOUSE)return null;
+  const inp={y:+q.get('y'),m:+q.get('m'),d:+q.get('d'),h:+(q.get('h')||12),mi:+(q.get('mi')||0),tz:q.get('tz')||'Asia/Seoul',lon:+(q.get('lon')||126.98),gender:q.get('g')==='M'?'M':'F',hourUnknown:q.get('hu')==='1'};
+  const lang=['en','ja','ko'].includes(q.get('lang'))?q.get('lang'):'en';
+  if(lang!=='ko')inp.lang=lang; if(q.get('sp'))inp.sp=q.get('sp');
+  return {lang,birth:{y:inp.y,m:inp.m,d:inp.d,h:inp.h,mi:inp.mi,place:q.get('place')||'',hourUnknown:inp.hourUnknown},report:window.SPOUSE.spouseReport(inp),portrait:q.get('pt')||'',site:'https://sajudelo.com'};
+}
+
+function render(D){
+  const lang=D.lang in L10N?D.lang:'en', T=L10N[lang], R=D.report, it=R.items, site=D.site||'https://sajudelo.com';
+  document.documentElement.lang=lang;
+  const P=(lang==='ko'&&R.pillarsKo)?Object.assign({},R.pillarsKo,R.pillars&&R.pillars.hour?{}:{hour:null}):(R.pillars||{}), order=['hour','day','month','year'];
+  const pil=order.map(k=>{const v=P[k];return `<div class="pil${k==='day'?' day':''}${v?'':' empty'}"><b>${v?esc(v):'—'}</b><span>${T.pil[k]}</span></div>`}).join('');
+  const [fy,fm]=R.firstMeetYM, [wy,wm]=R.marryYM, a=T.ym(fy,fm), b=T.ym(wy,wm);
+  const hasP=!!D.portrait;
+  const TR=[[1,0],[3,0],[4,0],[11,0],[2,1],[6,1],[5,1],[7,1]];
+  const traits=TR.map(([i,full])=>`<div class="trait${full?' full':''}"><div class="t">${esc(it[i].k)}<small class="${it[i].basis==='fun'?'f':''}">${it[i].basis==='fun'?T.fun:T.saju}</small></div><p>${esc(it[i].v)}</p></div>`).join('');
+  const E=R.elements||{}, w=R.weakEl;
+  const el=EORD.map(k=>`<div class="${E[k]===0?'miss':''}${k===w?' fill':''}"><b>${E[k]||0}</b><span>${T.EL[k]}</span></div>`).join('');
+  const sp=lang==='ja'?'/ja/spouse/':'/spouse/';
+  document.getElementById('app').innerHTML=`
+  <div class="brand"><i></i>${T.brand}</div>
+  <h1>${T.h1}</h1>
+  <p class="lead">${esc(D.name?D.name+' · ':'')}${esc(T.born(D.birth))}</p>
+  <div class="pillars" aria-label="Four pillars">${pil}</div>
+  <p class="note">${esc(T.seatNote(P.day||'  '))}</p>
+  <div class="seal" id="seal" role="button" tabindex="0">
+    ${hasP?`<img id="pimg" src="${esc(D.portrait)}" alt="${esc(T.cap)}" crossorigin="anonymous">`:'<div class="ph"></div>'}
+    <div class="cover"><div class="knot" aria-hidden="true"></div><p>${hasP?T.sealP:T.waitP}</p><small>${hasP?T.sealS:T.waitS}</small><button class="btn" id="openBtn" type="button">${hasP?T.sealB:T.waitB}</button></div>
+  </div>
+  <p class="caption">${T.cap}</p>
+  <div class="after" id="after">
+    <section class="rise"><div class="speaker"><span class="av"></span>${T.speaker}</div>
+      <div class="bubble">${esc(it[0].v)} ${esc(R.voice||'')}</div></section>
+    <section class="rise"><div class="eyebrow">${T.kEy}</div><h2>${T.kH}</h2>
+      <div class="keys">
+        <div class="key"><div class="k">${T.kMeet}</div><div class="v">${esc(a[0])}<small>${esc(a[1])}</small></div></div>
+        <div class="key"><div class="k">${T.kWed}</div><div class="v">${esc(b[0])}<small>${esc(b[1])}</small></div></div>
+        <div class="key wide"><div class="ring" style="--p:${R.love1}"><b>${R.love1}</b></div><div><div class="k">${T.kLove}</div><p>${T.kLoveP}</p></div></div>
+      </div></section>
+    <section class="rise"><div class="eyebrow">${T.tEy}</div><h2>${T.tH}</h2>
+      <div class="chart"><div class="bars" id="bars">${R.yearly.map(x=>`<div class="bar ${x.y===fy?'hot':x.y===wy?'wed':''}"><em>${x.s}</em><i data-h="${x.s}"></i><span>${x.y}</span></div>`).join('')}</div>
+      <div class="legend"><span><b style="background:#e2534f"></b>${T.lgMeet}</span><span><b style="background:#f0c27a"></b>${T.lgWed}</span></div></div>
+      <p class="note">${T.tNote}</p></section>
+    <section class="rise"><div class="eyebrow">${T.wEy}</div><h2>${T.wH}</h2><div class="traits">${traits}</div></section>
+    <section class="rise"><div class="eyebrow">${T.yEy}</div><h2>${T.yH}</h2>
+      <div class="chart"><div style="font-size:16px;color:var(--sub)">${T.myEl}</div><div class="el">${el}</div>
+      <p>${esc(T.why(T.EL[w],E[w]||0,w))}</p></div>
+      <div class="bubble" style="margin-top:12px"><b style="color:var(--gold)">${T.cH}</b><br>${esc(it[12].v)}<br><br><b style="color:var(--gold)">${T.cFix}</b><br>${esc(R.fix||'')}</div></section>
+    <section class="rise"><div class="eyebrow">${T.sEy}</div><h2>${T.sH}</h2>
+      <div class="share"><button class="btn" id="saveCard" type="button">${T.sSave}</button><button class="btn ghost" id="copyLink" type="button">${T.sCopy}</button></div>
+      <div id="shareOut"><img alt=""><p>${T.sHold}</p></div>
+      <div class="next"><a href="${site}${lang==='ja'?'/ja/order.html':'/order.html'}?ref=sp-next#compat"><b>${T.nComp}</b><span>${T.nCompS}</span></a><div><b>${T.nBaby}</b><span>${T.nBabyS}</span></div></div></section>
+    <p class="foot">${T.foot} · <a href="${site}${sp}">sajudelo.com</a></p>
+  </div>`;
+  wire(D,T,lang,site+sp);
+}
+
+function wire(D,T,lang,shareUrl){
+  const seal=document.getElementById('seal'),after=document.getElementById('after'),bars=document.getElementById('bars');
+  const grow=()=>bars.querySelectorAll('i').forEach(i=>i.style.height=Math.round(i.dataset.h*1.45)+'px');
+  let opened=false;
+  function open(){if(opened)return;opened=true;seal.classList.add('open');after.classList.add('show');beacon('/spouse/result/open');
+    const items=[...after.querySelectorAll('.rise')];
+    if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){items.forEach(x=>x.classList.add('in'));grow();return}
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');if(e.target.contains(bars))setTimeout(grow,200);io.unobserve(e.target)}}),{threshold:.12});
+    items.forEach(x=>io.observe(x));
+    setTimeout(()=>items[0].scrollIntoView({behavior:'smooth',block:'center'}),D.portrait?1400:200)}
+  document.getElementById('openBtn').addEventListener('click',e=>{e.stopPropagation();open()});
+  seal.addEventListener('click',open);
+  seal.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
+  if(location.hash.includes('open=1')){open();after.querySelectorAll('.rise').forEach(x=>x.classList.add('in'));grow()}
+  document.getElementById('copyLink').addEventListener('click',async()=>{const u=shareUrl+'?ref=share-copy';beacon('/share/spouse/copy');
+    try{await navigator.clipboard.writeText(u);toast(T.sCopied)}catch(e){prompt('',u)}});
+  document.getElementById('saveCard').addEventListener('click',()=>makeCard(D,T,lang).then(async blob=>{
+    beacon('/share/spouse/img');
+    const url=URL.createObjectURL(blob),out=document.getElementById('shareOut');out.querySelector('img').src=url;out.style.display='block';
+    const f=new File([blob],'red-thread-partner.png',{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],url:shareUrl+'?ref=share-img'});toast(T.sDone);return}catch(e){}}
+    const a=document.createElement('a');a.href=url;a.download='red-thread-partner.png';document.body.appendChild(a);a.click();a.remove();toast(T.sDone);
+  }));
+}
+
+// ── 9:16 공유 카드(1080×1920) ──
+function makeCard(D,T,lang){
+  const R=D.report,W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+  const font=(w,s)=>`${w} ${s}px Pretendard, 'Hiragino Sans','Noto Sans JP','Apple SD Gothic Neo',sans-serif`;
+  const bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#2a1f4f');bg.addColorStop(.45,'#0b1024');bg.addColorStop(1,'#140d22');g.fillStyle=bg;g.fillRect(0,0,W,H);
+  g.fillStyle='rgba(255,255,255,.6)';for(let i=0;i<70;i++){const x=(i*397)%W,y=(i*733)%H;g.fillRect(x,y,2,2)}
+  // 붉은 실
+  g.strokeStyle='#e2534f';g.lineWidth=6;g.shadowColor='#e2534f';g.shadowBlur=24;g.beginPath();g.moveTo(-20,1640);g.bezierCurveTo(300,1590,760,1680,1100,1610);g.stroke();g.shadowBlur=0;
+  g.textAlign='center';g.fillStyle='#ff8a7a';g.font=font(700,40);g.fillText('RED THREAD',W/2,150);
+  g.fillStyle='#f6f1e7';g.font=font(800,76);g.fillText(T.card.t,W/2,260);
+  const cx=W/2,cy=620,r=300;
+  const draw=img=>{
+    g.save();g.beginPath();g.arc(cx,cy,r,0,Math.PI*2);g.closePath();g.clip();
+    if(img){const s=Math.max(2*r/img.width,2*r/img.height);g.drawImage(img,cx-img.width*s/2,cy-img.height*s/2,img.width*s,img.height*s)}
+    else{const rg=g.createRadialGradient(cx,cy-60,20,cx,cy,r);rg.addColorStop(0,'#ff9d8f');rg.addColorStop(.55,'#c63b38');rg.addColorStop(1,'#3a1530');g.fillStyle=rg;g.fillRect(cx-r,cy-r,2*r,2*r)}
+    g.restore();g.strokeStyle='#f0c27a';g.lineWidth=6;g.beginPath();g.arc(cx,cy,r+8,0,Math.PI*2);g.stroke();
+    const a=T.ym(...R.firstMeetYM),b=T.ym(...R.marryYM);
+    const box=(y,label,val)=>{g.fillStyle='rgba(255,255,255,.08)';rr(g,110,y,860,170,36);g.fill();g.fillStyle='#c3bdd3';g.font=font(600,40);g.textAlign='left';g.fillText(label,160,y+70);g.fillStyle='#f6f1e7';g.font=font(800,60);g.fillText(val,160,y+140);g.textAlign='center'};
+    box(1000,T.card.meet,(a[0]+' '+a[1]).trim());box(1200,T.card.wed,(b[0]+' '+b[1]).trim());
+    box(1400,T.card.love,R.love1+' / 100');
+    g.fillStyle='#f0c27a';g.font=font(700,44);g.fillText(T.card.cta,W/2,1720);
+    g.fillStyle='#9b95b2';g.font=font(500,32);g.fillText(lang==='en'?'AI-generated imaginary person · for fun':lang==='ja'?'AIが描いた架空の人物・お遊び':'AI가 그린 가상 인물 · 재미로 보는 풀이',W/2,1800);
+    return new Promise(res=>c.toBlob(res,'image/png'));
+  };
+  return new Promise(res=>{
+    if(!D.portrait){draw(null).then(res);return}
+    const im=new Image();im.crossOrigin='anonymous';
+    im.onload=()=>{draw(im).then(b=>b?res(b):clean().then(res)).catch(()=>clean().then(res))};
+    im.onerror=()=>clean().then(res);im.src=D.portrait;
+    function clean(){g.clearRect(0,0,W,H);return makeCard(Object.assign({},D,{portrait:''}),T,lang)}
+  });
+}
+function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+
+const D=load();
+if(D)render(D);else document.getElementById('app').innerHTML='<p class="lead">Reading not found. Please open the link from your email again.</p>';
+window.__SR1={render,load,makeCard};
+})();
+</script>
+</body>
+</html>
