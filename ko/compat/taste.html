@@ -2579,7 +2579,7 @@ YD.stems=X=>{const R=X.R,out=[];R.P.forEach((p,i)=>{if(!p)return;const s=p.s;let
 YD.branches=X=>{const R=X.R,out=[];R.P.forEach((p,i)=>{if(!p)return;const b=p.b,h=`당신의 ${JA_POS[i]}의 지지·${JA_BA[b]}`;let t='';
  if(b===7)t=`${h}는 미(未) 그 자체예요. 올해는 ${JA_AREA[i]}의 모든 것이 겹쳐지며, 이미 가지고 있는 것이 더욱 크게 울려 퍼져요.`;
  else if(b===1)t=`${h}는 미(未)와 충(冲)의 관계예요. 올해는 ${JA_AREA[i]}에 움직임이 있을 것 같아요—습관이나 장소, 약속의 변화 등이에요. 기다리기보다 미리 계획을 세워보세요.`;
- else if(HARM[b]===7)t=`${h}는 미(未)와 지합을 이뤄요. ${JA_AREA[i]}에게 협력하기 좋은 온화한 한 해예요. 그 호의를 잘 활용해 보세요.`;
+ else if(HARM[b]===7)t=`${h}는 미(未)와 지합을 이뤄요. ${JA_AREA[i]} 쪽에서 협력을 얻기 좋은 온화한 한 해예요. 그 호의를 잘 활용해 보세요.`;
  else if(b===11||b===3)t=`${h}는 미(未)와 나무의 흐름(삼합)을 함께 나눠요. ${JA_AREA[i]}에서 천천히 착실한 성장을 기대할 수 있어요.`;
  else if(YD_HAI[b]===7)t=`${h}는 미(未)와 해(害)의 관계예요. ${JA_AREA[i]}에서는 작은 오해가 쌓이기 쉬워요. 분명하게 말로 표현해 보세요.`;
  if(t)out.push(t)});if(!out.length)out.push('미(未)는 당신의 어떤 지지와도 충·합·겹침을 이루지 않아요. 2027년의 테마는 토대를 흔들기보다 밖에서 찾아오기 때문에, 계획을 세우기 쉬운 차분한 한 해예요.');return out};
@@ -2642,7 +2642,7 @@ YD.pillars=X=>{const R=X.R,dm=R.dm,out=[];R.P.forEach((p,i)=>{if(!p)return;const
  let t=`나의 ${JA_POS[i]}·${S[p.s]}${B[p.b]}은(는) ${JA_AREA[i]}을(를) 관장해요.`;
  t+=i===2?`그 천간은 나 자신—${JA_BA[p.b]} 위에 자리한 ${JA_EL[ee]}예요.`:`그 천간은 나의 ${JA_GOD[k]}이에요. ${JA_GODP[k]}와(과) 연관된 나의 한 부분이에요.`;
  t+=JA_FIRE[ee].replace('{a}',JA_AREA[i]);
- t+=JA_EARTH[YD_ER(be)].replace('{a}',JA_AREA[i]).replace('{b}',`${JA_BA[p.b]}(${JA_EL[be]})`);
+ t+=JA_EARTH[YD_ER(be)].replace('{a}',JA_AREA[i]).replace('{b}',`${JA_EL[be]} 기운의 ${JA_BA[p.b]}`);
  out.push(t)});if(!R.P[3])out.push('태어난 시간을 알지 못하여, 앞으로의 계획과 미래를 나타내는 네 번째 기둥(시주)은 짐작하지 않고 비워두었어요.');return out};
 YD.hidden=X=>{const R=X.R,dm=R.dm,out=[],G=[3,5,1];R.P.forEach((p,i)=>{if(!p)return;const h=WD_HID[p.b].filter(s=>G.includes(s));if(!h.length)return;
  out.push(`나의 ${JA_POS[i]} 지지·${JA_BA[p.b]}은(는) 미(未)와 같은 지장간 ${JA_L(h.map(s=>`${S[s]}(나의 ${JA_GOD[WD_K(dm,s)]})`))}을(를) 이미 품고 있어요. 2027년에는 ${JA_AREA[i]}의 숨겨진 모습이 밖으로 드러나요. 조용히 간직해 온 것들이 세상에 모습을 비출 기회예요.`)});
@@ -2754,7 +2754,7 @@ const JA_CHAP={
   lines:X=>[`이 여덟 글자가 바로 <b>{nm}</b>님이에요. 오른쪽에서 왼쪽으로 읽어 가요.`,`당신의 일간은 <b>${S[X.dm]}(${JA_SR[X.dm]})</b>, ${JA_DMN[X.dm]}. 잘 기억해 두세요. 앞으로 말씀드릴 이야기는 모두 여기로 돌아와요.`],
   doc:X=>chartHTML(X.P)+'<p class="tg">오른쪽에서 왼쪽으로: 연·월·일·시. 글자를 탭할 수 있어요.</p><p class="dim">일주의 가장 위 글자가 “일간”이에요. 모든 풀이는, 여기서부터 읽어요.</p>'},
  y_theme:{char:'yeon',scene:'yeon-year',kick:'2027년 · 제1장',title:'정미년, 당신에게',lines:X=>['2027년은 정미년(붉은 양의 해)예요.',`당신에게는 <b>${['사람','표현','얻고 쓰는 일','틀과 질서','도움과 배움'][X.Y.yt]}</b>의 해예요.`],doc:X=>`<span class="big fire">丁</span><span class="big earth">未</span>`+para(X.Y.t.theme)+YD.godline(X).map(para).join('')+YD.dm(X).map(para).join('')+YD.stage(X).map(para).join('')+card('2027년이 당신의 오행에 더해주는 것',X.Y.t.el)+YD.decade(X).map(para).join('')+YD.decyear(X).map(para).join('')+YD.animal(X).map(para).join('')+YD.balance(X).map(para).join('')+YD.strength(X).map(para).join('')+YD.people(X).map(para).join('')+YD.habits(X).map(para).join('')+YD.ask(X).map(para).join('')+YD.image(X).map(para).join('')},
- y_goat:{char:'yeon',scene:'yeon-seat',kick:'2027년 · 제2장',title:'가장 가까운 곳에서',lines:X=>['올해, 미가 당신의 집에 찾아와요.',`미(未)는 당신의 배우자 자리와 <b>${{same:'겹쳐요',harm:'육합을 이뤄요',trio:'삼합의 짝이 돼요',clash:'충이 돼요',hai:'해(害)의 관계가 돼요',neutral:'나란히 있어요'}[X.Y.gr]}</b>.`],doc:X=>para(X.Y.t.goat)+YD.branches(X).map(para).join('')+YD.stems(X).map(para).join('')+YD.pillars(X).map(para).join('')+YD.hidden(X).map(para).join('')+YD.pmonths(X).map(para).join('')+YD.steps(X).map(para).join('')+YD.seat(X).map(para).join('')+YD.dme(X).map(para).join('')},
+ y_goat:{char:'yeon',scene:'yeon-seat',kick:'2027년 · 제2장',title:'가장 가까운 곳에서',lines:X=>['올해, 미가 당신의 집에 찾아와요.',`미(未)는 당신의 배우자 자리와 <b>${{same:'겹쳐요',harm:'육합을 이뤄요',trio:'삼합의 짝이 돼요',clash:'충이 돼요',hai:'해(害)의 관계가 돼요',neutral:'직접 얽히지 않아요'}[X.Y.gr]}</b>.`],doc:X=>para(X.Y.t.goat)+YD.branches(X).map(para).join('')+YD.stems(X).map(para).join('')+YD.pillars(X).map(para).join('')+YD.hidden(X).map(para).join('')+YD.pmonths(X).map(para).join('')+YD.steps(X).map(para).join('')+YD.seat(X).map(para).join('')+YD.dme(X).map(para).join('')},
  y_map:{char:'yeon',scene:'yeon-map',kick:'2027년 · 제3장',title:'당신의 2027년, 월별로',lines:X=>['12개월, 3가지 흐름: 연애·재물·일.',`가장 밝은 달은 <b>${X.Y.best.join('·')}</b>이에요.`],doc:X=>(YD.months(X),'')+para(JA_bestLine(X.Y.best,X.Y.care))+JA_triHTML(X.Y.months)+YD.quarters(X).map(para).join('')+YD.halves(X).map(para).join('')+YD.threads(X).map(para).join('')+YD.why(X).map(para).join('')+YD.mstage(X).map(para).join('')+YD.keys(X).map(para).join('')+YD.top3(X).map(para).join('')+YD.care(X).map(para).join('')+YD.spread(X).map(para).join('')+`<div class="card"><p class="dim" style="margin:0">2027년 플래너(월별)</p><ul style="margin:8px 0 0;padding-left:18px">${YD.planner(X).map(t=>`<li style="margin:6px 0">${esc(t)}</li>`).join('')}</ul></div>`+YD.next(X).map(para).join('')+YD.plan(X).map(para).join('')}};
 
 // ───── NB08 日本語版 p6 (A 97회차) — 画面の言葉(命式表·キャラクター·商品名). 配列は中身だけ入れ替え(const のまま). 
