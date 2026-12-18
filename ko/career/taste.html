@@ -503,6 +503,20 @@ lunar-javascript/lunar.js:
   Y_GOAT.pen = 'The Goat (未) and your Day branch, the Dog (戌), form a punishment (hyeong) and a break (pa) at once, part of the Ox-Dog-Goat triple punishment. Close to home, old agreements get tested: who does what, who owes what. Renegotiate calmly and put shared plans in writing; this is friction to work through, not a verdict.';
   Y_ZOD.pen = ' It also forms a punishment pair (hyeong) with your birth-year animal, the Dog, a year traditional readers mark for friction over duties and promises in the family circle.';
   { const _readYear = readYear; readYear = (P, mp, parts) => { const r = _readYear(P, mp, parts); if (P[2].b === 10) r.gr = 'pen'; if (P[0].b === 10) r.zr = 'pen'; r.t.goat = Y_GOAT[r.gr] + Y_ZOD[r.zr]; return r; }; }
+  // 12/19 품질 순환(궁합) ②: 배우자궁(일지)·띠(연지)가 형(刑)·원진(怨嗔)·파(破)인데 branchRel에선 '중립'으로 나오던 첫 문단·띠 카드 구분 (점수·달력 그대로, sr·zr 값도 그대로 — sx·zx만 추가)
+  const K_BX = (a, b) => { const k = Math.min(a, b) + '-' + Math.max(a, b); return ['0-3', '1-10', '7-10'].includes(k) ? 'pen' : ['2-9', '3-8', '4-11', '5-10'].includes(k) ? 'wonjin' : ['0-9', '1-4', '3-6'].includes(k) ? 'pa' : ''; };
+  Object.assign(K_SEAT, {
+    pen: 'Your partner seats, {x} and {y}, form a punishment pair (hyeong, 刑). It is neither a clash nor a pull: it is friction over rules and roles at home, who does what and who decides. Settle the house rules early and in plain words; most of the friction lives there.',
+    wonjin: 'Your partner seats, {x} and {y}, form a wonjin pair (怨嗔), the "resentment" pair of Korean compatibility. Each of you can feel misunderstood without a clear reason, and small grudges linger longer than they should. Say the small thing on the day it happens.',
+    pa: 'Your partner seats, {x} and {y}, form a break pair (pa, 破), the mildest of the frictions. Plans you make together can come undone in small ways; confirm the details twice and this pair works fine.' });
+  Object.assign(K_ZOD, {
+    pen: 'Your birth-year animals, the {x} and the {y}, form a punishment pair (hyeong), traditionally a sign of friction over duties and obligations between the two families.',
+    wonjin: 'Your birth-year animals, the {x} and the {y}, form a wonjin pair (怨嗔), the year-animal match Korean grandmothers traditionally warn about. Take it as a reminder to talk through small resentments, not as a verdict.',
+    pa: 'Your birth-year animals, the {x} and the {y}, form a break pair (pa), the mildest of the frictions; your year signs leave most of the story to the rest of the chart.' });
+  { const _readCompat = readCompat; readCompat = (A, Bp, mp) => { const r = _readCompat(A, Bp, mp), a = A.P, b = Bp.P;
+    if (r.sr === 'neutral') { const x = K_BX(a[2].b, b[2].b); if (x) { r.sx = x; r.t.seat = K_SEAT[x].replace('{x}', `${B[a[2].b]} (${BA[a[2].b]})`).replace('{y}', `${B[b[2].b]} (${BA[b[2].b]})`); } }
+    if (r.zr === 'neutral') { const x = K_BX(a[0].b, b[0].b); if (x) { r.zx = x; r.t.zod = K_ZOD[x].replace('{x}', BA[a[0].b]).replace('{y}', BA[b[0].b]); } }
+    return r; }; }
   const K_LEVEL = s => s >= 8 ? '깊이 맞물려 있는' : s >= 5 ? '합이 잘 맞는' : s >= 2 ? '노력을 통해 서로를 보완해 가는 궁합' : '도전적이면서도 생동감 넘치는 궁합';
   function dmRel(a, b) { if (STEMHE[a] === b) return 'he'; const d = (sEi(b) - sEi(a) + 5) % 5; return ['same', 'feeds', 'controls', 'controlled', 'fed'][d]; }
   function counts(P) { const c = [0, 0, 0, 0, 0]; P.forEach(p => { if (p) { c[sEi(p.s)]++; c[bEi(p.b)]++; } }); return c; }
@@ -1200,7 +1214,7 @@ YD.dme=X=>[YD_DME[X.R.dm]];
 // career palace (month pillar), stage of the month branch, star counts by pillar, officer/resource placement, fields by element+path,
 // decade at work, 2027 work layers, months with reasons, quarter plan, 12-month work planner. Tendencies for reflection, not career advice.
 const CD={};
-const CD_L=a=>a.length>2?a.slice(0,-1).join(', ')+' 그리고 '+a[a.length-1]:a.join(' 그리고 ');
+const CD_L=a=>a.length>1&&a.every(x=>!/\s/.test(String(x))&&String(x).length<=12)?a.join('·'):a.length>2?a.slice(0,-1).join(', ')+' 그리고 '+a[a.length-1]:a.join(' 그리고 ');
 const CD_CH=X=>{const R=X.R,dm=R.dm,o=[];R.P.forEach((p,i)=>{if(!p)return;if(i!==2)o.push({i,k:WD_K(dm,p.s),s:p.s,stem:1});o.push({i,k:WD_K(dm,bMain[p.b]),s:bMain[p.b],stem:0})});return o};
 const CD_DM=[
  '일터에서 당신은 큰 나무와 같아요. 체계와 시간을 거치며 성장해 나가죠. 긴 안목과 뚜렷한 방향성, 그리고 가지를 뻗을 여유가 주어질 때 가장 멋지게 능력을 펼쳐요. 맹점은 고집이에요. 햇빛이 이미 다른 곳으로 옮겨갔는데도 한 방향으로만 계속 자라려 할 수 있거든요.',
@@ -1216,9 +1230,9 @@ const CD_DM=[
 CD.dm=X=>[CD_DM[X.R.dm]];
 const CD_PAL=['비견: 수평적인 팀이나 독립적인 사업처럼 동등한 이들과 함께할 때 가장 능력을 잘 발휘하며, 일일이 간섭받으며 관리되는 것은 좋아하지 않아요.','겁재: 건강한 경쟁심이 큰 원동력이 되어주네요. 뚜렷한 목표와 순위, 그리고 걸맞은 라이벌이 있을 때 최고의 실력을 발휘해요.','식신: 무언가를 직접 만들거나 가르칠 때 최고의 능력을 발휘하며, 나만의 손길이나 기술이 들어가지 않는 일은 당신을 쉽게 지치게 해요.','상관: 잘못된 점을 바로잡고 개선하는 데 타고난 재능이 있어요. 무조건적인 복종보다는 신선한 아이디어를 높이 사주는 역할에 잘 어울려요.','편재: 거래와 기회를 포착하는 감각을 타고났어요. 성과급이 걸려 있거나, 다양한 고객을 상대하거나, 변화가 많은 역할이 잘 어울려요.','정재: 안정적인 가치를 추구하는 성향이에요. 명확한 보수, 수치로 검증할 수 있는 업무, 확실하게 잴 수 있는 결과물을 선호해요.','편관: 압박감 속에서 더욱 진가를 발휘해요. 높은 목표, 위기 상황, 까다로운 상사가 오히려 숨은 역량을 이끌어내 줘요.','정관: 책임감과 질서 있는 체계에 최적화된 분이에요. 명확한 역할 분담, 공정한 규칙, 그리고 윗사람의 두터운 신임이 있는 자리가 잘 맞아요.','편인: 평범하지 않은 문제를 다룰 때 가장 빛나요. 연구, 분석, 기획처럼 색다른 시각이 필요한 일에 제격이에요.','정인: 좋은 스승과 자격을 통해 성장해요. 체계적인 배움과 자격증, 그리고 훌륭한 멘토가 있는 환경에 잘 어울려요.'];
 CD.palace=X=>{const R=X.R,dm=R.dm,p=R.P[1];const a=WD_K(dm,p.s),b=WD_K(dm,bMain[p.b]);
- return [`사주에서 월주는 일의 자리인 관록궁에 해당해요. 당신의 월주는 ${S[p.s]}${B[p.b]}이네요. 그 천간은 당신의 ${CD_PAL[a]}`,a===b?`그 지지인 ${BA[p.b]} 역시 아래에 같은 별을 품고 있으니, 이는 잠깐 지나가는 단계가 아니라 원래 그렇게 일하도록 타고난 본바탕이에요.`:`그 아래 지지인 ${BA[p.b]}에는 당신의 ${WD_GODN[b]}성이 깃들어 있어요: ${CD_PAL[b].split(': ')[1].replace(/^you /,'개인적으로는 ')}`]};
+ return [`사주에서 월주는 일의 자리인 관록궁에 해당해요. 당신의 월주는 ${S[p.s]}${B[p.b]}이네요. 그 천간은 당신의 ${CD_PAL[a].replace(': ','이에요. ')}`,a===b?`그 지지인 ${BA[p.b]} 역시 아래에 같은 별을 품고 있으니, 이는 잠깐 지나가는 단계가 아니라 원래 그렇게 일하도록 타고난 본바탕이에요.`:`그 아래 지지인 ${BA[p.b]}에는 당신의 ${WD_GODN[b]}성이 깃들어 있어요. ${CD_PAL[b].split(': ')[1].replace(/^you /,'개인적으로는 ')}`]};
 const CD_STG=['장생(長生): 일에 산뜻한 활력을 불어넣고 시작을 멋지게 잘 해내요. 벌여놓은 일이 마무리하는 것보다 많아질 수 있다는 점만 유의하면 좋아요.','목욕(沐浴): 일할 때 다채로운 변화와 스타일에 마음이 끌려요. 지속적인 흥미를 가질 수 있도록 적당한 변화가 있는 일이 잘 맞아요.','관대(冠帶): 남들에게 번듯하게 보이고 역할을 빠르게 익히며, 직책이나 타이틀이 잘 어울려요.','임관(臨官): 일터에서 스스로 일어서는 편이에요. 인맥보다는 실력이 든든한 원동력이 되어줘요.','제왕(帝旺): 일하는 에너지가 넘치고 앞장서서 이끄는 것을 좋아해요. 공을 함께 나누는 법을 배우면 더 좋아요.','쇠(衰): 억지 힘보다는 노련한 경험으로 일하며, 연륜이 쌓일수록 점점 더 빛을 발해요.','병(病): 일할 때의 기운이 온화하고 섬세해요. 무리 없는 꾸준한 페이스와 편안한 환경에서 가장 역량을 잘 펼쳐요.','사(死): 한 가지에 깊이 몰입하는 편이에요. 여러 일을 두루 하기보다는 한 분야의 스페셜리스트 역할이 더 잘 맞아요.','묘(墓): 일터에서 든든하게 지키고 모으는 사람이에요. 기록, 재물, 지식 등을 차곡차곡 쌓으며 가치를 만들어가요.','절(絶): 방향을 과감하게 전환하곤 해요. 커리어의 급격한 전환은 실패가 아니라 나만의 자연스러운 흐름이에요.','태(胎): 일에 대한 아이디어가 마음속에서 천천히 자라나요. 프로젝트를 섣불리 평가하기보다는 충분한 시간을 주어보세요.','양(養): 누군가 나를 믿고 투자해 줄 때 가장 잘 자라나요. 체계적으로 가르쳐주고 키워주는 일터를 찾아보세요.'];
-CD.stage=X=>{const R=X.R,k=ldStage(R.dm,R.P[1].b),st=CD_STG[k],c=st.indexOf(':');return [`일의 자리(관록궁)에서 일간이 ${st.slice(0,c)} 단계에 놓여 있어요: ${st.slice(c+2)}`]};
+CD.stage=X=>{const R=X.R,k=ldStage(R.dm,R.P[1].b),st=CD_STG[k],c=st.indexOf(':');return [`일의 자리(관록궁)에서 일간이 ${st.slice(0,c)} 단계에 놓여 있어요. ${st.slice(c+2)}`]};
 const CD_GRP=['비견','식상','재성','관성','인성'],CD_GRPD=['독립성과 팀워크','만들고, 말하고, 창작하는 일','결과, 거래, 그리고 재물','직책, 규칙, 그리고 책임감','배움, 뒷받침, 그리고 자격증'];
 CD.counts=X=>{const ch=CD_CH(X),n=[0,0,0,0,0];ch.forEach(c=>n[c.k>>1]++);const tot=ch.length,ord=[0,1,2,3,4].sort((a,b)=>n[b]-n[a]||a-b);
  const miss=ord.filter(g=>!n[g]);return [`내 사주에 담긴 별들을 세어보면, 총 ${tot}개 중 ${ord.filter(g=>n[g]).map(g=>`${CD_GRP[g]} ${n[g]}`).join(', ')}이에요. ${CD_GRP[ord[0]]}의 기운이 가장 이끌어주고 있어서, 일하는 삶은 주로 ${CD_GRPD[ord[0]]}을(를) 중심으로 흘러가요.${miss.length?` ${CD_L(miss.map(g=>CD_GRP[g]))}의 기운은 비어 있어서, ${CD_L(miss.map(g=>CD_GRPD[g]))}은(는) 주변 사람과 환경을 통해 채워져요.`:' 모든 기운이 골고루 갖춰져 있어, 폭넓은 역량을 발휘하기 좋아요.'}`]};
@@ -1236,7 +1250,7 @@ CD.fields=X=>{const R=X.R,dm=R.dm,de=EL[Math.floor(dm/2)],oe=EL[(Math.floor(dm/2
  return [`일간인 ${ELN[de]}에 잘 맞는 분야: ${f[0]}. 업무 자체의 특성: ${f[1]}.`,`식상 기운은 ${ELN[oe]}으로 ${g[1]}을(를) 가리키며, 사주 전체를 이끄는 기운은 ${ELN[top]}으로 ${CD_FLD[top][0].split(', ').slice(0,2).join(' 그리고 ')}의 면모를 더해줘요. 형태: ${CD_PATH[X.C.path]}. 정해진 처방이라기보다는 평소 즐기는 일과 비교해보는 성향 지표로 삼아보세요.`]};
 const CD_DEC=['비견의 대운: 팀워크와 파트너십, 선의의 경쟁이 커리어를 다듬어가는 시기예요','경쟁자의 10년: 경쟁자들의 자극을 받으며 내 몫을 지키는 법을 배우는 시기예요','창작의 10년: 기술과 결과물이 쌓여 평판을 만들어가는 시기예요','틀을 깨는 10년: 역할이나 분야를 여러 번 바꾸며 변화를 마주하는 시기예요','기회의 10년: 새로운 거래와 프로젝트가 새로운 문을 열어주는 시기예요','꾸준한 가치의 10년: 소득과 신뢰가 차곡차곡 쌓여 이름을 높이는 시기예요','압박과 담금질의 10년: 만만치 않은 역할과 책임이 나의 권위를 다져주는 시기예요','명예의 10년: 직함과 계약, 사람들의 신뢰가 한층 깊어지는 시기예요','탐구의 10년: 남다른 기술과 내면의 공부가 다음 장을 준비해 주는 시기예요','귀인의 10년: 스승과 자격, 공인된 인정이 나를 앞으로 이끌어주는 시기예요'];
 CD.decade=X=>{let L;try{L=ldYun(X.inp)}catch(e){return []}const d=L.find(o=>o.year&&o.year<=2027&&2027<o.year+10);if(!d)return [];const st=S.indexOf(d.gz[0]),bb=B.indexOf(d.gz[1]);if(st<0||bb<0)return [];
- const k=WD_K(X.R.dm,st),mb=X.R.P[1].b;let t=`일적으로 지금 당신은 ${CD_DEC[k]}. ${d.year}년(${d.gz})에 시작되어 ${d.year+10}년까지 이어져요.`;
+ const k=WD_K(X.R.dm,st),mb=X.R.P[1].b;let t=`일적으로 지금 당신은 ${CD_DEC[k].replace(/: /,'에 있어요. ')}. ${d.year}년(${d.gz})에 시작되어 ${d.year+10}년까지 이어져요.`;
  if((mb+6)%12===bb)t+=' 대운의 지지가 관록궁과 충(沖)을 이루고 있어, 이번 10년은 직장이나 활동 분야를 바꿀 가능성이 가장 높은 시기예요.';else if(HARM[mb]===bb)t+=' 대운의 지지가 관록궁과 합(合)을 이루고 있어, 일터에서 한결 안정되고 생산적인 10년을 보내기 좋아요.';else if(mb===bb)t+=' 대운의 지지가 관록궁과 같은 글자로 반복되어, 본래 타고난 일하는 방식과 기운이 두 배로 강해져요.';
  return [t]};
 CD.y27=X=>{const R=X.R,dm=R.dm,mb=R.P[1].b,a=WD_K(dm,3),b=WD_K(dm,5);let t=`2027년 세운의 천간은 ${WD_GODN[a]}성이고 양(미토)의 지지에는 ${WD_GODN[b]}을(를) 품고 있어요. 일적으로는 ${CD_PAL[a].split(': ')[1]}`;
@@ -1321,25 +1335,25 @@ CD.setting=X=>{const R=X.R,de=EL[Math.floor(R.dm/2)],top=R.order[0],k=ldStage(R.
 CD.nextdec=X=>{let L;try{L=ldYun(X.inp)}catch(e){return []}const i=L.findIndex(o=>o.year<=2027&&2027<o.year+10);const n=i>=0?L[i+1]:null;if(!n)return [];const st=S.indexOf(n.gz[0]),bb=B.indexOf(n.gz[1]);if(st<0||bb<0)return [];
  const k=WD_K(X.R.dm,st),r=CD_BR(bb,X.R.P[1].b);return [`앞을 내다보자면: ${n.year}년(${n.age}세)부터 ${WD_GODN[k]} 대운이 시작돼요(${n.gz}). 그전까지의 시간을 ${CD_GW[k]} 준비하는 데 알차게 써보세요${r==='clash'?'; 관록궁과 부딪히는 기운이 있으니, 언제 어디서든 펼칠 수 있도록 나만의 기술을 탄탄히 다져두세요':r==='combine'?'; 관록궁과 합을 이루기 때문에, 지금 다져둔 기반이 그때 가서 결실을 맺게 돼요':''}.`]};
 CD.ystage=X=>{const k=ldStage(X.R.dm,7),st=CD_STG[k],c=st.indexOf(':');return [`2027년 정미년의 양(미토) 위에서 나의 일간은 ${st.slice(0,c)}에 서게 돼요. 올해 일터에서의 흐름은: ${st.slice(c+2)}`]};
-CD.ystems=X=>{const R=X.R,out=[];R.P.forEach((p,i)=>{if(!p)return;if(p.s===8)out.push(`나의 ${POS[i]} 천간 壬이 올해의 丁과 합을 이루어요. 계약이나 파트너십이 이루어질 가능성이 커요 (이 기둥은 ${CD_PA[i]}을(를) 나타내요)`);else if(p.s===9)out.push(`회원님의 ${POS[i]} 천간 癸가 올해의 丁과 부딪치니, 차분하게 풀면 좋을 의견 차이를 마주할 수 있어요 (이 기둥은 ${CD_PA[i]}을(를) 뜻해요)`);else if(p.s===3&&i!==2)out.push(`회원님의 ${POS[i]} 천간이 올해와 같은 丁이라, 올해의 분위기가 왠지 익숙하게 느껴져요 (이 기둥은 ${CD_PA[i]}을(를) 뜻해요)`)});
+CD.ystems=X=>{const R=X.R,out=[];R.P.forEach((p,i)=>{if(!p)return;if(p.s===8)out.push(`나의 ${POS[i]} 천간 壬이 올해의 丁과 합을 이루어요. 계약이나 파트너십이 이루어질 가능성이 커요 (이 기둥은 ${CD_PA[i]}을(를) 나타내요)`);else if(p.s===9)out.push(`당신의 ${POS[i]} 천간 癸가 올해의 丁과 부딪치니, 차분하게 풀면 좋을 의견 차이를 마주할 수 있어요 (이 기둥은 ${CD_PA[i]}을(를) 뜻해요)`);else if(p.s===3&&i!==2)out.push(`당신의 ${POS[i]} 천간이 올해와 같은 丁이라, 올해의 분위기가 왠지 익숙하게 느껴져요 (이 기둥은 ${CD_PA[i]}을(를) 뜻해요)`)});
  return out.length?[`천간별 흐름: ${out.join('; ')}.`]:[]};
 // ───── Career depth v0.4 (NB08 A 49회차, 12/12 23시) — colleagues by Day Master, the star under your Day Master. Tendencies for reflection, not career advice.
 const CD_PEERD=['동등한 동료로서 곁에서 함께 일하며 공평한 인정을 바라는 사람','같은 기회를 두고 선의의 경쟁을 펼치는 사람','자연스럽게 무언가를 가르쳐주거나 이끌어주게 되는 사람','나의 방식에 질문을 던지며 아이디어를 더 날카롭게 다듬어주는 사람','새로운 기회나 뜻밖의 제안을 가져다주는 사람','꾸준한 고객이거나 나의 일에 정당한 대가를 지불하는 사람','까다로운 상사처럼 나를 강하게 밀어붙이고 단련시키는 사람','체계와 직책, 그리고 공정한 규칙을 마련해 주는 사람','색다른 아이디어와 묵묵한 도움을 건네는 사람','멘토가 되어 나를 이끌어주고 든든하게 보증해 주는 사람'];
-CD.peers=X=>{const dm=X.R.dm,pick=[7,9,5,1].map(k=>{const st=[...Array(10).keys()].filter(s=>WD_K(dm,s)===k);return `${st.map(s=>`${S[s]} ${SR[s]}`).join(' / ')} 날 (회원님의 ${WD_GODN[k]}) ${CD_PEERD[k]}`});
- return [`회원님의 ${S[dm]} ${SR[dm]} 관점에서 바라본 각 일간별 동료들의 모습이에요. ${pick[0]} 날에 태어난 사람, ${pick[1]} 날, ${pick[2]} 날, 그리고 ${pick[3]} 날에 태어난 사람까지요. 동료의 생일을 물어보고 무료 카드에서 그 일간을 찾아보세요.`]};
-CD.under=X=>{const R=X.R,k=WD_K(R.dm,bMain[R.db]);return [`회원님의 일간 아래에는 ${BA[R.db]} 지지가 자리하고 있고, 그 주된 지장간은 ${WD_GODN[k]}이에요. 업무 외 시간에 소중한 일을 할 때 이런 모습이 나타나기 쉬워요: 주로 ${CD_GW[k]}하는 편이죠. 단순한 돈벌이보다는 이렇게 일할 수 있는 사이드 프로젝트가 훨씬 오래간답니다.`]};
+CD.peers=X=>{const dm=X.R.dm,pick=[7,9,5,1].map(k=>{const st=[...Array(10).keys()].filter(s=>WD_K(dm,s)===k);return `${st.map(s=>`${S[s]}(${SR[s]})`).join(' / ')} 날에 태어난 사람은 당신의 ${WD_GODN[k]}, 즉 ${CD_PEERD[k]}이에요`});
+ return [`${S[dm]}(${SR[dm]}) 일간인 당신에게 동료들은 태어난 날의 일간에 따라 이렇게 보여요. ${pick.join('. ')}. 동료의 생일을 물어보고 무료 카드에서 그 일간을 찾아보세요.`]};
+CD.under=X=>{const R=X.R,k=WD_K(R.dm,bMain[R.db]);return [`당신의 일간 아래에는 ${BA[R.db]} 지지가 자리하고 있고, 그 주된 지장간은 ${WD_GODN[k]}이에요. 업무 외 시간에 소중한 일을 할 때 이런 모습이 나타나기 쉬워요: 주로 ${CD_GW[k]}하는 편이죠. 단순한 돈벌이보다는 이렇게 일할 수 있는 사이드 프로젝트가 훨씬 오래간답니다.`]};
 // ───── Career polish v0.5 (NB08 B 1회차, 12/12 23시) — grammar/punctuation fixes and de-duplication after the Mina sample review.
 // Overrides CD.* from v0.1–v0.4 (same names, so no core.js wiring change; only needs to be concatenated AFTER p_career_v04.js).
 // Tendencies for reflection, not career advice.
 CD.place=X=>{const ch=CD_CH(X),out=[];const at=g=>[...new Set(ch.filter(c=>c.k>>1===g).map(c=>c.i))];const o=at(3),r=at(4);
- out.push(o.length?`회원님의 관성은 ${CD_L(o.map(i=>POS[i]))} 기둥에 자리하고 있어, 직책과 책임감이 ${o.length>1?'한 곳만이 아닌 여러 곳에서 나타나요: ':''}${CD_L(o.map(i=>CD_PA[i]))}에서 나타나요.`:'관성이 없으면 직책은 스스로 원해서 선택할 때 비로소 찾아오는 편이에요. 회원님 같은 분들은 스스로 자신만의 체계를 만들어가는 경우가 많아요.');
- out.push(r.length?`회원님의 인성은 ${CD_L(r.map(i=>POS[i]))} 기둥에 자리 잡고 있어, 배움과 지원이 ${r.length>1?'한 가지가 아닌 여러 방식으로 다가와요: ':'찾아와요 '}${CD_L(r.map(i=>CD_PA[i]))}에서 찾아와요.`:'인성이 없으면 직접 부딪치며 몸으로 배울 때 가장 효과적이에요. 긴 학위 과정보다는 짧고 실용적인 배움이 훨씬 잘 맞아요.');
- const ks=ch.filter(c=>c.k===6).length,gd=ch.filter(c=>c.k===7).length;if(ks&&gd)out.push(`회원님은 편관(${ks})과 정관(${gd})을 모두 지니고 계시네요. 규칙을 잘 따르면서도, 규칙이 제 역할을 못할 때는 맞서 싸울 줄도 알아요. 동료들이 상황을 헷갈리지 않도록 한 번에 한 가지 방식을 택해 보여주는 게 좋아요.`);
- else if(ks)out.push(`회원님의 관성 기운은 편관(${ks})에 가까워요. 거저 주어지기보다는 시험을 거치는 일이 많죠. 까다롭지만 공정한 일을 만날 때 그 압박감을 당당한 권위로 바꿀 수 있어요.`);
- else if(gd)out.push(`회원님의 관성 기운은 정관(${gd})에 가까워요. 차근차근 신뢰를 쌓아가는 공정하고 원칙 중심의 조직에 잘 어울려요.`);
+ out.push(o.length?`당신의 관성은 ${CD_L(o.map(i=>POS[i]))} 기둥에 자리하고 있어, 직책과 책임감이 ${o.length>1?'한 곳만이 아닌 여러 곳에서 나타나요: ':''}${CD_L(o.map(i=>CD_PA[i]))}에서 나타나요.`:'관성이 없으면 직책은 스스로 원해서 선택할 때 비로소 찾아오는 편이에요. 당신 같은 분들은 스스로 자신만의 체계를 만들어가는 경우가 많아요.');
+ out.push(r.length?`당신의 인성은 ${CD_L(r.map(i=>POS[i]))} 기둥에 자리 잡고 있어, 배움과 지원이 ${r.length>1?'한 가지가 아닌 여러 방식으로 다가와요: ':'찾아와요 '}${CD_L(r.map(i=>CD_PA[i]))}에서 찾아와요.`:'인성이 없으면 직접 부딪치며 몸으로 배울 때 가장 효과적이에요. 긴 학위 과정보다는 짧고 실용적인 배움이 훨씬 잘 맞아요.');
+ const ks=ch.filter(c=>c.k===6).length,gd=ch.filter(c=>c.k===7).length;if(ks&&gd)out.push(`당신은 편관(${ks})과 정관(${gd})을 모두 지니고 계시네요. 규칙을 잘 따르면서도, 규칙이 제 역할을 못할 때는 맞서 싸울 줄도 알아요. 동료들이 상황을 헷갈리지 않도록 한 번에 한 가지 방식을 택해 보여주는 게 좋아요.`);
+ else if(ks)out.push(`당신의 관성 기운은 편관(${ks})에 가까워요. 거저 주어지기보다는 시험을 거치는 일이 많죠. 까다롭지만 공정한 일을 만날 때 그 압박감을 당당한 권위로 바꿀 수 있어요.`);
+ else if(gd)out.push(`당신의 관성 기운은 정관(${gd})에 가까워요. 차근차근 신뢰를 쌓아가는 공정하고 원칙 중심의 조직에 잘 어울려요.`);
  return out};
-CD.people=X=>{const R=X.R,dm=R.dm,a=WD_K(dm,R.P[1].s),b=WD_K(dm,3);return [`회원님의 장점을 가장 잘 끌어내 주는 동료는 ${YD_PEOPLE[a].replace(': ',', ')}이에요.${a!==b?` 2027년에는 ${YD_PEOPLE[b].split(':')[0]}도 함께 찾아보세요.`:' 2027년에는 바로 이런 사람들이 더욱 많이 찾아오는 해예요.'}`]};
-CD.habits=X=>{const k=WD_K(X.R.dm,X.R.P[1].s),h=YD_HAB[k];return [`회원님의 ${WD_GODN[k]} 관록궁에 어울리는 세 가지 일 습관이에요. 첫째: ${h[0]}. 둘째: ${h[1]}. 셋째: ${h[2]}.`]};
+CD.people=X=>{const R=X.R,dm=R.dm,a=WD_K(dm,R.P[1].s),b=WD_K(dm,3);return [`당신의 장점을 가장 잘 끌어내 주는 동료는 ${YD_PEOPLE[a].replace(': ',', ')}이에요.${a!==b?` 2027년에는 ${YD_PEOPLE[b].split(':')[0]}도 함께 찾아보세요.`:' 2027년에는 바로 이런 사람들이 더욱 많이 찾아오는 해예요.'}`]};
+CD.habits=X=>{const k=WD_K(X.R.dm,X.R.P[1].s),h=YD_HAB[k];return [`당신의 ${WD_GODN[k]} 관록궁에 어울리는 세 가지 일 습관이에요. 첫째: ${h[0]}. 둘째: ${h[1]}. 셋째: ${h[2]}.`]};
 CD.cv=X=>{const R=X.R,w=CD_DMW[R.dm],k=WD_K(R.dm,R.P[1].s);return [`이력서에 사주 기록이 말해주는 나를 적어본다면: ${w[0]}, ${w[1]}, 그리고 ${CD_GWD[k]}예요. 앞의 두 가지는 당신의 일간인 ${S[R.dm]}에서 오고, 세 번째는 관록궁에 자리한 ${WD_GODN[k]}에서 비롯된답니다. 면접에서는 당신이 ${w[2]} 사람임을 보여주는 경험을 먼저 이야기해 보세요. 주변에서 이미 눈여겨보고 있는 당신의 멋진 모습이에요.`]};
 CD.qa=X=>{const R=X.R,a=WD_K(R.dm,R.P[1].s),b=WD_K(R.dm,bMain[R.P[1].b]);return [`사주 기록이 고용주에게 건넬 법한 질문: "${CD_QA[a]}"${a!==b?` 그리고 일의 자리 숨겨진 이면에서는: "${CD_QA[b]}"`:''} 그들의 대답을 들어보면 직함보다 이 자리가 나와 얼마나 잘 맞는지 더 잘 알 수 있을 거예요.`]};
 CD.fields=X=>{const R=X.R,dm=R.dm,de=EL[Math.floor(dm/2)],oe=EL[(Math.floor(dm/2)+1)%5],top=R.order[0];const f=CD_FLD[de],g=CD_FLD[oe];
@@ -1378,7 +1392,7 @@ const CD_CHECK={ladder:'지금 맡은 일에 다음 단계의 사다리가 뚜�
 const CD_pay0=CD.pay;
 CD.pay=X=>{const R=X.R,dm=R.dm,ch=CD_CH(X),out=CD_pay0(X).slice();
  const wp=[...new Set(ch.filter(c=>c.k>>1===2).map(c=>c.i))];
- if(wp.length)out.push(`재성${wp.length>1?'들이 자리하고 있어요':' 자리하고 있어요'}이 ${CD_L(wp.map(i=>POS[i]))} 기둥에 자리 잡고 있어, 소득은 ${wp.length>1?'둘 이상의 경로로 찾아와요: ':''}${CD_L(wp.map(i=>CD_WPA[i]))}.`);
+ if(wp.length)out.push(`재성이 ${CD_L(wp.map(i=>POS[i]))} 기둥에 자리 잡고 있어, 소득은 ${wp.length>1?'둘 이상의 경로로 찾아와요: ':''}${CD_L(wp.map(i=>CD_WPA[i]))}.`);
  const g=[0,1,2,3,4].map(k=>ch.filter(c=>c.k>>1===k).length),sc={ladder:g[3]+g[4],maker:g[1]*1.5,trader:g[2]*1.2,team:g[0]};
  const main=X.C.path,alt=Object.keys(sc).filter(k=>k!==main).sort((a,b)=>sc[b]-sc[a]||a.localeCompare(b))[0],A=CD_ROAD[alt];
  const NW=['없음','1','2','3','4','5','6','7','8'],st=(n,w)=>`${NW[n]||n}개의 ${w} 별`;
@@ -1402,11 +1416,11 @@ CD.pay=X=>{const R=X.R,dm=R.dm,ch=CD_CH(X),out=CD_pay0(X).slice();
 // 2b) no-Officer / no-Resource lines dropped here: core already prints them (C_OFF[0], C_RES[0]).
 // 6) Month cards: 'Resource energy for a fourth time' ordinals → plain variants.
 const CD_LJ=a=>a.length<2?a.join(''):a.slice(0,-1).join('; ')+'; 그리고 '+a[a.length-1];
-const CD_PA2=['사회생활 초기에, 혹은 가족이 잘 알고 있는 분야를 통해서','본업과 일상 업무에서','가까운 곳에서, 배우자와 본인의 기질을 통해','커리어 후반이나, 다음으로 물려주는 것을 통해서요'];
+const CD_PA2=['사회생활 초기나 가족이 잘 아는 분야를 통해서','본업과 일상 업무에서','가까운 사람·배우자와 본인의 기질을 통해서','커리어 후반이나 다음 세대에 물려주는 일을 통해서'];
 const CD_RES2='사주에 인성(Resource)의 기운이 뚜렷하게 자리 잡고 있네요. 크게 애쓰지 않아도 좋은 스승이나 배움, 자격증 같은 기회들이 자연스레 찾아오기 쉬워요. 이를 목적을 가지고 알차게 활용해 보시고, 배운 것을 실제로 펼쳐볼 날을 미리 정해 두시면 좋답니다.';
 CD.place=X=>{const ch=CD_CH(X),out=[];const at=g=>[...new Set(ch.filter(c=>c.k>>1===g).map(c=>c.i))];const o=at(3),r=at(4);
- out.push(o.length?`관성${o.length>1?'들이 자리하고 있어요':' 자리하고 있어요'}이 ${CD_L(o.map(i=>POS[i]))} 기둥에 자리하고 있어, 직책과 책임감이 ${o.length>1?'둘 이상의 자리에 자리해요: ':''}${CD_LJ(o.map(i=>CD_PA2[i]))} 드러나는 편이에요.`:'');
- out.push(r.length?`인성${r.length>1?'들이 자리하고 있어요':' 자리하고 있어요'}이 ${CD_L(r.map(i=>POS[i]))} 기둥에 자리하고 있어, 배움과 든든한 지원이 ${r.length>1?'여러 갈래의 흐름으로 찾아와요: ':'찾아와요 '}${CD_LJ(r.map(i=>CD_PA2[i]))}.`:'');
+ out.push(o.length?`관성이 ${CD_L(o.map(i=>POS[i]))} 기둥에 자리하고 있어, 직책과 책임감이 ${o.map(i=>CD_PA2[i]).reduce((a,x,j,A)=>a+(j?(j===A.length-1?', 그리고 ':', '):'')+x,'')} 드러나는 편이에요.`:'');
+ out.push(r.length?`인성이 ${CD_L(r.map(i=>POS[i]))} 기둥에 자리하고 있어, 배움과 든든한 지원이 ${r.map(i=>CD_PA2[i]).reduce((a,x,j,A)=>a+(j?(j===A.length-1?', 그리고 ':', '):'')+x,'')} 찾아와요.`:'');
  if(o.length&&r.length)out.push('사주에 관성과 인성이 모두 자리하고 있네요. 사주에서 "관이 인을 생한다"고 부르는 조합이에요. 내가 짊어진 책임이 자격과 신뢰로 바뀌고, 그 신뢰가 다시 다음 단계의 책임을 열어주지요. 한 단계씩 올라설 때마다 자연스레 배울 거리도 함께 따라오는 편이랍니다.');
  else if(o.length)out.push('관성이 인성 없이 나타나 있어, 자연스레 이끌어 줄 멘토 없이 부담감과 책임이 먼저 찾아오기 쉬워요. 의식적으로 멘토를 직접 찾아보세요. 암묵적인 규칙을 차근차근 짚어줄 선배 한 사람만 곁에 두어도, 위로 올라가는 길이 한결 가벼워질 거예요.');
  else if(r.length)out.push('관성 없이 인성이 나타나 있어, 직함보다는 지식을 더 빠르게 쌓아가는 편이에요. 승진을 기다리기보다는 전문 자격 자체가 문을 열어주는 분야나, 스스로 체계를 세울 수 있는 환경이 더 잘 어울리실 수 있어요.');
@@ -1416,8 +1430,8 @@ CD.family=X=>{const R=X.R,dm=R.dm,y=R.P[0],m=R.P[1],r=CD_BR(y.b,m.b),ky=WD_K(dm,
  t+=r==='clash'?` 지지가 관록궁과 충을 이루고 있네요. 가족들이 기대했던 길에서 벗어나 나만의 길을 걸어가게 되기 쉽고, 그 독립의 순간도 보통 일찍 찾아오는 편이에요.`:r==='combine'?` 그 지지가 관록궁과 합을 이루고 있어요. 가족이나 배경, 혹은 일찍이 맺은 인맥이 실질적인 기회의 문을 열어줄 수 있으니, 이를 활용하는 데 너무 주저하지 마세요.`:r==='same'?` 그 지지가 관록궁과 겹치네요. 본인의 선택이든 익숙함 때문이든, 가족과 가까운 분야의 일을 하게 될 수도 있어요.`:` 그 지지가 관록궁과 충하지도 합하지도 않아서, 커리어는 대체로 스스로 일구어 나가시는 편이에요.`;
  return [t]};
 CD.contacts=X=>{const R=X.R,out=[];X.C.months.forEach(o=>{const hits=[];let mc=0,mm=0,dc=0,dk=0,cl=0,co=0;R.P.forEach((p,i)=>{if(!p)return;const r=CD_BR(o.q.b,p.b);if(r==='clash'){hits.push(`${POS[i]} 기둥과 충을 이루어요`);cl++;if(i===1)mc=1;if(i===2)dc=1}else if(r==='combine'){hits.push(`${POS[i]} 기둥과 합을 이루어요`);co++;if(i===1)mm=1;if(i===2)dk=1}});
-  if(!hits.length)return;const so=mc&&co?'역할에 변동이 생길 수 있지만, 그 과정에서 새로운 합의가 이루어질 수 있어요':mc?'맡은 역할에 변화나 이동이 생길 수 있어요':mm&&cl?'일터에서의 합의는 한결 수월해지지만, 다른 한편에서 무언가 헐거워지기도 해요':mm?'직장에서의 합의가 한결 수월해져요':dc?'사생활과 일이 서로 부딪힐 수 있으니, 저녁 시간만큼은 꼭 잘 지켜보세요.':dk?'가정과 일이 서로를 받쳐주니, 가까운 사람들에게 기대기 좋은 달이에요':cl&&co?'외부 상황들이 당신의 일을 이리저리 밀고 당겨요':cl?'외부의 일들로 인해 직장에서 세운 계획이 다소 흔들릴 수 있어요':'외부의 도움이 하시는 일에 닿아요';
-  out.push(`${YD_FM[o.m-1]} (${B[o.q.b]}, ${BA[o.q.b]})에는 ${CD_L(hits)}, 그러니 ${so}.`)});
+  if(!hits.length)return;const so=mc&&co?'역할에 변동이 생길 수 있지만, 그 과정에서 새로운 합의가 이루어질 수 있어요':mc?'맡은 역할에 변화나 이동이 생길 수 있어요':mm&&cl?'일터에서의 합의는 한결 수월해지지만, 다른 한편에서 무언가 헐거워지기도 해요':mm?'직장에서의 합의가 한결 수월해져요':dc?'사생활과 일이 서로 부딪힐 수 있으니, 저녁 시간만큼은 꼭 지켜 주세요':dk?'가정과 일이 서로를 받쳐주니, 가까운 사람들에게 기대기 좋은 달이에요':cl&&co?'외부 상황들이 당신의 일을 이리저리 밀고 당겨요':cl?'외부의 일들로 인해 직장에서 세운 계획이 다소 흔들릴 수 있어요':'외부의 도움이 하시는 일에 닿아요';
+  out.push(`${YD_FM[o.m-1]}(${B[o.q.b]}, ${BA[o.q.b]})은 ${hits.map((h,j)=>j<hits.length-1?h.replace(/이루어요$/,'이루고'):h).join(' ')}. ${so.replace(/\.$/,'')}.`)});
  return out.length?[`2027년 중 내 사주 기둥과 직접 닿는 달: ${out.join(' ')}`]:[`2027년에는 사주 기둥과 직접 부딪치거나 합하는 달이 없어서, 일터에서의 한 해도 내가 정한 속도에 맞춰 순조롭게 흘러갈 수 있어요.`]};
 CD_VAR.res=['인성의 기운: 배움과 멘토, 서류 관련 일들이 내 뜻대로 잘 풀리기 쉬운 흐름이에요.','다시 찾아온 인성의 기운: 수강 중인 강의나 자격증, 혹은 멘토의 조언이 좋은 결실로 이어질 수 있어요.','이어지는 인성의 기운: 서류와 계약, 결재 관련 일들이 한결 매끄럽게 진행될 수 있어요.','인성의 기운이 머물러요: 일정이 바빠지기 전에 나만의 공부 시간을 미리 챙겨두는 게 좋아요.','인성의 기운이 든든해요: 선배나 윗사람에게 내 계획을 한번 검토해 달라고 부탁해 보세요.','인성의 기운이 이어져요: 올 한 해 지금까지 배운 것들을 차분히 기록해 보세요.','인성의 기운이 아직 머물고 있어요: 시작했던 강의나 자격증 공부를 끝까지 마무리해 보세요.','인성의 기운이 은은해요: 그동안 배우고 익힌 내용으로 이력서를 새롭게 단장하기 좋은 달이에요.'];
 const CD_vary6=CD.vary;CD.vary=X=>{const C=X.C;if(C&&C.t&&!C.__v7){C.__v7=1;if(C.res===2&&/is strong in your chart/.test(C.t.res))C.t.res=C.t.res.replace(/^Resource \(inseong\) is strong in your chart\.[^.]*\.[^.]*\./,CD_RES2)}return CD_vary6(X)};
@@ -1446,7 +1460,7 @@ CD.dm=X=>{CD.vary(X);return [CD_DM8[X.R.dm]]};
 CD.pitch=X=>[CD_PITCH8[X.R.dm]];
 CD.cv=X=>{const R=X.R,w=CD_DMW8[R.dm],k=WD_K(R.dm,R.P[1].s),seen=CD_W8((X.C&&X.C.t&&X.C.t.style)+' '+CD_DM8[R.dm]+' '+CD_PITCH8[R.dm]);
  let g=CD_GWD[k];if(seen.includes(CD_W8(g).split(' ')[0])||w.includes(g))g=CD_GWD8[k];
- return [`이력서에 사주 기록에 적힌 말 그대로 나를 표현한다면: ${w[0]}, ${w[1]}, 그리고 ${g} 사람이라고 할 수 있어요. 앞의 두 가지는 나의 일간인 ${S[R.dm]}에서 나오고, 세 번째는 관록궁에 자리한 ${WD_GODN[k]} 별에서 비롯된답니다. 면접에서는 내가 ${w[2]} 사람이라는 걸 보여주는 구체적인 경험을 앞세워보세요. 이미 주변 사람들이 알아보고 있는 나의 큰 매력이니까요.`]};
+ return [`이력서에 사주 기록 그대로 나를 소개한다면 “${w[0]}, ${w[1]}, ${g} 사람”이라고 적을 수 있어요. 앞의 두 가지는 나의 일간인 ${S[R.dm]}에서 나오고, 세 번째는 관록궁에 자리한 ${WD_GODN[k]} 별에서 비롯된답니다. 면접에서는 내가 ${w[2]} 사람이라는 걸 보여주는 구체적인 경험을 앞세워보세요. 이미 주변 사람들이 알아보고 있는 나의 큰 매력이니까요.`]};
 const CD_vary7=CD.vary;CD.vary=X=>{const C=X.C;if(C&&!C.__v8){C.__v8=1;
   if(C.months&&Array.isArray(C.best)){const full=a=>a.map(m=>{const i=MN.indexOf(m);return i>=0?YD_FM[i]:m});C.best=full(C.best);C.care=C.care&&C.care.length?full(C.care):['특별히 주의해야 할 달은 없어요']}
   if(C.t&&C.t.officer)C.t.officer=C.t.officer.replace('정관','정관(나를 지켜 주는 별)').replace('편관','편관(나를 단련하는 별)')}
@@ -1461,8 +1475,8 @@ const CD_vary7=CD.vary;CD.vary=X=>{const C=X.C;if(C&&!C.__v8){C.__v8=1;
 // 5) Star count: 'out of 7' next to '8 characters' → says the Day Master itself is not counted.
 const CD_SETP9=['새로운 시작이 잘 맞는 편이라, 새로운 프로젝트가 자주 시작되는 곳에서 몰입도가 높아져요','흥미를 계속 이어가려면 적당한 변화가 자주 찾아오는 역할이 필요해요','직책에 빠르게 적응하는 편이라 승진과 성장 경로가 명확한 곳이 잘 맞아요','연줄이나 인맥보다는 오직 실력으로 보상받는 환경에서 가장 잘 해내요','확실한 권한만 주어진다면 빠른 호흡과 과중한 업무도 충분히 감당할 수 있어요','속도보다는 경험과 관록을 높이 사는 곳에서 잠재력을 훨씬 더 끌어낼 수 있어요','정신없이 몰아치는 환경보다는 지속 가능한 페이스로 달릴 때 역량이 훨씬 더 잘 발휘돼요','두루두루 넓게 맡는 역할보다는 깊이 파고들 수 있는 전문적인 역할이 더 잘 맞아요','무언가(기록, 돈, 지식 등)를 쌓아가고 보존할 수 있는 일터가 잘 어울려요','방향 전환을 너그럽게 받아들여 주는 곳이 잘 맞아요. 급격한 변화도 당신의 일하는 흐름 중 하나거든요','새로운 프로젝트는 누군가 평가하기 전에 형태를 갖출 시간을 충분히 주세요','사람을 교육하고 투자해 주는 일터에서 당신의 역량이 가장 빛을 발해요'];
 const CD_STGM9=['새로운 시작','변화와 다채로움','한 단계 도약','self-made','완연한 힘','무르익은 경험','완만한 호흡','깊은 몰입','갈무리와 보관','급격한 전환','조용한 잉태','보살핌과 지원'];
-CD.setting=X=>{const R=X.R,de=EL[Math.floor(R.dm/2)],top=R.order[0],k=ldStage(R.dm,R.P[1].b);return [`가장 잘 어울리는 환경: ${CD_SET[de]}${top!==de?`; 그리고 사주가 ${ELN[top]} 쪽으로 기울어 있는 만큼, ${CD_SET[top]}도 함께 갖추어지면 더욱 좋아요`:''}. 관록궁에 ${YD_STGN(k)}이(가) 자리하니, ${CD_SETP9[k]}.`]};
-CD.y27=X=>{const R=X.R,dm=R.dm,mb=R.P[1].b,a=WD_K(dm,3),b=WD_K(dm,5);let t=`2027년은 세운 천간에 ${WD_GODN[a]}이(가) 오고, 지지 양은 아래에 ${WD_GODN[b]}을(를) 품고 있어요. 겉으로는 ${CD_GW[a]} 하는 해이며, 속으로는 ${a===b?'같은 별이 다시 찾아와, 전하는 메시지가 유독 또렷해요':`${CD_GW[b]} 쪽으로 향하는 은근한 이끌림`}.`;
+CD.setting=X=>{const R=X.R,de=EL[Math.floor(R.dm/2)],top=R.order[0],k=ldStage(R.dm,R.P[1].b);return [`가장 잘 어울리는 환경은 ${CD_SET[de]}이에요${top!==de?`. 사주가 ${ELN[top]} 쪽으로 기울어 있는 만큼, ${CD_SET[top]}도 함께 갖추어지면 더욱 좋아요`:''}. 관록궁에 ${YD_STGN(k)}이(가) 자리하니, ${CD_SETP9[k]}.`]};
+CD.y27=X=>{const R=X.R,dm=R.dm,mb=R.P[1].b,a=WD_K(dm,3),b=WD_K(dm,5);let t=`2027년은 세운 천간에 ${WD_GODN[a]}이(가) 오고, 지지 양은 아래에 ${WD_GODN[b]}을(를) 품고 있어요. 겉으로는 ${CD_GW[a]} 하는 해이며, 속으로는 ${a===b?'같은 별이 다시 찾아와, 전하는 메시지가 유독 또렷해요':`${CD_GW[b]} 쪽으로 은근히 마음이 끌리는 해예요`}.`;
  t+=mb===1?' 양이 관록궁(소)과 충을 이루니, 올해는 역할, 팀, 자리나 직장의 변화를 예상해 볼 수 있어요. 마냥 기다리기보다는 미리 계획해 두는 편이 좋아요.':mb===7?' 양이 관록궁의 지지와 같으니, 2027년에는 일하는 패턴이 배로 증폭돼요. 잘 풀리는 일은 더 탄력을 받고, 맞지 않는 부분은 그냥 넘어가기 어려워질 거예요.':HARM[mb]===7?' 양이 관록궁과 합을 이루니, 2027년은 일터에서 협력하기 좋은 해예요. 합의를 이끌어내거나 힘을 모으기에 유리해요.':' 양이 관록궁과 충도 합도 이루지 않으니, 일에서의 변화는 당신이 스스로 선택하는 바에 달려 있어요.';
  return [t]};
 const CD_plan8=CD.planner;CD.planner=X=>CD_plan8(X).map(t=>t.replace(/Energy at work: ([A-Za-z ]+)\./,(m,n)=>{const i=YD_STG.findIndex(s=>s.startsWith(n+' ('));return i>=0?`일터에서의 기운: ${n}, ${CD_STGM9[i]}.`:m}));
@@ -1471,8 +1485,8 @@ CD.counts=X=>{const ch=CD_CH(X),n=[0,0,0,0,0];ch.forEach(c=>n[c.k>>1]++);const t
 const CD_vary8=CD.vary;CD.vary=X=>{const C=X.C,r=CD_vary8(X);if(C&&!C.__v9&&C.__v8){C.__v9=1;if(Array.isArray(C.best)&&C.best.every(m=>YD_FM.includes(m))){C.best.sort((a,b)=>YD_FM.indexOf(a)-YD_FM.indexOf(b));if(C.best.length>2)C.best=[CD_L(C.best)]}if(Array.isArray(C.care)&&C.care.length>1&&C.care.every(m=>YD_FM.includes(m)))C.care=[CD_L(C.care.slice().sort((a,b)=>YD_FM.indexOf(a)-YD_FM.indexOf(b)))]}return r};
 // 7) Pillars and stages: two pillars with the same star (or the same stage) repeated the same explanation word for word → the second says it doubles the first.
 CD.pillars=X=>{const R=X.R,dm=R.dm,out=[],seen={};R.P.forEach((p,i)=>{if(!p||i===2)return;const k=WD_K(dm,p.s);
-  out.push(seen[k]?`${POS[i]}주 (${S[p.s]}${B[p.b]})는 ${CD_PILW[i]}을(를) 나타내요. 여기에도 ${WD_GODN[k]}성이 자리해, ${POS[seen[k]-1]}주와 같은 흐름이 이쪽 영역에도 이어지고 있어요.`:`${POS[i]}주 (${S[p.s]}${B[p.b]})는 ${CD_PILW[i]}을(를) 나타내요. 여기에는 ${WD_GODN[k]}성이 자리해, 커리어의 이 부분이 ${YD_GODP[k]}을(를) 중심으로 움직이게 돼요.`);if(!seen[k])seen[k]=i+1});
- const kd=WD_K(dm,bMain[R.db]);out.push(seen[kd]?`일주가 ${BA[R.db]} 위에 앉아 있고, 여기에는 ${WD_GODN[kd]}성이 다시 한번 깃들어 있어요. ${CD_PILW[2]}도 ${POS[seen[kd]-1]}주와 같은 흐름을 따르게 돼요.`:`일주가 ${BA[R.db]} 위에 앉아 있고, 여기에는 ${WD_GODN[kd]}성이 깃들어 있어요. ${CD_PILW[2]}은(는) ${YD_GODP[kd]}의 영향을 받아 형태를 갖춰가요.`);return [out.join(' ')]};
+  out.push(seen[k]?`${POS[i]}(${S[p.s]}${B[p.b]})는 ${CD_PILW[i]}을(를) 나타내요. 여기에도 ${WD_GODN[k]}성이 자리해, ${POS[seen[k]-1]}와 같은 흐름이 이쪽 영역에도 이어지고 있어요.`:`${POS[i]}(${S[p.s]}${B[p.b]})는 ${CD_PILW[i]}을(를) 나타내요. 여기에는 ${WD_GODN[k]}성이 자리해, 커리어의 이 부분이 ${YD_GODP[k]}을(를) 중심으로 움직이게 돼요.`);if(!seen[k])seen[k]=i+1});
+ const kd=WD_K(dm,bMain[R.db]);out.push(seen[kd]?`일주가 ${BA[R.db]} 위에 앉아 있고, 여기에는 ${WD_GODN[kd]}성이 다시 한번 깃들어 있어요. ${CD_PILW[2]}도 ${POS[seen[kd]-1]}와 같은 흐름을 따르게 돼요.`:`일주가 ${BA[R.db]} 위에 앉아 있고, 여기에는 ${WD_GODN[kd]}성이 깃들어 있어요. ${CD_PILW[2]}은(는) ${YD_GODP[kd]}의 영향을 받아 형태를 갖춰가요.`);return [out.join(' ')]};
 CD.pstage=X=>{const R=X.R,out=[],mk=ldStage(R.dm,R.P[1].b);[0,2,3].forEach(i=>{const p=R.P[i];if(!p)return;const k=ldStage(R.dm,p.b),st=CD_STG[k],c=st.indexOf(':');
   out.push(k===mk?`${POS[i]} 지지(${BA[p.b]})에서 관록궁과 같은 기운인 ${st.slice(0,c)}에 다시 서 있어요`:`${POS[i]} 지지(${BA[p.b]})에서 ${st.slice(0,c)}에 서 있으며, ${st.slice(c+2).split(';')[0].replace(/^you /,'이는 당신이 ')}`)});
  return out.length?[`일하는 기운 역시 기둥마다 달라져요: ${out.join('; ')}.`]:[]};
@@ -1486,9 +1500,9 @@ CD.gmonths=X=>{const dm=X.R.dm,G=[[],[],[],[],[]];X.C.months.forEach(o=>G[WD_K(d
 // 9) More two-colon sentences found by test_colon2 (60명 중 58명): Tomb stage meaning, employer questions, stem-by-stem 2027, several wealth pillars.
 CD_STG[8]='묘(墓): 일터에서 기록과 재물, 지식을 차곡차곡 갈무리하는 분이시네요. 모으고 지키며 가치를 쌓아갑니다.';
 const CD_pst8=CD.pstage;CD.pstage=X=>CD_pst8(X).map(t=>t.replace(/(you stand in [^;,]+\)), your /g,'$1, 즉 그대의 '));
-CD.qa=X=>{const R=X.R,a=WD_K(R.dm,R.P[1].s),b=WD_K(R.dm,bMain[R.P[1].b]);return [`사주가 고용주에게 건넬 만한 질문 하나는 "${CD_QA[a]}"입니다.${a!==b?` 관록궁의 숨은 자리에서 또 하나의 "${CD_QA[b]}" 기운이 찾아와요`:''} 그들이 들려주는 답은 직함보다도 그곳이 나와 맞는지 더 많은 것을 알려줄 거예요.`]};
+CD.qa=X=>{const R=X.R,a=WD_K(R.dm,R.P[1].s),b=WD_K(R.dm,bMain[R.P[1].b]);return [`사주가 고용주에게 건넬 만한 질문 하나는 "${CD_QA[a]}"입니다.${a!==b?` 관록궁의 숨은 자리에서 나오는 질문 "${CD_QA[b]}"도 함께 물어볼 만해요.`:''} 그들이 들려주는 답은 직함보다도 그곳이 나와 맞는지 더 많은 것을 알려줄 거예요.`]};
 const CD_PW9=['초년의 커리어와 집안에서 잘 아는 분야','본업과 일상의 업무','사생활과 배우자','말년의 커리어와 후대에 남겨줄 것'];
-CD.ystems=X=>{const R=X.R,out=[];R.P.forEach((p,i)=>{if(!p)return;if(p.s===8)out.push(`${POS[i]} 천간의 임(壬)수가 올해의 정(丁)화와 합을 이루니, ${CD_PW9[i]} 무렵에 계약이나 협력 관계가 성사되기 쉬워요.`);else if(p.s===9)out.push(`${POS[i]} 천간의 계(癸)수가 올해의 정(丁)화와 충을 이루니, ${CD_PW9[i]} 무렵 이견이 생길 수 있어 차분하게 풀어가시는 게 좋아요.`);else if(p.s===3&&i!==2)out.push(`${POS[i]} 천간이 올해와 같은 정(丁)화라, ${CD_PW9[i]}에는 올 한 해의 기운이 낯설지 않고 익숙하게 느껴져요.`)});
+CD.ystems=X=>{const R=X.R,out=[];R.P.forEach((p,i)=>{if(!p)return;if(p.s===8)out.push(`${POS[i]} 천간의 임(壬)수가 올해의 정(丁)화와 합을 이루니, ${CD_PW9[i]} 쪽에서 계약이나 협력 관계가 성사되기 쉬워요.`);else if(p.s===9)out.push(`${POS[i]} 천간의 계(癸)수가 올해의 정(丁)화와 충을 이루니, ${CD_PW9[i]} 쪽에서 이견이 생길 수 있어 차분하게 풀어가시는 게 좋아요.`);else if(p.s===3&&i!==2)out.push(`${POS[i]} 천간이 올해와 같은 정(丁)화라, ${CD_PW9[i]}에는 올 한 해의 기운이 낯설지 않고 익숙하게 느껴져요.`)});
  return out.length?[out.join(' ')]:[]};
 const CD_WPA9=['연주를 통하면 처음 배웠던 분야나 집안 인연을 통해 기회가 찾아오는 경우가 많아요.','월주를 통하면 본업에서 결실이 찾아오며, 일상 업무가 드러나는 정도에 따라 보상도 뒤따르는 편이에요.','일주를 통하면 반려자 및 가정과 이어져 있어, 돈에 관한 결정을 함께 내리는 일이 남들보다 특히 중요해요.','시주를 통하면 뒤로 갈수록 자라나니, 중년 이후나 남을 가르치는 일을 통해 더 큰 결실로 이어지는 편이에요.'];
 const CD_pay8=CD.pay;CD.pay=X=>{const ch=CD_CH(X),wp=[...new Set(ch.filter(c=>c.k>>1===2).map(c=>c.i))].sort();return CD_pay8(X).map(t=>wp.length>1&&/arrives along more than one line: /.test(t)?`재성이 ${CD_L(wp.map(i=>POS[i]))} 기둥에 자리 잡고 있어, 수입이 한 갈래에 머물지 않고 여러 길을 통해 들어와요. ${wp.map(i=>CD_WPA9[i]).join(' ')}`:t)};
@@ -1496,7 +1510,7 @@ const CD_pay8=CD.pay;CD.pay=X=>{const ch=CD_CH(X),wp=[...new Set(ch.filter(c=>c.
 // Tendencies for reflection, not career advice.
 // 1) Employer question: 'From the hidden side of your career palace' contradicted 'no hidden second track' (e.g. Rabbit) → 'From the branch beneath it'.
 // 2) Star count: tied leaders ('Peer 2, Resource 2 … Peer leads') → both named as leading together.
-CD.qa=X=>{const R=X.R,a=WD_K(R.dm,R.P[1].s),b=WD_K(R.dm,bMain[R.P[1].b]);return [`사주가 고용주에게 건넬 만한 질문 하나는 "${CD_QA[a]}"입니다.${a!==b?` 관록궁 아래 지지인 ${BA[R.P[1].b]}에서 또 하나의 "${CD_QA[b]}" 기운이 찾아와요`:''} 그들이 들려주는 답은 직함보다도 그곳이 나와 맞는지 더 많은 것을 알려줄 거예요.`]};
+CD.qa=X=>{const R=X.R,a=WD_K(R.dm,R.P[1].s),b=WD_K(R.dm,bMain[R.P[1].b]);return [`사주가 고용주에게 건넬 만한 질문 하나는 "${CD_QA[a]}"입니다.${a!==b?` 관록궁 아래 지지 ${BA[R.P[1].b]}에서 나오는 질문 "${CD_QA[b]}"도 함께 물어볼 만해요.`:''} 그들이 들려주는 답은 직함보다도 그곳이 나와 맞는지 더 많은 것을 알려줄 거예요.`]};
 CD.counts=X=>{const ch=CD_CH(X),n=[0,0,0,0,0];ch.forEach(c=>n[c.k>>1]++);const tot=ch.length,ord=[0,1,2,3,4].sort((a,b)=>n[b]-n[a]||a-b);
  const miss=ord.filter(g=>!n[g]),lead=ord.filter(g=>n[g]===n[ord[0]]);
  const ls=lead.length===1?`${CD_GRP[lead[0]]}이(가) 이끌고 있어, 일터에서의 삶은 ${CD_GRPD[lead[0]]}을(를) 중심으로 움직여요.`:lead.length===2?`${CD_GRP[lead[0]]}와(과) ${CD_GRP[lead[1]]}이(가) 각각 ${n[lead[0]]}개로 함께 이끌고 있어, 일터에서의 삶은 ${CD_GRPD[lead[1]]}만큼이나 ${CD_GRPD[lead[0]]}을(를) 중심으로 돌아가요.`:`${CD_L(lead.map(g=>CD_GRP[g]))}이(가) 각각 ${n[lead[0]]}개로 고르게 균형을 이루고 있어, 한 가지 주제에 얽매이지 않고 ${CD_L(lead.map(g=>CD_GRPD[g].split(/,| and /)[0]))} 사이를 유연하게 오가며 일하게 돼요.`;
@@ -1526,7 +1540,7 @@ const CD_NW11=['아니요','1','2','3','4','5','6','7','8'],CD_n11=n=>CD_NW11[n]
 const CD_ADD11=['팀을 하나로 모아주는 사람','아이디어를 완성된 결과물로 만들어내는 사람','확실한 성과를 이끌어내는 사람','기준과 원칙을 꿋꿋이 지켜내는 사람','일이 어떻게 진행되어야 하는지 잘 아는 사람'];
 const CD_role10=CD.role;CD.role=X=>{const R=X.R,g=[0,0,0,0,0];CD_CH(X).forEach(c=>g[c.k>>1]++);const mx=Math.max(...g),tops=[0,1,2,3,4].filter(i=>g[i]===mx);
  if(tops.length<2)return CD_role10(X);
- const who=tops.length===2?`${CD_ADD11[tops[0]]} 그리고 또 ${CD_ADD11[tops[1]].replace(/^who /,'')}`:`팀의 필요에 따라 역할을 유연하게 바꾸는 사람: ${CD_L(tops.map(i=>CD_ADD11[i].replace(/^who /,'~하는 분 ')))}`;
+ const who=tops.length===2?`${CD_ADD11[tops[0]]}이면서 ${CD_ADD11[tops[1]].replace(/^who /,'')}`:`${tops.map(i=>CD_ADD11[i].replace(/^who /,'')).join(', ')}의 역할을 오가며 팀의 필요에 따라 유연하게 움직이는 사람`;
  return [`팀에서 당신의 일간은 ${CD_ROLE[R.dm]}의 역할을 맡겨줘요. ${CD_L(tops.map(i=>CD_GRP[i]))} 그룹이 각각 ${CD_n11(mx)}개로 같은 수준이라, 당신은 바로 ${who}인 셈이지요. 팀에 당신 같은 사람이 둘 있다면, 누가 이끌어갈지 일찌감치 정해두는 게 좋아요.`]};
 // 2) Strain: 'Your thinnest group is Output (1)' when Wealth and Officer are also 1 → names the tie, then picks one to start with.
 const CD_strain10=CD.strain;CD.strain=X=>{const g=[0,0,0,0,0];CD_CH(X).forEach(c=>g[c.k>>1]++);if(g.some(v=>!v))return CD_strain10(X);
@@ -1635,7 +1649,7 @@ Object.keys(CD).forEach(k=>{const f=CD[k];if(typeof f!=='function'||k==='vary')r
 //    'Handle with care: no month is flagged.' → career-only line: 'No month needs special care this year.'
 //    rebuild_career_b.py swaps bestLine(X.C.best,X.C.care,'career') for CD.bestl(X) in the chapter five doc.
 CD.bestl=X=>{const C=X.C,b=(C.best||[]).filter(Boolean),c=(C.care||[]).filter(m=>m&&m!=='특별히 주의할 달은 없어요');
- return (b.length?`일에서 힘을 크게 받는 달: ${b.join(' 그리고 ')}.`:'일적으로 특별히 도드라지는 달 없이, 한 해가 고르고 완만하게 흘러가요.')+' '+(c.length?`조금 더 신경 써야 할 달: ${c.join(', ')}.`:'올해는 특별히 주의를 기울여야 할 달이 없어요.')};
+ return (b.length?`일에서 힘을 크게 받는 달: ${b.join('·')}.`:'일적으로 특별히 도드라지는 달 없이, 한 해가 고르고 완만하게 흘러가요.')+' '+(c.length?`조금 더 신경 써야 할 달은 ${c.join('·')}이에요.`:'올해는 특별히 주의를 기울여야 할 달이 없어요.')};
 // ───── Career v1.8 (NB08 B 13회차, 12/13 11시) — fewer 'career palace' repeats. Concatenate AFTER p_career_v17.js. No core.js change.
 // Tendencies for reflection, not career advice.
 // ① 'your career palace' came up 12–16 times in one report. In CD text, the first five stay; later plain uses
@@ -2160,7 +2174,7 @@ KD.strengths=X=>{const[a,b]=KD_N(X),K=X.K,{ca,cb}=KD_Q(X),s=[];
  if(K.dr==='controls'||K.dr==='controlled')s.push('mutual sharpening: one of you shapes the other, which can turn ambitions into results');
  if(K.sr==='harm'||K.sr==='trio')s.push('easy daily life: your partner seats pair up, so living side by side comes naturally');
  if(K.sr==='clash')s.push('energy and movement: your opposite seats keep the relationship from going stale');
- if(K.sr==='neutral'||K.sr==='hai')s.push('a bond built on choice: your seats leave you free to design your own habits');
+ if((K.sr==='neutral'&&K.sx!=='pen'&&K.sx!=='wonjin')||K.sr==='hai')s.push('a bond built on choice: your seats leave you free to design your own habits');
  const top=a=>a.indexOf(Math.max(...a));if(top(ca)!==top(cb))s.push(`range: ${a} leads with ${KD_EN[top(ca)]} and ${b} with ${KD_EN[top(cb)]}, so between you there are two ways to solve any problem`);
  else s.push(`a shared base: you both lead with ${KD_EN[top(ca)]}, so your values line up`);
  if(K.zr==='harm'||K.zr==='trio')s.push('year animals that traditionally get along, which often shows as easy family gatherings');
@@ -2174,6 +2188,8 @@ KD.friction=X=>{const[a,b]=KD_N(X),K=X.K,{ca,cb}=KD_Q(X),f=[];
  if(K.sr==='clash')f.push('opposite seats: arguments flare fast; agree a pause word before you need it');
  if(K.sr==='hai')f.push('small slights: a harm pair stores up little hurts; empty the bucket weekly');
  if(K.sr==='same')f.push('mirroring: you catch each other\'s moods, good and bad');
+ if(K.sx==='pen')f.push('house rules: your seats form a punishment pair (刑), so roles and chores are where friction starts; decide them out loud');
+ if(K.sx==='wonjin')f.push('quiet grudges: your seats form a wonjin pair (怨嗔), so small hurts linger; name them the same day');
  const fa=ca[1]+ca[3],fb=cb[1]+cb[3];if(Math.abs(fa-fb)>=3)f.push(`tempo: ${fa>fb?a:b} reacts faster and sharper (more Fire and Metal), ${fa>fb?b:a} slower; the fast one should wait a beat`);
  const wa=ca[4],wb=cb[4];if(Math.abs(wa-wb)>=2)f.push(`processing: ${wa>wb?a:b} needs more time alone to think things through; silence is not rejection`);
  if(!f.length)f.push('nothing in your charts flags a major friction point, so watch the ordinary ones: tiredness, money and time');
@@ -2186,7 +2202,7 @@ KD.talk=X=>{const[a,b]=KD_N(X),ea=KD_EI(X.P[2].s),eb=KD_EI(X.P2[2].s),sa=KD_SEAS
 KD.tips=X=>{const[a,b]=KD_N(X),K=X.K,{ca,cb}=KD_Q(X),ea=KD_EI(X.P[2].s),eb=KD_EI(X.P2[2].s),t=[];
  t.push(`For ${b}, talking to ${a}: lead with ${['the goal, then the details','how you feel, then the plan','the practical step, then the feeling','the point, in one sentence','a question, then give time'][ea]}.`);
  t.push(`For ${a}, talking to ${b}: lead with ${['the goal, then the details','how you feel, then the plan','the practical step, then the feeling','the point, in one sentence','a question, then give time'][eb]}.`);
- t.push(K.sr==='clash'?'In an argument, stop at the first raised voice and come back in an hour; your seats clash, so heat builds fast.':K.sr==='hai'?'Keep a ten-minute check-in each week for small things before they pile up.':K.sr==='harm'||K.sr==='trio'?'Use your easy rapport for the hard topics too: money, family and the future go better on a good day.':'Build one shared ritual (a walk, a meal, a show); your seats leave the habits up to you.');
+ t.push(K.sx==='pen'?'Write down three house rules together (money, chores, family visits); your seats form a punishment pair, so unclear roles are where friction starts.':K.sx==='wonjin'?'Say small hurts kindly on the day they happen; your seats form a wonjin pair, so what goes unsaid turns into a grudge.':K.sr==='clash'?'In an argument, stop at the first raised voice and come back in an hour; your seats clash, so heat builds fast.':K.sr==='hai'?'Keep a ten-minute check-in each week for small things before they pile up.':K.sr==='harm'||K.sr==='trio'?'Use your easy rapport for the hard topics too: money, family and the future go better on a good day.':'Build one shared ritual (a walk, a meal, a show); your seats leave the habits up to you.');
  t.push(ca[2]+cb[2]<=2?'Neither of you is heavy on Earth, so write down plans and dates; it saves arguments about who forgot.':ca[2]+cb[2]>=6?'Between you there is plenty of Earth: lots of stability, so schedule surprises to keep it lively.':'Agree who keeps the calendar and who plans the treats.');
  t.push(ca[1]+cb[1]===0?'With no Fire between you, say "I love this" out loud; enthusiasm will not show on its own.':ca[1]+cb[1]>=5?'With a lot of Fire between you, cool down before replying to a heated message.':'Celebrate small wins together; Fire grows when it is fed.');
  return[`Five conversation tips drawn from your charts. ${t.map((x,i)=>`(${i+1}) ${x}`).join(' ')}`]};
@@ -2343,10 +2359,10 @@ const CHAP={
  w_map:{char:'dok',scene:'dok-hero',kick:'재물 · 제5장',title:'당신의 2027년 재물 달력',lines:X=>['달마다 차곡차곡, 동전 한 닢씩 모아가듯 말이에요.',`<b>${X.W.best.join('·')}</b>. 그때가 바로 당신의 장날이에요.`],doc:X=>(WD.months(X),'')+para(KO_bestLine(X.W.best,X.W.care))+mapHTML(X.W.months)+WD.quarters(X).map(para).join('')+WD.mstage(X).map(para).join('')+WD.habits(X).map(para).join('')+WD.close(X).map(para).join('')+`<p class="tg">스스로를 돌아보고 즐기기 위한 내용이에요. 금융, 투자, 세무에 관한 조언이 아니에요.</p>`},
  // CAREER
  c_style:{char:'scribe',scene:'scribe-hero',kick:'커리어 · 첫 번째 장',title:'당신이 일하는 방식',lines:X=>['서고의 기록에는 각 사람이 일하는 방식이 적혀 있어요. 당신의 기록은 짧고도 명확하네요.',`${DMN[X.dm][0].toUpperCase()+DMN[X.dm].slice(1)}. 당신을 위해 읽어드릴게요.`],doc:X=>para(X.C.t.style)+CD.dm(X).map(para).join('')+CD.palace(X).map(para).join('')+CD.stage(X).map(para).join('')+CD.pstage(X).map(para).join('')+CD.counts(X).map(para).join('')+CD.pillars(X).map(para).join('')+CD.hidden(X).map(para).join('')+CD.pitch(X).map(para).join('')+CD.cv(X).map(para).join('')+CD.balance(X).map(para).join('')+CD.role(X).map(para).join('')+CD.lead(X).map(para).join('')+CD.setting(X).map(para).join('')+CD.qa(X).map(para).join('')+CD.peers(X).map(para).join('')},
- c_officer:{char:'scribe',scene:'scribe-write',kick:'커리어 · 두 번째 장',title:'직책과 규율, 그리고 스승',lines:X=>[X.C.n?`직위와 책무의 별인 관성이 <b>${['없음','1','2','3','4','5','6','7','8'][X.C.n]||X.C.n}</b>개 보여요.`:'당신의 기록에는 관성이 없네요. 어떤 사람들은 누군가의 명령을 받도록 태어나지 않은 법이지요.',X.C.res?(X.C.n?(X.C.n>1?'그리고 그 곁의 인성: 스승과 자격, 든든한 뒷받침이에요.':'그리고 그 곁의 인성: 스승과 자격, 든든한 뒷받침이에요.'):'그 대신 인성이 자리하고 있네요: 스승과 자격, 든든한 뒷받침이에요.'):'인성이 옅어서, 직접 부딪치며 몸으로 배우는 편이에요.'],doc:X=>para(X.C.t.officer)+card('배우고 성장하는 방식',X.C.t.res)+CD.place(X).map(para).join('')+CD.people(X).map(para).join('')+CD.under(X).map(para).join('')+CD.habits(X).map(para).join('')+CD.family(X).map(para).join('')+CD.home(X).map(para).join('')+CD.late(X).map(para).join('')+CD.strain(X).map(para).join('')},
+ c_officer:{char:'scribe',scene:'scribe-write',kick:'커리어 · 두 번째 장',title:'직책과 규율, 그리고 스승',lines:X=>[X.C.n?`직위와 책무의 별인 관성이 <b>${['없음','1','2','3','4','5','6','7','8'][X.C.n]||X.C.n}</b>개 보여요.`:'당신의 기록에는 관성이 없네요. 어떤 사람들은 누군가의 명령을 받도록 태어나지 않은 법이지요.',X.C.res?(X.C.n?(X.C.n>1?'그 곁에는 스승과 자격, 든든한 뒷받침을 뜻하는 인성도 있어요.':'그 곁에는 스승과 자격, 든든한 뒷받침을 뜻하는 인성도 있어요.'):'그 대신 인성이 자리하고 있네요: 스승과 자격, 든든한 뒷받침이에요.'):'인성이 옅어서, 직접 부딪치며 몸으로 배우는 편이에요.'],doc:X=>para(X.C.t.officer)+card('배우고 성장하는 방식',X.C.t.res)+CD.place(X).map(para).join('')+CD.people(X).map(para).join('')+CD.under(X).map(para).join('')+CD.habits(X).map(para).join('')+CD.family(X).map(para).join('')+CD.home(X).map(para).join('')+CD.late(X).map(para).join('')+CD.strain(X).map(para).join('')},
  c_path:{char:'scribe',scene:'scribe-scroll',kick:'커리어 · 세 번째 장',title:'가장 힘이 실린 길',lines:X=>['기록에 적힌 여러 길 중에서 유독 또렷하게 그어진 길이 하나 있어요.',`바로 <b>${{ladder:'사다리를 오르는 길',maker:'제작자의 길',trader:'상인의 길',team:'조직의 길',mixed:'복합적인 길'}[X.C.path]}</b>이에요.`],doc:X=>para(X.C.t.path)+CD.fields(X).map(para).join('')+CD.pay(X).map(para).join('')},
  c_2027:{char:'scribe',scene:'scribe-hero',kick:'커리어 · 네 번째 장',title:'2027년의 일운',lines:X=>['정미년은 당신의 기록에서 따로 한 장을 차지하고 있어요.',X.C.yt===3?'당신의 <b>관성</b>을 품고 있네요. 직함이 따르는 해예요.':`일의 자리에 <b>${['비겁','식상','재성','관성','인성'][X.C.yt]}</b>의 기운으로 닿아 있네요.`],doc:X=>`<span class="big fire">丁</span><span class="big earth">未</span>`+para(X.C.t.y2027)+CD.y27(X).map(para).join('')+CD.goat(X).map(para).join('')+CD.ystage(X).map(para).join('')+CD.ystems(X).map(para).join('')+CD.decade(X).map(para).join('')+CD.decades(X).map(para).join('')+CD.nextdec(X).map(para).join('')},
- c_map:{char:'scribe',scene:'scribe-write',kick:'커리어 · 다섯 번째 장',title:'2027년 커리어 캘린더',lines:X=>['열두 달의 흐름이에요. 눈여겨볼 만한 때를 표시해 두었어요.',X.C.best.length?`<b>${['한','두','세','네','다섯','여섯'][X.C.best.length-1]||X.C.best.length}</b> ${X.C.best.length>1?'이에요':'이에요'} 빨간 원으로 표시되어 있어요. ${X.C.best.length>1?'그것들은':'그것은'} 준비된 노력이 가장 크게 힘을 발휘하기 쉬운 시기랍니다.`:'올해는 빨간 원으로 표시된 달이 없네요. 꾸준한 걸음이 운을 든든하게 이끌어 줄 거예요.'],doc:X=>para(CD.bestl(X))+mapHTML(X.C.months)+CD.why(X).map(para).join('')+CD.quarters(X).map(para).join('')+CD.contacts(X).map(para).join('')+CD.gmonths(X).map(para).join('')+CD.mstem(X).map(para).join('')+CD.mhidden(X).map(para).join('')+`<div class="card"><p class="dim" style="margin:0">2027년 업무 플래너</p><ul style="margin:8px 0 0;padding-left:18px">${CD.planner(X).map(t=>`<li style="margin:6px 0">${esc(t)}</li>`).join('')}</ul></div>`+CD.ask(X).map(para).join('')+CD.plan(X).map(para).join('')},
+ c_map:{char:'scribe',scene:'scribe-write',kick:'커리어 · 다섯 번째 장',title:'2027년 커리어 캘린더',lines:X=>['열두 달의 흐름이에요. 눈여겨볼 만한 때를 표시해 두었어요.',X.C.best.length?`빨간 원으로 표시한 <b>${['한','두','세','네','다섯','여섯'][X.C.best.length-1]||X.C.best.length} 달</b>은 준비된 노력이 가장 크게 힘을 발휘하기 쉬운 시기랍니다.`:'올해는 빨간 원으로 표시된 달이 없네요. 꾸준한 걸음이 운을 든든하게 이끌어 줄 거예요.'],doc:X=>para(CD.bestl(X))+mapHTML(X.C.months)+CD.why(X).map(para).join('')+CD.quarters(X).map(para).join('')+CD.contacts(X).map(para).join('')+CD.gmonths(X).map(para).join('')+CD.mstem(X).map(para).join('')+CD.mhidden(X).map(para).join('')+`<div class="card"><p class="dim" style="margin:0">2027년 업무 플래너</p><ul style="margin:8px 0 0;padding-left:18px">${CD.planner(X).map(t=>`<li style="margin:6px 0">${esc(t)}</li>`).join('')}</ul></div>`+CD.ask(X).map(para).join('')+CD.plan(X).map(para).join('')},
  // BUSINESS
  b_style:{char:'dok',scene:'dok-hero',kick:'사업 · 제1장',title:'나의 창업가 유형',lines:X=>['나만의 가게를 열고 싶으신 거군요. 좋아요, 어떤 상인의 기질을 타고났는지 한번 살펴볼까요?',`${ELN[EL[Math.floor(X.dm/2)]]} 창업가는 승기를 잡는 저마다의 특별한 방식이 있어요.`,...BZ.say(X,'style')],doc:X=>para(X.Bz.t.style)+BZ.dm(X).map(para).join('')+BZ.structure(X).map(para).join('')+BZ.palace(X).map(para).join('')+BZ.stage(X).map(para).join('')+BZ.pstage(X).map(para).join('')+BZ.pillars(X).map(para).join('')+BZ.counts(X).map(para).join('')+BZ.model(X).map(para).join('')+BZ.element(X).map(para).join('')+BZ.balance(X).map(para).join('')},
  b_engine:{char:'dok',scene:'dok-talk',kick:'사업 · 제2장',title:'나의 재물 엔진',lines:X=>['모든 사업은 저마다의 엔진으로 굴러가요. 무언가를 만드는 힘이거나, 능숙하게 유통하는 힘이지요.',`당신의 엔진은 <b>${{builder:'구축자의',dealer:'거래자의',both:'더블',neither:'조용한'}[X.Bz.engine]}</b> 엔진이에요.`,...BZ.say(X,'engine')],doc:X=>para(X.Bz.t.engine)+BZ.chain(X).map(para).join('')+BZ.wind(X).map(para).join('')+BZ.price(X).map(para).join('')+BZ.product(X).map(para).join('')+BZ.cash(X).map(para).join('')+BZ.side(X).map(para).join('')+BZ.hidden(X).map(para).join('')+BZ.risk(X).map(para).join('')+BZ.habits(X).map(para).join('')},
@@ -2958,7 +2974,7 @@ const JA_TALK=[['당신에게 완벽한 “평범한 일요일”은 어떤 모�
 const KO_J=(w,a,b)=>{const c=String(w).replace(/[^가-힣0-9]+$/,'').slice(-1);if(/[0-9]/.test(c))return w+('136780'.includes(c)?a:b);const k=c.charCodeAt(0)-0xAC00;return w+(k<0||k>11171?b:(k%28?a:b))};
 const KO_RO=w=>{const c=String(w).slice(-1).charCodeAt(0)-0xAC00;return w+(c>=0&&c<=11171&&c%28&&c%28!==8?'으로':'로')};
 const JA_ELN={wood:'나무',fire:'불',earth:'흙',metal:'쇠',water:'물'};
-const JA_LV=s=>s>=3?'타오르는':s>=1.5?'따스한':s>0?'움직이기 시작하는':s<0?'일렁이는':'고요한';
+const JA_LV=s=>s>=3?'타오름':s>=1.5?'따스함':s>0?'꿈틀거림':s<0?'일렁임':'고요함';
 // 同じ理由の月が続いても同じ文が並ばないよう、3通りを順に使う
 const JA_WHY={peach:['도화의 별이 켜지는 달이에요. 아무것도 하지 않아도 눈에 띄어요.','도화가 다시 빛나는 달이에요. 자연스러운 매력이 전해지기 쉬운 시기예요.','도화의 달이에요. 사람들의 눈에 띄는 자리를 늘리면 좋아요.'],
  star:['인연의 별이 나타나는 달이에요. 새로운 만남이나, 중요한 대화가 가장 생기기 쉬운 시기예요.','다시 인연의 별이 찾아오는 달이에요. 관계를 한 걸음 진전시키는 대화에 좋아요.','인연의 별의 달이에요. 만남의 자리에 얼굴을 비춰 보세요.'],
@@ -3039,6 +3055,8 @@ const JA_KFILL={
  none:'두 분 모두 상대방에게 부족한 오행을 채워주는 구조는 아니에요. 두 분의 균형은 사주보다 매일 만들어가는 생활 습관에서 완성된답니다.',
  full:'두 분 모두 오행을 골고루 갖추고 계셔서, 균형을 상대방에게만 의지하지 않아요. 이 인연은 서로를 향한 “선택”으로 단단하게 지탱되고 있답니다.'};
 const JA_KMON=(sc,sa,sb,nA,nB)=>sc>=3?'두 분의 배우자 자리가 함께 환해지는 달이에요. 여행이나 진지한 대화, 중요한 결정을 내리기에 좋아요.':sc>0?'두 분 모두 편안하게 보낼 수 있는 달이에요.':sc<0?`${sa<0&&sb<0?'두 분 모두':sa<0?nA+'님이':nB+'님이'} 예민해지기 쉬운 달이에요. 이기고 지는 것보다 배려와 양보를 우선해 보세요.`:'평온한 달이에요. 평소의 소소한 일상을 소중히 챙겨보세요.';
+Object.assign(JA_KSEAT,{pen:'두 분의 배우자 자리인 {x}와(과) {y}은(는) “형(刑)”의 관계예요. 충도 합도 아닌, 집안의 규칙과 역할(누가 무엇을 하고 누가 정하는지)을 두고 생기는 마찰이에요. 생활의 약속은 일찍, 분명한 말로 정해 두세요. 마찰의 대부분이 거기서 생겨요.',wonjin:'두 분의 배우자 자리인 {x}와(과) {y}은(는) “원진(怨嗔)”의 관계예요. 궁합에서 예로부터 조심하라고 하는 짝으로, 뚜렷한 이유 없이도 서로 몰라준다고 느끼기 쉽고 작은 서운함이 오래 남아요. 작은 일은 그날 바로 말로 풀어 주세요.',pa:'두 분의 배우자 자리인 {x}와(과) {y}은(는) “파(破)”의 관계예요. 마찰 가운데 가장 약한 편이에요. 함께 세운 계획이 작은 데서 어긋나기 쉬우니, 세부 사항을 두 번 확인하면 충분해요.'});
+Object.assign(JA_KZOD,{pen:'태어난 해의 띠인 {x}와(과) {y}은(는) “형(刑)”의 관계예요. 예로부터 두 집안 사이의 도리와 의무를 두고 마찰이 생기기 쉬운 짝으로 여겨요.',wonjin:'태어난 해의 띠인 {x}와(과) {y}은(는) “원진(怨嗔)”의 관계예요. 어른들이 띠궁합에서 예로부터 꺼려 온 짝이지만, 판정이 아니라 작은 서운함을 그때그때 이야기하라는 신호로 받아들이세요.',pa:'태어난 해의 띠인 {x}와(과) {y}은(는) “파(破)”의 관계예요. 가장 약한 마찰이라, 두 분의 이야기는 대부분 사주의 다른 부분에 맡겨져 있어요.'});
 function JA_KFIX(X){const K=X.K;if(!K||K._ja)return;K._ja=1;
  const EN=/^(you|your partner|friend)$/i,nm=(v,d)=>{v=(v||'').trim();return !v||EN.test(v)?d:v},nA=nm(INP.name,'당신'),nB=nm(INP2.name,'상대방');K.nA=nA;K.nB=nB;
  const ei=p=>[Math.floor(p.s/2),Math.floor(bMain[p.b]/2)],cnt=P=>{const c=[0,0,0,0,0];P.forEach(p=>{if(p)ei(p).forEach(i=>c[i]++)});return c};
@@ -3048,8 +3066,8 @@ function JA_KFIX(X){const K=X.K;if(!K||K._ja)return;K._ja=1;
  else if(aF.length)fill=JA_KFILL.one.replace(/\{G\}/g,nA).replace(/\{L\}/g,nB).replace('{e}',JA_EL[aF[0]]);else if(bF.length)fill=JA_KFILL.one.replace(/\{G\}/g,nB).replace(/\{L\}/g,nA).replace('{e}',JA_EL[bF[0]]);else fill=JA_KFILL.none;
  K.level=JA_KLEVEL(K.score);
  K.t={level:`${nA}님과 ${nB}님은 “${K.level}”이에요. 이것은 사주끼리의 맞물림에 대한 이야기일 뿐, 관계가 잘 풀릴지 아닐지를 결정하는 것은 아니에요. 그 부분은 언제나, 두 사람만의 것이니까요.`,
-  core:f(JA_KDMX[K.dr]),seat:JA_KSEAT[K.sr].replace("{x}",JA_BA[a[2].b]).replace("{y}",JA_BA[b[2].b]),
-  zod:JA_KZOD[K.zr].replace('{x}',JA_BA[a[0].b]).replace('{y}',JA_BA[b[0].b]),fill};
+  core:f(JA_KDMX[K.dr]),seat:JA_KSEAT[K.sx||K.sr].replace("{x}",JA_BA[a[2].b]).replace("{y}",JA_BA[b[2].b]),
+  zod:JA_KZOD[K.zx||K.zr].replace('{x}',JA_BA[a[0].b]).replace('{y}',JA_BA[b[0].b]),fill};
  K.months.forEach(o=>{o.text=JA_KMON(o.sc,o.sa,o.sb,nA,nB)});
  const fm=m=>{const i=MN.indexOf(m);return i>=0?JA_FM[i]:m};K.best=(K.best||[]).map(fm);K.care=(K.care||[]).map(fm);try{JA_XHFIX(X)}catch(e){console.error('JA_XHFIX',e)}}
 const JA_KCHAP={
@@ -3188,11 +3206,11 @@ KD.strengths=X=>{const[a,b]=KD_N(X),K=X.K,{ca,cb}=KD_Q(X),s=[];
  if(K.dr==='controls'||K.dr==='controlled')s.push('서로를 갈고닦는 것. 한쪽이 다른 한쪽을 다듬어주기에, 목표가 결실로 이어지기 쉬워요');
  if(K.sr==='harm'||K.sr==='trio')s.push('매일이 편안한 것. 배우자 자리가 이어져 있어서, 나란히 함께 살아가는 게 자연스러워요');
  if(K.sr==='clash')s.push('에너지와 역동성. 정반대의 자리가 관계가 매너리즘에 빠지지 않도록 지켜줘요');
- if(K.sr==='neutral'||K.sr==='hai')s.push('스스로 선택해 가꾸는 인연. 자리가 두 사람을 얽매지 않아, 둘만의 습관을 자유롭게 만들어갈 수 있어요');
+ if((K.sr==='neutral'&&K.sx!=='pen'&&K.sx!=='wonjin')||K.sr==='hai')s.push('스스로 선택해 가꾸는 인연. 자리가 두 사람을 얽매지 않아, 둘만의 습관을 자유롭게 만들어갈 수 있어요');
  const top=v=>v.indexOf(Math.max(...v));if(top(ca)!==top(cb))s.push(`넓은 스펙트럼. ${a}님은 ${JA_EL[top(ca)]}, ${b}님은 ${JA_EL[top(cb)]}이(가) 중심이라 어떤 문제든 두 가지 해결법이 있어요`);
  else s.push(`공통의 토대. 두 분 모두 ${JA_EL[top(ca)]}이(가) 중심이라 소중히 여기는 가치가 잘 맞아요`);
  if(K.zr==='harm'||K.zr==='trio')s.push('예로부터 사이가 좋다고 전해지는 띠끼리의 만남. 가족 모임도 한결 편안해지기 쉬운 길조예요');
- const s4=s.slice(0,4);return[`두 사람의 강점은 ${s4.length}가지예요.`+s4.map((x,i)=>`${['첫 번째','두 번째','세 번째','네 번째'][i]}은(는), ${x}.`).join('')]};
+ const s4=s.slice(0,4);return[`두 사람의 강점은 ${s4.length}가지예요. `+s4.map((x,i)=>`${['첫 번째는','두 번째는','세 번째는','네 번째는'][i]} ${x}.`).join(' ')]};
 KD.friction=X=>{const[a,b]=KD_N(X),K=X.K,{ca,cb}=KD_Q(X),f=[];
  if(K.dr==='same')f.push(`기싸움: ${JA_EL[KD_EI(X.P[2].s)]} 일간이 둘이면, 같은 자리를 조용히 다투기 쉬워요. 주도권은 번갈아 가며 쥐어보세요`);
  if(K.dr==='controls'||K.dr==='controlled')f.push(`압박: ${K.dr==='controls'?a:b}님은 그저 돕고 싶을 뿐인데 참견하는 것처럼 보일 때가 있어요. 조언하기 전에 “말해줘도 돼?” 하고 한마디 물어보세요`);
@@ -3201,16 +3219,18 @@ KD.friction=X=>{const[a,b]=KD_N(X),K=X.K,{ca,cb}=KD_Q(X),f=[];
  if(K.sr==='clash')f.push('정반대의 자리: 말다툼이 순식간에 타오르기 쉬워요. 부딪히기 전에 미리 “잠깐 쉬기” 신호를 정해두세요');
  if(K.sr==='hai')f.push('작은 걸림돌: 해(害)의 조합은, 작은 상처를 쌓아두기 쉬워요. 일주일에 한 번, 마음의 양동이를 비워보세요.');
  if(K.sr==='same')f.push('서로 비추기: 좋은 기분도 나쁜 기분도, 서로에게 물들어요.');
+ if(K.sx==='pen')f.push('생활의 규칙: 배우자 자리가 형(刑)의 조합이라, 역할과 집안일에서 마찰이 시작되기 쉬워요. 소리 내어 정해 두세요.');
+ if(K.sx==='wonjin')f.push('조용한 서운함: 배우자 자리가 원진(怨嗔)의 조합이라, 작은 상처가 오래 남아요. 그날 바로 말로 풀어 주세요.');
  const fa=ca[1]+ca[3],fb=cb[1]+cb[3];if(Math.abs(fa-fb)>=3)f.push(`템포: ${fa>fb?a:b}님이 더 빠르고 날카롭게 반응하고(불과 쇠가 많음), ${fa>fb?b:a}님은 느긋해요. 빠른 쪽이 한 호흡 기다려주세요.`);
  const wa=ca[4],wb=cb[4];if(Math.abs(wa-wb)>=2)f.push(`생각할 시간: ${wa>wb?a:b}님은, 혼자 생각할 시간이 더 필요해요. 침묵하는 건 거절이 아니에요.`);
  if(!f.length)f.push('사주에는 큰 마찰의 조짐이 없어요. 조심해야 할 것은 피로·돈·시간 같은 평범한 일들이에요.');
- const f3=f.slice(0,3);return[(f3.length>1?`부딪치기 쉬운 부분이 ${f3.length}곳.`:'부딪치기 쉬운 부분.')+f3.map(x=>x+'。').join('')+'이것은 알아차리기 위한 경향일 뿐, 예언이 아니에요.']};
+ const f3=f.slice(0,3);return[(f3.length>1?`부딪치기 쉬운 부분이 ${f3.length}곳 있어요. `:'부딪치기 쉬운 부분이 한 곳 있어요. ')+f3.map(x=>x.replace(/[.。]$/,'')+'.').join(' ')+' 이것은 알아차리기 위한 경향일 뿐, 예언이 아니에요.']};
 KD.talk=X=>{const[a,b]=KD_N(X),ea=KD_EI(X.P[2].s),eb=KD_EI(X.P2[2].s),sa=KD_SEASON[X.P[1].b],sb=KD_SEASON[X.P2[1].b];
  return[`${a}님의 대화 방식은, ${JK_TALKE[ea]}. ${b}님의 대화 방식은, ${JK_TALKE[eb]}. ${ea===eb?'같은 언어로 대화하는 두 사람이기에, 위험한 것은 “듣지도 않고 단정 짓는” 일이에요.':`그래서 ${a}님의 말은, ${b}님에게는 다른 필터를 거쳐 닿을지도 몰라요. 반응하기 전에, 한 호흡 가다듬고 통역해 보세요.`}`,
  `${sa===sb?`두 분 모두 ${JK_SEASONX[sa]}을(를) 지니고 있어요. `:`${a}님은 ${JK_SEASONX[sa]}, ${b}님은 ${JK_SEASONX[sb]}을(를) 지니고 있어요. `}${sa===sb?'계절의 리듬이 같아서, 기운이 오르내리는 시기도 비슷해요.':'계절이 달라서, 한쪽이 시작하고 싶을 때 다른 쪽은 끝내고 싶어 할지도 몰라요. 지금 어떤 단계에 있는지, 말로 표현해 보세요.'}`]};
 KD.tips=X=>{const[a,b]=KD_N(X),K=X.K,{ca,cb}=KD_Q(X),ea=KD_EI(X.P[2].s),eb=KD_EI(X.P2[2].s),t=[];
  t.push(`${b}님이 ${a}님에게 이야기할 때는, ${JK_LEAD[ea]}.`);t.push(`${a}님이 ${b}님에게 이야기할 때는, ${JK_LEAD[eb]}.`);
- t.push(K.sr==='clash'?'다툴 때는, 처음 목소리가 커졌을 때 멈추고 1시간 뒤에 다시 시작해요. 자리가 충이라, 열이 금방 달아오르거든요.':K.sr==='hai'?'작은 일이 쌓이기 전에, 일주일에 한 번 10분씩 대화를 나눠보세요.':K.sr==='harm'||K.sr==='trio'?'마음이 잘 맞는 점을, 어려운 이야기에도 활용해 보세요. 돈·가족·미래 이야기는 기분 좋은 날에 나누시고요.':'두 사람만의 습관을 하나 만들어보세요(산책, 식사, 프로그램). 자리가 습관을 두 분에게 맡겨두고 있어요.');
+ t.push(K.sx==='pen'?'생활 규칙 세 가지를 함께 적어 두세요(돈, 집안일, 양가 방문). 배우자 자리가 형(刑)이라, 역할이 흐릿한 곳에서 마찰이 시작돼요.':K.sx==='wonjin'?'작은 서운함은 그날 바로, 다정하게 말로 꺼내세요. 배우자 자리가 원진(怨嗔)이라, 말하지 않은 것이 서운함으로 굳어요.':K.sr==='clash'?'다툴 때는, 처음 목소리가 커졌을 때 멈추고 1시간 뒤에 다시 시작해요. 자리가 충이라, 열이 금방 달아오르거든요.':K.sr==='hai'?'작은 일이 쌓이기 전에, 일주일에 한 번 10분씩 대화를 나눠보세요.':K.sr==='harm'||K.sr==='trio'?'마음이 잘 맞는 점을, 어려운 이야기에도 활용해 보세요. 돈·가족·미래 이야기는 기분 좋은 날에 나누시고요.':'두 사람만의 습관을 하나 만들어보세요(산책, 식사, 프로그램). 자리가 습관을 두 분에게 맡겨두고 있어요.');
  t.push(ca[2]+cb[2]<=2?'두 분 다 흙이 적으니, 일정이나 날짜는 적어서 남겨두세요. “깜빡했어”라는 다툼이 줄어들어요.':ca[2]+cb[2]>=6?'두 분을 합치면 흙이 듬뿍해요. 안정적인 만큼, 깜짝 이벤트를 일정에 넣어보세요.':'캘린더 담당과 보상 담당을 정해두세요.');
  t.push(ca[1]+cb[1]===0?'두 분 사이에 불이 없으니, “이거 좋아”를 소리 내어 말해보세요. 열정은 자연스럽게 드러나지 않거든요.':ca[1]+cb[1]>=5?'불이 많은 두 사람. 감정이 뜨거워진 메시지에는, 차분히 식은 뒤에 답장하세요.':'작은 성공도 함께 기뻐해 주세요. 불은, 지펴주면 피어나니까요.');
  return[`사주로 읽는 대화의 팁 5가지예요. ${t.map((x,i)=>`(${i+1}) ${x}`).join(' ')}`]};
@@ -3290,7 +3310,23 @@ const KO_JR1=new RegExp('([가-힣\\u4e00-\\u9fff0-9])(”?\\((?!(?:으|은|는|
 const KO_JR4=/([가-힣])(은\(는\)|는\(은\)|이\(가\)|가\(이\)|을\(를\)|를\(을\)|와\(과\)|과\(와\)|\(이\)에요)/g;
 function KO_jfix(t){return t.replace(KO_JR4,(m,c,j)=>c+KO_JPICK(c,j==='(이)에요'?'이에요':j)).replace(KO_JR1,(m,c,p,j)=>c+p+KO_JPICK(c,j)).replace(KO_JR2,(m,c,j)=>c+KO_JPICK(c,j)).replace(KO_JR3,(m,c,j)=>c+'”'+KO_JPICK(c,j))
  .replace(/([가-힣])를(?=[\s,.·!?:;”)]|$)/g,(m,c)=>KO_BAT(c)>0?c+'을':m).replace(/(겁재|정재|편재)을(?=[\s,.·!?:;”)]|$)/g,'$1를')}
-function KO_tidy(t){t=KO_jfix(t);return t.replace(/、/g,', ').replace(/。/g,'. ').replace(/（/g,'(').replace(/）/g,') ').replace(/「/g,'“').replace(/」/g,'”').replace(/：/g,': ')
+// 12/19 품질 ⑤(직업운 30명): 영어 'to + 동사' 자리에 '…하기'·'…는 일이에요'가 그대로 끼어 '찾기하기 좋은'·'얻는 일이에요해 보세요'가 되던 것 → 동사 활용으로(한국어 6상품 공통)
+const KO_SY=c=>{const k=c.charCodeAt(0)-0xAC00;return k>=0&&k<=11171?{cho:Math.floor(k/588),jung:Math.floor(k%588/28),jong:k%28}:null},KO_MK=(cho,jung,jong)=>String.fromCharCode(0xAC00+cho*588+jung*28+jong);
+const KO_NOUNGI=/(이야|얘|포|제|환|상|야|연|시|공|용|위|경|봉|전|일|분|주|초|후|인|열|향|광|생|무|사|여|정|수|발|동|조|요|가|소|대)$/;
+function KO_AEO(st){const L=st.slice(-1),P=st.slice(0,-1),y=KO_SY(L);if(!y)return st+'어';if(L==='하')return P+'해';
+ if(y.jong){const irr={'듣':'들어','돕':'도와','걷':'걸어','짓':'지어','곱':'고와','눕':'누워','줍':'주워','깨닫':'깨달아'};for(const k in irr)if(st.endsWith(k))return st.slice(0,-k.length)+irr[k];return st+([0,8].includes(y.jung)?'아':'어')}
+ if(L==='르'&&P){const q=KO_SY(P.slice(-1));if(q&&!q.jong)return P.slice(0,-1)+KO_MK(q.cho,q.jung,8)+([0,8].includes(q.jung)?'라':'러')}
+ if(y.jung===18){const q=P?KO_SY(P.slice(-1)):null;return P+KO_MK(y.cho,q&&[0,8].includes(q.jung)?0:4,0)}
+ const m={8:9,13:14,20:6,11:10};if(m[y.jung]!==undefined){if(y.cho===11&&y.jung!==11)return P+KO_MK(y.cho,m[y.jung],0);return P+KO_MK(y.cho,m[y.jung],0)}return st}
+function KO_ADN(st){const y=KO_SY(st.slice(-1));return y&&y.jong===8?st.slice(0,-1)+KO_MK(y.cho,y.jung,0)+'는':st+'는'}
+function KO_FUT(st){const y=KO_SY(st.slice(-1));if(!y)return st+'을';return !y.jong?st.slice(0,-1)+KO_MK(y.cho,y.jung,8):y.jong===8?st:st+'을'}
+function KO_IMP(st){const y=KO_SY(st.slice(-1));return y&&(!y.jong||y.jong===8)?st+'라고':st+'으라고'}
+function KO_vfix(t){if(!/기 ?[하해할]|일이에요 ?[하해할쪽준]/.test(t))return t;
+ t=t.replace(/일이에요하기 좋은/g,'일에 좋은').replace(/일이에요 (쪽으로|쪽이)/g,'일 $1').replace(/일이에요 ?(?=하|해|할|준비)/g,'일을 ').replace(/일을 해볼/g,'일을 해 볼');
+ return t.replace(/([가-힣]+)기(하기 좋은|해 보세요|해볼|해 볼|하는|할 |하라고|하게| 하는)/g,(m,x,sf)=>{if(KO_NOUNGI.test(x)&&x.length<=2)return m;
+  if(sf==='하기 좋은')return x+'기에 좋은';if(sf==='해 보세요')return KO_AEO(x)+' 보세요';if(sf==='해볼'||sf==='해 볼')return KO_AEO(x)+' 볼';
+  if(sf==='하는')return KO_ADN(x);if(sf==='할 ')return KO_FUT(x)+' ';if(sf==='하라고')return KO_IMP(x);if(sf==='하게')return x+'게';if(sf===' 하는')return x+'기에 힘쓰는';return m})}
+function KO_tidy(t){t=KO_jfix(KO_vfix(t)).replace(/(나무|쇠)과(?=\s)/g,'$1와').replace(/(불|흙|물)와(?=\s)/g,'$1과').replace(/(나무|쇠)이라(?=[, ])/g,'$1라').replace(/([요다])(?:: |; )(?=[가-힣“"'0-9\u4e00-\u9fff])/g,'$1. ').replace(/\.; /g,'. ');return t.replace(/、/g,', ').replace(/。/g,'. ').replace(/（/g,'(').replace(/）/g,') ').replace(/「/g,'“').replace(/」/g,'”').replace(/：/g,': ')
  .replace(/([가-힣])\.\.(?!\.)/g,'$1.').replace(/글자 글자/g,'글자').replace(/([가-힣\u4e00-\u9fff])\.(?=[가-힣“0-9\u4e00-\u9fff])/g,'$1. ')
  .replace(/([가-힣\u4e00-\u9fff])(\)|”|’)?(은\(는\)|은\/는|는\(은\)|이\(가\)|가\(이\)|이\/가|을\(를\)|를\(을\)|을\/를|와\(과\)|과\(와\)|와\/과|\(으\)로)/g,(m,c,p,j)=>{p=p||'';const b=KO_BAT(c)>0,r=KO_BAT(c)===8;const J=j.replace(/[()\/]/g,'');
   const pick=J.startsWith('은')||J.startsWith('는')?(b?'은':'는'):J.startsWith('이')||J.startsWith('가')?(b?'이':'가'):J.startsWith('을')||J.startsWith('를')?(b?'을':'를'):J.startsWith('와')||J.startsWith('과')?(b?'과':'와'):(b&&!r?'으로':'로');return c+p+pick})
