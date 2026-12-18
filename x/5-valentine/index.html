@@ -1,0 +1,147 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Our Chemistry Score — free Korean Saju couple test · Red Thread</title><meta name="robots" content="noindex">
+<meta name="description" content="Enter two birthdays and get a free Korean Saju chemistry score from your day pillars. Send it to your partner or crush before Valentine's Day.">
+<meta property="og:title" content="Our Chemistry Score · Red Thread"><meta property="og:description" content="Free: two birthdays, one Korean Saju chemistry score. Send it to them and compare.">
+<style>
+:root{color-scheme:dark;--bg:#0b0a0d;--ink:#f4ead8;--mut:#d0c4b1;--red:#e0574a;--pink:#ff8fa0;--gold:#f0c27a;--line:rgba(244,234,216,.16);--card:#17151a;--err:#ff9b8f}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(120% 48% at 20% 0,#4a1220 0,#0b0a0d 62%) no-repeat,#0b0a0d;color:var(--ink);font:17px/1.75 Inter,system-ui,-apple-system,'Segoe UI',sans-serif;overflow-wrap:anywhere}
+.in{max-width:560px;margin:0 auto;padding:24px max(5vw,18px) 60px}
+.kick{color:var(--pink);font-weight:800;letter-spacing:.06em;font-size:16px;margin:8px 0}
+h1{font-size:clamp(30px,8.2vw,40px);line-height:1.25;margin:0 0 12px;font-weight:800}
+h2{font-size:22px;margin:0 0 8px}
+.lead{color:#e3d8c6;margin:0 0 18px}
+.inv{display:none;margin:0 0 18px;padding:14px 16px;border-radius:16px;background:linear-gradient(180deg,#3a1420,#221017);border:1px solid rgba(255,143,160,.5);box-shadow:0 12px 26px -12px rgba(0,0,0,.7);font-size:17px}
+.inv b{color:var(--pink)}
+/* 3D 하트 두 개 + 붉은 실 */
+.hero{position:relative;height:150px;margin:4px 0 14px;perspective:800px}
+.hz{position:absolute;top:30px;width:84px;height:84px;transform-style:preserve-3d}
+.hz.a{left:calc(50% - 104px);animation:fa 3.4s ease-in-out infinite}.hz.b{left:calc(50% + 20px);animation:fb 3.4s ease-in-out infinite}
+.ht{position:absolute;inset:0;transform:rotate(-45deg) scale(.72)}
+.ht::before,.ht::after{content:'';position:absolute}
+.ht{background:linear-gradient(135deg,#ff7a7a,#c8202f 60%,#7a0f1c);border-radius:10px;box-shadow:inset -8px -10px 18px rgba(0,0,0,.35),inset 8px 8px 14px rgba(255,255,255,.28),0 22px 26px -8px rgba(0,0,0,.7)}
+.ht::before,.ht::after{width:100%;height:100%;border-radius:50%;background:inherit;box-shadow:inherit}
+.ht::before{top:-50%;left:0}.ht::after{left:50%;top:0}
+.hz.b .ht{background:linear-gradient(135deg,#ffc0a0,#ef6b4a 55%,#8e2a14)}
+.thr{position:absolute;left:calc(50% - 60px);top:62px;width:120px;height:40px;border-bottom:4px solid #d8352a;border-radius:0 0 60px 60px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.5))}
+@keyframes fa{0%,100%{transform:translateY(0) rotateY(-14deg)}50%{transform:translateY(-8px) rotateY(10deg)}}
+@keyframes fb{0%,100%{transform:translateY(-6px) rotateY(12deg)}50%{transform:translateY(2px) rotateY(-12deg)}}
+@media (prefers-reduced-motion:reduce){.hz.a,.hz.b{animation:none}}
+.pp{background:linear-gradient(180deg,#1d1a20,#141216);border:1px solid var(--line);border-radius:18px;padding:16px 16px 4px;margin:0 0 14px;box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 14px 28px -14px rgba(0,0,0,.8)}
+.pp .lb{color:var(--gold)}
+.f{margin:0 0 14px}label,.lb{display:block;font-weight:700;margin:0 0 6px;font-size:17px}
+input{width:100%;min-height:52px;font-size:18px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:#0f0e11;color:var(--ink)}
+input:focus{outline:3px solid var(--red);outline-offset:1px}
+.hint{font-size:16px;color:var(--mut);margin:6px 0 0}.err{color:var(--err);font-size:16px;margin-top:4px}
+.btn{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;min-height:58px;border:0;border-radius:16px;font-weight:800;font-size:18px;cursor:pointer;text-decoration:none;color:#fff;padding:8px 16px;
+ background:linear-gradient(180deg,#ef4f5c,#a81f2d);box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 -3px 0 rgba(0,0,0,.25) inset,0 10px 24px rgba(200,40,60,.38);transition:transform .12s}
+.btn:active{transform:translateY(2px)}
+.btn.gh{background:linear-gradient(180deg,#26202a,#141217);border:1.5px solid rgba(255,143,160,.6);box-shadow:0 1px 0 rgba(255,255,255,.12) inset,0 8px 20px rgba(0,0,0,.45);font-size:16px}
+/* 결과 카드 */
+.card{position:relative;border-radius:22px;padding:20px 18px 14px;margin:6px 0 16px;background:linear-gradient(160deg,#2b1520,#17121a 55%,#120f14);border:1px solid rgba(255,143,160,.35);
+ box-shadow:0 1px 0 rgba(255,255,255,.1) inset,0 30px 44px -18px rgba(0,0,0,.85);transform:perspective(900px) rotateX(4deg);animation:up .7s ease-out}
+@keyframes up{from{opacity:0;transform:perspective(900px) rotateX(40deg) translateY(20px)}to{opacity:1;transform:perspective(900px) rotateX(4deg)}}
+.card::after{content:'';position:absolute;inset:0;border-radius:22px;background:linear-gradient(120deg,rgba(255,255,255,.12),transparent 38%);pointer-events:none}
+.sc{display:grid;grid-template-columns:132px 1fr;gap:16px;align-items:center}
+.ring{width:132px;height:132px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#ff6b7e calc(var(--v)*1%),rgba(255,255,255,.08) 0);box-shadow:0 12px 24px -8px rgba(0,0,0,.8),0 0 0 4px rgba(240,194,122,.35)}
+.ring div{width:104px;height:104px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#3a2028,#140f14);display:grid;place-items:center;box-shadow:inset 0 4px 10px rgba(0,0,0,.6);text-align:center;line-height:1.1}
+.ring b{font-size:40px;font-weight:800;color:#fff}.ring small{display:block;font-size:16px;color:var(--mut);margin-top:2px}
+.ttl{font-size:22px;font-weight:800;margin:0 0 6px;line-height:1.4}.nm{font-size:16px;color:var(--mut);margin:0}
+.items{margin:14px 0 0;padding:0;border-top:1px solid var(--line)}
+.items li{list-style:none;display:grid;grid-template-columns:96px 1fr;gap:10px;padding:11px 0;border-bottom:1px dashed var(--line);font-size:16px}
+.items li b{color:var(--pink);font-size:16px}
+.items li.lk span{filter:blur(5px);user-select:none}
+.fine{font-size:16px;color:#c8bba6;margin:12px 0 0}
+.offer{margin:18px 0 0;border-radius:18px;padding:18px 16px;background:linear-gradient(180deg,#241a20,#151215);border:1px solid rgba(240,194,122,.45);box-shadow:0 14px 30px -12px rgba(0,0,0,.6)}
+.offer p{margin:0 0 10px;font-size:16px}.offer ul{margin:0 0 14px;padding-left:20px;font-size:16px;color:#e8dcc8}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.toast{font-size:16px;color:var(--gold);text-align:center;min-height:24px;margin:8px 0 0}
+footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;font-size:16px;color:#a99f8f;line-height:1.7}
+a{color:#ffb8ad}
+</style></head><body><div class="in">
+<p class="kick">Red Thread · free Valentine's test</p>
+<h1>Our Saju<br>Chemistry Score</h1>
+<p class="lead">Enter two birthdays. In Korean Saju, your day pillar — the two characters of the day you were born — stands for you. We show how your two day pillars meet, as a chemistry score. Partner, date or crush: it's free.</p>
+<div class="inv" id="inv"></div>
+<div class="hero" aria-hidden="true"><div class="thr"></div><div class="hz a"><div class="ht"></div></div><div class="hz b"><div class="ht"></div></div></div>
+<div class="pp" id="pa"><p class="lb">You</p>
+<div class="f"><label for="n1">Your first name (optional)</label><input id="n1" maxlength="10" autocomplete="off" placeholder="e.g. Mia"></div>
+<div class="f"><label for="b1">Your birthday</label><input id="b1" type="date" min="1930-01-01" max="2012-12-31" value="1996-03-14"><div class="err" id="e-b1" hidden></div></div></div>
+<div class="pp"><p class="lb">Them</p>
+<div class="f"><label for="n2">Their first name (optional)</label><input id="n2" maxlength="10" autocomplete="off" placeholder="e.g. Noah"></div>
+<div class="f"><label for="b2">Their birthday</label><input id="b2" type="date" min="1930-01-01" max="2012-12-31" value="1995-08-21"><div class="err" id="e-b2" hidden></div><p class="hint">Don't know their birthday? Enter yours, then send them a link so they can add theirs.</p></div></div>
+<button class="btn" id="go" type="button">Show our score (free)</button>
+<p class="hint">No sign-up, no email. Everything is worked out on this screen — your birthdays are never sent to us.</p>
+<button class="btn gh" id="solo" type="button" style="margin-top:12px">I don't know their birthday — send them the test</button>
+<p class="toast" id="t0"></p>
+<div id="out" hidden style="margin-top:22px"></div>
+<footer><a href="/order.html?ref=x5_val#compat">Compatibility Reading (paid)</a> · <a href="/order.html?ref=x5_val#love">Love Reading</a> · <a href="/today/?ref=x5_val">Free daily reading</a> · <a href="/policy.html">Refunds &amp; privacy</a><br>A Saju test for fun and reflection. It does not predict or guarantee how a relationship will go.<br>DELO · Korean Saju Reading · <a href="mailto:deloshopdelo@gmail.com">deloshopdelo@gmail.com</a></footer>
+</div>
+<script src="/today/t-engine.js"></script><script src="https://sajudelo.com/v.js" defer></script>
+<script>
+const $=id=>document.getElementById(id);
+const ST='甲乙丙丁戊己庚辛壬癸',BR='子丑寅卯辰巳午未申酉戌亥',SK=['Yang Wood','Yin Wood','Yang Fire','Yin Fire','Yang Earth','Yin Earth','Yang Metal','Yin Metal','Yang Water','Yin Water'],BK=['Rat','Ox','Tiger','Rabbit','Dragon','Snake','Horse','Goat','Monkey','Rooster','Dog','Pig'];
+const EL=['Wood','Fire','Earth','Metal','Water'],EM=['🌳','🔥','⛰️','⚔️','🌊'];
+const esc=s=>String(s||'').replace(/[<>&"'`]/g,'').trim().slice(0,10);
+/* 천간 관계 */
+function stemRel(a,b){const ea=Math.floor(a/2),eb=Math.floor(b/2);
+ if(Math.abs(a-b)===5)return[18,'A stem match','You fill each other\'s gaps exactly — both of you soften when you are together.'];
+ if((ea+1)%5===eb)return[12,'You feed them',EL[ea]+' feeds '+EL[eb]+' — the more you care for them, the more they bloom.'];
+ if((eb+1)%5===ea)return[12,'They feed you',EL[eb]+' feeds '+EL[ea]+' — you relax and grow when they are near.'];
+ if(ea===eb)return[8,'Same element','Two '+EL[ea]+' people — you get each other without words, and share the same stubborn streak.'];
+ return[3,'You sharpen each other','Different energies rub and make you both stronger — with respect, this pairing lasts the longest.'];}
+const LH=['子丑','寅亥','卯戌','辰酉','巳申','午未'],SH=['申子辰','亥卯未','寅午戌','巳酉丑'],WJ=['子未','丑午','寅酉','卯申','辰亥','巳戌'];
+function has(L,x,y){return L.some(p=>p.includes(BR[x])&&p.includes(BR[y]))}
+/* 지지 관계: 일지 */
+function brRel(x,y){
+ if(x===y)return[8,'Same sign','Your daily rhythms match, so time together feels easy.'];
+ if(has(LH,x,y))return[14,'Six harmony','An instant pull — the two signs click together like held hands.'];
+ if(has(SH,x,y))return[11,'Triple harmony','You face the same direction — plans you make together tend to grow.'];
+ if((x-y+12)%12===6)return[0,'Opposites','Opposite signs — a strong pull with the odd clash, and plenty of sparks.'];
+ if(has(WJ,x,y))return[2,'Quiet friction','Small hurts can pile up the closer you get — saying them out loud clears them fast.'];
+ return[6,'Slow warmth','A slow-burn pairing that gets more comfortable with time.'];}
+function yRel(x,y){if(has(LH,x,y)||has(SH,x,y))return 4;if((x-y+12)%12===6)return 0;return 2}
+const TT=[[92,'Tied by the red thread'],[86,'Two sparks that keep each other warm'],[80,'Easy, best-friend chemistry'],[74,'Deeper the more you know each other'],[0,'A pair that grows each other stronger']];
+function pil(v){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v);if(!m||+m[1]<1930||+m[1]>2012)return null;
+ const P=window.TIMING.pillars({y:+m[1],m:+m[2],d:+m[3],h:12,mi:0,tz:'UTC',lon:0,hourUnknown:true});
+ const s=ST.indexOf(P.day[0]),b=BR.indexOf(P.day[1]),yb=BR.indexOf(P.year[1]);if(s<0||b<0||yb<0)return null;return{s,b,yb}}
+function chemi(A,B){const r1=stemRel(A.s,B.s),r2=brRel(A.b,B.b),r3=yRel(A.yb,B.yb);
+ const j=((A.s*7+A.b*3+B.s*5+B.b*11)%4);let sc=60+r1[0]+r2[0]+r3+j;if(sc>99)sc=99;
+ const t=TT.find(x=>sc>=x[0])[1];return{sc,t,r1,r2}}
+window.CH={pil,chemi,stemRel,brRel};
+function ref(){const q=new URLSearchParams(location.search);return (window.DREF||q.get('ref')||'x5_val').replace(/[^a-z0-9_-]/gi,'').slice(0,40)}
+function beacon(p){try{const q=new URLSearchParams(location.search);const u='https://delo-reading.deloshopdelo.workers.dev/v?h='+encodeURIComponent(location.hostname)+'&p='+encodeURIComponent(p)+'&r='+encodeURIComponent(document.referrer||'')+'&u='+encodeURIComponent(window.DREF||q.get('ref')||'x5_val');navigator.sendBeacon?navigator.sendBeacon(u):(new Image().src=u)}catch(e){}}
+/* 초대 링크로 들어온 경우: 보낸 사람의 일주·띠만(생년월일 아님) */
+let INV=null;(function(){const q=new URLSearchParams(location.search);const p=parseInt(q.get('p'),10),y=parseInt(q.get('y'),10);
+ if(p>=0&&p<120&&y>=0&&y<12){const s=Math.floor(p/12),b=p%12;if(s%2===b%2){INV={s,b,yb:y,n:esc(q.get('n'))||'A friend'};
+  const iv=$('inv');iv.style.display='block';iv.innerHTML='<b>'+INV.n+'</b> sent you a Saju chemistry test. Add your birthday and your score together appears right away.';
+  $('n2').value=INV.n;$('b2').closest('.pp').style.display='none';$('solo').style.display='none';
+  document.querySelector('#pa .lb').textContent='You'}}})();
+function sendLink(A,nm){const p=A.s*12+A.b;return location.origin+'/x/5-valentine/?ref=x5_val_r&p='+p+'&y='+A.yb+(nm?'&n='+encodeURIComponent(nm):'')}
+async function share(url,txt,el){beacon('/share/x5-val');
+ try{if(navigator.share){await navigator.share({title:'Our Saju Chemistry Score',text:txt,url});return}}catch(e){return}
+ try{await navigator.clipboard.writeText(txt+' '+url);$(el).textContent='Link copied. Paste it into a DM or text.'}catch(e){$(el).textContent=url}}
+$('solo').addEventListener('click',()=>{const e=$('e-b1');e.hidden=true;let A=null;try{A=pil($('b1').value)}catch(x){}
+ if(!A){e.textContent='Please enter a birthday between 1930 and 2012.';e.hidden=false;$('b1').focus();return}
+ const nm=esc($('n1').value);share(sendLink(A,nm),(nm?nm+' sent you':'Try')+' a Korean Saju chemistry test — add your birthday and see our score 💞','t0')});
+$('go').addEventListener('click',()=>{['e-b1','e-b2'].forEach(i=>$(i).hidden=true);let A=null,B=null;
+ try{A=pil($('b1').value)}catch(x){}
+ if(!A){$('e-b1').textContent='Please enter a birthday between 1930 and 2012.';$('e-b1').hidden=false;$('b1').focus();return}
+ if(INV)B=INV;else{try{B=pil($('b2').value)}catch(x){}
+  if(!B){$('e-b2').textContent='Please enter their birthday.';$('e-b2').hidden=false;$('b2').focus();return}}
+ show(A,B,esc($('n1').value)||'You',INV?INV.n:(esc($('n2').value)||'Them'));});
+function show(A,B,na,nb){const R=chemi(A,B);
+ $('out').innerHTML='<div class="card"><div class="sc"><div class="ring" style="--v:'+R.sc+'"><div><span><b>'+R.sc+'</b><small>chemistry</small></span></div></div>'+
+ '<div><p class="ttl">'+R.t+'</p><p class="nm">'+na+' '+EM[Math.floor(A.s/2)]+' '+SK[A.s]+' '+BK[A.b]+' × '+nb+' '+EM[Math.floor(B.s/2)]+' '+SK[B.s]+' '+BK[B.b]+'</p></div></div>'+
+ '<ul class="items"><li><b>Energies</b><span>'+R.r1[1]+' — '+R.r1[2]+'</span></li><li><b>Pull</b><span>'+R.r2[1]+' — '+R.r2[2]+'</span></li>'+
+ '<li class="lk"><b>Friction</b><span>When small hurts build up, and what to say first</span></li>'+
+ '<li class="lk"><b>Talk</b><span>The tone they relax into, and the one to avoid</span></li>'+
+ '<li class="lk"><b>2027</b><span>Your best months to plan together, and the months to go gently</span></li></ul></div>'+
+ '<p class="fine">This free score uses only your two day pillars (the two characters of the day you were born) and your zodiac years. The full reading adds birth time and place, so it reads all eight characters and your 2027 month by month.</p>'+
+ '<div class="offer"><h2>Your Compatibility Reading</h2><p>The story behind the score — what you give each other, where you tend to clash, how to talk, and your 2027 together.</p><ul><li>Both birth charts and five-element balance side by side</li><li>Your partner seats: how each of you likes to be loved</li><li>Arrives by email within about an hour · $14</li></ul>'+
+ '<a class="btn" id="buy" href="/order.html?ref='+ref()+'#compat">See our full compatibility</a></div>'+
+ '<div class="row2"><button class="btn gh" id="sh" type="button">'+(INV?'Share our result':'Send it to them')+'</button><button class="btn gh" id="again" type="button">Try with someone else</button></div><p class="toast" id="tt"></p>';
+ $('out').hidden=false;$('out').scrollIntoView({behavior:'smooth',block:'start'});beacon('/x/5-valentine/preview');
+ $('buy').addEventListener('click',()=>beacon('/x/5-valentine/cta'));
+ $('again').addEventListener('click',()=>{$('out').hidden=true;window.scrollTo({top:0,behavior:'smooth'});$('b1').focus()});
+ $('sh').addEventListener('click',()=>share(sendLink(A,na==='You'?'':na),'Our Korean Saju chemistry score: '+R.sc+' 💞 Add your birthday and check ours →','tt'));}
+</script></body></html>
