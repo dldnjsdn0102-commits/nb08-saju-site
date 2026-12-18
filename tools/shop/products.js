@@ -1,0 +1,98 @@
+// 붉은실 상점 메인 — 세 언어 상품 목록 (이 파일 한 곳만 고치면 됨)
+// 고친 뒤: node tools/shop/build.js  → /ko/shop/, / (#readings), /ja/ 의 매대가 다시 만들어진다.
+// soon:true  → '곧 열려요' 카드(누를 수 없음, 결제로 보내지 않음)
+// tags: love 연애 · money 돈 · work 일 · year 올해 · two 두 사람
+// who: yeon(연이·붉은 실) · kkebi(도깨비 상인 깨비·재물/사업) · seon(관청 서기 선·직업/기록)
+module.exports = {
+  ko: {
+    ref: 'ko_shop',
+    who: {
+      yeon: { name: '연이', reads: '연이가 읽어 줘요', img: '/free/img/yeon-face.webp' },
+      kkebi: { name: '깨비', reads: '깨비가 읽어 줘요', img: '/free/img/kkebi-face.webp' },
+      seon: { name: '선', reads: '선이 읽어 줘요', img: '/free/img/seon-face.webp' }
+    },
+    filters: [['all', '전체'], ['love', '연애'], ['money', '돈'], ['work', '일'], ['year', '올해'], ['two', '두 사람']],
+    free: [
+      { title: '오늘의 운세', sub: '연애·재물·일·귀인 점수, 매일 무료', href: '/ko/today/' },
+      { title: '사주 MBTI 유형', sub: '내 사주의 네 글자, 유형까지 무료', href: '/ko/mbti/' }
+    ],
+    items: [
+      { id: 'spouse', name: '미래 배우자', q: '내가 결혼할 사람, 얼굴까지 볼 수 있을까?', price: '9,900원', free: '무료 미리 보기', who: 'yeon', tags: ['love'], href: '/ko/' },
+      { id: 'love', name: '연애운', q: '나는 어떤 사람에게 끌리고, 언제 만날까?', price: '9,900원', who: 'yeon', tags: ['love'], href: '/ko/love/' },
+      { id: 'compat', name: '궁합', q: '우리 둘, 정말 잘 맞는 사이일까?', price: '12,900원', who: 'yeon', tags: ['love', 'two'], href: '/ko/compat/' },
+      { id: 'year', name: '2027 신년운세', q: '정미년 2027, 나에게 어떤 해가 될까?', price: '9,900원', who: 'seon', tags: ['year'], href: '/ko/year/' },
+      { id: 'mbti', name: '사주 MBTI', q: '타고난 내 성격, 네 글자로 보면?', price: '4,900원', free: '유형은 무료', who: 'seon', tags: ['love', 'two'], href: '/ko/mbti/' },
+      { id: 'wealth', name: '재물운', q: '돈이 모이는 길은 어디에 있을까?', price: '9,900원', who: 'kkebi', tags: ['money'], soon: true },
+      { id: 'career', name: '직업운', q: '나한테 꼭 맞는 일은 뭘까?', price: '9,900원', who: 'seon', tags: ['work'], soon: true },
+      { id: 'business', name: '사업운', q: '내 사업, 지금 시작해도 될까?', price: '9,900원', who: 'kkebi', tags: ['money', 'work'], soon: true }
+    ],
+    bundles: [
+      { name: '미래 배우자 + 2027 신년운세', was: '따로 사면 19,800원', price: '함께 14,900원', note: '미래 배우자 주문 화면에서 ‘2027 신년운세도 같이 받기’를 고르면 돼요.', href: '/ko/' }
+    ],
+    t: {
+      kicker: '붉은실 · 사주 상점', h1: '궁금한 것 하나만 고르세요.<br>내 사주로 바로 읽어 드려요.',
+      lead: '태어난 날과 시각으로 계산한 나만의 풀이를 이메일로 보내 드려요. 먼저 무료로 해 봐도 좋아요.',
+      freeH: '무료로 바로 해 보기', findH: '고민으로 찾기', shelfH: '전체 상품', bundleH: '묶음으로 더 싸게',
+      soon: '곧 열려요', soonNote: '더 좋게 고치는 중이에요', go: '보러 가기', langH: '다른 언어'
+    }
+  },
+  en: {
+    ref: 'en_shop',
+    who: {
+      yeon: { name: 'Yeon', reads: 'Read by Yeon', img: '/free/img/yeon-face.webp' },
+      kkebi: { name: 'Kkebi', reads: 'Read by Kkebi', img: '/free/img/kkebi-face.webp' },
+      seon: { name: 'Seon', reads: 'Read by Seon', img: '/free/img/seon-face.webp' }
+    },
+    filters: [['all', 'All'], ['love', 'Love'], ['money', 'Money'], ['work', 'Work'], ['year', '2027'], ['two', 'Two of us']],
+    free: [
+      { title: 'Your luck today', sub: 'Love, money, work and helpers. Free every day', href: '/today/' },
+      { title: 'Free Day Pillar card', sub: 'Your birth-day animal in one minute', href: '/free/day-animal/' }
+    ],
+    items: [
+      { id: 'spouse', name: 'Future Partner', q: 'Who will I marry, and what will they look like?', price: '$14', free: 'Free preview', who: 'yeon', tags: ['love'], href: '/spouse/' },
+      { id: 'love', name: 'Love', q: 'Who do I pull in, and when do we meet?', price: '$14', free: 'Free preview', who: 'yeon', tags: ['love'], href: '/order.html#love' },
+      { id: 'compat', name: 'Compatibility', q: 'Are the two of us truly a match?', price: '$14', free: 'Free preview', who: 'yeon', tags: ['love', 'two'], href: '/order.html#compat' },
+      { id: 'year', name: '2027 Year Ahead', q: 'What will the Fire Goat year bring me, month by month?', price: '$14', free: 'Free preview', who: 'seon', tags: ['year'], href: '/order.html#year' },
+      { id: 'glance', name: '2027 at a Glance', q: 'My 2027 theme and brightest months, on one screen', price: '$3', free: 'Free preview', who: 'seon', tags: ['year'], href: '/order.html#glance' },
+      { id: 'wealth', name: 'Wealth & Money', q: 'How do I earn, and where does money leak?', price: '$14', free: 'Free preview', who: 'kkebi', tags: ['money'], href: '/order.html#wealth' },
+      { id: 'career', name: 'Career & Work', q: 'What work fits me, and when do I move?', price: '$14', free: 'Free preview', who: 'seon', tags: ['work'], href: '/order.html#career' },
+      { id: 'business', name: 'Business & Startup', q: 'Am I a founder, and is 2027 the year?', price: '$14', free: 'Free preview', who: 'kkebi', tags: ['money', 'work'], href: '/order.html#business' },
+      { id: 'pdf', name: '28-page PDF reading', q: 'My whole chart as a printable booklet', price: '$19', who: 'seon', tags: ['year'], href: '/order.html#pdf' }
+    ],
+    bundles: [
+      { name: 'Pick any 3', was: '$14 each', price: '$24 for three', note: 'Three deep readings of your choice: $8 each.', href: '/order.html#pick3' },
+      { name: 'Everything', was: 'Six readings + PDF + planner', price: '$39', note: 'All six deep readings, the 28-page PDF and your 2027 planner.', href: '/order.html#everything' }
+    ],
+    t: {
+      kicker: 'Red Thread · Korean Saju', h1: 'Choose your reading',
+      lead: 'Every reading is built from your own birth chart and arrives by email, usually within about an hour. 7-day refund. For reflection and entertainment.',
+      freeH: 'Try it free first', findH: 'Browse by topic', shelfH: 'All readings', bundleH: 'Save with a bundle',
+      soon: 'Opening soon', soonNote: 'Being improved', go: 'Open', langH: 'Other languages'
+    }
+  },
+  ja: {
+    ref: 'ja_shop',
+    who: {
+      yeon: { name: 'ヨニ', reads: 'ヨニが読みます', img: '/free/img/yeon-face.webp' },
+      kkebi: { name: 'ケビ', reads: 'ケビが読みます', img: '/free/img/kkebi-face.webp' },
+      seon: { name: 'ソン', reads: 'ソンが読みます', img: '/free/img/seon-face.webp' }
+    },
+    filters: [['all', 'すべて'], ['love', '恋愛'], ['year', '2027年']],
+    free: [
+      { title: '今日の運勢', sub: '恋愛・お金・仕事・助け人。毎日無料', href: '/ja/today/' },
+      { title: '日柱タイプ診断', sub: '登録不要・1分で無料', href: '/ja/free/day-animal/' }
+    ],
+    items: [
+      { id: 'spouse', name: '未来のパートナー診断', q: '結婚する人は、どんな顔でいつ出会う？', price: '¥1,980', free: '無料プレビュー', who: 'yeon', tags: ['love'], href: '/ja/spouse/' },
+      { id: 'year', name: '2027年の年運', q: '丁未の2027年、わたしにはどんな一年？', price: '¥1,980', ab: 'year', who: 'seon', tags: ['year'], href: '/ja/order.html#year' }
+    ],
+    bundles: [],
+    t: {
+      kicker: 'Red Thread · 韓国四柱推命', h1: '鑑定メニュー一覧',
+      lead: '生年月日・生まれた時刻・場所から計算した、あなただけの鑑定をメールでお届けします。まずは無料でどうぞ。',
+      freeH: 'まずは無料で', findH: '悩みから探す', shelfH: 'すべての鑑定', bundleH: 'セット',
+      soon: '準備中', soonNote: '準備中です', go: '見る', langH: 'ほかの言語'
+    }
+  },
+  langs: [['ko', '한국어', '/ko/shop/'], ['en', 'English', '/#readings'], ['ja', '日本語', '/ja/#shop']]
+};
