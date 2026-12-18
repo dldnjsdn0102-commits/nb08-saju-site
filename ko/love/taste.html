@@ -280,7 +280,10 @@ lunar-javascript/lunar.js:
     P.forEach((p, i) => { if (!p) return; if (i !== 2) out.push({ pos: POS[i] + ' 천간', r: rel(dm, p.s), pol: p.s % 2, stem: true }); out.push({ pos: POS[i] + ' 지지', r: rel(dm, bMain[p.b]), pol: bMain[p.b] % 2, month: i === 1 }); });
     return out;
   }
-  function support(P) { let sup = 1, tot = 1; chars(P).forEach(c => { const w = c.month ? 2 : 1; tot += w; if (c.r === 0 || c.r === 4) sup += w; }); const share = sup / tot; return share >= 0.5 ? 'strong' : share >= 0.35 ? 'balanced' : 'light'; }
+  // 12/19 정확도 ⑪: 신강·신약 띠를 ext.strength(미래 배우자·사주 MBTI)와 같은 점수로 — 자리 가중(월지 30·일지 16·시지 14·연지 8, 천간 월·시 12·연 8), 지지는 정기가 비겁·인성이면 전부·여기/중기만이면 30%(통근). 55 초과 strong, 45~55 balanced(중화), 45 미만 light.
+  const SUP_HID = [[9, 8], [5, 9, 7], [0, 2, 4], [1, 0], [4, 1, 9], [2, 4, 6], [3, 5, 2], [5, 3, 1], [6, 8, 4], [7, 6], [4, 7, 3], [8, 0, 4]], SUP_W = [[8, 8], [12, 30], [0, 16], [12, 14]];
+  function supScore(P) { const dm = P[2].s, ok = s => { const r = rel(dm, s); return r === 0 || r === 4; }; let sup = 0, tot = 0; P.forEach((p, i) => { if (!p) return; if (i !== 2) { const w = SUP_W[i][0]; tot += w; if (ok(p.s)) sup += w; } const w = SUP_W[i][1], h = SUP_HID[p.b]; tot += w; if (ok(h[0])) sup += w; else if (h.slice(1).some(ok)) sup += w * 0.3; }); return Math.round(sup / tot * 100); }
+  function support(P) { const sc = supScore(P); return sc > 55 ? 'strong' : sc >= 45 ? 'balanced' : 'light'; }
 
   // ───────── WEALTH (Kkebi) ─────────
   const W_STYLE = [
@@ -746,7 +749,7 @@ const LD_MON=[
 'Mentor stem: comfort and care; good for repair, rest and old friends returning.'];
 const LD_ACT={wood:['plan something you can grow together','begin a shared project','write down what you want this year'],fire:['say the warm thing out loud','plan a visible gesture','host, invite, celebrate'],earth:['keep the routine that works','show up in a practical way','cook, fix, make home'],metal:['have the clear conversation','set one kind boundary','keep every small promise'],water:['ask the deeper question','give yourself a pause before replying','go somewhere new together']};
 function ldYY(P){let y=0,n=0;P.forEach(p=>{if(!p)return;n+=2;y+=(p.s%2===0?1:0)+(bMain[p.b]%2===0?1:0)});return y/n>=0.625?0:y/n<=0.375?1:2}
-function ldSupport(P){const dm=P[2].s;let sup=1,tot=1;P.forEach((p,i)=>{if(!p)return;if(i!==2){tot++;const r=rel(dm,p.s);if(r===0||r===4)sup++}const w=i===1?2:1;tot+=w;const r=rel(dm,bMain[p.b]);if(r===0||r===4)sup+=w});const s=sup/tot;return s>=0.5?'strong':s>=0.35?'balanced':'light'}
+function ldSupport(P){const sc=ldYong(P).score;return sc>55?'strong':sc>=45?'balanced':'light'} // 12/19 정확도 ⑪: ext.strength와 같은 점수(55 초과 신강·45~55 중화·45 미만 신약)
 function ldBR(a,b){if(a===b)return'same';if(HARM[a]===b)return'harm';if(TRIO.some(t=>t.includes(a)&&t.includes(b)))return'trio';if((a+6)%12===b)return'clash';if(LD_HAI[a]===b)return'hai';return null}
 const LD={
  love:X=>{const R=X.R;return [LD_NEED[R.dm],LD_STRONGEST[R.order[0]],LD_SUP[ldSupport(R.P)],LD_YY[ldYY(R.P)]]},
