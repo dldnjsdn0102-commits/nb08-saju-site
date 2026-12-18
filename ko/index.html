@@ -37,8 +37,7 @@ a{color:#ffb8ad}
 <div class="box"><p class="lb" style="margin-bottom:10px">미래 배우자 얼굴 설정</p>
 <div class="row"><div><label for="spg">상대 성별</label><select id="spg"><option value="">선택</option><option value="m">남성</option><option value="w">여성</option><option value="x">상관없음</option></select></div>
 <div><label for="spa">상대 외모</label><select id="spa"><option value="">선택</option><option value="eastasian">동아시아</option><option value="seasian">동남아시아</option><option value="southasian">남아시아</option><option value="white">백인</option><option value="black">흑인</option><option value="latino">라틴계</option><option value="mena">중동계</option><option value="mixed">혼혈</option></select></div></div>
-<div class="f" style="margin-top:12px"><label for="spme">내 MBTI (선택)</label><select id="spme"><option value="">모름·선택 안 함</option><option value="istj">ISTJ</option><option value="isfj">ISFJ</option><option value="infj">INFJ</option><option value="intj">INTJ</option><option value="istp">ISTP</option><option value="isfp">ISFP</option><option value="infp">INFP</option><option value="intp">INTP</option><option value="estp">ESTP</option><option value="esfp">ESFP</option><option value="enfp">ENFP</option><option value="entp">ENTP</option><option value="estj">ESTJ</option><option value="esfj">ESFJ</option><option value="enfj">ENFJ</option><option value="entj">ENTJ</option></select></div>
-<div class="err" id="e-sp" hidden></div><p class="hint">MBTI를 고르면 나와 잘 맞는 유형으로 보여 드려요(재미 항목). 얼굴은 AI가 사주 풀이로 그린 가상의 인물이에요. 실제 사람이 아니에요.</p></div>
+<div class="err" id="e-sp" hidden></div><p class="hint">얼굴은 AI가 사주 풀이로 그린 가상의 인물이에요. 실제 사람이 아니에요.</p></div>
 <div class="f"><label for="em">결과 받을 이메일</label><input id="em" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com"><div class="err" id="e-em" hidden></div></div>
 <div class="f"><label for="ph">결제 안내 받을 휴대폰 번호</label><input id="ph" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01012345678"><div class="err" id="e-ph" hidden></div></div>
 <label class="chk"><input type="checkbox" id="ag"><span>결제 후 바로 만들어지는 디지털 콘텐츠라 결과를 보낸 뒤에는 청약철회가 제한돼요. 입력을 잘못했다면 무료로 다시 만들어 드려요. <a href="/ko/info/">환불 규정·개인정보 처리</a>에 동의합니다.</span></label>
@@ -65,7 +64,7 @@ $('f').addEventListener('submit',async ev=>{ev.preventDefault();['e-nm','e-bd','
  if(!$('ag').checked){er('e-ag','동의에 체크해 주세요.');bad=bad||'ag'}
  if(bad){$(bad).focus();return}
  const t=$('bu').checked?'unknown':($('bt').value||'12:00');
- const code=bd+'|'+t+'|Asia/Seoul|'+bp+'|'+$('sx').value+'|'+nm+'~sp:'+g+'.'+a+($('spme').value?'.'+$('spme').value:'');
+ const code=bd+'|'+t+'|Asia/Seoul|'+bp+'|'+$('sx').value+'|'+nm+'~sp:'+g+'.'+a;
  const q=new URLSearchParams(location.search),ref=q.get('ref')||q.get('utm_source')||'';
  try{const V='https://delo-reading.deloshopdelo.workers.dev/v?h='+encodeURIComponent(location.hostname)+'&p='+encodeURIComponent('/out/ko-spouse')+'&r='+encodeURIComponent(document.referrer||'')+'&u='+encodeURIComponent(ref);navigator.sendBeacon?navigator.sendBeacon(V):(new Image().src=V)}catch(e){}
  $('go').disabled=true;$('msg').textContent='결제창을 여는 중…';
