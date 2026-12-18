@@ -19,13 +19,14 @@ input:focus,select:focus{outline:3px solid var(--red);outline-offset:1px}
 .buy{width:100%;min-height:60px;border:0;border-radius:14px;background:var(--btn);color:#fff;font-weight:800;font-size:20px;cursor:pointer}
 .buy[disabled]{opacity:.6}
 .price{font-size:24px;font-weight:800;margin:0 0 6px}
+.it{margin:0 0 12px}.it b{display:block;color:var(--red);font-size:16px}.lock{opacity:.85;border-top:1px dashed var(--line);padding-top:12px}
 .fine{font-size:15px;color:#bdb19e;margin:12px 0 0}
 footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;font-size:14px;color:#a99f8f;line-height:1.7}
 a{color:#ffb8ad}
 </style></head><body><div class="in">
 <p class="kick">붉은실 · 미래 배우자 사주</p>
 <h1>내가 결혼할 사람,<br>얼굴까지 보여 드릴게요</h1>
-<p class="lead">태어난 날과 시각으로 내 사주가 끌어당기는 사람을 읽고, 미래 배우자 얼굴까지 그려 드려요.</p>
+<p class="lead">태어난 날과 시각으로 내 사주가 끌어당기는 사람을 읽고, 미래 배우자 얼굴까지 그려 드려요. 결제 전에 일부를 무료로 먼저 볼 수 있어요.</p>
 <div class="box"><p class="lb">받게 되는 것</p><ul class="list">
 <li>미래 배우자 얼굴 (상대 성별·외모 직접 선택)</li><li>외모 인상·키·성격·MBTI 경향 등 14가지 특징</li><li>처음 만나는 시기·결혼하기 좋은 시기·앞으로 1년 연애 흐름</li></ul></div>
 <form id="f" novalidate>
@@ -38,6 +39,9 @@ a{color:#ffb8ad}
 <div class="row"><div><label for="spg">상대 성별</label><select id="spg"><option value="">선택</option><option value="m">남성</option><option value="w">여성</option><option value="x">상관없음</option></select></div>
 <div><label for="spa">상대 외모</label><select id="spa"><option value="">선택</option><option value="eastasian">동아시아</option><option value="seasian">동남아시아</option><option value="southasian">남아시아</option><option value="white">백인</option><option value="black">흑인</option><option value="latino">라틴계</option><option value="mena">중동계</option><option value="mixed">혼혈</option></select></div></div>
 <div class="err" id="e-sp" hidden></div><p class="hint">얼굴은 AI가 사주 풀이로 그린 가상의 인물이에요. 실제 사람이 아니에요.</p></div>
+<button class="buy" id="pvb" type="button" style="background:transparent;border:2px solid var(--red);color:var(--ink);margin:0 0 8px">무료로 먼저 미리 보기</button>
+<p class="hint" style="margin:0 0 18px">결제 전에 외모 인상·성격·처음 만나는 해를 무료로 보여 드려요.</p>
+<div class="box" id="pres" hidden aria-live="polite"></div>
 <div class="f"><label for="em">결과 받을 이메일</label><input id="em" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com"><div class="err" id="e-em" hidden></div></div>
 <div class="f"><label for="ph">결제 안내 받을 휴대폰 번호</label><input id="ph" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01012345678"><div class="err" id="e-ph" hidden></div></div>
 <label class="chk"><input type="checkbox" id="ag"><span>결제 후 바로 만들어지는 디지털 콘텐츠라 결과를 보낸 뒤에는 청약철회가 제한돼요. 입력을 잘못했다면 무료로 다시 만들어 드려요. <a href="/ko/info/">환불 규정·개인정보 처리</a>에 동의합니다.</span></label>
@@ -73,5 +77,30 @@ $('f').addEventListener('submit',async ev=>{ev.preventDefault();['e-nm','e-bd','
   $('msg').textContent=j.err==='email'?'이메일을 확인해 주세요.':j.err==='phone'?'휴대폰 번호를 확인해 주세요.':'결제창을 열지 못했어요. 잠시 뒤 다시 눌러 주세요.'}
  catch(e){$('msg').textContent='연결이 불안정해요. 잠시 뒤 다시 눌러 주세요.'}
  $('go').disabled=false;
+});
+
+let eng=null;const loadEng=()=>eng||(eng=new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='/spouse/sp-engine.js';sc.onload=()=>ok(window.SPOUSE);sc.onerror=no;document.head.appendChild(sc)}));
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+$('pvb').addEventListener('click',async()=>{['e-bd','e-bp','e-sp'].forEach(i=>er(i));
+ const bd=$('bd').value,bp=$('bp').value,g=$('spg').value;
+ if(bp==='x'){location.href='/spouse/?ref=ko-preview';return}
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(bd)){er('e-bd','생년월일을 넣어 주세요.');$('bd').focus();return}
+ if(!bp){er('e-bp','태어난 곳을 골라 주세요.');$('bp').focus();return}
+ if(!g){er('e-sp','상대 성별을 골라 주세요.');$('spg').focus();return}
+ const unk=$('bu').checked,t=$('bt').value||'12:00',[y,m,d]=bd.split('-').map(Number);
+ $('pvb').disabled=true;$('pvb').textContent='사주 읽는 중…';
+ let S;try{S=await loadEng()}catch(x){$('pvb').disabled=false;$('pvb').textContent='무료로 먼저 미리 보기';er('e-sp','미리 보기를 불러오지 못했어요. 다시 눌러 주세요.');return}
+ const r=S.spouseReport({y,m,d,h:unk?12:+t.slice(0,2),mi:unk?0:+t.slice(3),tz:'Asia/Seoul',lon:+bp,gender:$('sx').value,hourUnknown:unk,lang:'ko',sp:{g,a:null}});
+ const it=k=>(r.items.find(x=>x.k===k)||{}).v||'';
+ const out=$('pres');out.hidden=false;
+ out.innerHTML=`<p class="lb">미리 보기 · 내 사주가 끌어당기는 사람</p>
+ <div class="it"><b>외모 인상</b>${esc(it('외모 인상'))}</div>
+ <div class="it"><b>성격</b>${esc(it('성격'))}</div>
+ <div class="it"><b>처음 만나는 해</b>${r.meetAlready?'이미 곁에 있는 사람일 수 있어요':esc(r.firstMeetYM[0])+'년 — 몇 월인지는 전체 결과에 있어요'}</div>
+ <div class="it lock"><b>결제하면 함께 받는 것</b>미래 배우자 얼굴 그림 · 키·체형 · MBTI 경향 · 나이 차 · 직업 · 연애 스타일 · 만나는 달 · 결혼 적기 · 만나는 곳 · 다투는 지점 · 잘 맞는 이유 · 해마다 인연 점수</div>
+ <p class="hint">${unk?'시각을 몰라서 나머지 세 기둥으로 읽었어요. ':''}이메일과 휴대폰 번호를 넣고 결제하면 전체 결과를 보내 드려요.</p>`;
+ $('pvb').disabled=false;$('pvb').textContent='다시 미리 보기';
+ out.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+ try{const q=new URLSearchParams(location.search);navigator.sendBeacon&&navigator.sendBeacon('https://delo-reading.deloshopdelo.workers.dev/v?h='+encodeURIComponent(location.hostname)+'&p=%2Fko%2Fpreview&r=&u='+encodeURIComponent(q.get('utm_source')||q.get('ref')||''))}catch(x){}
 });
 </script></body></html>
