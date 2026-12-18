@@ -27,6 +27,7 @@ module.exports = {
       { id: 'business', name: '사업운', q: '내 사업, 지금 시작해도 될까?', price: '9,900원', who: 'kkebi', tags: ['money', 'work'], href: '/ko/business/' }
     ],
     bundles: [
+      { name: '전체 운세 묶음 (연애·궁합·재물·직업·사업·2027 신년)', was: '따로 사면 62,400원', price: '한 번에 29,900원', note: '상대 생일을 넣으면 궁합 장까지 들어가요. 묶음에만 있는 교차 풀이도 함께예요.', href: '/ko/everything/' },
       { name: '미래 배우자 + 2027 신년운세', was: '따로 사면 19,800원', price: '함께 14,900원', note: '미래 배우자 주문 화면에서 ‘2027 신년운세도 같이 받기’를 고르면 돼요.', href: '/ko/' }
     ],
     t: {
