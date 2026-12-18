@@ -46,7 +46,8 @@ a{color:#ffb8ad}
 <div class="f"><label for="ph">결제 안내 받을 휴대폰 번호</label><input id="ph" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01012345678"><div class="err" id="e-ph" hidden></div></div>
 <label class="chk"><input type="checkbox" id="ag"><span>결제 후 바로 만들어지는 디지털 콘텐츠라 결과를 보낸 뒤에는 청약철회가 제한돼요. 입력을 잘못했다면 무료로 다시 만들어 드려요. <a href="/ko/info/">환불 규정·개인정보 처리</a>에 동의합니다.</span></label>
 <div class="err" id="e-ag" hidden></div>
-<p class="price" style="margin-top:14px">9,900원</p>
+<div class="box" style="margin-top:14px"><label class="chk" style="font-weight:700"><input type="checkbox" id="bn"><span>2027 신년운세도 같이 받기 <b style="color:var(--red)">+5,000원</b><br><span style="font-weight:400;font-size:15px;color:var(--mut)">따로 사면 19,800원 → 함께 14,900원. 12달 연애·재물·일 흐름까지 한 메일로 보내 드려요.</span></span></label></div>
+<p class="price" id="pr">9,900원</p>
 <button class="buy" id="go" type="submit">결제하고 결과 받기</button>
 <p class="fine" id="msg">결제 후 1시간 안에 이메일로 결과 링크를 보내 드려요(얼굴 그림은 늦어도 당일). 자신을 돌아보기 위한 사주 풀이예요.</p>
 </form>
@@ -55,6 +56,7 @@ a{color:#ffb8ad}
 <script>
 const $=id=>document.getElementById(id);const W='https://maeumscore-pay.deloshopdelo.workers.dev';
 $('bu').addEventListener('change',e=>{$('bt').disabled=e.target.checked});
+$('bn').addEventListener('change',e=>{$('pr').textContent=e.target.checked?'14,900원':'9,900원'});
 const er=(id,m)=>{const e=$(id);e.textContent=m||'';e.hidden=!m};
 $('f').addEventListener('submit',async ev=>{ev.preventDefault();['e-nm','e-bd','e-bp','e-sp','e-em','e-ph','e-ag'].forEach(i=>er(i));
  const nm=$('nm').value.trim().replace(/[|~^]/g,''),bd=$('bd').value,bp=$('bp').value,g=$('spg').value,a=$('spa').value,em=$('em').value.trim(),ph=$('ph').value.replace(/\D/g,'');let bad=null;
@@ -72,7 +74,7 @@ $('f').addEventListener('submit',async ev=>{ev.preventDefault();['e-nm','e-bd','
  const q=new URLSearchParams(location.search),ref=q.get('ref')||q.get('utm_source')||'';
  try{const V='https://delo-reading.deloshopdelo.workers.dev/v?h='+encodeURIComponent(location.hostname)+'&p='+encodeURIComponent('/out/ko-spouse')+'&r='+encodeURIComponent(document.referrer||'')+'&u='+encodeURIComponent(ref);navigator.sendBeacon?navigator.sendBeacon(V):(new Image().src=V)}catch(e){}
  $('go').disabled=true;$('msg').textContent='결제창을 여는 중…';
- try{const r=await fetch(W+'/pay/start',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({plan:'spouse_ko',phone:ph,email:em,code})});const j=await r.json();
+ try{const r=await fetch(W+'/pay/start',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({plan:$('bn').checked?'bundle_ko':'spouse_ko',phone:ph,email:em,code})});const j=await r.json();
   if(j.ok&&j.payurl){try{localStorage.setItem('sp_ko_o',j.order)}catch(e){}location.href=j.payurl;return}
   $('msg').textContent=j.err==='email'?'이메일을 확인해 주세요.':j.err==='phone'?'휴대폰 번호를 확인해 주세요.':'결제창을 열지 못했어요. 잠시 뒤 다시 눌러 주세요.'}
  catch(e){$('msg').textContent='연결이 불안정해요. 잠시 뒤 다시 눌러 주세요.'}
