@@ -499,6 +499,10 @@ lunar-javascript/lunar.js:
     one: '{G}은(는) {L}에게 부족한 {e} 기운을 품고 있어요. 딱히 이름 붙이지 않아도, {L}은(는) {G} 곁에 있을 때 그 든든함을 자연스럽게 느끼게 될 거예요.',
     none: '서로에게 부족한 오행을 채워주는 관계는 아니라서, 두 분 사이의 균형은 사주보다는 서로 맞춰가는 습관에서 비롯돼요.',
     full: '두 분 다 오행을 골고루 갖추고 있어서 균형을 위해 서로에게 의존하지 않아도 돼요. 그만큼 두 분의 인연은 오롯이 서로의 선택에 달려 있답니다.'};
+  // 12/19 품질 순환(신년운세): 2027 미(未)와 술(戌)은 형(刑)·파(破) — branchRel에선 '중립'으로 나오던 것 바로잡기
+  Y_GOAT.pen = 'The Goat (未) and your Day branch, the Dog (戌), form a punishment (hyeong) and a break (pa) at once, part of the Ox-Dog-Goat triple punishment. Close to home, old agreements get tested: who does what, who owes what. Renegotiate calmly and put shared plans in writing; this is friction to work through, not a verdict.';
+  Y_ZOD.pen = ' It also forms a punishment pair (hyeong) with your birth-year animal, the Dog, a year traditional readers mark for friction over duties and promises in the family circle.';
+  { const _readYear = readYear; readYear = (P, mp, parts) => { const r = _readYear(P, mp, parts); if (P[2].b === 10) r.gr = 'pen'; if (P[0].b === 10) r.zr = 'pen'; r.t.goat = Y_GOAT[r.gr] + Y_ZOD[r.zr]; return r; }; }
   const K_LEVEL = s => s >= 8 ? '깊이 맞물려 있는' : s >= 5 ? '합이 잘 맞는' : s >= 2 ? '노력을 통해 서로를 보완해 가는 궁합' : '도전적이면서도 생동감 넘치는 궁합';
   function dmRel(a, b) { if (STEMHE[a] === b) return 'he'; const d = (sEi(b) - sEi(a) + 5) % 5; return ['same', 'feeds', 'controls', 'controlled', 'fed'][d]; }
   function counts(P) { const c = [0, 0, 0, 0, 0]; P.forEach(p => { if (p) { c[sEi(p.s)]++; c[bEi(p.b)]++; } }); return c; }
@@ -1054,6 +1058,7 @@ YD.branches=X=>{const R=X.R,out=[];R.P.forEach((p,i)=>{if(!p)return;const b=p.b,
  else if(HARM[b]===7)t=`${h}, combines with the Goat: an easy, cooperative year for ${YD_AREA[i]}. Use the goodwill.`;
  else if(b===11||b===3)t=`${h}, shares a Wood current with the Goat: expect slow, steady growth in ${YD_AREA[i]}.`;
  else if(YD_HAI[b]===7)t=`${h}, forms a small harm with the Goat: in ${YD_AREA[i]}, little misunderstandings can build. Say things plainly.`;
+ else if(b===10)t=`${h}, forms a punishment and a break (hyeong and pa) with the Goat: in ${YD_AREA[i]}, rules, roles and promises get questioned. Clarify them early rather than defending the old terms.`;
  if(t)out.push(t)});if(!out.length)out.push('The Goat does not clash with, combine with or double any of your branches. 2027 brings its themes from outside rather than shaking your foundations, which makes it a calmer year to plan in.');return out};
 YD.decade=X=>{let L;try{L=ldYun(X.inp)}catch(e){return []}const d=L.find(o=>o.year&&o.year<=2027&&2027<o.year+10);if(!d)return [];const st=S.indexOf(d.gz[0]),bb=B.indexOf(d.gz[1]);if(st<0||bb<0)return [];
  let t=`2027 sits inside your ten-year chapter that began in ${d.year} (${d.gz}), led by your ${WD_GODN[WD_K(X.R.dm,st)]} star. Read the year as weather inside that longer season.`;
@@ -2346,7 +2351,7 @@ const CHAP={
  // YEAR
  g_glance:{char:'yeon',scene:'yeon-year',kick:'2027 · at a glance',title:'Your 2027 on one screen',lines:X=>['2027 is the year of the Fire Goat, 丁未.',`For you it is a year of <b>${['people','expression','getting and spending','structure','support and learning'][X.Y.yt]}</b>.`,`<b>${X.Y.best.join(' and ')}</b> are your brightest months.`],doc:X=>`<span class="big fire">丁</span><span class="big earth">未</span>`+para(X.Y.t.theme)+YD.godline(X).slice(0,1).map(para).join('')+YD.dm(X).map(para).join('')+YD.stage(X).map(para).join('')+para(bestLine(X.Y.best,X.Y.care,'overall'))+triHTML(X.Y.months)+YD.quarters(X).map(para).join('')+YD.threads(X).map(para).join('')+YD.stems(X).map(para).join('')+YD.pillars(X).map(para).join('')+YD.keys(X).map(para).join('')+YD.decade(X).map(para).join('')+card('Want the whole year?','The full 2027 Year Ahead reads every month in detail, with your decade and a twelve-month planner.')},
  y_theme:{char:'yeon',scene:'yeon-year',kick:'2027 · chapter one',title:'The Fire Goat year, for you',lines:X=>['2027 is the year of the Fire Goat, 丁未.',`For you it is a year of <b>${['people','expression','getting and spending','structure','support and learning'][X.Y.yt]}</b>.`],doc:X=>`<span class="big fire">丁</span><span class="big earth">未</span>`+para(X.Y.t.theme)+YD.godline(X).map(para).join('')+YD.dm(X).map(para).join('')+YD.stage(X).map(para).join('')+card('What 2027 adds to your elements',X.Y.t.el)+YD.decade(X).map(para).join('')+YD.decyear(X).map(para).join('')+YD.animal(X).map(para).join('')+YD.balance(X).map(para).join('')+YD.strength(X).map(para).join('')+YD.people(X).map(para).join('')+YD.habits(X).map(para).join('')+YD.ask(X).map(para).join('')+YD.image(X).map(para).join('')},
- y_goat:{char:'yeon',scene:'yeon-seat',kick:'2027 · chapter two',title:'Close to home',lines:X=>['The Goat walks into your house this year.',`It meets your partner seat as <b>${{same:'a double',harm:'a harmony',trio:'a teammate',clash:'a clash',hai:'a small harm',neutral:'a neighbour'}[X.Y.gr]}</b>.`],doc:X=>para(X.Y.t.goat)+YD.branches(X).map(para).join('')+YD.stems(X).map(para).join('')+YD.pillars(X).map(para).join('')+YD.hidden(X).map(para).join('')+YD.pmonths(X).map(para).join('')+YD.steps(X).map(para).join('')+YD.seat(X).map(para).join('')+YD.dme(X).map(para).join('')},
+ y_goat:{char:'yeon',scene:'yeon-seat',kick:'2027 · chapter two',title:'Close to home',lines:X=>['The Goat walks into your house this year.',`It meets your partner seat as <b>${{same:'a double',harm:'a harmony',trio:'a teammate',clash:'a clash',hai:'a small harm',neutral:'a neighbour',pen:'a friction (hyeong)'}[X.Y.gr]}</b>.`],doc:X=>para(X.Y.t.goat)+YD.branches(X).map(para).join('')+YD.stems(X).map(para).join('')+YD.pillars(X).map(para).join('')+YD.hidden(X).map(para).join('')+YD.pmonths(X).map(para).join('')+YD.steps(X).map(para).join('')+YD.seat(X).map(para).join('')+YD.dme(X).map(para).join('')},
  y_map:{char:'yeon',scene:'yeon-map',kick:'2027 · chapter three',title:'Your 2027, month by month',lines:X=>['Twelve months, three threads: love, money, work.',`<b>${X.Y.best.join(' and ')}</b> are the brightest.`],doc:X=>(YD.months(X),'')+para(bestLine(X.Y.best,X.Y.care,'overall'))+triHTML(X.Y.months)+YD.quarters(X).map(para).join('')+YD.halves(X).map(para).join('')+YD.threads(X).map(para).join('')+YD.why(X).map(para).join('')+YD.mstage(X).map(para).join('')+YD.keys(X).map(para).join('')+YD.top3(X).map(para).join('')+YD.care(X).map(para).join('')+YD.spread(X).map(para).join('')+`<div class="card"><p class="dim" style="margin:0">Your 2027 planner, month by month</p><ul style="margin:8px 0 0;padding-left:18px">${YD.planner(X).map(t=>`<li style="margin:6px 0">${esc(t)}</li>`).join('')}</ul></div>`+YD.next(X).map(para).join('')+YD.plan(X).map(para).join('')},
  // COMPAT
  k_charts:{char:'yeon',scene:'yeon-chart',kick:'Compatibility',title:'Two charts',lines:X=>[`Two threads tonight: <b>{nm}</b> and <b>${esc(X.K.nB)}</b>.`,`${DMN[X.dm]} and ${DMN[X.P2[2].s]}. Let us lay them side by side.`],doc:X=>rtBorn(X.inp,X.K.nA)+chartHTML(X.P,X.K.nA+' · chart')+rtBorn(INP2,X.K.nB)+chartHTML(X.P2,X.K.nB+' · chart')+KD.intro(X).map(para).join('')+KD.each(X).map(para).join('')+KD.balanceHTML(X)+KD.balance(X).map(para).join('')+KD.elems(X).map(para).join('')+KD.pillars(X).map(para).join('')},
@@ -2588,6 +2593,7 @@ YD.branches=X=>{const R=X.R,out=[];R.P.forEach((p,i)=>{if(!p)return;const b=p.b,
  else if(HARM[b]===7)t=`${h}는 미(未)와 지합을 이뤄요. ${JA_AREA[i]} 쪽에서 협력을 얻기 좋은 온화한 한 해예요. 그 호의를 잘 활용해 보세요.`;
  else if(b===11||b===3)t=`${h}는 미(未)와 나무의 흐름(삼합)을 함께 나눠요. ${JA_AREA[i]}에서 천천히 착실한 성장을 기대할 수 있어요.`;
  else if(YD_HAI[b]===7)t=`${h}는 미(未)와 해(害)의 관계예요. ${JA_AREA[i]}에서는 작은 오해가 쌓이기 쉬워요. 분명하게 말로 표현해 보세요.`;
+ else if(b===10)t=`${h}는 미(未)와 형(刑)·파(破)의 관계예요. ${JA_AREA[i]}에서는 규칙과 역할, 약속을 다시 묻게 돼요. 예전 조건을 고집하기보다 일찍 분명히 해 두세요.`;
  if(t)out.push(t)});if(!out.length)out.push('미(未)는 당신의 어떤 지지와도 충·합·겹침을 이루지 않아요. 2027년의 테마는 토대를 흔들기보다 밖에서 찾아오기 때문에, 계획을 세우기 쉬운 차분한 한 해예요.');return out};
 YD.decade=X=>{let L;try{L=ldYun(X.inp)}catch(e){return []}const d=L.find(o=>o.year&&o.year<=2027&&2027<o.year+10);if(!d)return [];const st=S.indexOf(d.gz[0]),bb=B.indexOf(d.gz[1]);if(st<0||bb<0)return [];
  let t=`2027년은 ${d.year}년에 시작된 10년 대운(${d.gz}) 안에 있어요. 이 대운을 이끄는 것은 당신의 ${JA_GOD[WD_K(X.R.dm,st)]}이에요. 한 해는 그 긴 계절 속의 날씨처럼 읽어주세요.`;
@@ -2739,15 +2745,16 @@ harm:'미는 당신의 일지와 지합을 이뤄요. 가까운 관계, 가정, 
 trio:'미는 당신의 일지와 같은 삼합 그룹이에요. 팀, 동료, 함께하는 계획이 당신의 편이 되어 줄 거예요.',
 clash:'미(未)는 당신의 일지와 충이 돼요. 가까운 곳에 움직임이 생길 것 같아요—이사, 관계의 변화, 습관의 전환. 충은 굳은 것을 풀어주는 것이지, 벌이 아니에요.',
 hai:'미는 당신의 일지와 해(害)의 관계예요. 가까운 사이에서 사소한 짜증이 쌓이기 쉬우니, 미리미리 말로 표현해 보세요.',
-neutral:'미는 당신의 일지와 중립적인 각도에 있어서, 이 해는 주로 천간(정)을 통해 작용해요.'};
-const JA_Y_ZOD={same:'게다가 태어나신 해의 띠가 돌아오는 해이기도 해요(본명년). 전통적으로는 큰 도약에는 신중을 기하고, 건강 습관에 신경을 쓰는 해로 여겨져요.',clash:'게다가 태어난 해의 간지와도 충이 돼요. 전통적으로 가족이나 인간관계에 변화가 생기는 해로 여겨진답니다.',harm:'게다가 태어난 해의 간지와도 지합을 이뤄요. 가족이나 오래된 친구들의 든든한 지지가 있어요.',trio:'',hai:'',neutral:''};
+neutral:'미는 당신의 일지와 중립적인 각도에 있어서, 이 해는 주로 천간(정)을 통해 작용해요.',
+pen:'미(未)는 당신의 일지 술(戌)과 형(刑)과 파(破)를 한꺼번에 이뤄요(축·술·미 삼형의 한 갈래). 가까운 곳에서 그동안의 약속, 곧 누가 무엇을 맡고 무엇을 책임지는지가 시험받아요. 차분하게 다시 정하고, 함께하는 계획은 글로 남겨 두세요. 벌이 아니라 넘어가야 할 마찰이에요.'};
+const JA_Y_ZOD={same:'게다가 태어나신 해의 띠가 돌아오는 해이기도 해요(본명년). 전통적으로는 큰 도약에는 신중을 기하고, 건강 습관에 신경을 쓰는 해로 여겨져요.',clash:'게다가 태어난 해의 간지와도 충이 돼요. 전통적으로 가족이나 인간관계에 변화가 생기는 해로 여겨진답니다.',harm:'게다가 태어난 해의 간지와도 지합을 이뤄요. 가족이나 오래된 친구들의 든든한 지지가 있어요.',trio:'',hai:'',neutral:'',pen:'게다가 태어난 해의 띠 술(戌)과도 형(刑)의 관계예요. 전통적으로 가족 안에서 역할과 약속을 두고 마찰이 생기기 쉬운 해로 여겨져요.'};
 const JA_Y_EL={fill:'2027년의 두 오행, 불과 흙 속에는 당신의 사주에 부족한 {miss} 기운이 들어 있어요. 부족한 오행을 가져다주는 해는 마음이 한결 놓이는 해가 되기 쉬워요. 어려웠던 일들이 조금 더 수월해진답니다.',
 heavy:'{top}은(는) 이미 당신의 가장 강한 오행인데, 2027년에는 그것이 더 더해져요. 좋은 것도 너무 많으면 부담이 될 수 있어요. 번아웃, 짜증, 너무 많은 일을 떠안는 것을 주의해 주세요.',
 plain:'2027년의 불과 흙은 당신 사주의 빈틈을 채우지도, 한쪽으로 치우치게 하지도 않아요. 이 해는 균형이 아니라 타이밍을 통해 작용한답니다.'};
 const JA_FOCUS={love:'연애',money:'돈',work:'직업'};
 const JA_YFIX=X=>{const Y=X.Y;if(!Y||Y._ja)return;Y._ja=1;const P=X.R.P,cnt=[0,0,0,0,0];P.forEach(p=>{if(p){cnt[Math.floor(p.s/2)]++;cnt[Math.floor(bMain[p.b]/2)]++}});
  const miss=[1,2].filter(i=>!cnt[i]),top=cnt.indexOf(Math.max(...cnt));
- Y.t={theme:JA_Y_THEME[Y.yt],goat:JA_Y_GOAT[Y.gr]+JA_Y_ZOD[Y.zr],el:miss.length?JA_Y_EL.fill.replace('{miss}',miss.map(i=>JA_EL[i]).join('·')):(top===1||top===2)?JA_Y_EL.heavy.replace('{top}',JA_EL[top]):JA_Y_EL.plain};
+ Y.t={theme:JA_Y_THEME[Y.yt],goat:JA_Y_GOAT[Y.gr]+(JA_Y_ZOD[Y.zr]?' '+JA_Y_ZOD[Y.zr]:''),el:miss.length?JA_Y_EL.fill.replace('{miss}',miss.map(i=>JA_EL[i]).join('·')):(top===1||top===2)?JA_Y_EL.heavy.replace('{top}',JA_EL[top]):JA_Y_EL.plain};
  Y.months.forEach(o=>{const t3=[['love',o.L],['money',o.W],['work',o.C]].sort((a,b)=>b[1]-a[1]);o.text=(t3[0][1]>0?`${JA_FOCUS[t3[0][0]]}을(를) 선두로.`:'쉬어가며, 정돈하는 달이에요.')+(t3[2][1]<0?`${JA_FOCUS[t3[2][0]]}은(는) 조금 자제해 주세요.`:'')});
  const mk=ms=>ms.map(o=>JA_FM[o.m-1]);Y.best=mk(Y.months.slice().sort((a,b)=>b.sc-a.sc||a.m-b.m).slice(0,2));Y.care=mk(Y.months.filter(o=>o.sc<0))};
 const JA_bestLine=(b,c)=>`가장 강한 달: ${b.join('·')}. 조심스럽게 보낼 달: ${c.length?c.join(', '):'특별히 없어요'}.`;
@@ -2760,7 +2767,7 @@ const JA_CHAP={
   lines:X=>[`이 여덟 글자가 바로 <b>{nm}</b>님이에요. 오른쪽에서 왼쪽으로 읽어 가요.`,`당신의 일간은 <b>${S[X.dm]}(${JA_SR[X.dm]})</b>, 상징은 ${JA_DMN[X.dm]}예요. 잘 기억해 두세요. 앞으로 말씀드릴 이야기는 모두 여기로 돌아와요.`],
   doc:X=>chartHTML(X.P)+'<p class="tg">오른쪽에서 왼쪽으로: 연·월·일·시. 글자를 탭할 수 있어요.</p><p class="dim">일주의 가장 위 글자가 “일간”이에요. 모든 풀이는 여기서부터 시작해요.</p>'},
  y_theme:{char:'yeon',scene:'yeon-year',kick:'2027년 · 제1장',title:'정미년, 당신에게',lines:X=>['2027년은 정미년(붉은 양의 해)예요.',`당신에게는 <b>${['사람','표현','얻고 쓰는 일','틀과 질서','도움과 배움'][X.Y.yt]}</b>의 해예요.`],doc:X=>`<span class="big fire">丁</span><span class="big earth">未</span>`+para(X.Y.t.theme)+YD.godline(X).map(para).join('')+YD.dm(X).map(para).join('')+YD.stage(X).map(para).join('')+card('2027년이 당신의 오행에 더해주는 것',X.Y.t.el)+YD.decade(X).map(para).join('')+YD.decyear(X).map(para).join('')+YD.animal(X).map(para).join('')+YD.balance(X).map(para).join('')+YD.strength(X).map(para).join('')+YD.people(X).map(para).join('')+YD.habits(X).map(para).join('')+YD.ask(X).map(para).join('')+YD.image(X).map(para).join('')},
- y_goat:{char:'yeon',scene:'yeon-seat',kick:'2027년 · 제2장',title:'가장 가까운 곳에서',lines:X=>['올해, 미가 당신의 집에 찾아와요.',`미(未)는 당신의 배우자 자리와 <b>${{same:'겹쳐요',harm:'육합을 이뤄요',trio:'삼합의 짝이 돼요',clash:'충이 돼요',hai:'해(害)의 관계가 돼요',neutral:'직접 얽히지 않아요'}[X.Y.gr]}</b>.`],doc:X=>para(X.Y.t.goat)+YD.branches(X).map(para).join('')+YD.stems(X).map(para).join('')+YD.pillars(X).map(para).join('')+YD.hidden(X).map(para).join('')+YD.pmonths(X).map(para).join('')+YD.steps(X).map(para).join('')+YD.seat(X).map(para).join('')+YD.dme(X).map(para).join('')},
+ y_goat:{char:'yeon',scene:'yeon-seat',kick:'2027년 · 제2장',title:'가장 가까운 곳에서',lines:X=>['올해, 미가 당신의 집에 찾아와요.',`미(未)는 당신의 배우자 자리와 <b>${{same:'겹쳐요',harm:'육합을 이뤄요',trio:'삼합의 짝이 돼요',clash:'충이 돼요',hai:'해(害)의 관계가 돼요',neutral:'직접 얽히지 않아요',pen:'형(刑)·파(破)의 관계가 돼요'}[X.Y.gr]}</b>.`],doc:X=>para(X.Y.t.goat)+YD.branches(X).map(para).join('')+YD.stems(X).map(para).join('')+YD.pillars(X).map(para).join('')+YD.hidden(X).map(para).join('')+YD.pmonths(X).map(para).join('')+YD.steps(X).map(para).join('')+YD.seat(X).map(para).join('')+YD.dme(X).map(para).join('')},
  y_map:{char:'yeon',scene:'yeon-map',kick:'2027년 · 제3장',title:'당신의 2027년, 월별로',lines:X=>['12개월, 3가지 흐름: 연애·재물·일.',`가장 밝은 달은 <b>${X.Y.best.join('·')}</b>이에요.`],doc:X=>(YD.months(X),'')+para(JA_bestLine(X.Y.best,X.Y.care))+JA_triHTML(X.Y.months)+YD.quarters(X).map(para).join('')+YD.halves(X).map(para).join('')+YD.threads(X).map(para).join('')+YD.why(X).map(para).join('')+YD.mstage(X).map(para).join('')+YD.keys(X).map(para).join('')+YD.top3(X).map(para).join('')+YD.care(X).map(para).join('')+YD.spread(X).map(para).join('')+`<div class="card"><p class="dim" style="margin:0">2027년 플래너(월별)</p><ul style="margin:8px 0 0;padding-left:18px">${YD.planner(X).map(t=>`<li style="margin:6px 0">${esc(t)}</li>`).join('')}</ul></div>`+YD.next(X).map(para).join('')+YD.plan(X).map(para).join('')}};
 
 // ───── NB08 日本語版 p6 (A 97회차) — 画面の言葉(命式表·キャラクター·商品名). 配列は中身だけ入れ替え(const のまま). 
@@ -2999,30 +3006,30 @@ function JA_vary(root){const seen=new Set();root.querySelectorAll('section.scr[d
 /* kc1 */
 
 // ───── NB08 한국어판 궁합 p1 (12/18 한국어 상품 ②) — 일본어 相性 p1을 Gemini로 옮기고 조사·남은 일본어 손질.
-const JA_KLEVEL=s=>s>=8?'깊이 연결된 조합이에요':s>=5?'딱 맞아떨어지는 조합이에요':s>=2?'서로를 보완해 주는 조합(약간의 노력이 필요해요)':'자극적이면서도 역동적인 조합이에요';
+const JA_KLEVEL=s=>s>=8?'깊이 연결된 조합':s>=5?'딱 맞아떨어지는 조합':s>=2?'조금만 노력하면 서로를 채워 주는 조합':'자극적이면서도 역동적인 조합';
 const JA_KDMX={
  he:'{A}님({a})과 {B}님({b})은 “간합”의 관계예요. 고전에서 전해지는 다섯 가지 조합 중 하나랍니다. 이유를 설명하기도 전부터 두 분 모두 서로에게 끌리는 힘을 느끼고 계실 거예요.',
- same:'{A}님({a})과 {B}님({b})은 같은 오행이에요. 서로를 이해하는 속도가 빠른 편이에요——때로는 너무 빠를 정도로요. 닮은 사람끼리는 같은 자리를 두고 다투게 될 수도 있답니다.',
+ same:'{A}님({a})과 {B}님({b})은 같은 오행이에요. 서로를 이해하는 속도가 빠른 편이에요. 때로는 너무 빠를 정도로요. 닮은 사람끼리는 같은 자리를 두고 다투게 될 수도 있답니다.',
  feeds:'{A}님({a})은 {B}님({b})을 자연스럽게 보살피고 북돋아 주는 쪽이에요. {A}님이 베풀고, 격려하고, 자리를 마련해 주면, {B}님은 그 빛 속에서 쑥쑥 자라나요. 주는 마음이 일방통행이 되지 않도록 챙겨주세요.',
  fed:'{B}님({b})은 {A}님({a})을 자연스럽게 보살피고 북돋아 주는 쪽이에요. {B}님이 베풀고, 격려하고, 자리를 마련해 주면, {A}님은 그 빛 속에서 쑥쑥 자라나요. 주는 마음이 일방통행이 되지 않도록 챙겨주세요.',
  controls:'{A}님({a})은 {B}님({b})의 틀을 잡아주는 쪽이에요. 사주에서 말하는 “극”의 관계로, {A}님은 뼈대와 과제를 제시하고, {B}님은 함께 채워갈 재료를 가져와요. 서로를 다듬어 주기도 하지만, 말로 잘 표현하지 않으면 압박감으로 느껴질 수도 있어요.',
  controlled:'{B}님({b})은 {A}님({a})의 틀을 잡아주는 쪽이에요. 사주에서 말하는 “극”의 관계로, {B}님은 뼈대와 과제를 제시하고, {A}님은 함께 채워갈 재료를 가져와요. 서로를 다듬어 주기도 하지만, 말로 잘 표현하지 않으면 압박감으로 느껴질 수도 있어요.'};
 const JA_KSEAT={
  harm:'두 분의 배우자 자리인 {x}와(과) {y}은(는) “지합(육합)”이에요. 일지끼리 가장 가깝게 어우러지는 조합이랍니다. 일상생활이 물 흐르듯 자연스럽게 돌아가요.',
- trio:'두 분의 배우자 자리인 {x}와(과) {y}은(는) 같은 “삼합”의 짝꿍이에요. 가정, 프로젝트, 계획——공통의 목표를 향해 달릴 때 아주 든든한 팀이 되어줘요.',
+ trio:'두 분의 배우자 자리인 {x}와(과) {y}은(는) 같은 “삼합”의 짝꿍이에요. 가정, 프로젝트, 계획처럼 공통의 목표를 향해 달릴 때 아주 든든한 팀이 되어줘요.',
  same:'두 분의 배우자 자리는 같은 {x}예요. 친밀함에서 바라는 점이 같아 안심이 되는 한편, 서로의 기분도 고스란히 비춰내요.',
- clash:'두 분의 배우자 자리인 {x}와(과) {y}은(는) 정반대인 “충”. 불꽃, 변화, 마찰——지루할 틈은 없지만 편안하지만은 않은 조합이랍니다. 부딪히기 전에, 갈등이 생겼을 때의 규칙을 미리 정해두면 좋아요.',
+ clash:'두 분의 배우자 자리인 {x}와(과) {y}은(는) 정반대인 “충”. 불꽃, 변화, 마찰이 있어서 지루할 틈은 없지만 편안하지만은 않은 조합이랍니다. 부딪히기 전에, 갈등이 생겼을 때의 규칙을 미리 정해두면 좋아요.',
  hai:'두 분의 배우자 자리인 {x}와(과) {y}은(는) “해”의 관계예요. 사소한 엇갈림이 조용히 쌓이기 쉬워요. 거창한 깜짝 선물보다는, 일주일에 한 번 10분씩 대화를 나누는 것이 훨씬 큰 힘이 돼요.',
  neutral:'두 분의 배우자 자리인 {x}와(과) {y}은(는) 서로 끌어당기지도 밀어내지도 않아요. 이 인연은 “스스로 선택하고 키워가는” 것이에요. 그것 역시 이 관계만의 소중한 힘이랍니다.'};
 const JA_KZOD={
- harm:'태어난 해의 띠인 {x}와(과) {y}은(는) 예로부터 궁합이 좋다고 하는 조합이에요. 어르신들이 딱 보시고 “참 좋다”고 말씀하실 타입이랍니다.',
+ harm:'태어난 해의 띠인 {x}와(과) {y}은(는) 예로부터 궁합이 좋다고 하는 조합이에요. 어르신들이 보시면 “참 좋다”고 하실 만한 짝이랍니다.',
  trio:'태어난 해의 띠인 {x}와(과) {y}은(는) 같은 삼합의 짝꿍이에요. 세상을 바라보는 시선이나 가치관이 닮기 쉽다고 해요.',
  same:'두 분 모두 {x}년생이에요. 같은 세대의 기질을 함께 나누고 있답니다.',
  clash:'태어난 해의 띠인 {x}와(과) {y}은(는) 십이지지에서 서로 마주 보는 정반대 위치예요. 전통적으로는 에너지가 넘치고 역동적인 조합으로 보곤 해요.',
  hai:'태어난 해의 띠인 {x}와(과) {y}은(는) “해”의 관계예요. 가족이나 주변 사람들의 의견을 두 분만의 결정에 너무 끌어들이지 않도록 조심하라는 다정한 조언이랍니다.',
  neutral:'태어난 해의 띠인 {x}와(과) {y}은(는) 적당한 거리를 두고 있어요. 두 분의 진짜 이야기는 사주의 다른 부분에 맡겨져 있답니다.'};
 const JA_KFILL={
- both:'{A}님은 {B}님에게 부족한 “{ea}”을, {B}님은 {A}님에게 부족한 “{eb}”을 품고 계시네요. 서로의 빈자리를 채워주는 것——사주 궁합에서 아주 귀하게 여기는 징조랍니다.',
+ both:'{A}님은 {B}님에게 부족한 “{ea}”을, {B}님은 {A}님에게 부족한 “{eb}”을 품고 계시네요. 서로의 빈자리를 채워주는 것은 사주 궁합에서 아주 귀하게 여기는 징조랍니다.',
  one:'{G}님은 {L}님에게 부족한 “{e}”을 가지고 계시네요. 굳이 말로 이름 붙이지 않아도, {L}님은 {G}님의 곁에서 그 든든함을 느끼고 계실 거예요.',
  none:'두 분 모두 상대방에게 부족한 오행을 채워주는 구조는 아니에요. 두 분의 균형은 사주보다 매일 만들어가는 생활 습관에서 완성된답니다.',
  full:'두 분 모두 오행을 골고루 갖추고 계셔서, 균형을 상대방에게만 의지하지 않아요. 이 인연은 서로를 향한 “선택”으로 단단하게 지탱되고 있답니다.'};
@@ -3035,7 +3042,7 @@ function JA_KFIX(X){const K=X.K;if(!K||K._ja)return;K._ja=1;
  let fill;if(!aM.length&&!bM.length)fill=JA_KFILL.full;else if(aF.length&&bF.length)fill=f(JA_KFILL.both.replace('{ea}',JA_EL[aF[0]]).replace('{eb}',JA_EL[bF[0]]));
  else if(aF.length)fill=JA_KFILL.one.replace(/\{G\}/g,nA).replace(/\{L\}/g,nB).replace('{e}',JA_EL[aF[0]]);else if(bF.length)fill=JA_KFILL.one.replace(/\{G\}/g,nB).replace(/\{L\}/g,nA).replace('{e}',JA_EL[bF[0]]);else fill=JA_KFILL.none;
  K.level=JA_KLEVEL(K.score);
- K.t={level:`${nA}님과 ${nB}님은 “${K.level}”. 이것은 사주끼리의 맞물림에 대한 이야기일 뿐, 관계가 잘 풀릴지 아닐지를 결정하는 것은 아니에요. 그 부분은 언제나, 두 사람만의 것이니까요.`,
+ K.t={level:`${nA}님과 ${nB}님은 “${K.level}”이에요. 이것은 사주끼리의 맞물림에 대한 이야기일 뿐, 관계가 잘 풀릴지 아닐지를 결정하는 것은 아니에요. 그 부분은 언제나, 두 사람만의 것이니까요.`,
   core:f(JA_KDMX[K.dr]),seat:JA_KSEAT[K.sr].replace("{x}",JA_BA[a[2].b]).replace("{y}",JA_BA[b[2].b]),
   zod:JA_KZOD[K.zr].replace('{x}',JA_BA[a[0].b]).replace('{y}',JA_BA[b[0].b]),fill};
  K.months.forEach(o=>{o.text=JA_KMON(o.sc,o.sa,o.sb,nA,nB)});
@@ -3064,30 +3071,30 @@ const JK_YY=s=>s%2?'음':'양';
 const JK_L=a=>a.join('·');
 const JK_SEASONX={spring:'봄에 태어난 리듬(시작하고 키워나가요. 가만히 있는 것을 힘들어해요)',summer:'여름에 태어난 리듬(표현이 풍부하고 따뜻하며, 일이 활발히 돌아갈 때 빛을 발해요)',autumn:'가을에 태어난 리듬(정리하고 마무리하며, 남길 것을 결정해요)',winter:'겨울에 태어난 리듬(내향적이고 사려 깊으며, 중요한 일을 위해 힘을 비축해요)'};
 const JK_D=['계획과 성장','따뜻함과 겉으로 드러나는 애정','안정과 배려','기준과 결단','깊이와 휴식'];
-const JK_PM=['집안 배경이나 첫인상 같은 “외적인 틀”','습관·일정·친구와 같은 “일하는 나”','문 안쪽의 “사적인 나”(배우자 자리가 있는 곳)','희망·자녀·계획 같은 “내면과 앞으로의 나”'];
+const JK_PM=['집안 배경이나 첫인상 같은 “외적인 틀”','습관·일정·친구와 같은 “일하는 나”','배우자 자리가 있는, 문 안쪽의 “사적인 나”','희망·자녀·계획 같은 “내면과 앞으로의 나”'];
 const JK_W=['남들 앞에서는','일에서는','단둘이 있을 때는','긴 안목으로 보면'],JK_W2=['남들 앞에서','일에서','단둘이서','긴 안목으로 보아'];
 const JK_STX={he:'천간끼리 “간합”을 이루고 있어, {W}은은하게 서로에게 끌려요.',same:'천간이 같은 오행이라서, {W}생각하는 방식이 서로 닮았어요.',feeds:'{W}{A}님의 {sa}이(가) {B}님의 {sb}을(를) 키워주어, {A}님이 베풀고 {B}님이 성장하기 쉬운 관계예요.',fed:'{W}{B}님의 {sb}이(가) {A}님의 {sa}을(를) 키워주어, {B}님이 베풀고 {A}님이 성장하기 쉬운 관계예요.',controls:'{W}{A}님의 {sa}이(가) {B}님의 {sb}의 틀을 잡아주기 때문에, {A}님이 조건을 정하고, {B}님은 밀리는 느낌을 받기 쉬운 관계예요.',controlled:'{W}{B}님의 {sb}이(가) {A}님의 {sa}의 틀을 잡아주기 때문에, {B}님이 조건을 정하고, {A}님은 밀리는 느낌을 받기 쉬운 관계예요.'};
 const JK_BRX={same:'지지 또한 같은 {x}예요. 바로 서로를 깊이 이해할 수 있는 반면, 보지 못하는 맹점도 같아요.',harm:'{x}와(과) {y}은(는) “육합”이에요. 이 영역은 별다른 노력 없이도 자연스럽게 잘 맞물려요.',trio:'{x}와(과) {y}은(는) 같은 “삼합”의 동반자예요. 이곳은 공통의 목표를 향해 하나의 팀이 될 수 있는 자리예요.',clash:['{x}와(과) {y}은(는) “충”이에요. 서로 부딪히고, 움직이게 하고, 변화를 이끌어내는 자리예요. 이곳에서의 마찰은 문제가 아니라 하나의 에너지예요.','{x}와(과) {y}은(는) “충”이에요. 부딪히고 자극을 주면서 두 분 모두 끊임없이 앞으로 나아가요.','{x}와(과) {y}은(는) “충”이에요. 이곳에서는 분명하게 정해둔 약속이 큰 도움이 돼요.','{x}와(과) {y}은(는) “충”이에요. 여기서는 변화 자체가 목적이며, 결코 문제가 아니에요.'],hai:'{x}와(과) {y}은(는) “해”예요. 사소한 걸림돌이 모르는 사이에 쌓이기 쉬우니, 작은 일일수록 일찍 털어놓는 게 좋아요.',neutral:'{x}와(과) {y}은(는) 끌어당기지도 밀어내지도 않아요. 이 영역은 두 분이 함께 선택해 나가는 습관이 형태를 만들어가요.'};
 KD.intro=X=>{const[a,b]=KD_N(X),A=X.P[2].s,Bs=X.P2[2].s,ea=KD_EI(A),eb=KD_EI(Bs);
- return[`${a}님은 ${S[A]}(${JA_SR[A]}), ${JK_YY(A)}의 ${JA_EL[ea]}이며, ${JA_DMN[A]}이에요. ${b}님은 ${S[Bs]}(${JA_SR[Bs]}), ${JK_YY(Bs)}의 ${JA_EL[eb]}이며, ${JA_DMN[Bs]}이에요. 궁합에서는 이 두 일간—${S[A]}와(과) ${S[Bs]}—이 중심이 되며, 다른 모든 글자는 여기를 기준으로 읽어요.`,
- `${JA_DMN[A]}와(과) ${JA_DMN[Bs]}이(가) 나란히 서 있는 모습을 떠올려 보세요. ${ea===eb?`두 분 모두 ${JA_EL[ea]}의 일간이라 같은 창문으로 세상을 바라보고 있어요.`:`${JA_EL[ea]}와(과) ${JA_EL[eb]}, 서로 다른 본능이 한 방으로 들어오는 것과 같아요.`}${JK_YY(A)===JK_YY(Bs)?`둘 다 ${JK_YY(A)}이라 움직이는 템포가 비슷해요 (${JK_YY(A)==='陽'?'외향적이고 곧은 편':'내향적이고 신중한 편'}).`:`${JK_YY(A)==='陽'?a:b}님은 양이라 밖으로 손을 뻗고, ${JK_YY(A)==='陽'?b:a}님은 음이라 받아들이는 쪽이에요. 이러한 차이가 오히려 “둘이 모여 하나”라고 느끼게 해줄 때가 많아요.`}`]};
+ return[`${a}님은 ${S[A]}(${JA_SR[A]}), ${JK_YY(A)}의 ${JA_EL[ea]}이며, ${JA_DMN[A]}이에요. ${b}님은 ${S[Bs]}(${JA_SR[Bs]}), ${JK_YY(Bs)}의 ${JA_EL[eb]}이며, ${JA_DMN[Bs]}이에요. 궁합에서는 두 일간 ${S[A]}와(과) ${S[Bs]}이(가) 중심이 되고, 다른 모든 글자는 이 둘을 기준으로 읽어요.`,
+ `${JA_DMN[A]}와(과) ${JA_DMN[Bs]}이(가) 나란히 서 있는 모습을 떠올려 보세요. ${ea===eb?`두 분 모두 ${JA_EL[ea]}의 일간이라 같은 창문으로 세상을 바라보고 있어요.`:`${JA_EL[ea]}와(과) ${JA_EL[eb]}, 서로 다른 본능이 한 방으로 들어오는 것과 같아요.`}${JK_YY(A)===JK_YY(Bs)?`둘 다 ${JK_YY(A)}이라 움직이는 템포가 비슷해요(${JK_YY(A)==='양'?'둘 다 밖으로 뻗어 가는 편':'둘 다 안으로 다지는 편'}).`:`${JK_YY(A)==='양'?a:b}님은 양이라 밖으로 손을 뻗고, ${JK_YY(A)==='양'?b:a}님은 음이라 받아들이는 쪽이에요. 이러한 차이가 오히려 “둘이 모여 하나”라고 느끼게 해줄 때가 많아요.`}`]};
 KD.each=X=>{const{ca,cb}=KD_Q(X);return KD_N(X).map((n,k)=>{const c=k?cb:ca,P=k?X.P2:X.P,mx=c.indexOf(Math.max(...c)),miss=[0,1,2,3,4].filter(i=>!c[i]),se=KD_SEASON[P[1].b];
  return `${n}님 혼자만 놓고 본다면: 가장 강한 기운은 ${JA_EL[mx]}(${P[3]?8:6}글자 중 ${c[mx]}개)이며, ${miss.length?`${JK_L(miss.map(i=>JA_EL[i]))}이(가) 없어요`:'오행이 골고루 갖추어져 있어요'}. 월지의 ${JA_BA[P[1].b]}이(가) ${n}님에게 ${JK_SEASONX[se]}을(를) 더해주고 있어요. ${P[3]?'':`${n}님은 태어난 시간을 알 수 없어 시주는 비워두었어요.`}`})};
 KD.elems=X=>{const{ca,cb}=KD_Q(X),[a,b]=KD_N(X);
- return[[0,1,2,3,4].map(i=>`${JA_EL[i]}: ${a}님 ${ca[i]}개·${b}님 ${cb[i]}개——${ca[i]===cb[i]?(ca[i]?`같은 수만큼 있어서, ${JK_D[i]}을(를) 사이좋게 나눌 수 있어요`:`두 분 다 없어서, ${JK_D[i]}은(는) 의식하며 채워가야 해요`):`${ca[i]>cb[i]?a:b}님이 ${JK_D[i]}을(를) 더 많이 지니고 있어요${Math.min(ca[i],cb[i])===0?`(${ca[i]>cb[i]?b:a}님은 0개)`:''}`}.`).join('')]};
+ return[[0,1,2,3,4].map(i=>`${JA_EL[i]}은(는) ${a}님 ${ca[i]}개, ${b}님 ${cb[i]}개로 ${ca[i]===cb[i]?(ca[i]?`같아서, ${JK_D[i]}을(를) 사이좋게 나눌 수 있어요`:`두 분 다 없어서, ${JK_D[i]}은(는) 의식하며 채워가야 해요`):`${ca[i]>cb[i]?a:b}님이 ${JK_D[i]}을(를) 더 많이 지니고 있어요`}.`).join(' ')]};
 KD.balanceHTML=X=>{const{ca,cb}=KD_Q(X),[a,b]=KD_N(X),cls=['wood','fire','earth','metal','water'];
  return `<div class="card"><p class="dim" style="margin:0">오행 배치</p><div class="kd-bal">`+cls.map((c,i)=>`<div class="kd-row"><span>${JA_EL[i]}</span><span class="kd-b"><i class="${c}" style="width:${Math.max(3,ca[i]/8*100)}%"></i></span><b>${ca[i]}</b><span class="kd-b"><i class="${c}" style="width:${Math.max(3,cb[i]/8*100)}%"></i></span><b>${cb[i]}</b></div>`).join('')+`</div><p class="dim" style="margin:8px 0 0;font-size:16px">왼쪽이 ${esc(a)}님, 오른쪽이 ${esc(b)}님</p></div>`};
 KD.balance=X=>{const{ca,cb}=KD_Q(X),[a,b]=KD_N(X),tot=ca.map((v,i)=>v+cb[i]);const mx=tot.indexOf(Math.max(...tot)),mn=tot.indexOf(Math.min(...tot));
  const big=[0,1,2,3,4].filter(i=>Math.abs(ca[i]-cb[i])>=2),HOME=['성장·계획·새로운 시작','따뜻함·대화·눈에 보이는 애정','습관·식사·안정감','질서·기준·분명한 결단','깊이·휴식·혼자만의 시간'],NEED=['먼 훗날을 그리는 계획','문득 떠오르는 즐거움','정돈된 일상 습관','명확한 선 긋기','템포 늦추기'],LEAD=['비전과 행동력','따뜻함과 표현력','안정과 세심한 배려','결단력과 기준','통찰과 인내'];
- const out=[`두 사람을 합치면, ${tot.map((v,i)=>`${JA_EL[i]}${v}`).join('·')}. 두 사람의 집은 ${JA_EL[mx]} 쪽으로 기울어 있어, ${HOME[mx]}이(가) 자연스럽게 느껴지는 일상이 돼요. ${tot[mn]===0?`${JA_EL[mn]}은(는) 두 분의 사주 모두에 없어서, ${NEED[mn]}은(는) 의식해서 만들어갈 필요가 있어요.`:`두 사람 사이에서 가장 가느다란 실은 ${JA_EL[mn]}(${tot[mn]}). ${NEED[mn]}에는, 조금 의식해서 정성을 들여주세요.`}`];
- if(big.length)out.push(`가장 차이가 큰 것은, ${big.map(i=>`${JA_EL[i]}(${a}님 ${ca[i]}, ${b}님 ${cb[i]})`).join(', ')}. 특정 오행을 많이 가진 쪽이, 부탁받지 않아도 그 분야를 이끌어가기 쉬워요. ${big.map(i=>`${JA_EL[i]}에서는 ${ca[i]>cb[i]?a:b}님이 ${LEAD[i]}을(를) 가져와요`).join('. ')}.`);
+ const out=[`두 사람을 합치면, ${tot.map((v,i)=>`${JA_EL[i]}${v}`).join('·')}. 두 사람의 집은 ${JA_EL[mx]} 쪽으로 기울어 있어, ${HOME[mx]}이(가) 자연스럽게 느껴지는 일상이 돼요. ${tot[mn]===0?`${JA_EL[mn]}은(는) 두 분의 사주 모두에 없어서, ${NEED[mn]}은(는) 의식해서 만들어갈 필요가 있어요.`:`두 사람을 합쳐 가장 적은 기운은 ${JA_EL[mn]}(${tot[mn]}개)예요. ${NEED[mn]}은(는) 조금 의식해서 챙겨 주세요.`}`];
+ if(big.length)out.push(`두 사람의 차이가 가장 큰 기운은 ${big.map(i=>`${JA_EL[i]}(${a}님 ${ca[i]}개, ${b}님 ${cb[i]}개)`).join('와(과) ')}이에요. 어떤 기운을 더 많이 가진 쪽이 부탁받지 않아도 그 분야를 이끌어가기 쉬워요. ${big.map(i=>`${JA_EL[i]}에서는 ${ca[i]>cb[i]?a:b}님이 ${LEAD[i]}을(를) 가져와요`).join('. ')}.`);
  else out.push('두 사람의 오행 수는 비슷해서, 2 이상 차이 나는 오행은 없어요. 이런 두 사람은 서로를 “이질적”이라고 느끼기 어렵답니다. 조심해야 할 점은, 둘이 함께 같은 일을 피해버리기 쉽다는 점이에요.');
  return out};
 KD.pillars=X=>{const[a,b]=KD_N(X),out=[];for(let i=0;i<4;i++){const p=X.P[i],q=X.P2[i];
  if(!p||!q){out.push(`${JA_POS[i]}: ${!p&&!q?'두 분 모두 태어난 시간을 알 수 없어':(!p?a:b)+'님의 태어난 시간을 알 수 없어'}서, 이 기둥은 비워두었어요. 남은 3개의 기둥으로 풀이하며, 이곳은 짐작하지 않아요.`);continue}
  const st=JK_STX[KD_sr(p.s,q.s)].replace(/\{A\}/g,a).replace(/\{B\}/g,b).replace(/\{sa\}/g,S[p.s]).replace(/\{sb\}/g,S[q.s]).replace('{W}생각',JK_W2[i]+' 생각').replace('{W}차분함',JK_W2[i]+'도 차분함').replace('{W}',JK_W[i]+', '),r=KD_br(p.b,q.b),bx=JK_BRX[r],br=(Array.isArray(bx)?bx[i]:bx).replace('{x}',B[p.b]).replace('{y}',B[q.b]);
  const g1=JA_GOD[WD_K(X.P[2].s,q.s)],g2=JA_GOD[WD_K(X.P2[2].s,p.s)];
- out.push(`${JA_POS[i]}——${a}님의 ${S[p.s]}${B[p.b]}와(과) ${b}님의 ${S[q.s]}${B[q.b]}. ${JK_PM[i]}이에요. ${st}${br}${JA_POS[i]}에서 보면, ${b}님의 ${S[q.s]}은(는) ${a}님에게 “${g1}”, ${a}님의 ${S[p.s]}은(는) ${b}님에게 “${g2}”에 해당해요.`)}return out};
+ out.push(`${JA_POS[i]}에는 ${a}님의 ${S[p.s]}${B[p.b]}와(과) ${b}님의 ${S[q.s]}${B[q.b]}이(가) 놓여요. ${JA_POS[i]}는 ${JK_PM[i]}이에요. ${st}${br}${JA_POS[i]}에서 보면, ${b}님의 ${S[q.s]}은(는) ${a}님에게 “${g1}”, ${a}님의 ${S[p.s]}은(는) ${b}님에게 “${g2}”에 해당해요.`)}return out};
 const JK_BORN=(inp,n,sh)=>{try{const h=rtBorn(inp,n);const d=document.createElement('div');d.innerHTML=h;const t=d.innerText;const m=t.match(/(\d{1,2}) (\w+) (\d{4})(?:, (\d{2}:\d{2}))?/),sol=t.match(/(\d{2}:\d{2}) local solar time/),lon=t.match(/longitude ([\d.]+°[EW])/);
  if(!m)return '';const mo=['January','February','March','April','May','June','July','August','September','October','November','December'].indexOf(m[2])+1;if(!mo)return '';return `<p class="dim" style="margin:14px 0 0">${esc(n)}님: ${m[3]}년 ${mo}월 ${+m[1]}일${m[4]?(sh?`, ${m[4]} 출생(시주는 지방태양시 ${sol?sol[1]:m[4]}).`:`, ${m[4]} 출생. 사주는 태어난 지역의 태양으로 시간을 읽기 때문에, 시주는 지방태양시인 ${sol?sol[1]:m[4]} 기준으로 산출하고 있어요.`):' 출생. 태어난 시간을 알 수 없어, 시주는 비워두었어요.'}</p>`}catch(e){return ''}};
 JA_KCHAP.k_charts.doc=X=>JK_BORN(X.inp,X.K.nA)+chartHTML(X.P,X.K.nA+' · 사주')+JK_BORN(INP2,X.K.nB,1)+chartHTML(X.P2,X.K.nB+' · 사주')+KD.intro(X).map(para).join('')+KD.each(X).map(para).join('')+KD.balanceHTML(X)+KD.balance(X).map(para).join('')+KD.elems(X).map(para).join('')+KD.pillars(X).map(para).join('');
@@ -3095,68 +3102,68 @@ JA_KCHAP.k_charts.doc=X=>JK_BORN(X.inp,X.K.nA)+chartHTML(X.P,X.K.nA+' · 사주'
 // ───── NB08 한국어판 궁합 p3 (12/18 한국어 상품 ②) — 일본어 相性 p3을 Gemini로 옮기고 조사·남은 일본어 손질.
 const JK_IMG=[
 ['한 숲에 나란히 선 두 그루의 나무예요. 서로 그늘을 만들고, 같은 물을 뿌리로 나눠 다투지요.','나무와 불. 나무는 불길을 꺼뜨리지 않고, 불은 나무에게 “도움이 되고 있다”고 느끼게 해줘요.','밭에 서 있는 나무. 나무는 흙을 단단히 붙잡고, 밭은 나무가 설 자리를 내어줘요.','나무와 칼날. 쇠가 가지를 다듬어 모양을 만들고, 나무는 쇠에게 쓰임새를 주어요.','물가의 나무. 물이 뿌리를 보살피고, 나무는 물에 갈 길을 열어줘요.'],
-['나무를 땔감 삼는 불. 땔감이 필요한 따스함과, 땔감이 되어주는 걸 좋아하는 나무예요.','두 개의 불. 밝고 북적이는 화로라, 밤에는 누군가 불씨를 잦아들게 해줄 필요가 있어요.','밭을 덥히는 불. 불이 생명을 주고, 밭은 불에게 머물 자리를 내어줘요.','대장간의 불. 열기가 쇠를 쓸모 있는 것으로 벼려내지요——너무 뜨거워지지만 않는다면요.','물가의 불. 김과 불꽃, 그리고 넘치는 에너지——서로 상대를 꺼뜨리지만 않는다면요.'],
-['나무가 선 밭. 나무가 흙을 붙들어주고, 흙은 나무를 길러내요.','불로 따스해진 밭. 편안함과 결실, 그리고 사람의 온기가 느껴지는 집이에요.','나란히 놓인 두 개의 밭. 묵직하고 끈기 있는 대지——아무도 움직이지 않으면 벽이 되기도 해요.','광석을 품은 밭. 대지가 쇠를 지켜주고 키워내요.','밭과 강. 대지가 물에 기슭을 내어주고, 물은 대지에 생명을 불어넣어요.'],
-['나무 곁의 쇠. 칼날은 나무를 아름답게 조각할 수도, 그저 베어버릴 수도 있어요.','불 속의 쇠. 시험받고 다듬어져요——때로는 바랐던 것보다 뜨겁게요.','대지에서 태어난 쇠. 그곳에서 자라나 밭의 차분함을 품고 있어요.','두 자루의 칼날. 날카롭고 성실하며 솔직해요——가끔은 서로를 향해 겨눠지기도 하지요.','쇠와 물. 차가운 쇠에 이슬이 맺히고, 물은 그만큼 맑아져요.'],
-['나무를 기르는 물. 끈기 있는 보살핌과 눈에 보이는 성장이에요.','물과 불. 김을 피워 올리는 정반대끼리의 만남이라, 이를 받아낼 냄비가 필요해요.','대지에 안긴 물. 기슭이 물길의 모양을 잡아주고, 강은 대지에 생명을 불어넣어요.','쇠에서 비롯되는 물. 든든한 힘이 물에 흘러들어 맑은 물줄기가 되어요.','두 갈래의 물. 깊고 고요한 바다——닿을 기슭이 필요해요.']];
+['나무를 땔감 삼는 불. 땔감이 필요한 따스함과, 땔감이 되어주는 걸 좋아하는 나무예요.','두 개의 불. 밝고 북적이는 화로라, 밤에는 누군가 불씨를 잦아들게 해줄 필요가 있어요.','밭을 덥히는 불. 불이 생명을 주고, 밭은 불에게 머물 자리를 내어줘요.','대장간의 불. 열기가 쇠를 쓸모 있는 것으로 벼려내지요. 너무 뜨거워지지만 않는다면요.','물가의 불. 김과 불꽃, 그리고 넘치는 에너지. 서로 상대를 꺼뜨리지만 않는다면요.'],
+['나무가 선 밭. 나무가 흙을 붙들어주고, 흙은 나무를 길러내요.','불로 따스해진 밭. 편안함과 결실, 그리고 사람의 온기가 느껴지는 집이에요.','나란히 놓인 두 개의 밭. 묵직하고 끈기 있는 대지. 아무도 움직이지 않으면 벽이 되기도 해요.','광석을 품은 밭. 대지가 쇠를 지켜주고 키워내요.','밭과 강. 대지가 물에 기슭을 내어주고, 물은 대지에 생명을 불어넣어요.'],
+['나무 곁의 쇠. 칼날은 나무를 아름답게 조각할 수도, 그저 베어버릴 수도 있어요.','불 속의 쇠. 시험받고 다듬어져요. 때로는 바랐던 것보다 뜨겁게요.','대지에서 태어난 쇠. 그곳에서 자라나 밭의 차분함을 품고 있어요.','두 자루의 칼날. 날카롭고 성실하며 솔직해요. 가끔은 서로를 향해 겨눠지기도 하지요.','쇠와 물. 차가운 쇠에 이슬이 맺히고, 물은 그만큼 맑아져요.'],
+['나무를 기르는 물. 끈기 있는 보살핌과 눈에 보이는 성장이에요.','물과 불. 김을 피워 올리는 정반대끼리의 만남이라, 이를 받아낼 냄비가 필요해요.','대지에 안긴 물. 기슭이 물길의 모양을 잡아주고, 강은 대지에 생명을 불어넣어요.','쇠에서 비롯되는 물. 든든한 힘이 물에 흘러들어 맑은 물줄기가 되어요.','두 갈래의 물. 깊고 고요한 바다. 닿을 기슭이 필요해요.']];
 const JK_LOVEE=['나무의 사람은 계획과 신념으로 사랑하고, 관계가 어디로 향하는지 지켜보고 싶어 하는 사람이에요.','불의 사람은 따뜻하고 눈에 보이는 모습으로 사랑하며, 설렘이 되돌아오는 걸 느끼고 싶어 하는 사람이에요.','흙의 사람은 착실하고 현실적으로 사랑하며, 드라마 같은 일보다 믿을 수 있는 관계를 바라는 사람이에요.','쇠의 사람은 성실하고 곧게 사랑하며, 분명한 말과 지켜지는 약속을 바라는 사람이에요.','물의 사람은 깊고 직관적으로 사랑하며, 대답하기 전에 생각할 여유를 필요로 하는 사람이에요.'];
-const JK_NEEDE=['둘이서 함께 믿을 수 있는 목표','“말하지 않아도 안다”가 아니라, 직접 보여주는 열의','정해진 습관과, 하겠다고 말한 것을 지키는 것','비록 지나치게 솔직하더라도, 정직한 태도','마음을 정리할 시간과 여백'];
-const JK_TGP=['대등한 상대——친구이자 동료처럼, 같은 높이에 서 있는 사람','라이벌이자 단짝——자극을 주고, 때로는 같은 것을 두고 겨루는 사람','챙겨주고 싶고, 먹여주고 싶고, 함께 즐기고 싶은 사람','속마음을 이끌어내고, 은근히 자랑하고 싶어지게 만드는 사람','가슴 설레는 만남——시원시원하고 생기 넘치며, 찾아왔다 떠나가는 에너지','소중히 여기고 싶은 존재——착실하고 든든하며, 지켜낼 가치가 있는 사람','나를 밀어주는 강한 존재——때로는 바라는 것보다 강하게','마음을 차분하게 해주는 든든한 존재——존경스럽고, 부끄럽지 않은 사람이 되고 싶게 만드는 사람','남다른 선생님——새로운 시각을 열어주는 사람','버팀목이자 편안함의 샘——뒤에서 묵묵히 받쳐주는 사람'];
+const JK_NEEDE=['둘이서 함께 믿을 수 있는 목표','말하지 않아도 알아주기보다 직접 보여 주는 열의','정해진 습관과 하겠다고 한 말을 지키는 모습','조금 지나치게 솔직하더라도 정직한 태도','마음을 정리할 시간과 여백'];
+const JK_TGP=['친구이자 동료처럼 같은 높이에 선 대등한 사람','자극을 주고 때로는 같은 것을 두고 겨루는 라이벌이자 단짝','챙겨주고 싶고, 먹여주고 싶고, 함께 즐기고 싶은 사람','속마음을 이끌어내고, 은근히 자랑하고 싶어지게 만드는 사람','시원시원하고 생기 넘쳐서 가슴이 설레는 사람','착실하고 든든해서 소중히 지키고 싶은 사람','때로는 바라는 것보다 세게 나를 밀어주는 사람','존경스러워서 부끄럽지 않은 사람이 되고 싶게 만드는 사람','새로운 시각을 열어 주는 남다른 선생님','뒤에서 묵묵히 받쳐 주는 버팀목'];
 const JK_GRP=['비겁','식상','재','관','인'],JK_GRPX=['동료애와 대등함','즐거움·보살핌·표현','끌리는 마음·현실감·소중히 여기고 싶은 것','존경·틀·약간의 긴장감','버팀목·편안함·배움'];
-KD.img=X=>{const[a,b]=KD_N(X),ea=KD_EI(X.P[2].s),eb=KD_EI(X.P2[2].s);return[`${a}님(${JA_EL[ea]})과 ${b}님(${JA_EL[eb]})을 그림으로 나타내면——${JK_IMG[ea][eb]}.`]};
+KD.img=X=>{const[a,b]=KD_N(X),ea=KD_EI(X.P[2].s),eb=KD_EI(X.P2[2].s);return[`${a}님(${JA_EL[ea]})과 ${b}님(${JA_EL[eb]})을 그림으로 나타내면 이래요. ${JK_IMG[ea][eb]}.`]};
 KD.dmDeep=X=>{const[a,b]=KD_N(X),ea=KD_EI(X.P[2].s),eb=KD_EI(X.P2[2].s),who=(n,e)=>JK_LOVEE[e].replace(/^(.{1,2})의 사람은 /,`$1의 ${n}님은 `);
- return[`${who(a,ea)} ${who(b,eb)} ${ea===eb?'같은 오행이라 바라는 “사랑의 증표”도 같아요. 상대가 먼저 주기만을 기다리지 말고, 아낌없이 건네보세요.':`즉 ${a}님이 바라는 것은 ${JK_NEEDE[ea]}, ${b}님이 바라는 것은 ${JK_NEEDE[eb]}. 둘 다 틀린 게 아니며, 말로 표현하면 둘 다 쉽게 건넬 수 있어요.`}`]};
+ return[`${ea===eb?JK_LOVEE[ea].replace(/^(.{1,2})의 사람은 /,`${a}님과 ${b}님은 둘 다 $1이라, `):who(a,ea)+' '+who(b,eb)} ${ea===eb?'같은 오행이라 바라는 “사랑의 증표”도 같아요. 상대가 먼저 주기만을 기다리지 말고, 아낌없이 건네보세요.':`정리하면 ${a}님은 ${JK_NEEDE[ea]}을(를) 바라고, ${b}님은 ${JK_NEEDE[eb]}을(를) 바라요. 둘 다 틀린 게 아니며, 말로 표현하면 둘 다 쉽게 건넬 수 있어요.`}`]};
 KD.gods=X=>{const[a,b]=KD_N(X),A=X.P[2].s,Bs=X.P2[2].s,k1=WD_K(A,Bs),k2=WD_K(Bs,A);
- return[`${a}님의 사주로 보면, ${b}님의 일간은 “${JA_GOD[k1]}”. 쉽게 말하면, ${a}님에게 ${b}님은 “${JK_TGP[k1]}”처럼 느껴지기 쉬운 상대예요.`,
- `${b}님의 사주로 보면, ${a}님의 일간은 “${JA_GOD[k2]}”. ${b}님에게 ${a}님은 “${JK_TGP[k2]}”처럼 느껴지기 쉬운 상대예요. ${Math.floor(k1/2)===Math.floor(k2/2)?'서로를 같은 렌즈로 바라보고 있어서 기대의 균형을 맞추기 쉬운 궁합이에요.':'서로를 다른 렌즈로 바라보고 있어서, 상대에게 어떤 역할을 기대하고 있는지 말로 표현해 전하면 큰 도움이 돼요.'}`]};
+ return[`${a}님의 사주로 보면, ${b}님의 일간은 “${JA_GOD[k1]}”이에요. 쉽게 말하면 ${a}님에게 ${b}님은 “${JK_TGP[k1]}”처럼 느껴지기 쉬운 상대예요.`,
+ `${b}님의 사주로 보면, ${a}님의 일간은 “${JA_GOD[k2]}”이에요. ${b}님에게 ${a}님은 “${JK_TGP[k2]}”처럼 느껴지기 쉬운 상대예요. ${Math.floor(k1/2)===Math.floor(k2/2)?'서로를 같은 렌즈로 바라보고 있어서 기대의 균형을 맞추기 쉬운 궁합이에요.':'서로를 다른 렌즈로 바라보고 있어서, 상대에게 어떤 역할을 기대하고 있는지 말로 표현해 전하면 큰 도움이 돼요.'}`]};
 KD.lens=X=>{const[a,b]=KD_N(X);const f=(dm,P)=>{const c=[0,0,0,0,0];P.forEach(p=>{if(p){c[(KD_EI(p.s)-KD_EI(dm)+5)%5]++;c[(KD_BE(p.b)-KD_EI(dm)+5)%5]++}});return c};
  const g1=f(X.P[2].s,X.P2),g2=f(X.P2[2].s,X.P),t=c=>[0,1,2,3,4].filter(i=>c[i]).sort((x,y)=>c[y]-c[x]),o1=t(g1),o2=t(g2);
  const line=(x,y,g,o)=>`${x}님의 일간에서 보면, ${y}님의 사주는 주로 “${JK_GRP[o[0]]}”(${g[o[0]]})${o[1]!=null?`와 “${JK_GRP[o[1]]}”(${g[o[1]]})`:''}. ${x}님에게 ${y}님은, ${JK_GRPX[o[0]]}을(를) 가져다주는 사람${o[1]!=null?`이고, 거기에 ${JK_GRPX[o[1]]}의 실이 섞여 들어요`:'이에요'}.`;
  return[line(a,b,g1,o1),line(b,a,g2,o2)+(o1[0]===o2[0]?'서로 같은 종류의 것을 내어주는, 균형 잡힌 주고받음의 징표예요.':'서로 다른 것을 내어주고 있어요. 둘 다 소중히 여겨진다면, 그걸로 괜찮아요.')]};
 KD.star=X=>{const{A,B:Bp,sa,sb}=KD_Q(X),[a,b]=KD_N(X),pr=s=>s==='m'?2:3,el=(dm,s)=>(KD_EI(dm)+pr(s))%5;
  const ea=el(A[2].s,sa),eb=el(Bp[2].s,sb);let na=0,nb=0;Bp.forEach(p=>{if(p){if(KD_EI(p.s)===ea)na++;if(KD_BE(p.b)===ea)na++}});A.forEach(p=>{if(p){if(KD_EI(p.s)===eb)nb++;if(KD_BE(p.b)===eb)nb++}});
- return[`선택해 주신 고전적인 풀이에서는, ${a}님의 파트너의 별은 ${JA_EL[ea]}, ${b}님은 ${JA_EL[eb]}예요. ${b}님의 사주에는 ${JA_EL[ea]}이(가) ${na}글자, ${a}님의 사주에는 ${JA_EL[eb]}이(가) ${nb}글자 있어요. ${na>=2&&nb>=2?'두 사람 모두, 상대방의 사주가 파트너에게 바라는 것을 듬뿍 지니고 있어요. 서로 강하게 끌리는 조합이에요.':na>=2?`${b}님은 ${a}님의 사주가 바라는 것을 듬뿍 지니고 있어서, 먼저 끌리는 쪽은 ${a}님일 거예요.`:nb>=2?`${a}님은 ${b}님의 사주가 바라는 것을 듬뿍 지니고 있어서, 먼저 끌리는 쪽은 ${b}님일 거예요.`:'둘 다 상대방의 파트너의 별을 별로 가지고 있지 않아서, 첫눈에 느끼는 설렘보다는 서로를 선택하고 함께 살아가는 일 자체가 끌리는 이유가 돼요.'}`]};
+ return[`전통 풀이로 보면 ${a}님의 배우자 별은 ${JA_EL[ea]}, ${b}님의 배우자 별은 ${JA_EL[eb]}예요. ${b}님의 사주에는 ${JA_EL[ea]}이(가) ${na}글자, ${a}님의 사주에는 ${JA_EL[eb]}이(가) ${nb}글자 있어요. ${na>=2&&nb>=2?'두 사람 모두, 상대방의 사주가 파트너에게 바라는 것을 듬뿍 지니고 있어요. 서로 강하게 끌리는 조합이에요.':na>=2?`${b}님은 ${a}님의 사주가 바라는 것을 듬뿍 지니고 있어서, 먼저 끌리는 쪽은 ${a}님일 거예요.`:nb>=2?`${a}님은 ${b}님의 사주가 바라는 것을 듬뿍 지니고 있어서, 먼저 끌리는 쪽은 ${b}님일 거예요.`:'둘 다 상대방의 배우자 별을 많이 지니고 있지 않아서, 첫눈에 느끼는 설렘보다는 서로를 선택하고 함께 살아가는 일 자체가 끌리는 이유가 돼요.'}`]};
 
 // ───── NB08 한국어판 궁합 p4 (12/18 한국어 상품 ②) — 일본어 相性 p4을 Gemini로 옮기고 조사·남은 일본어 손질.
-const JK_SEAT3=['둘만의 빠른 대화의 세계와, 깊은 밤의 친밀함','성실함과, 천천히 싹트는 신뢰','서로의 자립과, 나누어 갖는 에너지','다정함·아름다움·일상의 애정','향상심과, 깊이를 받아주는 상대','진함·날카로운 통찰·깊은 신뢰','열정·자유·소소한 모험','편안함·가정·소중히 여겨지는 것','장난기·기지·지루하지 않은 것','품격·남다른 고집·알아봐 주는 것','지켜내는 것과, 올곧은 성실함','넉넉한 인심과, 둘도 없는 친구 같은 파트너'];
-const JK_ANT=['순발력 있고, 지혜로운','인내심 강하고, 든든한','대담하고, 지키는 힘이 강한','온화하고, 싹싹한','야심차고, 사람을 끌어당기는','예리하고, 입이 무거운','자유롭고, 활기 넘치는','다정하고, 예술적인','머리 회전이 빠르고, 장난기 있는','꼼꼼하고, 자존감 높은','성실하고, 공평한','인심 좋고, 너그러운'];
-const JK_BRW={same:'와 같고',harm:'와 지합하고',trio:'와 삼합의 짝으로',clash:'와 충이 되고',hai:'와 해의 관계이고',neutral:'와 알맞은 각도로'};
+const JK_SEAT3=['둘만의 빠른 대화의 세계와 깊은 밤의 친밀함','성실함과 천천히 싹트는 신뢰','서로의 자립과 나누어 갖는 에너지','다정함·아름다움·일상의 애정','향상심과 깊이를 받아주는 상대','진함·날카로운 통찰·깊은 신뢰','열정·자유·소소한 모험','편안함·가정·소중히 여겨지는 것','장난기·기지·지루하지 않은 것','품격·남다른 고집·알아봐 주는 것','지켜내는 것과 올곧은 성실함','넉넉한 인심과 둘도 없는 친구 같은 파트너'];
+const JK_ANT=['순발력 있고 지혜로운','인내심 강하고 든든한','대담하고 지키는 힘이 강한','온화하고 싹싹한','야심차고 사람을 끌어당기는','예리하고 입이 무거운','자유롭고 활기 넘치는','다정하고 예술적인','머리 회전이 빠르고 장난기 있는','꼼꼼하고 자존감 높은','성실하고 공평한','인심 좋고 너그러운'];
+const JK_BRW={same:'와 같고',harm:'와 지합하고',trio:'와 삼합의 짝이라서',clash:'와 충이 되고',hai:'와 해의 관계이고',neutral:'와 특별히 얽히지 않아서'};
 const JK_REL={same:'같은 지지',harm:'지합',trio:'삼합',clash:'충',hai:'해',neutral:'적당한 각도'};
 const JK_HEEL=['흙','쇠','물','나무','불'];
 const JK_JL=a=>a.join('·');
 KD.seats=X=>{const[a,b]=KD_N(X),da=X.P[2].b,db=X.P2[2].b,ya=X.P[0].b,yb=X.P2[0].b,ma=X.P[1].b,mb=X.P2[1].b;
  const r1=KD_br(da,yb),r2=KD_br(db,ya),r3=KD_br(da,mb),r4=KD_br(db,ma);
- return[`${a}님의 배우자 자리에는 ${JA_BA[da]}. 바라는 것은 ${JK_SEAT3[da]}예요. ${b}님의 자리에는 ${JA_BA[db]}. 바라는 것은 ${JK_SEAT3[db]}예요. ${da===db?'가까운 사이에서 바라는 것이 두 분 다 같아요.':'각자의 자리가 무엇을 바라는지 아는 것이, 관계를 따뜻하게 이어가는 비결의 절반이에요.'}`,
- `상대방의 세계와 어우러지는 법: ${a}님의 자리는 ${b}님의 연지 ${JK_BRW[r1]}, ${r1==='clash'||r1==='hai'?`${a}님이 ${b}님의 가족이나 자라온 환경에 녹아드는 데는 시간이 조금 걸릴 수 있어요`:r1==='harm'||r1==='trio'?`${a}님은 ${b}님의 가족이나 자라온 환경에 자연스럽게 잘 녹아들 거예요`:r1==='same'?`${a}님은 ${b}님이 자라온 환경에 어딘가 모를 친근함을 느껴요`:`${a}님과 ${b}님의 가족은 적당한 거리에서 만나요`}. ${b}님의 자리는 ${a}님의 연지 ${JK_BRW[r2]}, ${r2==='clash'||r2==='hai'?`${b}님은 ${a}님의 가족에게 약간의 인내가 필요할지도 몰라요`:r2==='harm'||r2==='trio'?`${b}님은 ${a}님의 세계에서 따뜻하게 환영받기 쉬울 거예요`:r2==='same'?`${b}님은 ${a}님이 자라온 환경에 어딘가 모를 친근함을 느껴요`:`${b}님과 ${a}님의 가족은 그저 평온하게 마주해요`}.`,
+ return[`${a}님의 배우자 자리에는 ${JA_BA[da]}이(가) 있어요. 이 자리가 바라는 것은 ${JK_SEAT3[da]}예요. ${b}님의 자리에는 ${JA_BA[db]}이(가) 있고, 바라는 것은 ${JK_SEAT3[db]}예요. ${da===db?'가까운 사이에서 바라는 것이 두 분 다 같아요.':'각자의 자리가 무엇을 바라는지 아는 것이, 관계를 따뜻하게 이어가는 비결의 절반이에요.'}`,
+ `상대방의 세계와 어우러지는 법: ${a}님의 자리는 ${b}님의 연지${JK_BRW[r1]}, ${r1==='clash'||r1==='hai'?`${a}님이 ${b}님의 가족이나 자라온 환경에 녹아드는 데는 시간이 조금 걸릴 수 있어요`:r1==='harm'||r1==='trio'?`${a}님은 ${b}님의 가족이나 자라온 환경에 자연스럽게 잘 녹아들 거예요`:r1==='same'?`${a}님은 ${b}님이 자라온 환경에 어딘가 모를 친근함을 느껴요`:`${a}님과 ${b}님의 가족은 적당한 거리에서 만나요`}. ${b}님의 자리는 ${a}님의 연지${JK_BRW[r2]}, ${r2==='clash'||r2==='hai'?`${b}님은 ${a}님의 가족에게 약간의 인내가 필요할지도 몰라요`:r2==='harm'||r2==='trio'?`${b}님은 ${a}님의 세계에서 따뜻하게 환영받기 쉬울 거예요`:r2==='same'?`${b}님은 ${a}님이 자라온 환경에 어딘가 모를 친근함을 느껴요`:`${b}님과 ${a}님의 가족은 그저 평온하게 마주해요`}.`,
  `그리고 매일의 일상: ${a}님의 자리와 ${b}님의 월지는 ${JK_REL[r3]}, ${b}님의 자리와 ${a}님의 월지는 ${JK_REL[r4]}. ${[r3,r4].some(r=>r==='clash')?'어느 한쪽이 충이라 일정·집안일·근무 시간이 부딪치기 쉬운 편이에요. 사소하고 지루한 규칙일수록 미리 정해두세요.':[r3,r4].some(r=>r==='harm'||r==='trio')?'적어도 한쪽이 이어져 있어, 집이나 일정을 함께 나누는 것이 자연스러울 거예요.':'합도 충도 없어서, 일상의 리듬은 대화를 통해 서로 맞춰가게 돼요.'}`]};
 KD.hidden=X=>{const[a,b]=KD_N(X),da=X.P[2].b,db=X.P2[2].b,ha=KD_HID[da],hb=KD_HID[db],ka=WD_K(X.P2[2].s,ha[0]),kb=WD_K(X.P[2].s,hb[0]);
  return[`배우자 자리 안에는 “지장간(지지 속에 숨겨진 천간)”이 있어요. ${a}님의 ${B[da]}에는 ${ha.map(i=>S[i]).join('')}이(가) 숨어 있고, 중심인 ${S[ha[0]]}은(는) ${b}님의 일간에서 보면 “${JA_GOD[ka]}”. ${a}님의 꾸밈없는 모습 속에서 ${b}님이 마주하는 것은 “${JK_TGP[ka]}”예요. ${b}님의 ${B[db]}에는 ${hb.map(i=>S[i]).join('')}, 중심인 ${S[hb[0]]}은(는) ${a}님의 일간에서 보면 “${JA_GOD[kb]}”. ${b}님의 꾸밈없는 모습 속에서 ${a}님이 마주하는 것은 “${JK_TGP[kb]}”예요.`]};
 KD.web=X=>{const[a,b]=KD_N(X),c={harm:[],trio:[],clash:[],hai:[],same:[]};
- X.P.forEach((p,i)=>{if(!p)return;X.P2.forEach((q,j)=>{if(!q)return;const r=KD_br(p.b,q.b);if(c[r])c[r].push(`${a}님의 ${JA_POS[i]}${B[p.b]}×${b}님의 ${JA_POS[j]}${B[q.b]}`)})});
+ X.P.forEach((p,i)=>{if(!p)return;X.P2.forEach((q,j)=>{if(!q)return;const r=KD_br(p.b,q.b);if(c[r])c[r].push(`${a}님의 ${JA_POS[i]} ${B[p.b]} × ${b}님의 ${JA_POS[j]} ${B[q.b]}`)})});
  const pos=c.harm.length+c.trio.length,neg=c.clash.length+c.hai.length;
  const out=[`두 사람의 지지를 한 글자씩 모두 살펴보면, 지합 ${c.harm.length}·삼합 ${c.trio.length}·같은 지지 ${c.same.length}·충 ${c.clash.length}·해 ${c.hai.length}. ${pos>neg+1?'끌어당기는 힘이 밀어내는 힘보다 커서, 두 분의 인연은 전체적으로 서로를 받쳐주는 모습이에요.':neg>pos+1?'밀어내는 힘이 더 많아 활기차고 역동적인 인연이에요. 분명한 약속과 규칙을 정해두면 큰 힘이 됩니다.':'끌어당기는 힘과 밀어내는 힘이 거의 비슷해요. 편안함과 성장 모두를 누릴 수 있는 균형 잡힌 인연이에요.'}`];
  if(pos)out.push(`서로 끌어당기는 부분: ${[...c.harm,...c.trio].join('、')}.`);
  if(neg)out.push(`서로 밀어내는 부분: ${[...c.clash,...c.hai].join('、')}. ${c.clash.length?'충은 상황을 움직이게 만들어요. 두 분이 원하는 변화에 활용해 보세요.':'해는 작고 은은한 편이에요. 자주 안부를 묻고 대화하는 습관이 갈등을 작은 채로 머물게 해줘요.'}`);
- const un=[];X.P.forEach((p,i)=>{if(!p)return;X.P2.forEach((q,j)=>{if(q&&KD_SHE[p.s]===q.s)un.push(`${a}님의 ${JA_POS[i]}${S[p.s]}와(과) ${b}님의 ${JA_POS[j]}${S[q.s]}(합쳐져서 ${JK_HEEL[Math.min(p.s,q.s)%5]}이(가) 됨)`)})});
+ const un=[];X.P.forEach((p,i)=>{if(!p)return;X.P2.forEach((q,j)=>{if(q&&KD_SHE[p.s]===q.s)un.push(`${a}님의 ${JA_POS[i]} ${S[p.s]}와(과) ${b}님의 ${JA_POS[j]} ${S[q.s]}(합쳐져서 ${JK_HEEL[Math.min(p.s,q.s)%5]}이(가) 됨)`)})});
  out.push(un.length?`두 사람의 사주 사이의 천간합: ${un.slice(0,3).join('、')}. 천간합 하나하나가 자연스럽게 상대방에게 다정해질 수 있는 포인트예요.`:'두 사람의 사주 사이에 천간합은 없어요. 부드러운 온기는 천간이 아니라 지지와 일상의 습관에서 생겨나요.');
  return out};
 KD.peach=X=>{const[a,b]=KD_N(X),pa=new Set([PEACH[X.P[2].b],PEACH[X.P[0].b]]),pb=new Set([PEACH[X.P2[2].b],PEACH[X.P2[0].b]]);
  const ha=X.P2.filter(q=>q&&pa.has(q.b)).length,hb=X.P.filter(p=>p&&pb.has(p.b)).length;
- return[`도화는 매력의 상징이에요. ${a}님의 도화는 ${[...pa].map(x=>JA_BA[x]).join('과(와)')}, ${b}님은 ${[...pb].map(x=>JA_BA[x]).join('과(와)')}. ${ha&&hb?`두 분 모두 상대방의 도화를 가지고 있어서(${ha}개와 ${hb}개) 오래 지속되는 방식으로 서로에게 끌리게 돼요.`:ha?`${b}님의 사주에 ${a}님의 도화가 ${ha}개 있어서, ${a}님의 눈에는 ${b}님이 무척 매력적으로 보이기 쉬워요.`:hb?`${a}님의 사주에 ${b}님의 도화가 ${hb}개 있어서, ${b}님의 눈에는 ${a}님이 무척 매력적으로 보이기 쉬워요.`:'어느 사주에도 상대방의 도화는 없지만, 첫눈에 반하기보다는 성품과 시간을 통해 서서히 끌리는 조합이에요.'}`]};
+ return[`도화는 매력의 상징이에요. ${a}님의 도화는 ${[...pa].map(x=>JA_BA[x]).join('·')}, ${b}님의 도화는 ${[...pb].map(x=>JA_BA[x]).join('·')}예요. ${ha&&hb?`두 분 모두 상대방의 도화를 가지고 있어서(${ha}개와 ${hb}개) 오래 지속되는 방식으로 서로에게 끌리게 돼요.`:ha?`${b}님의 사주에 ${a}님의 도화가 ${ha}개 있어서, ${a}님의 눈에는 ${b}님이 무척 매력적으로 보이기 쉬워요.`:hb?`${a}님의 사주에 ${b}님의 도화가 ${hb}개 있어서, ${b}님의 눈에는 ${a}님이 무척 매력적으로 보이기 쉬워요.`:'어느 사주에도 상대방의 도화는 없어요. 첫눈에 반하기보다는 성품과 시간을 통해 서서히 끌리는 조합이에요.'}`]};
 KD.peach27=X=>{const[a,b]=KD_N(X),pa=new Set([PEACH[X.P[2].b],PEACH[X.P[0].b]]),pb=new Set([PEACH[X.P2[2].b],PEACH[X.P2[0].b]]),ms=X.K.months;
  const fa=ms.filter(o=>pa.has(o.q.b)).map(o=>JA_FM[o.m-1]),fb=ms.filter(o=>pb.has(o.q.b)).map(o=>JA_FM[o.m-1]),both=fa.filter(m=>fb.includes(m));
  return[`2027년, ${a}님의 매력이 피어나는 시기는 ${JK_JL(fa)}, ${b}님은 ${JK_JL(fb)}. ${both.length?`${JK_JL(both)}은(는) 두 분이 함께 빛나는 달이에요. 연애 초기로 돌아간 듯한 데이트에 딱 맞아요.`:'매력의 달이 겹치지 않으니 번갈아 가며 힘을 내봐요. 더 빛나는 쪽이 그날 밤의 데이트 코스를 정하는 담당이에요.'}`]};
 KD.ages=X=>{const[a,b]=KD_N(X),ya=+String(X.inp.date).slice(0,4),yb=+String((typeof INP2!=='undefined'&&INP2.date)||'').slice(0,4),za=X.P[0].b,zb=X.P2[0].b,gap=Math.abs(ya-yb);
- return[`${a}님은 ${JA_BA[za]}년생으로 “${JK_ANT[za]}”에 해당하는 간지, ${b}님은 ${JA_BA[zb]}년생으로 “${JK_ANT[zb]}”예요. ${isNaN(gap)?'':gap===0?'동갑내기라 같은 세대의 추억을 공유하고 있어요.':gap%12===0?`${gap}살 차이——띠동갑이라 세대를 건너 같은 띠 동물을 지니고 있어요.`:`나이 차이는 약 ${gap}살${gap>=6?'. 한쪽은 노련한 경험을, 다른 한쪽은 신선한 시각을 더해주는 경우가 많은 나이 차이예요':''}.`}`]};
+ return[`${a}님은 ${JA_BA[za]}띠로 ${JK_ANT[za]} 기질, ${b}님은 ${JA_BA[zb]}띠로 ${JK_ANT[zb]} 기질이에요. ${isNaN(gap)?'':gap===0?'동갑내기라 같은 세대의 추억을 공유하고 있어요.':gap%12===0?`${gap}살 차이, 띠동갑이라 세대를 건너 같은 띠 동물을 지니고 있어요.`:`나이 차이는 약 ${gap}살${gap>=6?'. 한쪽은 노련한 경험을, 다른 한쪽은 신선한 시각을 더해주는 경우가 많은 나이 차이예요':''}.`}`]};
 KD.ask=X=>{const[a,b]=KD_N(X),{ca,cb}=KD_Q(X),tot=ca.map((v,i)=>v+cb[i]),mn=tot.indexOf(Math.min(...tot)),K=X.K;
  const q=[['아직 꺼내보지 않은 먼 미래의 계획이 있나요?','이번 주를 더 즐겁게 보내려면 무엇을 하면 좋을까요?','매일의 일상을 편안하게 해주는 습관은 어떤 것일까요?','각자 어떤 부분에서 명확한 선이 필요할까요?','제가 페이스를 좀 늦춰줬으면 할 때는, 언제인가요?'][mn],
  {he:'나만의 것으로 남겨두고 싶은 건 무엇인가요?',same:'나도 모르게 서로 경쟁하고 있는 부분은, 어디인가요?',feeds:`${b}님, 이번 달에 ${a}님께 무엇을 보답할 수 있을까요?`,fed:`${a}님, 이번 달에 ${b}님께 무엇을 보답할 수 있을까요?`,controls:`${b}님, ${a}님의 도움이 부담스럽게 느껴질 때는 언제인가요?`,controlled:`${a}님, ${b}님의 도움이 부담스럽게 느껴질 때는 언제인가요?`}[K.dr],
  {harm:'너무 자연스러워서, 고맙다는 말을 잊고 지낸 일은 무엇인가요?',trio:'2027년 두 사람의 목표를, 하나 정해본다면 무엇인가요?',same:'상대방의 언짢은 기분이 내게 옮지 않게 하려면 어떻게 해야 할까요?',clash:'다툴 때의 “잠깐 쉬어가기” 신호는 무엇인가요?',hai:'최근 조금 신경 쓰이는 사소한 일은 무엇인가요?',neutral:'매주 이어가고 싶은, 두 사람만의 습관은 무엇인가요?'}[K.sr]];
- return[`사주가 추천하는, 두 사람이 서로에게 물어보면 좋을 3가지 질문: “${q.join('」「')}” 정답은 없어요. 묻는 것 자체에 의미가 있답니다.`]};
+ return[`사주가 추천하는, 두 사람이 서로에게 물어보면 좋을 3가지 질문: ${q.map(x=>`“${x}”`).join(' ')} 정답은 없어요. 묻는 것 자체에 의미가 있답니다.`]};
 KD.mlines=X=>{const[a,b]=KD_N(X);return['두 사람의 월별 흐름이에요.',`왼쪽 바가 <b>${esc(a)}</b>님, 오른쪽이 <b>${esc(b)}</b>님이에요.`]};
 
 // ───── NB08 한국어판 궁합 p5 (12/18 한국어 상품 ②) — 일본어 相性 p5을 Gemini로 옮기고 조사·남은 일본어 손질.
-const JK_GIVE=['비전과 방향 감각','따뜻함과, 그것을 말로 표현하는 용기','안정감과 현실적인 면','결단력과 깔끔한 선 긋기','깊이와, 기다릴 줄 아는 인내'];
+const JK_GIVE=['비전과 방향 감각','따뜻함과 그것을 말로 표현하는 용기','안정감과 현실적인 면','결단력과 깔끔한 선 긋기','깊이와 기다릴 줄 아는 인내'];
 const JK_TALKE=['방향과 목적이 중심(말버릇은 “이건 어디로 향하고 있는 거야?”)','마음과 에너지가 중심이고, 빠르고 소리 내어 표현해요','배려와 챙겨주는 정성이 중심이고, 사랑은 행동으로 보여줘요','짧고 분명한 문장이 중심이고, 상대도 똑같이 답해주길 바라요','되물음·넌지시 건네는 말·긴 침묵이 중심이고, 겉으로 말하지 않은 것에 귀를 기울여요'];
 const JK_SEASON={spring:'봄',summer:'여름',autumn:'가을',winter:'겨울'};
 const JK_LEAD=['먼저 목표, 그다음 세부 사항','먼저 마음, 그다음 계획','먼저 현실적인 한 걸음, 그다음 마음','결론을 한마디로','먼저 질문, 그다음 생각할 시간을'];
@@ -3165,8 +3172,8 @@ const JK_FIGHTR=['고집','과장됨','수동적임','차가움','얼버무림']
 const JK_HOMES=['식물과 빛','따뜻한 불빛','맛있는 식사','깔끔한 질서','조용한 구석'];
 const JK_HOME=['식물과 빛, 진행 중인 프로젝트','따뜻한 불빛, 손님, 음악','맛있는 식사, 푹신한 의자, 가득 찬 찬장','질서, 깔끔한 선, 제자리에 놓인 물건들','조용한 구석, 가까운 물, 혼자 있을 수 있는 방'];
 KD.fillMore=X=>{const{ca,cb}=KD_Q(X),[a,b]=KD_N(X),out=[],give=[0,1,2,3,4].filter(i=>ca[i]>=2&&cb[i]<=1),take=[0,1,2,3,4].filter(i=>cb[i]>=2&&ca[i]<=1);
- out.push(give.length?`${a}님은 두 사람 사이에 ${JK_L(give.map(i=>JA_EL[i]))}을(를) 많이 불어넣어 줘요——${give.map(i=>JK_GIVE[i]).join('、')}. ${b}님은 자기도 모르게 그것을 빌려 쓰고 있어요.`:`${a}님은 ${b}님에게 부족한 오행을 특별히 가지고 있지 않아서, ${a}님의 선물은 “빈틈을 채우는 것”보다 “${b}님의 페이스에 맞춰주는 것”이에요.`);
- out.push(take.length?`${b}님은 ${JK_L(take.map(i=>JA_EL[i]))}을(를) 많이 불어넣어 줘요——${take.map(i=>JK_GIVE[i]).join('、')}. ${a}님은 그것이 곁에 있으면 마음이 편안해져요.`:`${b}님은 ${a}님에게 부족한 오행을 특별히 가지고 있지 않아서, ${b}님의 선물은 균형보다는 곁에 머물며 함께 맞추는 리듬이에요.`);
+ out.push(give.length?`${a}님은 두 사람 사이에 ${JK_L(give.map(i=>JA_EL[i]))}을(를) 많이 불어넣어 줘요. 그 덕분에 ${give.map(i=>JK_GIVE[i]).join(', ')}이(가) 두 사람 사이에 늘어나요. ${b}님은 자기도 모르게 그것을 빌려 쓰고 있어요.`:`${a}님은 ${b}님에게 부족한 오행을 특별히 가지고 있지 않아서, ${a}님의 선물은 “빈틈을 채우는 것”보다 “${b}님의 페이스에 맞춰주는 것”이에요.`);
+ out.push(take.length?`${b}님은 ${JK_L(take.map(i=>JA_EL[i]))}을(를) 많이 불어넣어 줘요. 그 덕분에 ${take.map(i=>JK_GIVE[i]).join(', ')}이(가) 두 사람 사이에 늘어나요. ${a}님은 그것이 곁에 있으면 마음이 편안해져요.`:`${b}님은 ${a}님에게 부족한 오행을 특별히 가지고 있지 않아서, ${b}님의 선물은 균형보다는 곁에 머물며 함께 맞추는 리듬이에요.`);
  return out};
 KD.strengths=X=>{const[a,b]=KD_N(X),K=X.K,{ca,cb}=KD_Q(X),s=[];
  if(K.dr==='he')s.push('깊은 곳에서 자연스럽게 서로에게 끌리는 것. 간합이 있어서, 고단한 하루 끝에도 서로에게 부드러워질 수 있어요');
@@ -3194,19 +3201,19 @@ KD.friction=X=>{const[a,b]=KD_N(X),K=X.K,{ca,cb}=KD_Q(X),f=[];
  const f3=f.slice(0,3);return[(f3.length>1?`부딪치기 쉬운 부분이 ${f3.length}곳.`:'부딪치기 쉬운 부분.')+f3.map(x=>x+'。').join('')+'이것은 알아차리기 위한 경향일 뿐, 예언이 아니에요.']};
 KD.talk=X=>{const[a,b]=KD_N(X),ea=KD_EI(X.P[2].s),eb=KD_EI(X.P2[2].s),sa=KD_SEASON[X.P[1].b],sb=KD_SEASON[X.P2[1].b];
  return[`${a}님의 대화 방식은, ${JK_TALKE[ea]}. ${b}님의 대화 방식은, ${JK_TALKE[eb]}. ${ea===eb?'같은 언어로 대화하는 두 사람이기에, 위험한 것은 “듣지도 않고 단정 짓는” 일이에요.':`그래서 ${a}님의 말은, ${b}님에게는 다른 필터를 거쳐 닿을지도 몰라요. 반응하기 전에, 한 호흡 가다듬고 통역해 보세요.`}`,
- `${JK_SEASON[sa]}의 달에 태어난 ${a}님은 ${JK_SEASONX[sa]}, ${JK_SEASON[sb]}의 달에 태어난 ${b}님은 ${JK_SEASONX[sb]}을(를) 가지고 있어요. ${sa===sb?'계절의 리듬이 같아서, 기운이 오르내리는 시기도 비슷해요.':'계절이 달라서, 한쪽이 시작하고 싶을 때 다른 쪽은 끝내고 싶어 할지도 몰라요. 지금 어떤 단계에 있는지, 말로 표현해 보세요.'}`]};
+ `${sa===sb?`두 분 모두 ${JK_SEASONX[sa]}을(를) 지니고 있어요. `:`${a}님은 ${JK_SEASONX[sa]}, ${b}님은 ${JK_SEASONX[sb]}을(를) 지니고 있어요. `}${sa===sb?'계절의 리듬이 같아서, 기운이 오르내리는 시기도 비슷해요.':'계절이 달라서, 한쪽이 시작하고 싶을 때 다른 쪽은 끝내고 싶어 할지도 몰라요. 지금 어떤 단계에 있는지, 말로 표현해 보세요.'}`]};
 KD.tips=X=>{const[a,b]=KD_N(X),K=X.K,{ca,cb}=KD_Q(X),ea=KD_EI(X.P[2].s),eb=KD_EI(X.P2[2].s),t=[];
  t.push(`${b}님이 ${a}님에게 이야기할 때는, ${JK_LEAD[ea]}.`);t.push(`${a}님이 ${b}님에게 이야기할 때는, ${JK_LEAD[eb]}.`);
  t.push(K.sr==='clash'?'다툴 때는, 처음 목소리가 커졌을 때 멈추고 1시간 뒤에 다시 시작해요. 자리가 충이라, 열이 금방 달아오르거든요.':K.sr==='hai'?'작은 일이 쌓이기 전에, 일주일에 한 번 10분씩 대화를 나눠보세요.':K.sr==='harm'||K.sr==='trio'?'마음이 잘 맞는 점을, 어려운 이야기에도 활용해 보세요. 돈·가족·미래 이야기는 기분 좋은 날에 나누시고요.':'두 사람만의 습관을 하나 만들어보세요(산책, 식사, 프로그램). 자리가 습관을 두 분에게 맡겨두고 있어요.');
  t.push(ca[2]+cb[2]<=2?'두 분 다 흙이 적으니, 일정이나 날짜는 적어서 남겨두세요. “깜빡했어”라는 다툼이 줄어들어요.':ca[2]+cb[2]>=6?'두 분을 합치면 흙이 듬뿍해요. 안정적인 만큼, 깜짝 이벤트를 일정에 넣어보세요.':'캘린더 담당과 보상 담당을 정해두세요.');
  t.push(ca[1]+cb[1]===0?'두 분 사이에 불이 없으니, “이거 좋아”를 소리 내어 말해보세요. 열정은 자연스럽게 드러나지 않거든요.':ca[1]+cb[1]>=5?'불이 많은 두 사람. 감정이 뜨거워진 메시지에는, 차분히 식은 뒤에 답장하세요.':'작은 성공도 함께 기뻐해 주세요. 불은, 지펴주면 피어나니까요.');
- return[`사주로 읽는, 대화의 팁 5가지. ${t.map((x,i)=>`（${i+1}）${x}`).join('')}`]};
+ return[`사주로 읽는 대화의 팁 5가지예요. ${t.map((x,i)=>`(${i+1}) ${x}`).join(' ')}`]};
 KD.fight=X=>{const[a,b]=KD_N(X),ea=KD_EI(X.P[2].s),eb=KD_EI(X.P2[2].s);
- return[`의견이 부딪혔을 때, ${JA_EL[ea]}의 ${a}님은 ${JK_FIGHT[ea]} 타입. ${JA_EL[eb]}의 ${b}님은 ${JK_FIGHT[eb]} 타입. ${ea===eb?'같은 방식으로 다투기 때문에, 해결책은 말하기는 쉬워도 실천하기는 어려워요——둘 중 한 사람이 먼저 패턴을 깨는 것.':`그래서 ${a}님에게는 ${b}님의 방식이 “${JK_FIGHTR[eb]}”(으)로, ${b}님에게는 ${a}님의 방식이 “${JK_FIGHTR[ea]}”(으)로 보일지도 몰라요. 둘 다 진심이 아니라, ${JA_EL[ea]}와(과) ${JA_EL[eb]}이(가) 마주쳤을 뿐이에요.`}`]};
+ return[`의견이 부딪히면 ${JA_EL[ea]}의 ${a}님은 ${JK_FIGHT[ea]}. ${JA_EL[eb]}의 ${b}님은 ${JK_FIGHT[eb]}. ${ea===eb?'같은 방식으로 다투니, 해결책은 둘 중 한 사람이 먼저 그 패턴을 깨는 거예요. 말은 쉬워도 실천은 어려우니, 누가 먼저 멈출지 평소에 정해 두세요.':`그래서 ${a}님에게는 ${b}님의 방식이 “${JK_FIGHTR[eb]}”(으)로, ${b}님에게는 ${a}님의 방식이 “${JK_FIGHTR[ea]}”(으)로 보일지도 몰라요. 둘 다 진심이 아니라, ${JA_EL[ea]}와(과) ${JA_EL[eb]}이(가) 마주쳤을 뿐이에요.`}`]};
 KD.money=X=>{const[a,b]=KD_N(X),wa=(KD_EI(X.P[2].s)+2)%5,wb=(KD_EI(X.P2[2].s)+2)%5,{ca,cb}=KD_Q(X);
- return[(`두 사람의 재물: ${a}님의 재물 오행은 ${JA_EL[wa]}(${a}님의 사주에 ${ca[wa]}), ${b}님은 ${JA_EL[wb]}(${b}님의 사주에 ${cb[wb]}). ${ca[wa]>cb[wb]?`돈이나 기회를 더 잘 알아차리는 쪽은 ${a}님. 돈 버는 아이디어는 ${a}님, 관리는 ${b}님이 이끌어주세요.`:cb[wb]>ca[wa]?`돈이나 기회를 더 잘 알아차리는 쪽은 ${b}님. 돈 버는 아이디어는 ${b}님, 관리는 ${a}님이 이끌어주세요.`:'돈에 대한 민감함은 비슷하니, 역할은 본능보다 취향에 맞게 나눠보세요.'}${cb[wa]>=2?`${b}님은 ${a}님의 재물 오행도 가지고 있어서, ${a}님에게 “복을 가져다주는 사람”으로 느껴질 수 있어요.`:''}${ca[wb]>=2?`${a}님은 ${b}님의 재물 오행을 가지고 있어서, ${b}님에게 “복을 가져다주는 사람”으로 느껴질 수 있어요.`:''}`)]};
+ return[(`두 사람의 재물: ${a}님의 재물 오행은 ${JA_EL[wa]}(사주에 ${ca[wa]}개), ${b}님의 재물 오행은 ${JA_EL[wb]}(사주에 ${cb[wb]}개)예요. ${ca[wa]>cb[wb]?`돈이나 기회를 더 잘 알아차리는 쪽은 ${a}님. 돈 버는 아이디어는 ${a}님, 관리는 ${b}님이 이끌어주세요.`:cb[wb]>ca[wa]?`돈이나 기회를 더 잘 알아차리는 쪽은 ${b}님. 돈 버는 아이디어는 ${b}님, 관리는 ${a}님이 이끌어주세요.`:'돈에 대한 민감함은 비슷하니, 역할은 본능보다 취향에 맞게 나눠보세요.'}${cb[wa]>=2?`${b}님은 ${a}님의 재물 오행도 가지고 있어서, ${a}님에게 “복을 가져다주는 사람”으로 느껴질 수 있어요.`:''}${ca[wb]>=2?`${a}님은 ${b}님의 재물 오행을 가지고 있어서, ${b}님에게 “복을 가져다주는 사람”으로 느껴질 수 있어요.`:''}`)]};
 KD.home=X=>{const[a,b]=KD_N(X),da=KD_BE(X.P[2].b),db=KD_BE(X.P2[2].b);
- return[`집에서는, ${a}님의 파트너 자리는 ${JA_EL[da]}의 자리라서 ${JK_HOME[da]}을(를) 원해요. ${b}님의 자리는 ${JA_EL[db]}의 자리라서 ${JK_HOME[db]}을(를) 원해요. ${da===db?'바라는 집의 모습이 같아서, 집을 꾸밀 때 상의하기 편해요.':`${JK_HOMES[da]}와(과) ${JK_HOMES[db]}——두 모습이 조금씩 함께하는 집이, 두 사람의 집답게 느껴질 거예요.`}`]};
+ return[`집에서는, ${a}님의 파트너 자리는 ${JA_EL[da]}의 자리라서 ${JK_HOME[da]}을(를) 원해요. ${b}님의 자리는 ${JA_EL[db]}의 자리라서 ${JK_HOME[db]}을(를) 원해요. ${da===db?'바라는 집의 모습이 같아서, 집을 꾸밀 때 상의하기 편해요.':`${JK_HOMES[da]}와(과) ${JK_HOMES[db]}. 두 모습이 조금씩 섞인 집이, 두 사람의 집답게 느껴질 거예요.`}`]};
 
 // ───── NB08 한국어판 궁합 p6 (12/18 한국어 상품 ②) — 5장 '두 사람의 2027년' 본문: KD.year·quarters·own·mtext·duoHTML·plan. 일본어 p6을 손으로 옮김.
 const JK_YW=['사람과 우정','표현과 즐거움','얻고, 쓰고, 좇는 일','틀·직함·약속','도움·배움·보살핌을 받는 일'];
@@ -3267,13 +3274,13 @@ function bindTiles(){document.querySelectorAll('.t[data-k]').forEach(b=>b.onclic
 document.getElementById('tocb').onclick=()=>openSheet('목차','<ol class="toc">'+scr.map((s,i)=>`<li><button data-g="${i}">${esc(s.dataset.t)}</button></li>`).join('')+'</ol>');
 // 문장 사이 띄어쓰기·조사(은(는)·와(과) 등)·'예요/이에요'를 받침에 맞게 — 풀이 문장을 이어 붙인 곳 정리
 const KO_BAT=c=>{const h=S.indexOf(c),g=B.indexOf(c);if(h>=0)c=SR[h].slice(-1);else if(g>=0)c=BR[g].slice(-1);const k=c.charCodeAt(0)-0xAC00;return k>=0&&k<=11171?k%28:-1}; // 12/18: 천간·지지 한자 뒤 조사도 읽는 소리(갑·자…)로 판단
-// 12/19 품질 점검(신년운세 30명): 한자·괄호 풀이·따옴표 뒤 조사를 앞 글자 받침에 맞게. 괄호는 괄호 앞 낱말 기준(축(소)은, 己(나의 정인)를, 정미년(…)이에요).
+// 12/19 품질 ③(궁합): 괄호 풀이 40자까지·따옴표 바로 뒤 괄호(“식상”(4)과)도. 12/19 품질 점검(신년운세 30명): 한자·괄호 풀이·따옴표 뒤 조사를 앞 글자 받침에 맞게. 괄호는 괄호 앞 낱말 기준(축(소)은, 己(나의 정인)를, 정미년(…)이에요).
 const KO_JB='(?=[\\s,.·!?:;”)]|$)';
 const KO_JS='(은/는|이/가|을/를|와/과|은\\(는\\)|는\\(은\\)|이\\(가\\)|가\\(이\\)|을\\(를\\)|를\\(을\\)|와\\(과\\)|과\\(와\\)|\\(으\\)로|이에요|예요|으로|은|는|이|가|을|를|과|와|로)';
 const KO_JPICK=(c,j)=>{const k=KO_BAT(c);if(k<0)return j;const b=k>0,r=k===8;const J=j.replace(/[()\/]/g,'');
  if(J==='이에요'||J==='예요')return b?'이에요':'예요';if(/^(은는|는은|은|는)$/.test(J))return b?'은':'는';if(/^(이가|가이|이|가)$/.test(J))return b?'이':'가';
  if(/^(을를|를을|을|를)$/.test(J))return b?'을':'를';if(/^(와과|과와|과|와)$/.test(J))return b?'과':'와';return b&&!r?'으로':'로'};
-const KO_JR1=new RegExp('([가-힣\\u4e00-\\u9fff0-9])(\\((?!(?:으|은|는|이|가|을|를|과|와)\\))[^()]{1,14}\\))'+KO_JS+KO_JB,'g'),KO_JR2=new RegExp('([\\u4e00-\\u9fff])'+KO_JS+KO_JB,'g'),KO_JR3=new RegExp('([가-힣\\u4e00-\\u9fff0-9])”'+KO_JS+KO_JB,'g');
+const KO_JR1=new RegExp('([가-힣\\u4e00-\\u9fff0-9])(”?\\((?!(?:으|은|는|이|가|을|를|과|와)\\))[^()]{1,40}\\))'+KO_JS+KO_JB,'g'),KO_JR2=new RegExp('([\\u4e00-\\u9fff])'+KO_JS+KO_JB,'g'),KO_JR3=new RegExp('([가-힣\\u4e00-\\u9fff0-9])”'+KO_JS+KO_JB,'g');
 function KO_jfix(t){return t.replace(KO_JR1,(m,c,p,j)=>c+p+KO_JPICK(c,j)).replace(KO_JR2,(m,c,j)=>c+KO_JPICK(c,j)).replace(KO_JR3,(m,c,j)=>c+'”'+KO_JPICK(c,j))
  .replace(/([가-힣])를(?=[\s,.·!?:;”)]|$)/g,(m,c)=>KO_BAT(c)>0?c+'을':m).replace(/(겁재|정재|편재)을(?=[\s,.·!?:;”)]|$)/g,'$1를')}
 function KO_tidy(t){t=KO_jfix(t);return t.replace(/、/g,', ').replace(/。/g,'. ').replace(/（/g,'(').replace(/）/g,') ').replace(/「/g,'“').replace(/」/g,'”').replace(/：/g,': ')
