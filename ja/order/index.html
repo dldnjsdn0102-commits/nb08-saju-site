@@ -35,7 +35,8 @@ a{color:var(--teal)}
 <div class="f"><span class="lb">あなたの性別</span><select id="sx" aria-label="あなたの性別"><option value="F">女性</option><option value="M">男性</option></select></div>
 <div class="box"><p class="lb" style="margin-bottom:10px">AIポートレートの設定</p>
 <div class="row"><div><label for="spg">お相手の性別</label><select id="spg"><option value="">選択</option><option value="m">男性</option><option value="w">女性</option><option value="x">指定なし</option></select></div>
-<div><label for="spa">お相手の見た目</label><select id="spa"><option value="">選択</option><option value="eastasian">東アジア系</option><option value="seasian">東南アジア系</option><option value="southasian">南アジア系</option><option value="white">白人系</option><option value="black">黒人系</option><option value="latino">ラテン系</option><option value="mena">中東系</option><option value="mixed">ミックス</option></select></div></div>
+<div><label for="spa">お相手の見た目</label><select id="spa"><option value="">選択</option><option value="eastasian">東アジア系</option><option value="seasian">東南アジア系</option><option value="southasian">南アジア系</option><option value="white">白人系</option><option value="black">黒人系</option><option value="latino">ラテン系</option><option value="mena">中東系</option><option value="mixed">ミックス</option></select></div>
+<div class="f" style="margin-top:12px"><label for="spme">あなたのMBTI（任意）</label><select id="spme"><option value="">わからない・選ばない</option><option value="istj">ISTJ</option><option value="isfj">ISFJ</option><option value="infj">INFJ</option><option value="intj">INTJ</option><option value="istp">ISTP</option><option value="isfp">ISFP</option><option value="infp">INFP</option><option value="intp">INTP</option><option value="estp">ESTP</option><option value="esfp">ESFP</option><option value="enfp">ENFP</option><option value="entp">ENTP</option><option value="estj">ESTJ</option><option value="esfj">ESFJ</option><option value="enfj">ENFJ</option><option value="entj">ENTJ</option></select></div></div>
 <div class="err" id="e-sp" hidden></div><p class="hint">ポートレートはAIが描く架空の人物です。実在の人物ではありません。</p></div>
 <p class="price">¥1,980 <span style="font-size:16px;color:var(--mut);font-weight:400">（税込・決済はGumroad）</span></p>
 <button class="buy" type="submit">決済へ進む</button>
@@ -64,7 +65,7 @@ $('f').addEventListener('submit',ev=>{ev.preventDefault();['e-nm','e-bd','e-bp',
  if(!g||!a){er('e-sp','ポートレートの設定を選んでください。');bad=bad||(g?'spa':'spg')}
  if(bad){$(bad).focus();return}
  const t=$('bu').checked?'unknown':($('bt').value||'12:00');
- const code=bd+'|'+t+'|Asia/Tokyo|'+bp+'|'+$('sx').value+'|'+nm+'~sp:'+g+'.'+a;
+ const code=bd+'|'+t+'|Asia/Tokyo|'+bp+'|'+$('sx').value+'|'+nm+'~sp:'+g+'.'+a+($('spme').value?'.'+$('spme').value:'');
  const q=new URLSearchParams(location.search),ref=q.get('ref')||q.get('utm_source')||'';
  try{const W='https://delo-reading.deloshopdelo.workers.dev/v?h='+encodeURIComponent(location.hostname)+'&p='+encodeURIComponent('/out/ja-spouse')+'&r='+encodeURIComponent(document.referrer||'')+'&u='+encodeURIComponent(ref);navigator.sendBeacon?navigator.sendBeacon(W):(new Image().src=W)}catch(e){}
  location.href=CHECKOUT+'?order='+encodeURIComponent(code)+(ref?'&ref='+encodeURIComponent(ref):'');
