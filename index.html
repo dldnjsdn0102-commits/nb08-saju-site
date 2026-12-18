@@ -157,7 +157,7 @@ details{border-color:var(--line)}summary{color:var(--moon)}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 14px}.tiles a{position:relative;display:block;border-radius:16px;overflow:hidden;min-height:170px;color:#fff;text-decoration:none;box-shadow:0 0 0 1px rgba(242,232,213,.14),0 14px 30px rgba(0,0,0,.55)}.tiles img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.tiles span{position:absolute;left:0;right:0;bottom:0;padding:34px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-weight:700;font-size:19px;line-height:1.25}.tiles em{display:block;font-style:normal;font-weight:600;font-size:16px;color:#f2c9c4}
 .more{display:flex;flex-wrap:wrap;gap:8px 18px}.more a{display:inline-flex;align-items:center;min-height:44px;color:#90d3ca;font-size:17px;text-decoration:underline}
 .dob{display:grid;grid-template-columns:1.2fr .8fr 1fr;gap:8px;margin:4px 0 10px}.dob select,.dob input{min-height:54px;font-size:18px;border-radius:12px;border:1px solid rgba(242,232,213,.25);background:#15161a;color:#f2e8d5;padding:0 10px;width:100%}.free{display:flex;justify-content:center;align-items:center;min-height:58px;font-size:20px;font-weight:700;border-radius:14px;background:#2a6f68;color:#fff;text-decoration:none;border:0;width:100%}
-.hv .fine2{font-size:16px;color:#b7ad9c;margin:10px 0 0}</style></head><body>
+.hv .fine2{font-size:16px;color:#b7ad9c;margin:10px 0 0}</style><link rel="stylesheet" href="/shop/shop.css"><script src="/shop/shop.js" defer></script></head><body>
 
 <!-- hB-hero --><header class="hv"><div class="in"><div class="brand"><span class="mark" aria-hidden="true"></span>Korean Saju Reading</div>
 <p class="kick">Korean Saju · built from your birth minute</p><h1>What do you want to know?</h1>
@@ -166,12 +166,53 @@ details{border-color:var(--line)}summary{color:var(--moon)}
 <p class="fine2">Every reading is calculated from your own birth date, time and place. Illustrations generated with AI.</p>
 </div></header>
 
-<section class="band" id="readings"><div class="wrap">
-<h2>Choose your reading</h2>
-<p class="note" style="margin:-6px 0 18px">Every reading is built from your own birth chart and arrives by email, usually within about an hour. 7-day refund. For reflection and entertainment.</p>
-<ul class="ladder"><li><a href="order.html#glance"><span class="rn">2027 at a Glance <em>Start small</em></span><span class="rp">$3</span><span class="rd">Your Fire Goat year on one screen: your chart, your 2027 theme and your brightest months.</span></a></li><li><a href="order.html#love"><span class="rn">Love</span><span class="rp">$14</span><span class="rd">How you love, who you pull in, your partner seat and your 2027 love map.</span></a></li><li><a href="order.html#wealth"><span class="rn">Wealth &amp; Money</span><span class="rp">$14</span><span class="rd">How you earn, where money leaks and your 2027 money calendar.</span></a></li><li><a href="order.html#career"><span class="rn">Career &amp; Work</span><span class="rp">$14</span><span class="rd">Your working style, your path and your 2027 career calendar.</span></a></li><li><a href="order.html#business"><span class="rn">Business &amp; Startup</span><span class="rp">$14</span><span class="rd">Your founder type, engine and partners, and your 2027 business calendar.</span></a></li><li><a href="order.html#year"><span class="rn">2027 Year Ahead</span><span class="rp">$14</span><span class="rd">The Fire Goat year for you, month by month, with a twelve-month planner.</span></a></li><li><a href="order.html#compat"><span class="rn">Compatibility</span><span class="rp">$14</span><span class="rd">Two charts read together: your core, your seats and your 2027 together. Needs both people’s birth details.</span></a></li><li class="best"><a href="order.html#pick3"><span class="rn">Pick any 3 <em>Best value</em></span><span class="rp">$24</span><span class="rd">Three deep readings of your choice — $8 each instead of $14.</span></a></li><li><a href="order.html#everything"><span class="rn">Everything</span><span class="rp">$39</span><span class="rd">All six deep readings, the 28-page PDF reading and your 2027 planner.</span></a></li><li><a href="order.html#pdf"><span class="rn">28-page PDF reading</span><span class="rp">$19</span><span class="rd">The printable booklet below: eight characters, five elements, ten-year cycles and 2027 month by month.</span></a></li></ul>
-<p class="note" style="margin:16px 0 0">Not ready to pay? <a href="order.html#free">See a free preview</a> or try a <a href="free/day-animal/">free Day Pillar card</a>. New: <a href="today/">your luck today, free every day</a>.</p>
+<!-- shop:start (tools/shop/build.js로 만든 구역 — 직접 고치지 말 것) -->
+<section class="shp" id="readings" data-lang="en"><div class="shp-in">
+<p class="shp-kick">Red Thread · Korean Saju</p><h2 class="shp-h1">Choose your reading</h2><p class="shp-lead">Every reading is built from your own birth chart and arrives by email, usually within about an hour. 7-day refund. For reflection and entertainment.</p>
+<h3 class="shp-h">Try it free first</h3><div class="shp-frees"><a class="shp-free" href="/today/?ref=en_shop"><b>Your luck today</b><span>Love, money, work and helpers. Free every day</span><i aria-hidden="true">→</i></a><a class="shp-free" href="/free/day-animal/?ref=en_shop"><b>Free Day Pillar card</b><span>Your birth-day animal in one minute</span><i aria-hidden="true">→</i></a></div>
+<h3 class="shp-h">Browse by topic</h3><div class="shp-chips" role="group" aria-label="Browse by topic"><button type="button" class="shp-chip" data-f="all" aria-pressed="true">All</button><button type="button" class="shp-chip" data-f="love" aria-pressed="false">Love</button><button type="button" class="shp-chip" data-f="money" aria-pressed="false">Money</button><button type="button" class="shp-chip" data-f="work" aria-pressed="false">Work</button><button type="button" class="shp-chip" data-f="year" aria-pressed="false">2027</button><button type="button" class="shp-chip" data-f="two" aria-pressed="false">Two of us</button></div>
+<h3 class="shp-h shp-sr">All readings</h3><div class="shp-grid">
+<a class="shp-card" data-tags="love" data-id="spouse" href="/spouse/?ref=en_shop"><span class="shp-face"><img src="/free/img/yeon-face.webp" alt="Yeon" width="128" height="128" loading="lazy"></span>
+<span class="shp-body"><span class="shp-name">Future Partner</span><span class="shp-q">Who will I marry, and what will they look like?</span>
+<span class="shp-meta"><span class="shp-price">$14</span><span class="shp-tag">Free preview</span></span>
+<span class="shp-who">Read by Yeon</span></span></a>
+<a class="shp-card" data-tags="love" data-id="love" href="/order.html?ref=en_shop#love"><span class="shp-face"><img src="/free/img/yeon-face.webp" alt="Yeon" width="128" height="128" loading="lazy"></span>
+<span class="shp-body"><span class="shp-name">Love</span><span class="shp-q">Who do I pull in, and when do we meet?</span>
+<span class="shp-meta"><span class="shp-price">$14</span><span class="shp-tag">Free preview</span></span>
+<span class="shp-who">Read by Yeon</span></span></a>
+<a class="shp-card" data-tags="love two" data-id="compat" href="/order.html?ref=en_shop#compat"><span class="shp-face"><img src="/free/img/yeon-face.webp" alt="Yeon" width="128" height="128" loading="lazy"></span>
+<span class="shp-body"><span class="shp-name">Compatibility</span><span class="shp-q">Are the two of us truly a match?</span>
+<span class="shp-meta"><span class="shp-price">$14</span><span class="shp-tag">Free preview</span></span>
+<span class="shp-who">Read by Yeon</span></span></a>
+<a class="shp-card" data-tags="year" data-id="year" href="/order.html?ref=en_shop#year"><span class="shp-face"><img src="/free/img/seon-face.webp" alt="Seon" width="128" height="128" loading="lazy"></span>
+<span class="shp-body"><span class="shp-name">2027 Year Ahead</span><span class="shp-q">What will the Fire Goat year bring me, month by month?</span>
+<span class="shp-meta"><span class="shp-price">$14</span><span class="shp-tag">Free preview</span></span>
+<span class="shp-who">Read by Seon</span></span></a>
+<a class="shp-card" data-tags="year" data-id="glance" href="/order.html?ref=en_shop#glance"><span class="shp-face"><img src="/free/img/seon-face.webp" alt="Seon" width="128" height="128" loading="lazy"></span>
+<span class="shp-body"><span class="shp-name">2027 at a Glance</span><span class="shp-q">My 2027 theme and brightest months, on one screen</span>
+<span class="shp-meta"><span class="shp-price">$3</span><span class="shp-tag">Free preview</span></span>
+<span class="shp-who">Read by Seon</span></span></a>
+<a class="shp-card" data-tags="money" data-id="wealth" href="/order.html?ref=en_shop#wealth"><span class="shp-face"><img src="/free/img/kkebi-face.webp" alt="Kkebi" width="128" height="128" loading="lazy"></span>
+<span class="shp-body"><span class="shp-name">Wealth &amp; Money</span><span class="shp-q">How do I earn, and where does money leak?</span>
+<span class="shp-meta"><span class="shp-price">$14</span><span class="shp-tag">Free preview</span></span>
+<span class="shp-who">Read by Kkebi</span></span></a>
+<a class="shp-card" data-tags="work" data-id="career" href="/order.html?ref=en_shop#career"><span class="shp-face"><img src="/free/img/seon-face.webp" alt="Seon" width="128" height="128" loading="lazy"></span>
+<span class="shp-body"><span class="shp-name">Career &amp; Work</span><span class="shp-q">What work fits me, and when do I move?</span>
+<span class="shp-meta"><span class="shp-price">$14</span><span class="shp-tag">Free preview</span></span>
+<span class="shp-who">Read by Seon</span></span></a>
+<a class="shp-card" data-tags="money work" data-id="business" href="/order.html?ref=en_shop#business"><span class="shp-face"><img src="/free/img/kkebi-face.webp" alt="Kkebi" width="128" height="128" loading="lazy"></span>
+<span class="shp-body"><span class="shp-name">Business &amp; Startup</span><span class="shp-q">Am I a founder, and is 2027 the year?</span>
+<span class="shp-meta"><span class="shp-price">$14</span><span class="shp-tag">Free preview</span></span>
+<span class="shp-who">Read by Kkebi</span></span></a>
+<a class="shp-card" data-tags="year" data-id="pdf" href="/order.html?ref=en_shop#pdf"><span class="shp-face"><img src="/free/img/seon-face.webp" alt="Seon" width="128" height="128" loading="lazy"></span>
+<span class="shp-body"><span class="shp-name">28-page PDF reading</span><span class="shp-q">My whole chart as a printable booklet</span>
+<span class="shp-meta"><span class="shp-price">$19</span></span>
+<span class="shp-who">Read by Seon</span></span></a>
+</div>
+<h3 class="shp-h">Save with a bundle</h3><div class="shp-bundles"><a class="shp-bundle" href="/order.html?ref=en_shop#pick3"><b>Pick any 3</b><span class="shp-was">$14 each</span><span class="shp-bp">$24 for three</span><span class="shp-bn">Three deep readings of your choice: $8 each.</span></a><a class="shp-bundle" href="/order.html?ref=en_shop#everything"><b>Everything</b><span class="shp-was">Six readings + PDF + planner</span><span class="shp-bp">$39</span><span class="shp-bn">All six deep readings, the 28-page PDF and your 2027 planner.</span></a></div>
+<nav class="shp-langs" aria-label="Other languages"><a class="shp-lang" lang="ko" href="/ko/shop/">한국어</a><span class="shp-lang is-on" lang="en" aria-current="page">English</span><a class="shp-lang" lang="ja" href="/ja/#shop">日本語</a></nav>
 </div></section>
+<!-- shop:end -->
 
 <section class="band" id="samples"><div class="wrap">
 <h2>Five real pages from one reading</h2>
