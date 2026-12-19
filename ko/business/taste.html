@@ -273,7 +273,7 @@ lunar-javascript/lunar.js:
   const lvl = s => s >= 3 ? '강함' : s >= 1.5 ? '좋음' : s > 0 ? '무난' : s < 0 ? '주의' : '차분';
   const best2 = ms => ms.slice().sort((a, b) => b.sc - a.sc || a.m - b.m).slice(0, 2).map(o => MN[o.m - 1]);
   const careOf = ms => ms.filter(o => o.sc < 0).map(o => MN[o.m - 1]);
-  function branchRel(a, b) { if (a === b) return 'same'; if (HARM[a] === b) return 'harm'; if (TRIO.some(t => t.includes(a) && t.includes(b))) return 'trio'; if ((a + 6) % 12 === b) return 'clash'; if (HAI[a] === b) return 'hai'; return 'neutral'; }
+  function branchRel(a, b) { if (a === b) return 'same'; if (HARM[a] === b) return 'harm'; if (TRIO.some(t => t.includes(a) && t.includes(b) && (t[1] === a || t[1] === b))) return 'trio'; if ((a + 6) % 12 === b) return 'clash'; if (HAI[a] === b) return 'hai'; return 'neutral'; }
   // every visible character with its relation to the Day Master
   function chars(P) {
     const dm = P[2].s, out = [];
@@ -417,7 +417,7 @@ lunar-javascript/lunar.js:
     '2027년은 사업에 비견의 기운이 들어오는 해예요. 동업과 협업의 기회가 늘어나는 동시에 경쟁자도 함께 늘어나죠. 문서와 계약을 꼼꼼히 챙기며 신중하게 손을 잡아야 하는 해예요.',
     '2027년은 식상의 해예요. 새로운 제품이나 콘텐츠, 새로운 시작이 기다리고 있죠. 마음속에 품어둔 아이디어가 있었다면, 드디어 세상 밖으로 꺼내놓고 싶어지는 해랍니다.',
     '2027년은 재성의 기운을 품고 있어요. 매출과 계약, 현금 흐름이 활발해지는 시기지요. 바쁜 시기가 찾아오기 전에 내 노력과 작업의 가치를 제대로 매겨두는 것이 좋아요.',
-    '2027년은 관성의 기운이 흐르는 해예요. 규범과 계약, 공식적인 틀이 중요해집니다. 즉흥적으로 움직이기보다는 등록하고, 공영화하고, 체계적으로 정리하기에 참 좋은 해예요.',
+    '2027년은 관성의 기운이 흐르는 해예요. 규범과 계약, 공식적인 틀이 중요해집니다. 즉흥적으로 움직이기보다는 등록하고, 공식화하고, 체계적으로 정리하기에 참 좋은 해예요.',
     '2027년은 인성의 해예요. 배움과 멘토, 차분한 준비가 함께하죠. 지금 시스템을 다져두면, 성장은 자연스레 뒤따라 찾아올 거예요.'];
   const B_WHY = { wind: '편재의 기운이 떠오르네요. 거래나 새로운 고객, 적극적인 마케팅이 좋은 결실로 이어지기 쉬워요.', out: '식상의 기운이 가득해요. 출시하고, 발표하고, 제안해 보세요.', rob: '겁재의 기운이 꿈틀거려요. 동업자나 경쟁자, 혹은 무리한 할인 때문에 지출이 늘지 않는지 잘 살펴보세요.', clash: '이번 달은 일지와 충을 이루네요. 재협상이나 뜻밖의 상황이 생길 수 있으니, 여유 자금을 조금 마련해 두는 것이 좋아요.', harm: '이번 달은 일지와 합을 이뤄요. 이미 조율을 마친 사안에 도장을 찍거나 계약하기에 좋은 때랍니다.' };
   function readBusiness(P, mp) {
@@ -676,7 +676,7 @@ function read(inp){
     if(peach.has(mp.b)){sc+=2;why.push('peach')}
     if(rel(dm,mp.s)===pr||rel(dm,bMain[mp.b])===pr){sc+=1.5;why.push('star')}
     if(HARM[db]===mp.b){sc+=1.5;why.push('harm')}
-    else if(TRIO.some(t=>t.includes(db)&&t.includes(mp.b)&&db!==mp.b)){sc+=1;why.push('trio')}
+    else if(TRIO.some(t=>t.includes(db)&&t.includes(mp.b)&&db!==mp.b&&(t[1]===db||t[1]===mp.b))){sc+=1;why.push('trio')}
     if((db+6)%12===mp.b){sc-=2;why.push('clash')}
     months.push({m,mp,sc,why})}
   return{inp,P,dm,db,pr,cnt,order,stars,peach:[...peach],pp,yt,yB,months};
@@ -779,7 +779,7 @@ const LD_MON=[
 const LD_ACT={wood:['plan something you can grow together','begin a shared project','write down what you want this year'],fire:['say the warm thing out loud','plan a visible gesture','host, invite, celebrate'],earth:['keep the routine that works','show up in a practical way','cook, fix, make home'],metal:['have the clear conversation','set one kind boundary','keep every small promise'],water:['ask the deeper question','give yourself a pause before replying','go somewhere new together']};
 function ldYY(P){let y=0,n=0;P.forEach(p=>{if(!p)return;n+=2;y+=(p.s%2===0?1:0)+(bMain[p.b]%2===0?1:0)});return y/n>=0.625?0:y/n<=0.375?1:2}
 function ldSupport(P){const sc=ldYong(P).score;return sc>55?'strong':sc>=45?'balanced':'light'} // 12/19 정확도 ⑪: ext.strength와 같은 점수(55 초과 신강·45~55 중화·45 미만 신약)
-function ldBR(a,b){if(a===b)return'same';if(HARM[a]===b)return'harm';if(TRIO.some(t=>t.includes(a)&&t.includes(b)))return'trio';if((a+6)%12===b)return'clash';if(LD_HAI[a]===b)return'hai';return null}
+function ldBR(a,b){if(a===b)return'same';if(HARM[a]===b)return'harm';if(TRIO.some(t=>t.includes(a)&&t.includes(b)&&(t[1]===a||t[1]===b)))return'trio';if((a+6)%12===b)return'clash';if(LD_HAI[a]===b)return'hai';return null}
 const LD={
  love:X=>{const R=X.R;return [LD_NEED[R.dm],LD_STRONGEST[R.order[0]],LD_SUP[ldSupport(R.P)],LD_YY[ldYY(R.P)]]},
  seat:X=>{const R=X.R,g=tg(R.dm,bMain[R.db]),k=g.r*2+((R.dm%2)===(bMain[R.db]%2)?0:1);const out=[LD_SEATGOD[k][1]];
@@ -931,17 +931,17 @@ const WD_QGROUP=['동료: 친구, 파트너, 팀을 통해 재물이 움직여�
 const WD_DEC=['파트너와 동료의 대운: 팀워크와 연대를 통해 수입이 늘어나는 10년이에요','경쟁의 대운: 경쟁을 뚫고 열심히 노력해 결실을 맺되, 함께 쓰는 돈은 잘 지켜야 하는 10년이에요','손재주와 전문성의 대운: 즐겁게 익힌 기술이 든든한 수입원이 되어주는 10년이에요','과감한 도전의 대운: 기존의 틀을 깨고 새로운 방식으로 돈을 벌어가는 10년이에요','기회의 대운: 여러 거래와 부수입으로 활발하지만 기복도 있을 수 있는 10년이에요','알찬 결실의 대운: 꾸준한 수입과 저축으로 차곡차곡 자산을 쌓아가는 10년이에요','책임과 압박의 대운: 묵직한 책임감과 부단한 노력이 수입을 이끄는 10년이에요','자리와 직함의 대운: 직장이나 직책, 전문직 타이틀이 재물을 든든하게 받쳐주는 10년이에요','학문과 탐구의 대운: 남다른 깊이의 지식이 나만의 특별한 무기가 되어주는 10년이에요','든든한 지원을 받는 10년: 자격과 뒤를 받쳐주는 이들이 새로운 문을 열어줘요'];
 const WD={
  style:X=>{const R=X.R,dm=R.dm,wEl=EL[(Math.floor(dm/2)+2)%5],n=R.cnt[wEl]||0;const out=[WD_ELHAB[wEl],WD_HAVE[Math.min(n,3)]];
-  const miss=EL.filter(e=>!R.cnt[e]);miss.slice(0,2).forEach(e=>out.push(WD_MISS[e]));return out},
- pillars:X=>{const R=X.R,dm=R.dm,out=[];R.P.forEach((p,i)=>{if(!p)return;const P0='YMDH'[i];
-  if(i!==2)out.push(WD_SEATG(WD_POSCTX[P0+'s'],WD_GODMONEY[WD_K(dm,p.s)]));out.push(WD_SEATG(WD_POSCTX[P0+'b'],WD_GODMONEY[WD_K(dm,bMain[p.b])]))});return out},
+  const miss=EL.filter(e=>!R.cnt[e]&&e!==wEl);miss.slice(0,2).forEach(e=>out.push(WD_MISS[e]));return out},
+ pillars:X=>{const R=X.R,dm=R.dm,out=[],seen={};const put=(k,g)=>{const pos=WD_POSCTX[k];if(seen[g]){const n=seen[g].length+1;out.push(pos+'에도 '+WD_GODN[g]+'이(가) 있어요. '+(n===2?'앞의 '+seen[g][0]+'와(과) 같은 별이라, 그 성향이 한층 짙어져요.':'앞의 '+seen[g].join('·')+'에 이어 '+(n===3?'세':'네')+' 번째라, 이 성향이 사주 전체에 짙게 배어 있어요.'));seen[g].push(pos.slice(0,2));return}seen[g]=[pos.slice(0,2)];out.push(WD_SEATG(pos,WD_GODMONEY[g]))};R.P.forEach((p,i)=>{if(!p)return;const P0='YMDH'[i];
+  if(i!==2)put(P0+'s',WD_K(dm,p.s));put(P0+'b',WD_K(dm,bMain[p.b]))});return out},
  seat:X=>[WD_SEAT[WD_K(X.R.dm,bMain[X.R.db])]],
  months:X=>{const W=X.W;if(W._wd)return;W._wd=1;W.months.forEach(o=>{o.text+=' '+WD_MACT[WD_K(X.R.dm,o.q.s)]})},
  quarters:X=>{const dm=X.R.dm,nm=['1월부터 3월','4월부터 6월','7월부터 9월','10월부터 12월'],FM=['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],out=[];
   for(let q=0;q<4;q++){const ms=X.W.months.filter(o=>Math.floor((o.m-1)/3)===q);if(ms.length<3)continue;const top=ms.slice().sort((a,b)=>b.sc-a.sc)[0],low=ms.slice().sort((a,b)=>a.sc-b.sc)[0],sum=ms.reduce((a,o)=>a+o.sc,0);
-   out.push(`${nm[q]}: ${ms.map(o=>`${FM[o.m-1]}은 ${WD_GODN[WD_K(dm,o.q.s)]}`).join(', ')}의 기운이 천간으로 찾아와요. ${sum>=3?'수입 흐름에 힘이 실리는 시기예요.':sum<0?'가진 것을 잘 지키고 갈무리하는 시기예요.':'안정적이고 꾸준한 흐름이에요.'} 가장 좋은 달은 ${FM[top.m-1]}이에요. ${WD_QGROUP[tg(dm,top.q.s).r].replace(/^[^:]+: /,'')}.${low.m!==top.m?` 가장 신중하게 살필 달은 ${FM[low.m-1]}이에요.`:''}`)}return out},
+   out.push(`${nm[q]}: ${ms.map(o=>`${FM[o.m-1]}은 ${WD_GODN[WD_K(dm,o.q.s)]}`).join(', ')}의 기운이 천간으로 찾아와요. ${sum>=3?'수입 흐름에 힘이 실리는 시기예요.':sum<0?'가진 것을 잘 지키고 갈무리하는 시기예요.':'안정적이고 꾸준한 흐름이에요.'} ${(X.W.care||[]).includes(FM[top.m-1])?'':`가장 좋은 달은 ${FM[top.m-1]}이에요. ${WD_QGROUP[tg(dm,top.q.s).r].replace(/^[^:]+: /,'')}.`}${low.m!==top.m&&!(X.W.best||[]).includes(FM[low.m-1])?` 가장 신중하게 살필 달은 ${FM[low.m-1]}이에요.`:''}`.trim())}return out},
  decades:X=>{let L;try{L=ldYun(X.inp)}catch(e){return []}const dm=X.R.dm,by=+X.inp.date.slice(0,4),out=[];
   L.filter(o=>o.age>=16).slice(0,6).forEach(o=>{const st=S.indexOf(o.gz[0]);if(st<0)return;out.push({h:`${o.age}세${o.year?' · 시작: '+o.year:''} · ${o.gz}`,t:WD_DEC[WD_K(dm,st)][0].toUpperCase()+WD_DEC[WD_K(dm,st)].slice(1)+'.'})});return out},
- close:X=>{const R=X.R,dm=R.dm,wEl=EL[(Math.floor(dm/2)+2)%5];return [`재물운의 흐름을 정리해 보면요. 일간은 ${DMN[dm]}이고 재물 오행은 ${ELN[wEl]}이며, 배우자 자리에는 ${WD_GODN[WD_K(dm,bMain[R.db])]} 별이 자리하고 있어요. 2027년에 재물운이 가장 좋은 달은 ${X.W.best.join('·')}이에요. 이는 스스로를 돌아보기 위한 경향성일 뿐, 금융·투자·세무에 관한 전문적인 조언은 아니니 편안하게 참고해 주세요.`]}};
+ close:X=>{const R=X.R,dm=R.dm,wEl=EL[(Math.floor(dm/2)+2)%5];return [`재물운의 흐름을 정리해 보면요. 일간은 ${DMN[dm]}이고 재물 오행은 ${ELN[wEl]}이며, 배우자 자리에는 ${WD_GODN[WD_K(dm,bMain[R.db])]} 별이 자리하고 있어요. 2027년에 재물운이 가장 좋은 달은 ${X.W.best.join('·')}이에요.`]}};
 const WD_STAGE=['장생(長生): 작고 희망찬 시작에서 재물이 싹트니, 새로운 도전과 시도가 잘 맞아요.','목욕(沐浴): 소득의 기복이 있고 자주 변하니, 오르내림에 대비해 여유를 두는 편이 좋아요.','관대(冠帶): 스스로를 단정하게 드러낼 때 결실이 생겨요. 좋은 인상과 자격이 곧 수익으로 이어져요.','임관(臨官): 스스로 일구는 재물운이에요. 자신의 온전한 실력과 역량으로 대가를 받을 때 가장 빛나요.','제왕(帝旺): 재물을 향한 추진력이 매우 강해요. 무리하게 욕심내거나 혼자서만 밀어붙이지 않도록 유의해 보세요.','쇠(衰): 신중하고 보수적인 소비 습관을 지니며, 차곡차곡 쌓인 경험이 곧 자산이 돼요.','병(病): 돈에 대한 걱정이 실제보다 크게 느껴질 수 있어요. 단순하고 명확한 관리 방식이 마음을 편안하게 해 줄 거예요.','사(死): 한 가지 수입원에 깊이 집중하는 편이에요. 전문성을 살릴수록 결실이 따라와요.','묘(墓): 타고난 저축가이자 보관자예요. 가치를 잘 모아두지만, 때로는 지나치게 꽉 쥐고 있을 수도 있어요.','절(絶): 수입에 새로운 시작과 급격한 전환이 찾아올 수 있어요. 변화의 순간을 미리 대비해 두면 좋아요.','태(胎): 아이디어가 수익으로 이어지기까지는 숙성의 시간이 필요해요. 계획에 충분한 시간을 들여보세요.','양(養): 주변의 도움과 지지 속에서 재물이 자라나요. 가족이나 스승, 혹은 동반자가 기반을 다지는 데 힘이 되어 줘요.'];
 WD.stage=X=>{const R=X.R,out=[];const mb=R.P[1]&&R.P[1].b;if(mb!=null)out.push('일상의 일터인 월지에서 일간은 '+WD_STAGE[ldStage(R.dm,mb)].replace(/^([^:]+): /,'$1 단계예요. '));out.push('나 자신을 나타내는 일지에서는 '+WD_STAGE[ldStage(R.dm,R.db)].replace(/^([^:]+): /,'$1 단계로, 집에서 돈을 다루는 방식에 드러나요. '));return out};
 // ───── Wealth depth v0.2 (NB08 A 45회차, 12/12 19시) — hidden stems, money chain, branch links, vault timing, 2027 Goat, decade detail, month detail, habits. All chart-derived.
@@ -960,20 +960,22 @@ WD.hidden=X=>{const R=X.R,dm=R.dm,out=[];let hw=0;
  R.P.forEach((p,i)=>{if(!p)return;WD_HID[p.b].slice(1).forEach(s=>{const r=rel(dm,s);if(r===2)hw++;if(r!==2&&r!==1)return;
   out.push(`${POS[i]} 지지(${B[p.b]}, ${BA[p.b]}) 속에는 ${WD_GODN[WD_K(dm,s)]}에 해당하는 ${S[s]} ${ELN[sEl(s)]} 기운이 숨어 있어요. ${WD_HIDM[r===2?0:1][i]}`)})});
  if(!out.length)out.push('어느 지지에도 겉으로 드러난 글자 아래에 재성이나 식신의 기운이 따로 숨어 있지 않아요. 눈에 보이는 글자를 그대로 활용하면 되니, 재물 계획을 한눈에 명확하게 세우기 좋아요.');
- const n=X.W.n;out.push(hw?`이 숨은 기운까지 합하면 사주에 재성 글자가 모두 ${n+hw}개 있으며, 겉으로 드러난 것이 ${n}개, 속에 숨은 것이 ${hw}개예요.`:`숨겨진 층에 더 이상의 재성 글자가 없으므로, 겉으로 드러난 재성 글자 ${n}개가 사주의 재물운 전체를 보여 줘요.`);return out};
+ const n=X.W.n;out.push(hw?(n?`이 숨은 기운까지 합하면 사주에 재성 글자가 모두 ${n+hw}개예요. 겉으로 드러난 것이 ${n}개, 속에 숨은 것이 ${hw}개예요.`:`이 숨은 기운까지 합하면 사주에 재성 글자가 모두 ${hw}개예요. 겉으로 드러난 것은 없고 모두 속에 숨어 있어요.`):n?`속에 따로 숨은 재성 글자는 없어서, 겉으로 드러난 재성 글자 ${n}개가 재물운의 전부를 보여 줘요.`:`겉에도 속에도 재성 글자가 없어요. 재물은 재성이 들어오는 해와 달에 맞춰 의식적으로 불러들이는 편이에요.`);return out};
 WD.chain=X=>{const R=X.R,dm=R.dm,cs=wdChars(R),c=[0,1,2,3,4].map(r=>cs.filter(o=>rel(dm,o.s)===r).length),o=c[1],n=c[2],oc=c[3],pe=c[0],out=[];
  if(o&&n)out.push(`사주에 온전한 재물 흐름이 갖추어져 있어요. 식신 글자 ${o}개가 재성 글자 ${n}개를 돕고${oc?`, 재성은 다시 관성 글자 ${oc}개(직업, 직함, 계약)를 받쳐 줘요`:''}. 식신에서 재물로${oc?', 다시 자리와 계약으로':''} 이어지는 이 흐름은 가장 건강한 재물운 패턴이랍니다. 각 고리가 제 역할을 하도록 잘 이어가 보세요.`);
  else if(o)out.push(`사주에 식신 글자가 ${o}개 있지만 겉으로 드러난 재성 글자가 없어, 흐름이 한 단계 일찍 멈추는 편이에요. 나의 수입은 내가 만든 것에 의식적으로 가격을 매기고 판매하는 데 달려 있으니, 단순히 만드는 것만으로는 부족할 수 있어요.`);
  else if(n)out.push(`사주에 재성 글자를 ${n}개 품고 계시지만, 이를 생해 줄 식신 글자가 보이지 않네요. 직접 무언가를 만들어 내기보다는 직업이나 거래, 혹은 다른 사람을 통해 돈이 들어오는 편이에요. 시장에서 통할 나만의 기술 하나를 갖추신다면 재물의 든든한 원천이 되어줄 거예요.`);
  else out.push(`겉으로 드러난 식신이나 재성 글자가 모두 없네요. 대신 재물이 ${pe>=c[3]&&pe>=c[4]?'사람과 파트너십':c[3]>=c[4]?'조직 틀: 직장, 역할, 계약':'배움과 지원: 자격, 멘토, 가족'} 쪽을 통해 흐르는 편이니, 그곳부터 먼저 차근차근 기반을 다져보세요.`);
- if(pe>n)out.push(`사주에서 비견이 재성 글자보다 많아요 (${pe} 대 ${n}). 고전에서는 적은 동전을 두고 여러 손이 모여드는 군겁쟁재의 형상으로 보기도 하지요. 내 이름으로 직접 벌고, 공동으로 굴리는 몫은 작게 유지하는 편이 좋아요.`);
- else if(n>pe+1)out.push(`재성 글자가 비견보다 많네요 (${n} 대 ${pe}). 혼자서 편안하게 쥐고 있기에는 더 많은 돈이 오가는 흐름이라, 다른 분들보다 체계적인 시스템과 조력자의 도움이 훨씬 중요해요.`);
- else out.push(`비견과 재성 글자의 수가 엇비슷한 편이에요 (${pe}개와 ${n}개). 조건만 명확히 해둔다면, 다른 사람과 나누면서도 내 몫을 충분히 지켜낼 수 있어요.`);return out};
-WD.branches=X=>{const R=X.R,out=[],K='YMDH',wEl=EL[(Math.floor(R.dm/2)+2)%5];
+ if(pe>=2&&pe>n)out.push(`사주에서 비견이 재성 글자보다 많아요(비견 ${pe}개, 재성 ${n?n+'개':'없음'}). 고전에서는 적은 동전을 두고 여러 손이 모여드는 군겁쟁재의 형상으로 보기도 하지요. 내 이름으로 직접 벌고, 공동으로 굴리는 몫은 작게 유지하는 편이 좋아요.`);
+ else if(pe<=1&&!n)out.push(`비견도 재성도 적은 편이에요. 돈을 두고 다투는 손이 적으니, 내 몫을 정하는 기준만 분명히 세워 두면 돼요.`);
+ else if(n>pe+1)out.push(`재성 글자가 비견보다 많네요(재성 ${n}개, 비견 ${pe?pe+'개':'없음'}). 혼자서 편안하게 쥐고 있기에는 더 많은 돈이 오가는 흐름이라, 다른 분들보다 체계적인 시스템과 조력자의 도움이 훨씬 중요해요.`);
+ else out.push(`비견과 재성 글자의 수가 엇비슷한 편이에요(비견 ${pe?pe+'개':'없음'}, 재성 ${n?n+'개':'없음'}). 조건만 명확히 해둔다면, 다른 사람과 나누면서도 내 몫을 충분히 지켜낼 수 있어요.`);return out};
+WD.branches=X=>{const R=X.R,out=[],TG=[],K='YMDH',wEl=EL[(Math.floor(R.dm/2)+2)%5];
  for(let i=0;i<4;i++)for(let j=i+1;j<4;j++){const a=R.P[i],b=R.P[j];if(!a||!b||a.b===b.b)continue;const key=K[i]+K[j],h=`당신의 ${POS[i]} 지지(${BA[a.b]})와 ${POS[j]} 지지(${BA[b.b]})`;
   if((a.b+6)%12===b.b)out.push(`${h}은(는) 서로 충을 이뤄요. ${WD_AREA[i]} 영역과 ${WD_AREA[j]} 영역이 서로 반대 방향으로 끌어당겨요. ${WD_CLT[key]}`);
   else if(HARM[a.b]===b.b)out.push(`${h}은(는) 서로 합을 이뤄요. ${WD_AREA[i]} 영역과 ${WD_AREA[j]} 영역이 서로를 든든하게 받쳐줘요. ${WD_HMT[key]}`);
-  else{const t=TRIO.findIndex(g=>g.includes(a.b)&&g.includes(b.b));if(t>=0){const te=EL[[4,1,3,0][t]];out.push(`${h}은(는) 같은 ${ELN[te]} 기운의 흐름을 함께 타서, 좋든 나쁘든 ${WD_AREA[i]} 영역과 ${WD_AREA[j]} 영역이 함께 움직이는 경향이 있어요.${te===wEl?' 그 흐름이 바로 당신의 재성 오행이에요. 재물과 아주 든든하게 이어져 있죠.':''}`)}}}
+  else{const t=TRIO.findIndex(g=>g.includes(a.b)&&g.includes(b.b)&&(g[1]===a.b||g[1]===b.b));if(t>=0){if(!TG[t]){TG[t]=[];out.push(TG[t])}[i,j].forEach(k=>{if(!TG[t].includes(k))TG[t].push(k)})}}}
+ TG.forEach((ix,t)=>{if(!ix)return;ix.sort();const te=EL[[4,1,3,0][t]],k=out.indexOf(ix),many=ix.length>2;out[k]=`당신의 ${ix.map(i=>POS[i]).join('·')} 지지(${ix.map(i=>BA[R.P[i].b]).join('·')})${many?'는 모두':'은(는)'} 같은 ${ELN[te]} 기운의 흐름을 함께 타서, 좋든 나쁘든 ${many?ix.map(i=>WD_AREA[i]).join(', ')+' 영역이 한데':WD_AREA[ix[0]]+' 영역과 '+WD_AREA[ix[1]]+' 영역이 함께'} 움직이는 경향이 있어요.${te===wEl?' 그 흐름이 바로 당신의 재성 오행이에요. 재물과 아주 든든하게 이어져 있죠.':''}`});
  if(!out.length)out.push('사주의 지지들끼리 서로 충하거나 합하는 기운이 없어요. 재정과 관련된 영역들이 각자 독립적으로 움직여서, 일터의 일은 일터에 깔끔하게 머무는 편이에요. 덕분에 돈 관리를 구획별로 나누기는 수월하지만, 필요할 때는 의식적으로 서로를 연결해 주는 노력이 필요해요.');return out};
 WD.vault=X=>{const R=X.R,dm=R.dm,wi=(Math.floor(dm/2)+2)%5,wEl=EL[wi],vb=WD_VLT[wi];
  if(vb==null)return [`당신의 재성(재물 기운)은 흙 기운이에요. 고전 사주에서는 흙 자체를 이미 저장고로 보기에, 따로 찾아볼 재고(재물 창고) 지지가 없답니다. 대신 모으는 힘은 사주에 흙 기운이 얼마나 있는지로 나타나요: ${R.cnt.earth?R.cnt.earth+'개의 글자에 있어, 번 돈을 모아두는 자연스러운 밑바탕이 되어줘요.':'어느 글자에도 없어서, 저축은 자동이체처럼 묶어두는 방식을 활용해 의식적으로 만들어가는 습관이 되어줄 거예요.'}`];
@@ -985,7 +987,7 @@ WD.goat=X=>{const R=X.R,dm=R.dm,out=[],g=7;let hit=0;
  R.P.forEach((p,i)=>{if(!p)return;let t='';if(p.b===g)t='기운이 겹쳐져, 그곳에서 일어나는 일들이 한층 더 증폭되는 한 해예요.';else if((p.b+6)%12===g)t='변화의 바람이 크게 일어나는 자리예요. 결정할 일이 쌓이기 전에 연초에 미리 점검해 보세요.';else if(HARM[p.b]===g)t='한결 편안하고 협조적인 한 해를 맞이해요.';else if(TRIO[3].includes(p.b))t='나무 기운과 어우러져 성장의 힘을 더해줘요.';
   if(t){hit++;out.push(`2027년의 양(未)이 당신의 ${POS[i]} 지지(${BA[p.b]})를 만나요. ${WD_AREA[i]} 영역은 ${t}`)}});
  if(!hit)out.push('2027년의 양은 당신의 어떤 지지와도 충하거나 합하지 않아요. 내 기반을 흔들기보다는 외부로부터 자연스럽게 재물 관련 흐름을 가져오는 해예요.');
- out.unshift(`세운의 천간인 정(丁)화는 당신에게 ${WD_GODN[WD_K(dm,3)]}에 해당하고, 지지인 양(미토)은 그 아래에 ${WD_GODN[WD_K(dm,5)]}의 기운을 품고 있어요.`);return out};
+ out.unshift(`세운의 천간인 정(丁)화는 당신에게 ${WD_GODN[WD_K(dm,3)]}에 해당하고, 지지인 미(未)토는 그 아래에 ${WD_GODN[WD_K(dm,5)]}의 기운을 품고 있어요.`);return out};
 const WD_DEC0=WD.decades;
 WD.decades=X=>{let L;try{L=ldYun(X.inp)}catch(e){return []}const R=X.R,dm=R.dm,db=R.db,wi=(Math.floor(dm/2)+2)%5,vb=WD_VLT[wi],base=WD_DEC0(X);
  const D=L.filter(o=>o.age>=16).slice(0,6).filter(o=>S.indexOf(o.gz[0])>=0);
@@ -1001,8 +1003,8 @@ WD.months=X=>{const W=X.W;if(W._wd)return;W._wd=1;const R=X.R,dm=R.dm,wi=(Math.f
   R.P.forEach((p,i)=>{if(!p||i===2)return;if((p.b+6)%12===q.b)t+=` 당신의 ${POS[i]} 지지와 충을 이루니, ${WD_AREA[i]} 영역을 한 번 더 차분히 점검해 보세요.`;else if(HARM[p.b]===q.b)t+=` ${POS[i]} 지지와 합을 이루어 ${WD_AREA[i]}에 도움이 돼요.`});
   if(vb!=null&&q.b===vb)t+=' 재고의 달이니 무언가를 차곡차곡 모아두면 좋아요.';else if(vb!=null&&q.b===(vb+6)%12)t+=' 재고가 열리는 달이에요. 그동안 쌓아둔 노력이 결실을 맺을 수 있어요.';
   o.text+=t+' '+WD_MACT[WD_K(dm,q.s)]})};
-WD.habits=X=>{const R=X.R,dm=R.dm,cs=wdChars(R),c=[0,1,2,3,4].map(r=>({r,n:cs.filter(o=>rel(dm,o.s)===r).length})).sort((a,b)=>b.n-a.n||a.r-b.r).slice(0,3);
- return ['사주에서 가장 많은 비중을 차지하는 십성 무리에서 엿보이는 세 가지 돈 습관이에요:'].concat(c.map((o,k)=>`${k+1}. ${WD_GRP[o.r]} (내 글자 중 ${o.n}개): ${WD_HAB[o.r][0].toUpperCase()+WD_HAB[o.r].slice(1)}`))};
+WD.habits=X=>{const R=X.R,dm=R.dm,cs=wdChars(R),c=[0,1,2,3,4].map(r=>({r,n:cs.filter(o=>rel(dm,o.s)===r).length})).sort((a,b)=>b.n-a.n||a.r-b.r).filter(o=>o.n>0).slice(0,3);
+ return [`사주에서 가장 많은 비중을 차지하는 십성 무리에서 엿보이는 ${['한','두','세'][c.length-1]} 가지 돈 습관이에요:`].concat(c.map((o,k)=>`${k+1}. ${WD_GRP[o.r]} (내 글자 중 ${o.n}개): ${WD_HAB[o.r][0].toUpperCase()+WD_HAB[o.r].slice(1)}`))};
 // ───── Wealth depth v0.3 (45회차) — five elements as money groups, life-area pillars, decade stages.
 const WD_BAL=[['돈에 관한 결정을 스스로 내리는 편이에요. 큰 결정을 내릴 땐 다른 사람의 의견도 한 번 들어보세요.','무리하지 않으면서도 협상을 잘 이끌 만큼 충분한 자기 확신이 있어요.','자립심이 강한 편이에요. 다만 고집을 부리거나 돈을 빌리려는 지인은 주의하세요.'],
  ['식신의 기운이 약한 편이에요. 가만히 있어도 알아서 팔리진 않으니, 내가 하는 일의 가치를 스스로 명확히 매겨보는 게 좋아요.','잘 쓸 수 있는 식신의 통로가 있어요. 기술 하나가 부수입을 든든하게 받쳐줄 수 있어요.','식신의 기운이 넘쳐서 아이디어가 실행을 앞서갈 수 있어요. 다음 일을 시작하기 전에 먼저 끝맺고 결실을 보는 것이 좋아요.'],
@@ -1018,15 +1020,17 @@ WD.balance=X=>{const R=X.R,dm=R.dm,out=['오행으로 살펴보는 나의 재물
 WD.life=X=>{const R=X.R,dm=R.dm,out=[];[0,1,3].forEach(i=>{const p=R.P[i];if(!p)return;const gs=rel(dm,p.s),gb=rel(dm,bMain[p.b]);
  out.push(`${WD_AREA[i]}을(를) 보여 주는 ${POS[i]} 기둥은 ${S[p.s]}${B[p.b]}, 천간은 ${WD_GODN[WD_K(dm,p.s)]}이고 지지는 ${WD_GODN[WD_K(dm,bMain[p.b])]}(이)에요. ${WD_LIFE[i][gb]}${gs===gb?' 두 글자가 같은 기운에 속해 있어 이 흐름이 더욱 또렷해져요.':' '+WD_LIFE[i][gs]}`)});
  if(!R.P[3])out.push('태어난 시간을 알지 못하여, 저축과 말년을 나타내는 시주 자리는 억지로 짐작하지 않고 비워두었어요.');return out};
+const WD_STAGE_D=['장생(長生): 이 10년은 새싹처럼 재물이 막 움트는 때라, 처음 해 보는 일에 마음을 열수록 좋아요.','목욕(沐浴): 이 10년은 수입이 출렁이기 쉬워요. 좋은 해에 모아 두었다가 빠듯한 해를 메워 가세요.','관대(冠帶): 이 10년은 자격과 이름을 갖추는 만큼 몸값이 올라가요.','임관(臨官): 이 10년은 내 힘으로 서는 때예요. 실력만큼 정당하게 받는 구조를 만들어 두세요.','제왕(帝旺): 이 10년은 기운이 가장 센 때예요. 크게 벌 수 있는 만큼 무리한 확장만 조심하면 돼요.','쇠(衰): 이 10년은 속도를 늦추고 지키는 때예요. 쌓아 온 경험을 자산으로 바꿔 두세요.','병(病): 이 10년은 걱정이 앞서기 쉬워요. 통장과 지출을 단순하게 정리할수록 마음이 놓여요.','사(死): 이 10년은 한 우물을 깊게 파는 때예요. 여러 일을 벌이기보다 전문 분야 하나에 힘을 모아 보세요.','묘(墓): 이 10년은 모으고 거두는 때예요. 다만 너무 꽉 쥐기보다 쓸 곳에는 쓰는 편이 좋아요.','절(絶): 이 10년은 수입 구조가 크게 바뀌기 쉬워요. 끝과 시작이 겹치니 비상금을 넉넉히 두세요.','태(胎): 이 10년은 씨앗을 품는 때예요. 당장 거두기보다 오래 키울 계획에 시간을 들여 보세요.','양(養): 이 10년은 주변의 도움 속에서 자라는 때예요. 가족·스승·동반자의 손을 기꺼이 잡으세요.'];
 const WD_DEC1=WD.decades;
 WD.decades=X=>{let L;try{L=ldYun(X.inp)}catch(e){return []}const dm=X.R.dm,D=L.filter(o=>o.age>=16).slice(0,6).filter(o=>S.indexOf(o.gz[0])>=0);
- return WD_DEC1(X).map((o,k)=>{const d=D[k],bb=d?B.indexOf(d.gz[1]):-1;if(bb<0)return o;const st=WD_STAGE[ldStage(dm,bb)],c=st.indexOf(':');
+ return WD_DEC1(X).map((o,k)=>{const d=D[k],bb=d?B.indexOf(d.gz[1]):-1;if(bb<0)return o;const st=WD_STAGE_D[ldStage(dm,bb)],c=st.indexOf(':');
   return {h:o.h,t:o.t+` 이곳에서 당신의 일간은 ${st.slice(0,c)}에 자리해요. ${st.slice(c+2)}`}})};
 // ───── Wealth depth v0.4 (45회차) — five money years 2027-2031, monthly 12-stage, wealth seats by life stage.
 const WD_YSUM=['동료와 함께 나누는 해; 노력은 나누되 책임은 분명히 구분해 보세요','직접 만들어 세상에 내놓는 해; 나의 결과물이 곧 수입으로 이어져요','직접적인 재물이 들어오는 해; 금전 흐름이 활발해지니 차곡차곡 모아둘 자리를 마련해 두세요','책임과 질서가 자리 잡는 해; 무게감 있는 역할을 맡으며 수입이 자라나요','배움과 든든한 지원을 얻는 해; 훗날 결실이 될 토대를 다져보세요'];
+const WD_YSUM10=['동료와 함께 나누는 해; 노력은 나누되 책임은 분명히 구분해 보세요','경쟁 속에서 몫을 지켜 내는 해; 함께 쓰는 돈과 빌려주는 돈에는 선을 그어 두세요','직접 만들어 세상에 내놓는 해; 즐겁게 다듬은 기술이 꾸준한 수입이 돼요','새로운 방식으로 이름을 알리는 해; 나의 결과물과 말솜씨가 곧 수입으로 이어져요','움직이는 만큼 돈이 도는 해; 거래와 부수입이 활발하니 들어온 돈을 모아둘 자리를 먼저 마련해 두세요','차곡차곡 쌓이는 해; 고정 수입과 저축 계획을 손보면 결실이 단단해져요','책임과 압박 속에서 자라는 해; 무거운 역할을 맡는 만큼 대가도 분명히 챙기세요','자리와 직함이 수입을 받쳐 주는 해; 승진이나 계약 조건을 다시 살펴보세요','남다른 지식이 돈이 되는 해; 틈새 전문 분야를 깊게 파 두세요','배움과 든든한 지원을 얻는 해; 자격과 인맥이 훗날 결실이 될 토대를 다져 줘요'];
 const WD_AGE=['유년기와 가족의 울타리 안에서 보내는 시절','20대부터 40대까지, 일과 사회 활동을 통해 펼쳐지는 시기','인생의 중년기이자 가정과 동반자를 통해 꾸려가는 시기','인생의 후반기, 차곡차곡 모은 저축과 나를 위해 일군 결실의 시기'];
 WD.years=X=>{const R=X.R,dm=R.dm,db=R.db,out=['한눈에 보는 5년간의 재물 흐름 (사주의 한 해는 매년 2월 초 입춘에 시작해요):'];
- for(let y=2027;y<=2031;y++){const s=((y-4)%10+10)%10,b=((y-4)%12+12)%12;const _ys=WD_YSUM[rel(dm,s)].split('; '),_g=WD_GODN[WD_K(dm,s)];let t=`${y}년 · ${S[s]}${B[b]}(${BA[b]}의 해): ${(y-2027)%2?`${_g}의 기운이 앞장서요.`:`천간에 ${_g}이(가) 자리해요.`} ${_ys[0]}예요. ${_ys.slice(1).join(' ')}.`;
+ for(let y=2027;y<=2031;y++){const s=((y-4)%10+10)%10,b=((y-4)%12+12)%12;const _ys=WD_YSUM10[WD_K(dm,s)].split('; '),_g=WD_GODN[WD_K(dm,s)];let t=`${y}년 · ${S[s]}${B[b]}(${BA[b]}의 해): ${(y-2027)%2?`${_g}의 기운이 앞장서요.`:`천간에 ${_g}이(가) 자리해요.`} ${_ys[0]}예요. ${_ys.slice(1).join(' ')}.`;
   if((db+6)%12===b)t+=' 지지가 일지와 충을 이루니, 집안 돈의 흐름에 변동이 생길 수 있어요.';else if(HARM[db]===b)t+=' 지지가 일지와 합을 이루니, 함께 나누는 돈의 흐름이 한결 편안해질 수 있어요.';
   out.push(t)}return out};
 WD.mstage=X=>{const dm=X.R.dm,FM=['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'];const g={};
@@ -1271,8 +1275,8 @@ CD.decade=X=>{let L;try{L=ldYun(X.inp)}catch(e){return []}const d=L.find(o=>o.ye
  const k=WD_K(X.R.dm,st),mb=X.R.P[1].b;let t=`일적으로 지금 당신은 ${CD_DEC[k].replace(/: /,'에 있어요. ')}. ${d.year}년(${d.gz})에 시작되어 ${d.year+10}년까지 이어져요.`;
  if((mb+6)%12===bb)t+=' 대운의 지지가 관록궁과 충(沖)을 이루고 있어, 이번 10년은 직장이나 활동 분야를 바꿀 가능성이 가장 높은 시기예요.';else if(HARM[mb]===bb)t+=' 대운의 지지가 관록궁과 합(合)을 이루고 있어, 일터에서 한결 안정되고 생산적인 10년을 보내기 좋아요.';else if(mb===bb)t+=' 대운의 지지가 관록궁과 같은 글자로 반복되어, 본래 타고난 일하는 방식과 기운이 두 배로 강해져요.';
  return [t]};
-CD.y27=X=>{const R=X.R,dm=R.dm,mb=R.P[1].b,a=WD_K(dm,3),b=WD_K(dm,5);let t=`2027년 세운의 천간은 ${WD_GODN[a]}성이고 양(미토)의 지지에는 ${WD_GODN[b]}을(를) 품고 있어요. 일적으로는 ${CD_PAL[a].split(': ')[1]}`;
- t+=mb===1?' 지지의 양(미토)이 관록궁(소)과 충(沖)을 이루니, 올해는 역할이나 팀, 자리나 직장의 변화가 찾아올 수 있어요. 막연히 기다리기보다는 미리 계획해 두는 편이 좋아요.':mb===7?' 지지의 양(미토)이 관록궁 본래의 지지와 같아서, 2027년에는 일하는 패턴이 두 배로 뚜렷해져요. 잘 풀리는 일은 더 힘을 받고, 맞지 않던 부분은 더는 그냥 넘어가기 어려워질 수 있어요.':HARM[mb]===7?' 지지의 양(미토)이 관록궁과 합(合)을 이루니, 2027년 일터에는 화합의 기운이 감돌아요. 협약을 맺거나 힘을 합치기에 참 좋은 해예요.':' 지지의 양(미토)이 관록궁과 충도 합도 이루지 않아, 일에서의 변화는 온전히 내가 선택하고 결정하는 대로 흘러가요.';
+CD.y27=X=>{const R=X.R,dm=R.dm,mb=R.P[1].b,a=WD_K(dm,3),b=WD_K(dm,5);let t=`2027년 세운의 천간은 ${WD_GODN[a]}성이고 지지 미(未)토에는 ${WD_GODN[b]}을(를) 품고 있어요. 일적으로는 ${CD_PAL[a].split(': ')[1]}`;
+ t+=mb===1?' 지지의 미(未)토가 관록궁(소)과 충(沖)을 이루니, 올해는 역할이나 팀, 자리나 직장의 변화가 찾아올 수 있어요. 막연히 기다리기보다는 미리 계획해 두는 편이 좋아요.':mb===7?' 지지의 미(未)토가 관록궁 본래의 지지와 같아서, 2027년에는 일하는 패턴이 두 배로 뚜렷해져요. 잘 풀리는 일은 더 힘을 받고, 맞지 않던 부분은 더는 그냥 넘어가기 어려워질 수 있어요.':HARM[mb]===7?' 지지의 미(未)토가 관록궁과 합(合)을 이루니, 2027년 일터에는 화합의 기운이 감돌아요. 협약을 맺거나 힘을 합치기에 참 좋은 해예요.':' 지지의 미(未)토가 관록궁과 충도 합도 이루지 않아, 일에서의 변화는 온전히 내가 선택하고 결정하는 대로 흘러가요.';
  return [t]};
 CD.why=X=>{const dm=X.R.dm,ms=X.C.months,s=ms.slice().sort((a,b)=>b.sc-a.sc||a.m-b.m),out=[],F=YD_FM;
  s.slice(0,2).forEach(o=>out.push(`${F[o.m-1]} (${S[o.q.s]}${B[o.q.b]}): 천간에 ${WD_GODN[WD_K(dm,o.q.s)]}, 지지에는 ${WD_GODN[WD_K(dm,bMain[o.q.b])]}이(가) 함께해요. ${o.text} 명분과 구체적인 수치, 원하는 조건을 명확히 챙겨서 나서 보세요.`));
@@ -1293,7 +1297,7 @@ CD.habits=X=>{const k=WD_K(X.R.dm,X.R.P[1].s),h=YD_HAB[k];return [`${WD_GODN[k]}
 const CD_PITCH=['면접이나 협상에서는 그동안 쌓아온 오랜 실적을 보여줄 때 승산이 커져요. 수년에 걸친 성장 사례를 준비해 보세요.','분위기를 파악하고 유대감을 형성할 때 유리해요. 당신의 주장을 펴기 전에 먼저 질문을 던져보세요.','에너지와 비전으로 승부를 보세요. 먼저 큰 그림을 제시한 뒤, 그것을 입증해 나가는 게 좋아요.','치밀함과 꼼꼼함으로 승부를 보세요. 아무도 눈치채지 못한 결정적인 디테일 하나를 준비해 보세요.','안심하고 맡길 수 있는 사람이라는 인상을 줄 때 유리해요. 흔들림 없는 신뢰감과 절대 놓치지 않을 책임감을 강조해 보세요.','다른 이들의 성공을 어떻게 도왔는지 보여줄 때 승산이 커져요. 당신이 성장시킨 사람들에 대해 이야기해 보세요.','결단력으로 승부를 보세요. 원하는 조건이나 금액을 먼저 분명하게 제시하는 게 좋아요.','완성도로 승부를 보세요. 최고의 작업물이 지닌 기준을 보여주고, 그 결과물이 스스로 말하게 하세요.','생각들을 연결할 때 승기를 잡을 수 있어요. 전체 시스템을 꿰뚫어 보는 시야를 보여주세요.','남다른 통찰력으로 승부수를 띄워보세요. 문제의 본질을 새롭게 바라보게 만드는 날카로운 관찰 하나를 나누는 거예요.'];
 CD.pitch=X=>[CD_PITCH[X.R.dm]];
 CD.pay=X=>{const ch=CD_CH(X),w=ch.filter(c=>c.k>>1===2),wf=w.filter(c=>c.k===4).length,sw=w.length-wf;
- return [w.length?`급여에 관해서는, 사주에 재성을 ${w.length}개 (편재 ${wf}개, 정재 ${sw}개) 지니고 계시네요. ${wf>sw?'성과급이나 보너스, 또는 개인 고객을 통해 벌어들일 때 결실이 가장 커요.':sw>wf?'예측할 수 있는 뚜렷한 급여와 꾸준한 연봉 인상이 보장될 때 수익을 가장 탄탄하게 올려요.':'기본급에 더해 본인이 기여한 만큼의 성과급을 함께 챙길 때 능력을 가장 잘 발휘해요.'}`:'급여에 관해서는, 재성이 보이지 않을 땐 돈보다 실력과 자리가 먼저 따르는 법이에요. 역할과 직함을 먼저 협상하시면 보수는 자연스레 따라올 거예요.']};
+ return [w.length?`급여에 관해서는, 사주에 재성을 ${w.length}개${wf&&sw?` (편재 ${wf}개, 정재 ${sw}개)`:w.length===1?(wf?'(편재)':'(정재)'):wf?'(모두 편재)':'(모두 정재)'} 지니고 계시네요. ${wf>sw?'성과급이나 보너스, 또는 개인 고객을 통해 벌어들일 때 결실이 가장 커요.':sw>wf?'예측할 수 있는 뚜렷한 급여와 꾸준한 연봉 인상이 보장될 때 수익을 가장 탄탄하게 올려요.':'기본급에 더해 본인이 기여한 만큼의 성과급을 함께 챙길 때 능력을 가장 잘 발휘해요.'}`:'급여에 관해서는, 재성이 보이지 않을 땐 돈보다 실력과 자리가 먼저 따르는 법이에요. 역할과 직함을 먼저 협상하시면 보수는 자연스레 따라올 거예요.']};
 // ───── Career depth v0.3 (NB08 A 48회차, 12/12 22시) — element balance at work, CV words, year/day/hour pillars against the career palace,
 // strain pattern, career decades by age, month-by-month pillar contacts, reflection questions. Tendencies for reflection, not career advice.
 const CD_GW=['동등한 이들과 함께 일하며 내 목소리 지키기','내 몫을 위해 경쟁하고 당당히 지켜내기','무언가를 만들고, 가르치거나, 표현해내기','기존 요구에 질문을 던지고 더 나은 방안을 제안하기','새로운 기회나 고객, 계약을 적극적으로 포착하기','숫자를 꼼꼼히 정돈하고 약속한 결과를 빈틈없이 전하기','압박 속에서도 까다로운 목표에 과감히 도전하기','책임을 기꺼이 받아들이고 정해진 절차를 충실히 따르기','남다른 무언가를 깊이 연구하고 분석하거나 기획하기','배움을 넓혀 자격을 갖추거나 멘토를 찾기'];
@@ -1344,15 +1348,15 @@ CD.mstem=X=>{const R=X.R,ps=R.P[1].s,tie=[],same=[];X.C.months.forEach(o=>{if(CD
  return [t]};
 // v0.3c — hidden layers of each 2027 month, the Goat's three hidden stems at work, questions to ask an employer, ideal setting.
 CD.mhidden=X=>{const dm=X.R.dm;return [`2027년 각 달마다 일터의 분위기를 만들어가는 숨은 십성이에요: ${X.C.months.map(o=>{const k=WD_K(dm,bMain[o.q.b]);return `${YD_FM[o.m-1]}, ${WD_GODN[k]} (${CD_GW[k].split(' 그리고 ')[0]})`}).join('; ')}.`]};
-CD.goat=X=>{const dm=X.R.dm,h=WD_HID[7];return [`2027년 정미년의 양(미토)에는 세 천간이 숨어 있고, 각 글자는 저마다 다른 십성이 되어주어요: ${h.map(s=>`${S[s]}은(는) 당신의 ${WD_GODN[WD_K(dm,s)]}이에요`).join(', ')}. 올 한 해의 큰 흐름 아래 숨겨진 과제들이에요: ${h.map(s=>`${S[s]}은(는) 당신에게 ${CD_GW[WD_K(dm,s)]}하라고 이야기해요`).join('; ')}.`]};
+CD.goat=X=>{const dm=X.R.dm,h=WD_HID[7];return [`2027년 정미년의 지지 미(未)토에는 세 천간이 숨어 있고, 각 글자는 저마다 다른 십성이 되어주어요: ${h.map(s=>`${S[s]}은(는) ${WD_GODN[WD_K(dm,s)]}`).join(', ')}이에요. 올 한 해의 큰 흐름 아래에는 숨은 과제도 있어요. ${h.map(s=>`${S[s]}이(가) 건네는 과제는 ${String(CD_GW[WD_K(dm,s)]).replace(/이에요$/,'')}이에요.`).join(' ')}`]};
 const CD_QA=['제가 일하는 방식에 대해 제 재량권은 얼마나 주어지나요?','성과 평가는 어떻게 이루어지며, 최고 등급을 받는 모습은 어떤 기준인가요?','첫 6개월 동안 제가 직접 만들어내거나 가르쳐볼 수 있는 것은 무엇인가요?','아직 아무도 손대지 못했지만, 꼭 바뀌었으면 하는 부분이 무엇인가요?','이 역할을 통해 새롭게 개척할 수 있는 고객이나 시장은 어디인가요?','급여와 연봉 인상은 어떤 기준으로, 얼마나 자주 결정되나요?','이 팀이 달성하기 가장 어려웠거나 아쉽게 놓쳤던 목표는 무엇이었나요?','다음 직급으로 나아가는 과정은 어떠하며, 보통 얼마나 걸리나요?','여기서 남들과 다르게 생각하는 사람이 꼭 필요한 문제는 어떤 것인가요?','어떤 분에게 배우게 되며, 교육이나 자격증 취득 지원이 있나요?'];
 CD.qa=X=>{const R=X.R,a=WD_K(R.dm,R.P[1].s),b=WD_K(R.dm,bMain[R.P[1].b]);return [`나의 사주 흐름이 일터에 던져볼 만한 질문이에요: "${CD_QA[a]}"${a!==b?` 그리고 관록궁의 숨은 이면에서는 "${CD_QA[b]}"`:''}. 그들이 들려주는 답이 그럴듯한 직함보다 나와의 핏을 훨씬 더 잘 보여줄 거예요.`]};
 const CD_SET={wood:'장기 프로젝트를 펼칠 여유가 있고 꾸준히 성장하는 곳',fire:'관객이나 고객, 혹은 나만의 무대가 있어 활기가 넘치는 곳',earth:'역할이 분명하고 신뢰할 만한 사람들이 함께하는 안정적인 조직',metal:'높은 기준을 지니고 군더더기 없이 깔끔하게 운영되는 곳',water:'출장과 새로운 아이디어, 자유로운 이동이 보장되는 유연한 곳'};
 CD.setting=X=>{const R=X.R,de=EL[Math.floor(R.dm/2)],top=R.order[0],k=ldStage(R.dm,R.P[1].b);return [`나에게 가장 잘 맞는 환경: ${CD_SET[de]}${top!==de?`; 사주가 ${ELN[top]} 기운으로 기울어 있으니, 기왕이면 ${CD_SET[top]}도 함께 챙겨주면 좋아요`:''}. 관록궁에 ${YD_STGN(k)}의 기운이 자리하고 있으니, ${k===3||k===4?'빠른 속도와 무거운 짐도 충분히 감당해낼 수 있어요':k>=5&&k<=9?'정신없이 몰아치기보다는 지속 가능한 속도로 나아갈 때 잠재력이 더 풍부하게 피어나요':'의욕을 계속 이어가려면 적절한 변화와 새로운 출발이 필요해요'}.`]};
 // v0.3d — next decade preview, your Day Master's stage on the 2027 Goat, natal stems meeting 2027's 丁.
 CD.nextdec=X=>{let L;try{L=ldYun(X.inp)}catch(e){return []}const i=L.findIndex(o=>o.year<=2027&&2027<o.year+10);const n=i>=0?L[i+1]:null;if(!n)return [];const st=S.indexOf(n.gz[0]),bb=B.indexOf(n.gz[1]);if(st<0||bb<0)return [];
- const k=WD_K(X.R.dm,st),r=CD_BR(bb,X.R.P[1].b);return [`앞을 내다보자면: ${n.year}년(${n.age}세)부터 ${WD_GODN[k]} 대운이 시작돼요(${n.gz}). 그전까지의 시간을 ${CD_GW[k]} 준비하는 데 알차게 써보세요${r==='clash'?'; 관록궁과 부딪히는 기운이 있으니, 언제 어디서든 펼칠 수 있도록 나만의 기술을 탄탄히 다져두세요':r==='combine'?'; 관록궁과 합을 이루기 때문에, 지금 다져둔 기반이 그때 가서 결실을 맺게 돼요':''}.`]};
-CD.ystage=X=>{const k=ldStage(X.R.dm,7),st=CD_STG[k],c=st.indexOf(':');return [`2027년 정미년의 양(미토) 위에서 나의 일간은 ${st.slice(0,c)}에 서게 돼요. 올해 일터에서의 흐름은: ${st.slice(c+2)}`]};
+ const k=WD_K(X.R.dm,st),r=CD_BR(bb,X.R.P[1].b);return [`앞을 내다보자면: ${n.year}년(${n.age}세)부터 ${WD_GODN[k]} 대운이 시작돼요(${n.gz}). 그전까지는 ${CD_GW[k]}에 필요한 준비를 차근차근 해 두면 좋아요${r==='clash'?'; 관록궁과 부딪히는 기운이 있으니, 언제 어디서든 펼칠 수 있도록 나만의 기술을 탄탄히 다져두세요':r==='combine'?'; 관록궁과 합을 이루기 때문에, 지금 다져둔 기반이 그때 가서 결실을 맺게 돼요':''}.`]};
+CD.ystage=X=>{const k=ldStage(X.R.dm,7),st=CD_STG[k],c=st.indexOf(':');return [`2027년 정미년의 지지 미(未)토 위에서 나의 일간은 ${st.slice(0,c)}에 서게 돼요. 올해 일터에서는 ${st.slice(c+2)}`]};
 CD.ystems=X=>{const R=X.R,out=[];R.P.forEach((p,i)=>{if(!p)return;if(p.s===8)out.push(`나의 ${POS[i]} 천간 壬이 올해의 丁과 합을 이루어요. 계약이나 파트너십이 이루어질 가능성이 커요 (이 기둥은 ${CD_PA[i]}을(를) 나타내요)`);else if(p.s===9)out.push(`당신의 ${POS[i]} 천간 癸가 올해의 丁과 부딪치니, 차분하게 풀면 좋을 의견 차이를 마주할 수 있어요 (이 기둥은 ${CD_PA[i]}을(를) 뜻해요)`);else if(p.s===3&&i!==2)out.push(`당신의 ${POS[i]} 천간이 올해와 같은 丁이라, 올해의 분위기가 왠지 익숙하게 느껴져요 (이 기둥은 ${CD_PA[i]}을(를) 뜻해요)`)});
  return out.length?[`천간별 흐름: ${out.join('; ')}.`]:[]};
 // ───── Career depth v0.4 (NB08 A 49회차, 12/12 23시) — colleagues by Day Master, the star under your Day Master. Tendencies for reflection, not career advice.
@@ -1382,7 +1386,7 @@ CD.contacts=X=>{const R=X.R,out=[];X.C.months.forEach(o=>{const hits=[];let mc=0
   out.push(`${YD_FM[o.m-1]} (${B[o.q.b]}, ${BA[o.q.b]}) 기운이 ${CD_L(hits)}, 그래서 ${so}.`)});
  return out.length?[`2027년 중 내 사주 기둥과 직접 맞닿는 달: ${out.join(' ')}`]:[`2027년에는 내 사주 기둥과 직접 충하거나 합하는 달이 없어, 일에서의 한 해는 내가 세운 호흡대로 흘러가기 쉬워요.`]};
 CD.planner=X=>{const dm=X.R.dm,seen={};return X.C.months.map(o=>{const r=(Math.floor(o.q.s/2)-Math.floor(dm/2)+5)%5,k=ldStage(dm,o.q.b),h=WD_K(dm,bMain[o.q.b]),g=CD_GW[h];
- return `${YD_FM[o.m-1]} (${S[o.q.s]}${B[o.q.b]}): ${CD_ACT[r]}. 일터의 기운: ${YD_STGN(k)}. ${o.sc>=2?`눈여겨보세요: 질문을 던지고, ${g}하기 좋은 달이에요.`:o.sc<0?`가볍게 마음먹으세요: ${YD_FM[o.m]?YD_FM[o.m]+'이':'새해가'} 시작되기 전에 벌여놓은 일들을 마무리해 보세요.`:seen[h]?`차근차근: 다시 한번 ${g}해볼 기회예요.`:(seen[h]=1,`차근차근: ${g}해 보세요.`)}`})};
+ return `${YD_FM[o.m-1]} (${S[o.q.s]}${B[o.q.b]}): ${CD_ACT[r]}. 일터의 기운: ${CD_STG[k].slice(0,CD_STG[k].indexOf(':'))}. ${o.sc>=2?`눈여겨볼 만해요. 질문을 던지고, ${g}하기 좋은 달이에요.`:o.sc<0?`힘을 빼도 되는 달이에요. ${YD_FM[o.m]?YD_FM[o.m]+'이':'새해가'} 시작되기 전에 벌여놓은 일들을 마무리해 보세요.`:seen[h]?`차근차근: 다시 한번 ${g}해볼 기회예요.`:(seen[h]=1,`차근차근: ${g}해 보세요.`)}`})};
 // v0.5b — the 2027 calendar repeated the same month sentence up to 5 times. CD.vary rewrites X.C.months[].text once per build so every
 // month reads differently (same meaning keys as readCareer: off/offb/res/tension/clash/harm/steady). Called from CD.dm, which renders
 // before the calendar chapter. Cleaner wiring for A later: call CD.vary(X) right after compute() in build().
@@ -1399,7 +1403,7 @@ CD.vary=X=>{const C=X.C;if(!C||!C.months||C.__v5)return;C.__v5=1;const dm=X.R.dm
 const CD_dm0=CD.dm;CD.dm=X=>{CD.vary(X);return CD_dm0(X)};
 CD.why=X=>{const dm=X.R.dm,ms=X.C.months,s=ms.slice().sort((a,b)=>b.sc-a.sc||a.m-b.m),out=[],F=YD_FM,end=['내 생각과 근거 자료, 그리고 바라는 바를 잘 챙겨가 보세요.','그동안 미뤄왔던 대화를 이제 나눠보세요.'];
  s.slice(0,2).forEach((o,i)=>{const a=WD_K(dm,o.q.s),b=WD_K(dm,bMain[o.q.b]);out.push(`${F[o.m-1]} (${S[o.q.s]}${B[o.q.b]}): 천간에 ${WD_GODN[a]}, 아래에 ${WD_GODN[b]}이(가) 들어와 ${CD_GW[a]}하기 좋은 달이에요. ${end[i]}`)});
- const lo=s[s.length-1],k=WD_K(dm,lo.q.s);out.push(`가장 부드러운 달: 천간에 ${WD_GODN[k]}이(가) 들어오는 ${F[lo.m-1]} (${S[lo.q.s]}${B[lo.q.b]})이에요. 무언가를 요구하기보다는 정리하고 기록하며 준비하는 시간으로 삼아보세요.`);return out};
+ const lo=s[s.length-1],k=WD_K(dm,lo.q.s);out.push(`힘이 가장 덜 실리는 달은 천간에 ${WD_GODN[k]}이(가) 들어오는 ${F[lo.m-1]}(${S[lo.q.s]}${B[lo.q.b]})이에요. 무언가를 요구하기보다는 정리하고 기록하며 준비하는 시간으로 삼아보세요.`);return out};
 // ───── Career v0.6 (NB08 B 2회차, 12/13 00시) — the 'path' chapter was the thinnest (about 130 words). CD.pay now adds:
 // where the wealth stars sit, a second road from the star counts, the next five years read against the career palace, and a path check.
 // Overrides CD.pay only (already wired into c_path doc), so no core.js change; concatenate AFTER p_career_v05.js. Tendencies for reflection, not career advice.
@@ -1421,7 +1425,7 @@ CD.pay=X=>{const R=X.R,dm=R.dm,ch=CD_CH(X),out=CD_pay0(X).slice();
  out.push(`일의 자리(관록궁, ${S[P1.s]}${B[P1.b]})를 기준으로 살펴본 앞으로 5년의 흐름이에요: ${L.join('. ')}.`);
  const mv=yrs.filter(o=>o.r==='clash').map(o=>o.y),of=yrs.filter(o=>o.k>>1===3).map(o=>o.y);
  out.push(`${mv.length?`이직이나 이동을 고민 중이시라면, 사주에서 변화의 해로 짚고 있는 때는 ${CD_L(mv.map(String))}년이에요.`:'앞으로 5년 동안 일의 자리(관록궁)와 부딪히는(충) 해는 없으니, 어떤 이동이든 외부 상황에 등 떠밀리기보다 스스로 때를 정해 움직이게 될 거예요.'} ${of.length?`직함이나 공식적인 인정은 ${CD_L(of.map(String))}년에 가장 자연스럽게 찾아와요.`:'이 기간에는 관성(官星)의 해가 들지 않아서, 직함보다는 눈에 보이는 실질적인 성과에서 인정이 따를 거예요.'}`);
- out.push(`마음에 품어둘 길에 대한 점검이에요. ${CD_CHECK[main]} 하고 물어보세요. 만약 그 답이 오랫동안 '아니오'였다면, 당신의 기록은 직장이라는 울타리보다 나아가는 길 자체가 스스로에게 더 중요하다는 점을 보여줘요. 어떤 확정된 결론이라기보다는, 곁에 가만히 두고 곱씹어볼 질문으로 여겨주세요.`);
+ out.push(`마음에 품어둘 길에 대한 점검이에요. ${CD_CHECK[main]} 물어보세요. 만약 그 답이 오랫동안 '아니오'였다면, 당신의 기록은 직장이라는 울타리보다 나아가는 길 자체가 스스로에게 더 중요하다는 점을 보여줘요. 어떤 확정된 결론이라기보다는, 곁에 가만히 두고 곱씹어볼 질문으로 여겨주세요.`);
  return out};
 // ───── Career v0.7 (NB08 B 3회차, 12/13 01시) — wording fixes from the build13 Mina sample review. Concatenate AFTER p_career_v06.js.
 // Overrides CD.place / CD.family / CD.contacts and the month-card variants; patches X.C.t.res inside CD.vary (runs before chapter 3).
@@ -1449,7 +1453,7 @@ CD.family=X=>{const R=X.R,dm=R.dm,y=R.P[0],m=R.P[1],r=CD_BR(y.b,m.b),ky=WD_K(dm,
  return [t]};
 CD.contacts=X=>{const R=X.R,out=[];X.C.months.forEach(o=>{const hits=[];let mc=0,mm=0,dc=0,dk=0,cl=0,co=0;R.P.forEach((p,i)=>{if(!p)return;const r=CD_BR(o.q.b,p.b);if(r==='clash'){hits.push(`${POS[i]} 기둥과 충을 이루어요`);cl++;if(i===1)mc=1;if(i===2)dc=1}else if(r==='combine'){hits.push(`${POS[i]} 기둥과 합을 이루어요`);co++;if(i===1)mm=1;if(i===2)dk=1}});
   if(!hits.length)return;const so=mc&&co?'역할에 변동이 생길 수 있지만, 그 과정에서 새로운 합의가 이루어질 수 있어요':mc?'맡은 역할에 변화나 이동이 생길 수 있어요':mm&&cl?'일터에서의 합의는 한결 수월해지지만, 다른 한편에서 무언가 헐거워지기도 해요':mm?'직장에서의 합의가 한결 수월해져요':dc?'사생활과 일이 서로 부딪힐 수 있으니, 저녁 시간만큼은 꼭 지켜 주세요':dk?'가정과 일이 서로를 받쳐주니, 가까운 사람들에게 기대기 좋은 달이에요':cl&&co?'외부 상황들이 당신의 일을 이리저리 밀고 당겨요':cl?'외부의 일들로 인해 직장에서 세운 계획이 다소 흔들릴 수 있어요':'외부의 도움이 하시는 일에 닿아요';
-  out.push(`${YD_FM[o.m-1]}(${B[o.q.b]}, ${BA[o.q.b]})은 ${hits.map((h,j)=>j<hits.length-1?h.replace(/이루어요$/,'이루고'):h).join(' ')}. ${so.replace(/\.$/,'')}.`)});
+  out.push(`${YD_FM[o.m-1]}(${B[o.q.b]}, ${BA[o.q.b]})은 ${hits.map((h,j)=>j<hits.length-1?h.replace(/이루어요$/,'이루고'):h).join(' ').replace(/(\S+) 기둥과 (충|합)을 이루고 (\S+) 기둥과 \2을 이루어요/g,'$1·$3 기둥과 $2을 이루어요').replace(/(\S+) 기둥과 (충|합)을 이루고 (\S+) 기둥과 \2을 이루고/g,'$1·$3 기둥과 $2을 이루고')}. ${so.replace(/\.$/,'')}.`)});
  return out.length?[`2027년 중 내 사주 기둥과 직접 닿는 달: ${out.join(' ')}`]:[`2027년에는 사주 기둥과 직접 부딪치거나 합하는 달이 없어서, 일터에서의 한 해도 내가 정한 속도에 맞춰 순조롭게 흘러갈 수 있어요.`]};
 CD_VAR.res=['인성의 기운: 배움과 멘토, 서류 관련 일들이 내 뜻대로 잘 풀리기 쉬운 흐름이에요.','다시 찾아온 인성의 기운: 수강 중인 강의나 자격증, 혹은 멘토의 조언이 좋은 결실로 이어질 수 있어요.','이어지는 인성의 기운: 서류와 계약, 결재 관련 일들이 한결 매끄럽게 진행될 수 있어요.','인성의 기운이 머물러요: 일정이 바빠지기 전에 나만의 공부 시간을 미리 챙겨두는 게 좋아요.','인성의 기운이 든든해요: 선배나 윗사람에게 내 계획을 한번 검토해 달라고 부탁해 보세요.','인성의 기운이 이어져요: 올 한 해 지금까지 배운 것들을 차분히 기록해 보세요.','인성의 기운이 아직 머물고 있어요: 시작했던 강의나 자격증 공부를 끝까지 마무리해 보세요.','인성의 기운이 은은해요: 그동안 배우고 익힌 내용으로 이력서를 새롭게 단장하기 좋은 달이에요.'];
 const CD_vary6=CD.vary;CD.vary=X=>{const C=X.C;if(C&&C.t&&!C.__v7){C.__v7=1;if(C.res===2&&/is strong in your chart/.test(C.t.res))C.t.res=C.t.res.replace(/^Resource \(inseong\) is strong in your chart\.[^.]*\.[^.]*\./,CD_RES2)}return CD_vary6(X)};
@@ -1499,14 +1503,14 @@ CD.y27=X=>{const R=X.R,dm=R.dm,mb=R.P[1].b,a=WD_K(dm,3),b=WD_K(dm,5);let t=`2027
  return [t]};
 const CD_plan8=CD.planner;CD.planner=X=>CD_plan8(X).map(t=>t.replace(/Energy at work: ([A-Za-z ]+)\./,(m,n)=>{const i=YD_STG.findIndex(s=>s.startsWith(n+' ('));return i>=0?`일터에서의 기운: ${n}, ${CD_STGM9[i]}.`:m}));
 CD.counts=X=>{const ch=CD_CH(X),n=[0,0,0,0,0];ch.forEach(c=>n[c.k>>1]++);const tot=ch.length,ord=[0,1,2,3,4].sort((a,b)=>n[b]-n[a]||a-b);
- const miss=ord.filter(g=>!n[g]);return [`사주에 담긴 별을 헤아려 보면: 총 ${tot}개 중 ${ord.filter(g=>n[g]).map(g=>`${CD_GRP[g]} ${n[g]}`).join(', ')} (일간 자신은 세지 않아요). ${CD_GRP[ord[0]]}이(가) 주도하고 있어, 당신의 직업 생활은 ${CD_GRPD[ord[0]]}을(를) 중심으로 흘러가요.${miss.length?` ${CD_L(miss.map(g=>CD_GRP[g]))}의 기운은 비어 있어서, 이 부분은 주변 사람과 환경을 통해 채워져요: ${miss.map(g=>CD_GRPD[g]).join('; ')}.`:' 모든 기운이 고루 갖추어져 있어서, 다방면으로 폭넓은 역량을 발휘할 수 있어요.'}`]};
+ const miss=ord.filter(g=>!n[g]);return [`사주에 담긴 별을 헤아려 보면: 총 ${tot}개 중 ${ord.filter(g=>n[g]).map(g=>`${CD_GRP[g]} ${n[g]}`).join(', ')} (일간 자신은 세지 않아요). ${CD_GRP[ord[0]]}이(가) 주도하고 있어, 당신의 직업 생활은 ${CD_GRPD[ord[0]]}을(를) 중심으로 흘러가요.${miss.length?` ${CD_L(miss.map(g=>CD_GRP[g]))}의 기운은 비어 있어서, 이 부분은 주변 사람과 환경을 통해 채워져요. ${miss.map(g=>`${CD_GRP[g]}은(는) ${CD_GRPD[g]}`).join(', ')}을(를) 뜻해요.`:' 모든 기운이 고루 갖추어져 있어서, 다방면으로 폭넓은 역량을 발휘할 수 있어요.'}`]};
 const CD_vary8=CD.vary;CD.vary=X=>{const C=X.C,r=CD_vary8(X);if(C&&!C.__v9&&C.__v8){C.__v9=1;if(Array.isArray(C.best)&&C.best.every(m=>YD_FM.includes(m))){C.best.sort((a,b)=>YD_FM.indexOf(a)-YD_FM.indexOf(b));if(C.best.length>2)C.best=[CD_L(C.best)]}if(Array.isArray(C.care)&&C.care.length>1&&C.care.every(m=>YD_FM.includes(m)))C.care=[CD_L(C.care.slice().sort((a,b)=>YD_FM.indexOf(a)-YD_FM.indexOf(b)))]}return r};
 // 7) Pillars and stages: two pillars with the same star (or the same stage) repeated the same explanation word for word → the second says it doubles the first.
 CD.pillars=X=>{const R=X.R,dm=R.dm,out=[],seen={};R.P.forEach((p,i)=>{if(!p||i===2)return;const k=WD_K(dm,p.s);
   out.push(seen[k]?`${POS[i]}(${S[p.s]}${B[p.b]})는 ${CD_PILW[i]}을(를) 나타내요. 여기에도 ${WD_GODN[k]}성이 자리해, ${POS[seen[k]-1]}와 같은 흐름이 이쪽 영역에도 이어지고 있어요.`:`${POS[i]}(${S[p.s]}${B[p.b]})는 ${CD_PILW[i]}을(를) 나타내요. 여기에는 ${WD_GODN[k]}성이 자리해, 커리어의 이 부분이 ${YD_GODP[k]}을(를) 중심으로 움직이게 돼요.`);if(!seen[k])seen[k]=i+1});
  const kd=WD_K(dm,bMain[R.db]);out.push(seen[kd]?`일주가 ${BA[R.db]} 위에 앉아 있고, 여기에는 ${WD_GODN[kd]}성이 다시 한번 깃들어 있어요. ${CD_PILW[2]}도 ${POS[seen[kd]-1]}와 같은 흐름을 따르게 돼요.`:`일주가 ${BA[R.db]} 위에 앉아 있고, 여기에는 ${WD_GODN[kd]}성이 깃들어 있어요. ${CD_PILW[2]}은(는) ${YD_GODP[kd]}의 영향을 받아 형태를 갖춰가요.`);return [out.join(' ')]};
 CD.pstage=X=>{const R=X.R,out=[],mk=ldStage(R.dm,R.P[1].b);[0,2,3].forEach(i=>{const p=R.P[i];if(!p)return;const k=ldStage(R.dm,p.b),st=CD_STG[k],c=st.indexOf(':');
-  out.push(k===mk?`${POS[i]} 지지(${BA[p.b]})에서 관록궁과 같은 기운인 ${st.slice(0,c)}에 다시 서 있어요`:`${POS[i]} 지지(${BA[p.b]})에서 ${st.slice(0,c)}에 서 있으며, ${st.slice(c+2).split(';')[0].replace(/^you /,'이는 당신이 ')}`)});
+  const dup=out.dupB&&out.dupB[p.b];if(!out.dupB)out.dupB={};out.dupB[p.b]=1;out.push(k===mk?`${POS[i]} 지지(${BA[p.b]})에서 관록궁과 같은 기운인 ${st.slice(0,c)}에 다시 서 있어요`:dup?`${POS[i]} 지지(${BA[p.b]})도 같은 ${st.slice(0,c)}에 서 있어, 그 기운이 한층 짙어요`:`${POS[i]} 지지(${BA[p.b]})에서 ${st.slice(0,c)}에 서 있으며, ${st.slice(c+2).split(';')[0].replace(/^you /,'이는 당신이 ')}`)});
  return out.length?[`일하는 기운 역시 기둥마다 달라져요: ${out.join('; ')}.`]:[]};
 // 8) Two colons in one sentence (대표 QA-12130254-1 유형): career decades list and the star-group month list → plain sentences.
 CD.decades=X=>{let L;try{L=ldYun(X.inp)}catch(e){return []}const R=X.R,dm=R.dm,mb=R.P[1].b;const rows=L.filter(o=>o.age<=62&&o.age+9>=16).slice(0,6);if(!rows.length)return [];
@@ -1523,7 +1527,7 @@ const CD_PW9=['초년의 커리어와 집안에서 잘 아는 분야','본업과
 CD.ystems=X=>{const R=X.R,out=[];R.P.forEach((p,i)=>{if(!p)return;if(p.s===8)out.push(`${POS[i]} 천간의 임(壬)수가 올해의 정(丁)화와 합을 이루니, ${CD_PW9[i]} 쪽에서 계약이나 협력 관계가 성사되기 쉬워요.`);else if(p.s===9)out.push(`${POS[i]} 천간의 계(癸)수가 올해의 정(丁)화와 충을 이루니, ${CD_PW9[i]} 쪽에서 이견이 생길 수 있어 차분하게 풀어가시는 게 좋아요.`);else if(p.s===3&&i!==2)out.push(`${POS[i]} 천간이 올해와 같은 정(丁)화라, ${CD_PW9[i]}에는 올 한 해의 기운이 낯설지 않고 익숙하게 느껴져요.`)});
  return out.length?[out.join(' ')]:[]};
 const CD_WPA9=['연주를 통하면 처음 배웠던 분야나 집안 인연을 통해 기회가 찾아오는 경우가 많아요.','월주를 통하면 본업에서 결실이 찾아오며, 일상 업무가 드러나는 정도에 따라 보상도 뒤따르는 편이에요.','일주를 통하면 반려자 및 가정과 이어져 있어, 돈에 관한 결정을 함께 내리는 일이 남들보다 특히 중요해요.','시주를 통하면 뒤로 갈수록 자라나니, 중년 이후나 남을 가르치는 일을 통해 더 큰 결실로 이어지는 편이에요.'];
-const CD_pay8=CD.pay;CD.pay=X=>{const ch=CD_CH(X),wp=[...new Set(ch.filter(c=>c.k>>1===2).map(c=>c.i))].sort();return CD_pay8(X).map(t=>wp.length>1&&/arrives along more than one line: /.test(t)?`재성이 ${CD_L(wp.map(i=>POS[i]))} 기둥에 자리 잡고 있어, 수입이 한 갈래에 머물지 않고 여러 길을 통해 들어와요. ${wp.map(i=>CD_WPA9[i]).join(' ')}`:t)};
+const CD_pay8=CD.pay;CD.pay=X=>{const ch=CD_CH(X),wp=[...new Set(ch.filter(c=>c.k>>1===2).map(c=>c.i))].sort();return CD_pay8(X).map(t=>wp.length>1&&/둘 이상의 경로로 찾아와요/.test(t)?`재성이 ${CD_L(wp.map(i=>POS[i]))} 기둥에 자리 잡고 있어, 수입이 한 갈래에 머물지 않고 여러 길을 통해 들어와요. ${wp.map(i=>CD_WPA9[i]).join(' ')}`:t)};
 // ───── Career v1.0 (NB08 B 6회차, 12/13 04시) — fixes from the v0.9 Mina read-through. Concatenate AFTER p_career_v09.js. No core.js change.
 // Tendencies for reflection, not career advice.
 // 1) Employer question: 'From the hidden side of your career palace' contradicted 'no hidden second track' (e.g. Rabbit) → 'From the branch beneath it'.
@@ -1532,13 +1536,13 @@ CD.qa=X=>{const R=X.R,a=WD_K(R.dm,R.P[1].s),b=WD_K(R.dm,bMain[R.P[1].b]);return 
 CD.counts=X=>{const ch=CD_CH(X),n=[0,0,0,0,0];ch.forEach(c=>n[c.k>>1]++);const tot=ch.length,ord=[0,1,2,3,4].sort((a,b)=>n[b]-n[a]||a-b);
  const miss=ord.filter(g=>!n[g]),lead=ord.filter(g=>n[g]===n[ord[0]]);
  const ls=lead.length===1?`${CD_GRP[lead[0]]}이(가) 이끌고 있어, 일터에서의 삶은 ${CD_GRPD[lead[0]]}을(를) 중심으로 움직여요.`:lead.length===2?`${CD_GRP[lead[0]]}와(과) ${CD_GRP[lead[1]]}이(가) 각각 ${n[lead[0]]}개로 함께 이끌고 있어, 일터에서의 삶은 ${CD_GRPD[lead[1]]}만큼이나 ${CD_GRPD[lead[0]]}을(를) 중심으로 돌아가요.`:`${CD_L(lead.map(g=>CD_GRP[g]))}이(가) 각각 ${n[lead[0]]}개로 고르게 균형을 이루고 있어, 한 가지 주제에 얽매이지 않고 ${CD_L(lead.map(g=>CD_GRPD[g].split(/,| and /)[0]))} 사이를 유연하게 오가며 일하게 돼요.`;
- return [`사주 속 글자들을 헤아려 보면, 총 ${tot}글자 중 ${ord.filter(g=>n[g]).map(g=>`${CD_GRP[g]} ${n[g]}`).join(', ')}입니다(일간 자체는 세지 않아요). ${ls}${miss.length?` ${CD_L(miss.map(g=>CD_GRP[g]))}의 기운은 비어 있어서, 이 부분은 주변 사람과 환경을 통해 채워져요: ${miss.map(g=>CD_GRPD[g]).join('; ')}.`:' 모든 기운이 골고루 갖춰져 있어, 다채롭고 폭넓은 역량을 발휘할 수 있어요.'}`]};
+ return [`사주 속 글자들을 헤아려 보면, 총 ${tot}글자 중 ${ord.filter(g=>n[g]).map(g=>`${CD_GRP[g]} ${n[g]}`).join(', ')}입니다(일간 자체는 세지 않아요). ${ls}${miss.length?` ${CD_L(miss.map(g=>CD_GRP[g]))}의 기운은 비어 있어서, 이 부분은 주변 사람과 환경을 통해 채워져요. ${miss.map(g=>`${CD_GRP[g]}은(는) ${CD_GRPD[g]}`).join(', ')}을(를) 뜻해요.`:' 모든 기운이 골고루 갖춰져 있어, 다채롭고 폭넓은 역량을 발휘할 수 있어요.'}`]};
 // 3) Element balance: 'heavy Wood (2)' when three elements tie at 2 → names the tie; 'lightest' tie named the same way.
 CD.balance=X=>{const R=X.R,c=R.cnt,tot=EL.reduce((a,e)=>a+c[e],0),zero=EL.filter(e=>!c[e]);const mx=Math.max(...EL.map(e=>c[e])),tops=EL.filter(e=>c[e]===mx);
  const nz=EL.filter(e=>c[e]),mn=Math.min(...nz.map(e=>c[e])),lows=nz.filter(e=>c[e]===mn&&c[e]<mx);
  let t=`사주 원국 ${tot}글자 중 ${EL.map(e=>`${ELN[e]} ${c[e]}`).join(', ')}의 기운을 품고 있어요.`;
  t+=tops.length===1&&mx>=3?` 일터에서 강한 ${ELN[tops[0]]}(${mx}) 기운은 ${CD_ELW[tops[0]][0]}을(를) 더해주지만, 지나치면 ${CD_ELW[tops[0]][1]}을(를) 밀어낼 수도 있어요.`:tops.length===1?` ${ELN[tops[0]]} 기운이 ${mx}개로 주도하며 일터에서 ${CD_ELW[tops[0]][0]}을(를) 살려주면서도, 다른 기운을 밀어내지 않고 조화를 이뤄요.`:` 어느 한 기운도 치우치지 않았어요. ${CD_L(tops.map(e=>ELN[e]))} 기운이 각각 ${mx}개씩 함께 이끌어주니, 일할 때 ${CD_L(tops.map(e=>CD_ELW[e][0].split(/,| and /)[0]))} 강점을 두루 살릴 수 있고 남들보다 유연하게 적응하시는 편이에요.`;
- t+=zero.length?` 사주에 ${zero.length>2?zero.slice(0,-1).map(e=>ELN[e]).join(", ")+" 또는 "+ELN[zero[zero.length-1]]:zero.map(e=>ELN[e]).join(" 또는 ")} 기운이 없으니, 함께 일하는 동료에게서 그 기운을 찾아보시면 좋아요: ${zero.map(e=>`${ELN[e]}의 경우, ${CD_ELP[e]}`).join('; ')}.`:lows.length===1?` 가장 적은 기운은 ${ELN[lows[0]]}(${mn}개)예요. 이 기운이 강한 동료(${CD_ELP[lows[0]]})와 함께하면 팀의 균형을 잘 맞출 수 있어요.`:lows.length?` 가장 적은 기운은 ${CD_L(lows.map(e=>ELN[e]))}(각각 ${mn}개)예요. 이 기운들이 강한 동료들(${lows.map(e=>CD_ELP[e].split(',')[0]).join(', ')})과 함께하면 팀의 균형을 잘 맞출 수 있어요.`:'';
+ t+=zero.length?` 사주에 ${zero.length>2?zero.slice(0,-1).map(e=>ELN[e]).join(", ")+" 또는 "+ELN[zero[zero.length-1]]:zero.map(e=>ELN[e]).join(" 또는 ")} 기운이 없으니, 함께 일하는 동료에게서 그 기운을 찾아보시면 좋아요. ${zero.map(e=>`${ELN[e]} 기운은 ${CD_ELP[e]}에게서`).join(', ')} 찾기 쉬워요.`:lows.length===1?` 가장 적은 기운은 ${ELN[lows[0]]}(${mn}개)예요. 이 기운이 강한 동료(${CD_ELP[lows[0]]})와 함께하면 팀의 균형을 잘 맞출 수 있어요.`:lows.length?` 가장 적은 기운은 ${CD_L(lows.map(e=>ELN[e]))}(각각 ${mn}개)예요. 이 기운들이 강한 동료들(${lows.map(e=>CD_ELP[e].split(',')[0]).join(', ')})과 함께하면 팀의 균형을 잘 맞출 수 있어요.`:'';
  return [t]};
 // 4) Hidden stems: one stem read as 'are 甲 (your Windfall)… not on your CV yet: opportunity' → singular sentence.
 const CD_hid9=CD.hidden;CD.hidden=X=>{const R=X.R,dm=R.dm,mb=R.P[1].b,h=WD_HID[mb].slice(1);if(h.length!==1)return CD_hid9(X);const k=WD_K(dm,h[0]);
@@ -1546,7 +1550,7 @@ const CD_hid9=CD.hidden;CD.hidden=X=>{const R=X.R,dm=R.dm,mb=R.P[1].b,h=WD_HID[m
 // 5) Strain: 'thinnest group is Output (0)' when several groups are missing → names them as missing.
 CD.strain=X=>{const ch=CD_CH(X),n=Array(10).fill(0);ch.forEach(c=>n[c.k]++);const top=n.indexOf(Math.max(...n)),g=[0,0,0,0,0];ch.forEach(c=>g[c.k>>1]++);const lo=[0,1,2,3,4].sort((a,b)=>g[a]-g[b]||a-b)[0],miss=[0,1,2,3,4].filter(i=>!g[i]);
  const fix=miss.length>1?`사주에 ${CD_L(miss.map(i=>CD_GRP[i]))} 기운이 빠져 있네요. 우선 ${CD_GRP[lo]}부터, 매주 아주 작은 것부터라도 ${CD_GRPD[lo]}을(를) 조금씩 채워가는 것으로 시작해 보세요.`:miss.length?`사주에 ${CD_GRP[lo]} 기운이 빠져 있으니, 매주 아주 작은 것부터라도 ${CD_GRPD[lo]}을(를) 조금씩 채워주는 게 좋은 보완법이에요.`:`가장 약한 기운은 ${CD_GRP[lo]}(${g[lo]})이니, 매주 아주 작은 것부터라도 ${CD_GRPD[lo]}을(를) 조금씩 채워주는 게 좋은 보완법이에요.`;
- return [`가장 많이 나타난 십성은 ${WD_GODN[top]}이에요(${ch.length}개 중 ${n[top]}개). 기운이 치우칠 때의 부담 양상: ${CD_STR[top]}. ${fix}`]};
+ return [`가장 많이 나타난 십성은 ${WD_GODN[top]}이에요(${ch.length}개 중 ${n[top]}개). 기운이 치우치면 이런 부담이 생기기 쉬워요. ${CD_STR[top]}. ${fix}`]};
 // 6) Second road (ladder): 'Your two Officer and Resource stars' when Officer is 0 → counts each group separately.
 const CD_pay9=CD.pay;CD.pay=X=>{const ch=CD_CH(X),o=ch.filter(c=>c.k>>1===3).length,r=ch.filter(c=>c.k>>1===4).length;const NW=['없음','1','2','3','4','5','6','7','8'],st=(n,w)=>`${w} ${NW[n]||n}개`;
  const ph=o&&r?`${st(o,'관성')}와 ${st(r,'인성')}이(가) 지켜`:o?`${st(o,'관성')}이(가) 지켜`:`${st(r,'인성')}이(가) 지켜`;
@@ -1908,6 +1912,8 @@ const CD_HAB27=[['동료와 정기적으로 만나는 자리 하나 지키기','
 (()=>{const f=CD.habits;const g=function(X){const k=WD_K(X.R.dm,X.R.P[1].s),h=CD_HAB27[k];
  return [`관록궁에 ${WD_GODN[k]}이(가) 자리한 분께 잘 맞는 일 습관 세 가지예요(규칙이 아니라 경향으로 참고해 주세요). 첫째, ${h[0]}. 둘째, ${h[1]}. 셋째, ${h[2]}.`]};
  Object.assign(g,f||{});g.v27t=1;CD.habits=g})();
+// 12/19 품질 ㉑(한국어 직업운): 달별 숨은 별 목록의 쌍반점 → 쉼표.
+(()=>{const f=CD.mhidden;if(!f)return;const g=function(X){const o=f.apply(this,arguments);const fx=t=>typeof t==='string'?t.replace(/\); (?=\d+월)/g,'), ').replace(/; (?=\d+월)/g,', '):t;return Array.isArray(o)?o.map(fx):fx(o)};Object.assign(g,f);CD.mhidden=g})();
 // ───── Career 품질 순환 ⑪ (12/19, 영어 직업운 30명 리포트 직접 읽기) — English Career wording only. Sits between the Career and Business blocks
 // (outside tools/ko-src en_career_* / en_business_* blocks, so the Korean rebuild is unchanged; every pattern is English, so Korean text never matches).
 // ① 'These are talents that are not on your CV yet: pressure and competition' → 'sides of you'. ② 'Wealth is missing, so this comes from people and systems
@@ -1970,7 +1976,7 @@ const BZ_GWV=[
 ['배우고 자격을 갖추며 든든한 조력자를 찾기','자격을 취득하고 멘토나 후원자의 지지를 얻기','공부하고 공인 자격을 얻으며 든든한 지원군을 확보하기','이력을 탄탄히 쌓고 나를 보증해 줄 사람들을 찾기']];
 const BZ_GWn={};
 const BZ_GW=new Proxy(BZ_GWV.map(v=>v[0]),{get(t,p){if(typeof p==='string'&&/^\d+$/.test(p)){const i=+p,v=BZ_GWV[i];if(!v)return t[p];const n=BZ_GWn[i]=(BZ_GWn[i]||0)+1;return v[(n-1)%v.length];}return t[p];}});
-const BZ_GRP=['비견','식상','재성','관성','인성'],BZ_GRPD=['파트너와 팀원들','제품을 만들고 판매하기','거래, 손님, 현금','체계, 계약, 평판','노하우, 든든한 조력자, 지원'];
+const BZ_GRP=['비견','식상','재성','관성','인성'],BZ_GRPD=['파트너와 팀원','제품을 만들어 파는 일','거래와 손님, 현금','체계와 계약, 평판','노하우와 든든한 조력자'];
 const BZ_DM=[
  '큰 나무가 제자리를 묵묵히 지키듯 당신도 노점을 지켜요. 몇 년이고 매일 밤 같은 자리에 서 있으니, 손님들도 어디로 찾아와야 할지 자연스레 알게 되지요. 꾸준한 뚝심과 서서히 쌓여가는 이름값으로 승부하는 편이에요. 다만 사람들의 발길이 이미 옮겨갔는데도 그 자리를 고집하면 힘들어질 수 있어요.',
  '커다란 등불 기둥을 타고 올라가 그 빛을 함께 나누어 쓰는 노점이에요. 어울리는 이웃, 알맞은 플랫폼, 함께 성장할 좋은 파트너를 찾는 눈이 탁월하답니다. 다만 그 등불 기둥이 사라지더라도 혼자 설 수 있도록 차근차근 준비해 두는 게 좋아요.',
@@ -1982,11 +1988,11 @@ const BZ_DM=[
  '보석상 같은 노점이에요. 물건 수는 적어도 가격대가 높고 진열도 완벽하죠. 탁월한 품질과 품격을 파는 사람이에요. 모든 것이 흠잡을 데 없이 완벽해질 때까지 셔터 올리기를 망설이다 때를 놓치는 것만 주의하세요.',
  '한곳에 고정된 부스가 아니라 바퀴 달린 수레 노점이에요. 시장과 시장 사이로 물건과 아이디어, 사람들을 실어 나르며 남들보다 먼저 물때를 감지하죠. 온라인, 크로스보더, 무역 유통 사업에 잘 어울려요. 비수기를 버텨낼 아늑한 항구 하나쯤 마련해 두면 좋겠어요.',
  '변변한 간판조차 없는데도 손님들이 알아서 찾아와요. 남들은 보지 못하는 통찰, 즉 조언이나 연구, 콘텐츠 같은 깊이 있는 지혜를 팔기 때문이죠. 본인에겐 너무나 쉬운 일이라고 해서 너무 적은 값을 받지 않도록 주의하세요.'];
-BZ.dm=X=>[`밤시장에서 만난 ${DMNAME[X.R.dm]} (${S[X.R.dm]}). ${BZ_DM[X.R.dm]}`];
+BZ.dm=X=>[`밤시장에서 만난 ${DMNAME[X.R.dm]}(${S[X.R.dm]}). ${BZ_DM[X.R.dm]}`];
 BZ.structure=X=>{const n=BZ_N(X),g=BZ_G(X),R=X.R,out=[];const strong=X.Bz&&BZ.share(X)>=0.5;
  if(g[1]&&g[2])out.push(`식상생재(食傷生財): 식상 ${g[1]}개와 재성 ${g[2]}개를 지니고 있네요. 내가 만든 것이 곧 수익으로 이어지는, 창업가의 전형적인 흐름이에요. 만들어내고, 보여주고, 정당하게 값을 받는 과정을 군더더기 없이 간결하게 유지하는 것이 핵심이랍니다.`);
  if(g[2]&&g[3])out.push(`재생관(財生官): 재성 ${g[2]}개와 관성 ${g[3]}개를 지니고 있어, 번 돈이 사회적 위상(법인 설립, 면허나 인허가, 존중받는 평판)으로 이어지기 쉬워요.`);
- if(g[3]&&g[4]&&out.length<2)out.push(`관인상생(官印相生): 관성 ${g[3]}개와 인성 ${g[4]}개를 갖추어, 기관이나 공인된 자격, 후원자들로부터 신뢰를 얻기 쉬워요. 전문직이나 규제/인허가 기반 비즈니스, B2B 업무에 잘 어울려요.`);
+ if(g[3]&&g[4]&&out.length<2)out.push(`관인상생(官印相生): 관성 ${g[3]}개와 인성 ${g[4]}개를 갖추어, 기관이나 공인된 자격, 후원자들로부터 신뢰를 얻기 쉬워요. 전문직이나 규제·인허가 기반 비즈니스, B2B 업무에 잘 어울려요.`);
  if(n[2]&&n[6]&&out.length<2)out.push(`식신제살(食神制殺): ${n[2]}개의 식신이 ${n[6]}개의 편관이 주는 압박을 거뜬히 다스려주니, 험난한 시장일수록 당신의 전문 기술이 보상을 받아요.`);
  if(n[3]&&n[7]&&out.length<2)out.push(`상관견관(傷官見官): 상관 ${n[3]}개와 정관 ${n[7]}개의 맞섬이에요. 규칙이나 윗사람과 부딪히기 쉬워 서류와 계약만 깔끔하다면 직장에 매이기보다 직접 내 사업을 꾸리는 편이 훨씬 편안할 수 있어요.`);
  if(g[0]>=3&&g[2]&&out.length<2)out.push(`군겁쟁재(比劫奪財): ${g[0]}개의 비견·겁재가 ${g[2]}개의 재성을 둘러싸고 있는 형국이에요. 돈 곁에 손을 뻗치는 이들이 많을 수 있으니, 동업이나 공동 계좌에는 반드시 문서로 된 규칙을 세워두어야 해요.`);
@@ -2000,30 +2006,30 @@ BZ.palace=X=>{const R=X.R,dm=R.dm,p=R.P[1],a=WD_K(dm,p.s),b=WD_K(dm,bMain[p.b]);
 const BZ_STG=['장생: 신선한 기운으로 힘차게 출발해요. 다만 감당할 수 있는 것보다 좌판을 너무 많이 벌리는 점은 조심하면 좋아요','목욕: 새로운 유행과 리브랜딩을 좋아해요. 여러 실험을 해보되 중심 상품 하나는 든든히 지켜두세요','관대: 일찍부터 그럴듯한 태가 나요. 멋진 브랜딩과 보여주기에 공을 들이면 결실로 이어져요','건록: 스스로 일구어내는 자수성가형이에요. 인맥보다는 탄탄한 실력으로 손님을 끌어모아요','제왕: 강한 거래 수완과 이끌고자 하는 의지가 넘쳐요. 공로와 짐을 주변과 함께 나누면 더 좋아요','쇠: 오랜 경험을 밑천 삼아 일해요. 나이가 들수록 내 사업도 점점 더 무르익어 가요','병: 은은하고 부드러운 장사의 기운이에요. 단거리 달리기보다는 지속 가능한 페이스가 훨씬 잘 맞아요','사: 깊은 집중력이 무기예요. 이것저것 다 파는 만물상보다는 한 우물을 파는 전문 사업이 잘 맞아요','묘: 모으고 지키는 데 탁월해요. 재고와 아카이브, 차곡차곡 쌓아 올린 가치가 든든한 힘이 되어 줘요','절: 결단력 있게 방향을 틀어요. 사업 모델을 과감히 바꾸어 가는 것 자체가 내 흐름의 일부예요','태: 아이디어가 서서히 무르익어요. 새로운 도전을 시작했다면 섣불리 판단하기보다 충분한 시간을 주세요','양: 든든한 조력자가 뒤를 받쳐줄 때 크게 자라나요. 멘토나 액셀러레이터, 좋은 파트너의 도움이 큰 힘이 돼요'];
 BZ.stage=X=>{const R=X.R,k=ldStage(R.dm,R.P[1].b),t=BZ_STG[k],c=t.indexOf(':');return [`월지인 ${BA[R.P[1].b]} 위에서 내 일간은 ${t.slice(0,c)}(${BZ_STGH[k]}) 단계에 놓여 있어요. 사업에서는 ${t.slice(c+2)}.`]};
 BZ.counts=X=>{const g=BZ_G(X),tot=g.reduce((a,b)=>a+b,0),ord=[0,1,2,3,4].sort((a,b)=>g[b]-g[a]||a-b),miss=ord.filter(i=>!g[i]);
- return [`비즈니스 역할별 글자 수: ${ord.filter(i=>g[i]).map(i=>`${BZ_GRP[i]} ${g[i]}`).join(', ')} (총 ${tot}자)${g[0]?' (여기서 비견은 비견과 겁재를 모두 포함해요)':''}. ${g[ord[0]]===g[ord[1]]?`${BZ_GRP[ord[0]]}과(와) ${BZ_GRP[ord[1]]}의 기운이 나란히 가장 강해서, 일과 사업은 주로 ${BZ_GRPD[ord[0]]}과 ${BZ_GRPD[ord[1]]}을 중심으로 돌아가요.`:`${BZ_GRP[ord[0]]}의 기운이 가장 앞서니, 일과 사업은 먼저 ${BZ_GRPD[ord[0]]}을 중심으로 풀려가요.`}${miss.length?` ${BZ_L(miss.map(i=>BZ_GRP[i]))}${miss.length>1?'이 모두':'이'} 비어 있어요. ${BZ_L(miss.map(i=>BZ_GRPD[i]))} 부분은 외부(함께할 사람, 도구, 외부 서비스)의 힘을 빌려 채워오는 편이 좋아요.`:' 모든 역할이 다 갖추어져 있어 활동 반경이 넓지만, 한곳에 집중하는 것이 과제예요.'}`]};
-const BZ_MODEL=['동등한 이들이 기술을 모으고 수익을 나누는 파트너십이나 협동조합 모델','가격, 속도, 서비스 등으로 경쟁 우위를 점하며 시장을 확보하는 비즈니스','제품 기반 비즈니스 (잘 만든 하나의 상품을 꾸준히 반복해서 판매하는 형태)','도전자 브랜드 (기존 강자보다 더 낫거나, 더 과감하거나, 가성비가 뛰어난 형태)','유통 및 거래 비즈니스 (마진을 남기며 구매, 소싱, 중개, 재판매하는 형태)','반복 매출 비즈니스 (구독, 자문 계약, 멤버십 등)','남들이 기피하는 턴어라운드(회생)나 높은 압박감의 틈새 분야','공식적인 고객과 함께하는 라이선스 또는 계약 기반 비즈니스','전문화된 제안 (기술적, 독특하거나 연구 주도형인 형태)','교육 및 전문 지식 비즈니스 (강의, 코칭, 컨설팅 등)'];
+ return [`비즈니스 역할별 글자 수: ${ord.filter(i=>g[i]).map(i=>`${BZ_GRP[i]} ${g[i]}`).join(', ')} (총 ${tot}자)${g[0]?' (여기서 비견은 비견과 겁재를 모두 포함해요)':''}. ${g[ord[0]]===g[ord[1]]?`${BZ_GRP[ord[0]]}과(와) ${BZ_GRP[ord[1]]}의 기운이 나란히 가장 강해서, 일과 사업은 주로 ${BZ_GRPD[ord[0]]}과(와) ${BZ_GRPD[ord[1]]}을(를) 중심으로 돌아가요.`:`${BZ_GRP[ord[0]]}의 기운이 가장 앞서니, 일과 사업은 먼저 ${BZ_GRPD[ord[0]]}을(를) 중심으로 풀려가요.`}${miss.length?` ${BZ_L(miss.map(i=>BZ_GRP[i]))}${miss.length>1?'이 모두':'이'} 비어 있어요. ${BZ_L(miss.map(i=>BZ_GRPD[i]))} 부분은 외부(함께할 사람, 도구, 외부 서비스)의 힘을 빌려 채워오는 편이 좋아요.`:' 모든 역할이 다 갖추어져 있어 활동 반경이 넓지만, 한곳에 집중하는 것이 과제예요.'}`]};
+const BZ_MODEL=['동등한 이들이 기술을 모으고 수익을 나누는 파트너십이나 협동조합 모델','가격, 속도, 서비스 등으로 경쟁 우위를 점하며 시장을 확보하는 비즈니스','제품 기반 비즈니스(잘 만든 하나의 상품을 꾸준히 반복해서 판매하는 형태)','도전자 브랜드(기존 강자보다 더 낫거나, 더 과감하거나, 가성비가 뛰어난 형태)','유통 및 거래 비즈니스(마진을 남기며 구매, 소싱, 중개, 재판매하는 형태)','반복 매출 비즈니스(구독, 자문 계약, 멤버십 등)','남들이 기피하는 턴어라운드(회생)나 높은 압박감의 틈새 분야','공식적인 고객과 함께하는 라이선스 또는 계약 기반 비즈니스','전문화된 제안(기술적, 독특하거나 연구 주도형인 형태)','교육 및 전문 지식 비즈니스(강의, 코칭, 컨설팅 등)'];
 BZ.model=X=>{const n=BZ_N(X),ord=[...Array(10).keys()].sort((a,b)=>n[b]-n[a]||a-b),a=ord[0],b=ord[1];
- return [`${n[a]>1?`사주에서 가장 많이 나타나는 별은 ${WD_GODN[a]}(${n[a]}개)이며, ${[...Array(10).keys()].filter(i=>i!==a&&n[i]===n[b]).length>1?`그 뒤를 잇는 ${WD_GODN[b]}은(는) ${n[b]>1?n[b]+'번':'한 번'} 나타나는 여러 별 중 하나예요.`:`그 뒤를 ${WD_GODN[b]} (${n[b]}개)이(가) 잇고 있어요.`}`:`사주에 겹치는 별이 없어, 순서상 첫 두 별인 ${WD_GODN[a]}과(와) ${WD_GODN[b]}이(가) 전체적인 틀을 잡아줘요.`} 이 조합에 잘 맞는 비즈니스 모델은 첫 번째로 ${BZ_MODEL[a]}, 두 번째로 ${BZ_MODEL[b]}이에요. 평소 즐겨 하시는 일과도 한번 비교해 보세요.`]};
+ return [`${n[a]>1?`사주에서 가장 많이 나타나는 별은 ${WD_GODN[a]}(${n[a]}개)이며, ${[...Array(10).keys()].filter(i=>i!==a&&n[i]===n[b]).length>1?`그 뒤를 잇는 ${WD_GODN[b]}은(는) ${n[b]>1?n[b]+'번':'한 번'} 나타나는 여러 별 중 하나예요.`:`그 뒤를 ${WD_GODN[b]}(${n[b]}개)이(가) 잇고 있어요.`}`:`사주에 겹치는 별이 없어, 순서상 첫 두 별인 ${WD_GODN[a]}과(와) ${WD_GODN[b]}이(가) 전체적인 틀을 잡아줘요.`} 이 조합에 잘 맞는 비즈니스 모델은 두 가지예요. 첫째는 ${BZ_MODEL[a]}, 둘째는 ${BZ_MODEL[b]}. 평소 즐겨 하시는 일과도 한번 비교해 보세요.`]};
 const BZ_IND={wood:['교육, 웰빙, 출판, 디자인, 식물 및 성장을 다루는 일','강의, 도서, 코칭, 정원 또는 친환경 제품'],fire:['미디어, 뷰티, 식품, 이벤트, 마케팅, 테크놀로지','콘텐츠, 라이브 이벤트, 카페, 화장품, 앱'],earth:['부동산, 보관·창고, 물류, 농업, 돌봄, 지역 기반 서비스','임대업, 물류창고, 농산물, 케어 서비스'],metal:['금융 툴, 엔지니어링, 제조업, 보안, 정밀 공예','공구, 하드웨어, 감사·검수, 주얼리, 품질 관리 서비스'],water:['무역, 여행, 연구, 컨설팅, 해운·운송, 온라인 플랫폼','수출입, 여행 서비스, 리서치, 오픈마켓 플랫폼']};
 const BZ_PAY={wood:'나무는 성장을 뜻하기에, 고객은 성장과 배움, 치유를 돕는 일에 기꺼이 대가를 지불해요',fire:'불은 시선과 주목을 뜻하기에, 보기에 매력적이거나 맛과 감각을 자극하는 설렘에 대가를 지불해요',earth:'흙은 신뢰를 뜻하기에, 든든하고 언제나 그 자리를 지켜주는 안정감에 대가를 지불해요',metal:'쇠는 정밀함을 뜻하기에, 정확성, 높은 품질, 빈틈없이 제대로 완성된 것에 대가를 지불해요',water:'물은 연결과 접근을 뜻하기에, 정보, 네트워크, 원활한 흐름과 이동에 대가를 지불해요'};
 BZ.element=X=>{const dm=X.R.dm,de=BZ_EL(dm,0),oe=BZ_EL(dm,1),we=BZ_EL(dm,2);
  return [`${ELN[de]}의 기운을 타고난 당신은 ${BZ_IND[de][0]} 분야에 있을 때 마음이 편안해요. 식상 기운이 ${ELN[oe]}이므로, 당신이 만들어내는 결과물은 자연스럽게 ${BZ_IND[oe][1]} 쪽으로 향하는 경향이 있어요. 재성 기운은 ${ELN[we]}이며, 이는 고객이 당신에게 어떤 대가를 지불하는지를 말해줘요. ${BZ_PAY[we]}. 업종은 정해진 지침이라기보다는 테스트해 볼 만한 성향에 가까우니 편하게 참고해 보세요.`]};
 // CHAPTER 2 — engine
 BZ.share=X=>{const ch=BZ_CH(X);let sup=1,tot=1;ch.forEach(c=>{const w=(c.i===1&&!c.stem)?2:1;tot+=w;if(c.k>>1===0||c.k>>1===4)sup+=w});return sup/tot};
-BZ.chain=X=>{const g=BZ_G(X);const lk=(a,b)=>a&&b?'이어져 있어요':a?'그 뒤가 끊겨 있어요':'시작 단계에 빠져 있어요';
- return [`재물이 흐르는 길을 고리별로 짚어보면 이래요. 식상 ${g[1]} → 재성 ${g[2]} → 관성 ${g[3]}. 식상에서 재성으로 이어지는 고리는 ${g[1]&&g[2]?'흐름이 이어져 있어서, 내가 만들어낸 것이 큰 힘 들이지 않고도 재물로 잘 연결돼요':g[1]?'흐름이 끊겨 있어요. 만들어내는 것은 많지만, 이를 돈으로 바꾸려면 의식적인 판매 과정이 꼭 필요해요':g[2]?'앞부분이 비어 있어요. 내가 직접 만들기보다는 거래나 기회, 인맥을 통해 돈이 들어오는 편이에요':'흐름이 잠잠해서, 상품보다는 내 자리나 사람, 타이밍을 통해 수입이 들어오는 편이에요'}. 재성에서 관성으로 이어지는 고리는 ${lk(g[2],g[3])}${g[2]&&g[3]?'. 그래서 번 돈이 자연스럽게 사회적 위상이나 자리로 이어지기 쉬워요':g[2]?', 그러니 통장, 계약서, 정식 법인처럼 번 돈을 공식적인 틀로 정리해 두는 걸 잊지 마세요':''}.`]};
+BZ.chain=X=>{const g=BZ_G(X);const lk=(a,b)=>a&&b?'이어져 있어요':a?'그 뒤가 끊겨 있어요':'출발점인 재성이 비어 있어요';
+ return [`재물이 흐르는 길을 고리별로 짚어보면 이래요. 식상 ${g[1]} → 재성 ${g[2]} → 관성 ${g[3]}. 식상에서 재성으로 가는 고리는 ${g[1]&&g[2]?'흐름이 이어져 있어서, 내가 만들어낸 것이 큰 힘 들이지 않고도 재물로 잘 연결돼요':g[1]?'흐름이 끊겨 있어요. 만들어내는 것은 많지만, 이를 돈으로 바꾸려면 의식적인 판매 과정이 꼭 필요해요':g[2]?'앞부분이 비어 있어요. 내가 직접 만들기보다는 거래나 기회, 인맥을 통해 돈이 들어오는 편이에요':'흐름이 잠잠해서, 상품보다는 내 자리나 사람, 타이밍을 통해 수입이 들어오는 편이에요'}. 재성에서 관성으로 가는 고리는 ${lk(g[2],g[3])}${g[2]&&g[3]?'. 그래서 번 돈이 자연스럽게 사회적 위상이나 자리로 이어지기 쉬워요':g[2]?', 그러니 통장, 계약서, 정식 법인처럼 번 돈을 공식적인 틀로 정리해 두는 걸 잊지 마세요':''}.`]};
 BZ.wind=X=>{const ch=BZ_CH(X),w=ch.filter(c=>c.k===4),s=ch.filter(c=>c.k===5);const pl=a=>BZ_L([...new Set(a.map(c=>`${POS[c.i]} ${c.stem?'천간':'지지'}`))]);
  const out=[];out.push(w.length?`편재(偏財, 장사의 별)가 사주의 ${pl(w)}에 자리하고 있어요. 좋은 거래와 기회가 찾아오는 곳은 바로 ${[...new Set(w.map(c=>BZ_PA[c.i]))].join(', ')} 쪽이랍니다.`:`사주에 장사의 별인 편재(偏財)가 보이지 않네요. 큰 한 방의 거래가 기본 엔진이라기보다는, 꾸준히 찾아오는 단골과 탄탄한 제안이 든든한 힘이 되어주는 편이에요.`);
  out.push(s.length?`정재(正財)가 사주의 ${pl(s)}에 자리하고 있어요. 안정적이고 꾸준한 수입은 ${[...new Set(s.map(c=>BZ_PA[c.i]))].join(', ')} 쪽에서 흘러나오는 편이에요.`:`사주에 정재(正財)가 보이지 않아서, 꾸준한 수입 흐름은 직접 설계해 두시는 게 좋아요. 정기 자문이나 구독제, 고정 상품 같은 방식으로요.`);
  return [out.join(' ')]};
 BZ.price=X=>{const n=BZ_N(X),t=n[2],m=n[3],w=n[4],s=n[5];
  return [`가격 책정에 대해 보면요, 식신 ${t} 대 상관 ${m}, 편재 ${w} 대 정재 ${s}의 모습이에요. ${t>m?'장인처럼 가격을 매기는 편이에요. 공정하고 일관되며, 품질에 꼭 맞게 책정해요.':m>t?'도전자처럼 가격을 매기는 편이에요. 남들과 다른 이유만 잘 설명한다면 프리미엄을 붙여 받을 수 있어요.':'어느 방식으로 가격을 매겨도 괜찮아요. 하나의 기준을 정해 흔들림 없이 밀고 나가 보세요.'} ${w>s?'상황에 따라 달라지는 거래나 수수료, 한 번에 크게 들어오는 단건 계약도 편안하게 느껴요.':s>w?'명확하고 고정된 가격, 정기적으로 결제되는 방식을 가장 편안해해요.':'기본 가격에 옵션이 더해지는 형태가 잘 어울려요.'} ${BZ.share(X)<0.35?'일간의 기운이 약한 편이에요. 이런 일간은 제값보다 적게 받는 경향이 있으니, 적어도 1년에 두 번은 가격을 점검해 보세요.':'적어도 1년에 한 번은 가격을 점검해 보세요.'}`]};
-const BZ_PROD={wood:'사람의 성장을 돕는 것: 강의, 기획, 식물, 웰니스',fire:'보고 공유할 수 있는 것: 시각적인 것, 맛있는 것, 즐길 거리, 밝은 것',earth:'단단하고 든든한 것: 실물 상품, 공간, 돌봄, 물류',metal:'정밀하고 정교한 것: 도구, 시스템, 검수, 정제된 물건',water:'흐르고 움직이는 것: 정보, 여행, 유통, 연결'};
-BZ.product=X=>{const dm=X.R.dm,oe=BZ_EL(dm,1),c=X.R.cnt[oe];return [`식상 오행은 ${ELN[oe]}이며, 사주에 ${ELN[oe]} 글자를 ${c}개 지니고 계시네요. 타고난 나만의 아이템은 ${BZ_PROD[oe]}입니다. ${c>=3?'식상의 기운이 워낙 왕성해서 아이디어는 마르지 않지만, 끝까지 마무리지어 완성하는 것이 관건이에요.':c?'하나의 확실한 제품 라인을 구축하기에 충분한 기운을 가지고 계세요.':'사주에 식상이 없다면 직접 제품을 만들기보다는 다른 사람의 제품을 판매하거나 라이선싱, 패키징하는 편이 더 잘 맞을 수 있어요.'}`]};
+const BZ_PROD={wood:'강의·기획·식물·웰니스처럼 사람의 성장을 돕는 것',fire:'눈에 보이는 것, 맛있는 것, 즐길 거리처럼 보고 나눌 수 있는 밝은 것',earth:'실물 상품·공간·돌봄·물류처럼 단단하고 든든한 것',metal:'도구·시스템·검수·정제된 물건처럼 정밀하고 정교한 것',water:'정보·여행·유통·연결처럼 흐르고 움직이는 것'};
+BZ.product=X=>{const dm=X.R.dm,oe=BZ_EL(dm,1),c=X.R.cnt[oe];return [`식상 오행은 ${ELN[oe]}이며, ${c?`사주에 ${ELN[oe]} 글자를 ${c}개 지니고 계시네요`:`사주에 ${ELN[oe]} 글자는 없어요`}. 타고난 나만의 아이템은 ${BZ_PROD[oe]}이에요. ${c>=3?'식상의 기운이 워낙 왕성해서 아이디어는 마르지 않지만, 끝까지 마무리지어 완성하는 것이 관건이에요.':c?'하나의 확실한 제품 라인을 구축하기에 충분한 기운을 가지고 계세요.':'사주에 식상이 없다면 직접 제품을 만들기보다는 다른 사람의 제품을 판매하거나 라이선싱, 패키징하는 편이 더 잘 맞을 수 있어요.'}`]};
 BZ.cash=X=>{const sh=BZ.share(X),pc=Math.round(sh*100),g=BZ_G(X);
  return [`일간을 지지하는 세력(본인 오행과 인성)이 가중치를 반영한 사주 전체의 약 ${pc}%를 차지해요. ${sh>=0.5?'신강한 편에 속해요. 어려운 시기에도 꿋꿋이 사업을 이끌어갈 힘이 있고, 직장인으로서는 답답함을 느낄 수 있어요.':sh>=0.35?'중화된 균형 잡힌 구조예요. 안정적인 수입을 유지하면서 부업을 하다가, 알맞은 시기에 사업을 키워나가는 방식이 잘 어울려요.':'신약한 편에 속해요. 모든 걸 혼자 짊어지면 쉽게 지칠 수 있으니, 플랫폼이나 프랜차이즈, 에이전시를 활용하거나 든든한 파트너와 함께해 부담을 나누는 편이 좋아요.'} ${g[2]>=2&&sh<0.4?'신약한 사주에 재성 글자가 여럿 있으니, 필요하다고 생각되는 수준보다 여유자금을 더 넉넉하게 확보해 두는 게 좋아요.':'현금 관리 원칙: 첫날부터 사업 자금과 개인 돈은 주머니를 철저히 분리해서 관리하세요.'}`]};
 BZ.hidden=X=>{const R=X.R,dm=R.dm,out=[],ks=[],same=R.P[1].b===R.P[2].b;(same?[[1,'월주와 일주']]:[[1,'월주'],[2,'일주']]).forEach(([i,nm])=>{const b=R.P[i].b,h=WD_HID[b].slice(1);if(h.length){out.push(same?`월지와 일지 두 지지가 모두 ${BA[b]}이며, 그 안에 ${BZ_L(h.map(s=>`${S[s]}(${WD_GODN[WD_K(dm,s)]})`))}이(가) 숨어 있어요`:`${nm} 지지인 ${BA[b]} 안에는 ${BZ_L(h.map(s=>`${S[s]}(${WD_GODN[WD_K(dm,s)]})`))}이(가) 숨어 있어요`);h.forEach(s=>{const k=WD_K(dm,s);if(!ks.includes(k))ks.push(k)})}});
- return out.length?[`숨은 수익 경로를 보면, ${out.join('. ')}. 이는 내면에 잠재된 두 번째 사업이자, 훗날 점차 빛을 발하는 기술과 시장이에요. ${ks.slice(0,3).map((k,i)=>`${['첫 번째','두 번째','세 번째'][i]}: ${BZ_GW[k]}.`).join(' ')}`]:[`월지와 일지가 각각 순수한 단일 오행으로만 이루어져 있어, 숨겨진 두 번째 사업 경로는 따로 없어요. 겉으로 드러난 사업 스타일 그 자체가 본인의 모습이에요.`]};
+ return out.length?[`숨은 수익 경로를 보면, ${out.join('. ')}. 이는 내면에 잠재된 두 번째 사업이자, 훗날 점차 빛을 발하는 기술과 시장이에요. 그 안에 담긴 길은 ${ks.slice(0,3).map(k=>BZ_GW[k]).join(', ')}예요.`]:[`월지와 일지가 각각 순수한 단일 오행으로만 이루어져 있어, 숨겨진 두 번째 사업 경로는 따로 없어요. 겉으로 드러난 사업 스타일 그 자체가 본인의 모습이에요.`]};
 BZ.risk=X=>{const n=BZ_N(X),sh=BZ.share(X);let r=4+n[4]+n[3]+0.5*n[6]+0.5*n[1]-0.5*n[5]-0.5*n[7]-0.5*n[9]+(sh>=0.5?1:sh<0.35?-1:0);r=Math.max(1,Math.min(10,Math.round(r)));
  return [`사주 십신을 바탕으로 살펴본 위험 감수 성향은 10점 만점에 약 ${r}점이에요 (편재 ${n[4]}, 상관 ${n[3]}, 편관 ${n[6]}, 겁재 ${n[1]}은 성향을 높이고, 정재 ${n[5]}, 정관 ${n[7]}, 정인 ${n[9]}은 신중함을 더해 줍니다). ${r>=7?'도전과 승부를 즐기는 편이에요. 시작하기 전에 감수할 손실 한도를 미리 문서로 정해 두고, 이를 철저히 지키는 게 좋아요.':r>=4?'계산된 위험을 감수하는 편이에요. 작게 먼저 테스트해 본 뒤, 성과가 나는 것을 점차 키워나가 보세요.':'천성적으로 신중한 편이에요. 이는 자신을 지켜주는 든든한 방패가 되지만, 지나친 조심성 때문에 시도조차 주저하지 않도록 유의하세요.'}`]};
 // CHAPTER 3 — partners
@@ -2034,26 +2040,26 @@ BZ.spouse=X=>{const R=X.R,k=WD_K(R.dm,bMain[R.db]);return [`당신의 일지인 
 BZ.allies=X=>{const dm=X.R.dm,f=k=>[...Array(10).keys()].filter(s=>WD_K(dm,s)===k).map(s=>`${S[s]}(${SR[s]})`).join('·');
  return [`상대방의 일간으로 보는 동업자 궁합이에요. 당신의 ${S[dm]}(${SR[dm]}) 일간 입장에서 보면, ${f(9)} 일간인 사람은 당신을 든든히 밀어주고 조언해 주고, ${f(2)} 일간인 사람은 함께 무언가를 만들어 가며, ${f(5)} 일간인 사람은 꾸준한 고객이나 돈 관리를 맡아줄 사람이 되어주고, ${f(7)} 일간인 사람은 체계와 규율을 가져다주며, ${f(1)} 일간인 사람은 같은 고객을 두고 경쟁할 수 있으니 조건을 분명히 정하고 함께하는 편이 좋아요.`]};
 BZ.combine=X=>{const dm=X.R.dm,p=(dm+5)%10,k=WD_K(dm,p);return [`당신의 일간 ${S[dm]}은 ${S[p]}(${SR[p]})와 정식으로 천간합을 이루는데, 당신에게는 ${WD_GODN[k]}에 해당해요. ${S[p]} 날에 태어난 분들과는 일적으로 손발이 금방 맞는 편이에요. ${k>>1===2?'돈과 손님을 불러와 주니, 거래는 양쪽 모두에게 공정하도록 신경 써 보세요':'질서와 권위를 가져다주니, 직접 맡기 꺼려지는 일은 맡겨 보세요'}.`]};
-const BZ_CUS={wood:'성장하고 싶어 하는 사람들 (배우는 사람들, 부모님들, 건강에 관심 있는 분들, 막 시작하는 소상공인)',fire:'주목받고 즐거움을 누리고 싶어 하는 사람들 (트렌드를 좇는 분들, 창작자, 젊은 소비자, 행사나 축제 인파)',earth:'안정감과 신뢰를 바라는 사람들 (가족 단위 손님, 지역 공동체, 어르신 고객, 기관이나 단체)',metal:'정확성과 꼼꼼함을 원하는 사람들 (전문직, 기업 고객, 수집가, 품질을 중시하는 구매자)',water:'끊임없이 움직이는 사람들 (여행자, 원격 근무자, 연구자, 해외 구매자)'};
-BZ.customers=X=>{const R=X.R,we=BZ_EL(R.dm,2),c=R.cnt[we];return [`당신의 재성 오행인 ${ELN[we]} 기운은 가장 잘 맞는 손님의 모습도 보여줘요. 바로 ${BZ_CUS[we]}이에요. 당신은 ${ELN[we]} 글자를 ${c}개 가지고 계셔서, ${c>=2?'이런 손님들의 마음을 본능적으로 잘 헤아리게 돼요':c?'그들에 대한 감이 자연스럽게 잡혀요':'의식적으로 연구해 볼 필요가 있어요. 무언가를 만들기 전에 묻고, 살피고, 귀를 기울여 보세요'}.`]};
-BZ.team=X=>{const g=BZ_G(X),lo=[0,1,2,3,4].sort((a,b)=>g[a]-g[b]||a-b);const H=['짐을 나누어 질 동업자나 든든한 오른팔','만드는 사람 (디자이너, 요리사, 개발자나 제작자)','파는 사람 (매출을 올리고 계약을 성사시키는 일을 좋아하는 사람)','운영을 맡을 사람 (장부, 계약, 업무 프로세스)','해당 분야의 경험이 풍부한 조언자나 멘토'];
- return [`가장 약한 기운(${BZ_GRP[lo[0]]} ${g[lo[0]]}, ${BZ_GRP[lo[1]]} ${g[lo[1]]})을 바탕으로 본 첫 두 조력자예요: 첫째는 ${H[lo[0]]}, 둘째는 ${H[lo[1]]}입니다. 프리랜서도 좋은 선택이니, 빈자리를 채우려고 꼭 정규직을 고용할 필요는 없어요.`]};
+const BZ_CUS={wood:'성장하고 싶어 하는 사람들(배우는 사람들, 부모님들, 건강에 관심 있는 분들, 막 시작하는 소상공인)',fire:'주목받고 즐거움을 누리고 싶어 하는 사람들(트렌드를 좇는 분들, 창작자, 젊은 소비자, 행사나 축제 인파)',earth:'안정감과 신뢰를 바라는 사람들(가족 단위 손님, 지역 공동체, 어르신 고객, 기관이나 단체)',metal:'정확성과 꼼꼼함을 원하는 사람들(전문직, 기업 고객, 수집가, 품질을 중시하는 구매자)',water:'끊임없이 움직이는 사람들(여행자, 원격 근무자, 연구자, 해외 구매자)'};
+BZ.customers=X=>{const R=X.R,we=BZ_EL(R.dm,2),c=R.cnt[we];return [`당신의 재성 오행인 ${ELN[we]} 기운은 가장 잘 맞는 손님의 모습도 보여줘요. 바로 ${BZ_CUS[we]}이에요. ${c?`당신은 ${ELN[we]} 글자를 ${c}개 가지고 계셔서, `:`당신 사주에는 ${ELN[we]} 글자가 없어서, `}${c>=2?'이런 손님들의 마음을 본능적으로 잘 헤아리게 돼요':c?'그들에 대한 감이 자연스럽게 잡혀요':'의식적으로 연구해 볼 필요가 있어요. 무언가를 만들기 전에 묻고, 살피고, 귀를 기울여 보세요'}.`]};
+BZ.team=X=>{const g=BZ_G(X),lo=[0,1,2,3,4].sort((a,b)=>g[a]-g[b]||a-b);const H=['짐을 나누어 질 동업자나 든든한 오른팔','만드는 사람(디자이너, 요리사, 개발자나 제작자)','파는 사람(매출을 올리고 계약을 성사시키는 일을 좋아하는 사람)','운영을 맡을 사람(장부, 계약, 업무 프로세스)','해당 분야의 경험이 풍부한 조언자나 멘토'];
+ return [`가장 약한 기운(${BZ_GRP[lo[0]]} ${g[lo[0]]}, ${BZ_GRP[lo[1]]} ${g[lo[1]]})을 바탕으로 본 첫 두 조력자예요. 첫째, ${H[lo[0]]}. 둘째, ${H[lo[1]]}. 프리랜서도 좋은 선택이니, 빈자리를 채우려고 꼭 정규직을 고용할 필요는 없어요.`]};
 BZ.clashes=X=>{const R=X.R,out=[];for(let i=0;i<4;i++)for(let j=i+1;j<4;j++){const a=R.P[i],b=R.P[j];if(!a||!b)continue;const r=BZ_BR(a.b,b.b);if(r==='clash')out.push(`${POS[i]} ${BA[a.b]}이(가) ${POS[j]} ${BA[b.b]}과(와) 충을 이루고 있어요`);else if(r==='combine')out.push(`${POS[i]} ${BA[a.b]}이(가) ${POS[j]} ${BA[b.b]}과(와) 합을 이루고 있어요`)}
  return [out.length?`사주 원국 안의 흐름을 보면, ${out.join('. ')}. ${(()=>{const hc=out.some(t=>t.includes('clash')),hm=out.some(t=>t.includes('combine')),cw=out.some(t=>t.includes('Month')&&t.includes('clash'))?'본업이 삶의 다른 부분과 서로 부딪치며 당기는 모습이에요':'일적인 삶이 두 갈래 방향으로 당겨지는 모습이에요';const nc=out.filter(t=>t.includes('clash')).length,nm=out.filter(t=>t.includes('combine')).length;return hc&&hm?`${nc>1?'충(沖)들은':'충(沖)은'} 어디서 ${cw}인지를 보여주고, ${nm>1?'합(合)들은':'합(合)은'} 어떤 부분이 자연스럽게 서로 협력하는지를 보여줘요.`:hc?`${nc>1?'이러한 충들은':'이러한 충은'} 어디서 ${cw}인지를 보여주니, 그 부분에서는 한 번 이상 조율해 나갈 생각을 해두는 게 좋아요.`:nm>1?'이러한 합들은 삶의 여러 영역이 자연스레 협력하는 자리를 보여주니, 힘이 필요할 때 든든하게 기대어 보세요.':'이러한 합은 삶의 여러 영역이 자연스레 협력하는 자리를 보여주니, 힘이 필요할 때 든든하게 기대어 보세요.'})()}`:`당신의 지지 ${['','1','2','3','4'][R.P.filter(Boolean).length]}개는 서로 충도 합도 하지 않아서, 일이나 사업에서 타고난 줄다리기는 드문 편이에요. 마찰은 대개 외부, 즉 아래에 적힌 해나 달의 흐름에서 찾아오곤 해요.`]};
 BZ.rules=X=>{const n=BZ_N(X),g=BZ_G(X);const r=[];r.push(g[0]>=3?'돈을 쓰기 전에 누가 무엇을 소유하는지 문서로 합의해 두기':'애초에 동업자가 필요한지, 아니면 좋은 협력업체만으로 충분한지 일찍 결정하기');r.push(n[1]?'차용증 등 서면 합의 없이 동업자에게 사업 자금을 빌려주지 않기':'공동 계좌 하나를 두고 매달 두 사람이 함께 확인하기');r.push(g[3]?'제대로 사업자 등록을 하고 장부를 깔끔하게 관리해 관성 기운을 활용하기':'관성 기운이 약한 편이라면 회계사나 변호사에게 체계 구축을 부탁하기');
  return [`사주에 나타난 기운(비견 ${n[0]}, 겁재 ${n[1]}, 관성 ${g[3]})으로 보는 세 가지 동업 원칙이에요. 첫째, ${r[0]}. 둘째, ${r[1]}. 셋째, ${r[2]}.`]};
 // CHAPTER 4 — 2027 and decades
-BZ.y27=X=>{const dm=X.R.dm,a=WD_K(dm,3),b=WD_K(dm,5);return [`사업 면에서 보면 2027년의 丁(정화)은 당신의 ${WD_GODN[a]}성이고, 미토(未)의 본기인 己(기토)는 ${WD_GODN[b]}성이 돼요. 겉으로는 ${BZ_GW[a]}에 힘쓰라 권하면서도, 내면으로는 ${BZ_GW[b]}에 집중하기를 요구하는 한 해예요.`]};
-BZ.goat=X=>{const dm=X.R.dm,h=WD_HID[7];return [`미토(未)의 지장간에는 ${h.map(s=>S[s]).join('·')} 세 천간이 숨어 있어서, 각각이 당신 사업의 물줄기가 되어줘요. ${h.map(s=>`${S[s]}은(는) 당신의 ${WD_GODN[WD_K(dm,s)]}성으로, ${BZ_GW[WD_K(dm,s)]}(으)로 이끄는 힘이에요`).join('. ')}.`]};
+BZ.y27=X=>{const dm=X.R.dm,a=WD_K(dm,3),b=WD_K(dm,5);return [`사업 면에서 보면 2027년의 丁(정화)은 당신의 ${WD_GODN[a]}성이고, 미토(未)의 본기인 己(기토)는 ${WD_GODN[b]}성이 돼요. 겉으로는 ${BZ_GW[a]}에 힘쓰라고 권하고, 속으로는 ${BZ_GW[b]}에 마음을 쏟으라고 하는 한 해예요.`]};
+BZ.goat=X=>{const dm=X.R.dm,h=WD_HID[7];return [`미토(未)의 지장간에는 ${h.map(s=>S[s]).join('·')} 세 천간이 숨어 있어서, 각각이 당신 사업의 물줄기가 되어줘요. ${h.map(s=>`${S[s]}은(는) 당신의 ${WD_GODN[WD_K(dm,s)]}성으로, ${BZ_GW[WD_K(dm,s)]}에 힘을 실어 주는 기운이에요`).join('. ')}.`]};
 BZ.ygoat=X=>{const R=X.R,out=[];R.P.forEach((p,i)=>{if(!p)return;const r=BZ_BR(p.b,7);if(r==='clash')out.push(`당신의 ${POS[i]} ${BA[p.b]}와(과) 충을 이루어 ${BZ_PA[i]} 주변에 변화를 가져와요`);else if(r==='combine')out.push(`당신의 ${POS[i]} ${BA[p.b]}와(과) 합을 이루어 ${BZ_PA[i]} 주변의 협력에 힘을 실어 줘요`);else if(r==='same')out.push(`당신의 ${POS[i]} ${BA[p.b]}와(과) 같은 글자라, ${BZ_PA[i].replace(', 혹은 ',' 또는 ')}에 관한 기존 흐름이 한층 더 뚜렷해져요`)});
  return [out.length?`미토(未)의 기운이 당신의 지지와 직접 맞닿아요. ${out.join('. ')}.`:`미토(未)이 당신의 지지와 충이나 합을 이루지 않아서, 2027년은 급작스러운 흔들림보다는 천간의 기운과 당신 자신의 선택을 통해 사업이 차분히 나아가게 돼요.`]};
-BZ.ystage=X=>{const k=ldStage(X.R.dm,7),t=BZ_STG[k],c=t.indexOf(':');return [`미토(未) 위에서 당신의 일간은 ${t.slice(0,c)}(${BZ_STGH[k]}) 단계에 놓여 있어요. 2027년 창업자의 눈으로 보면 ${t.slice(c+2)}.`]};
+BZ.ystage=X=>{const k=ldStage(X.R.dm,7),t=BZ_STG[k],c=t.indexOf(':');return [`미토(未) 위에서 당신의 일간은 ${t.slice(0,c)}(${BZ_STGH[k]}) 단계에 놓여 있어요. 2027년 사업에 비추어 보면, ${t.slice(c+2)}.`]};
 BZ.ystems=X=>{const R=X.R,out=[];R.P.forEach((p,i)=>{if(!p)return;if(p.s===8)out.push(`당신의 ${POS[i]} 천간 壬(임수)이 올해의 丁(정화)과 합을 이루니, ${BZ_PA[i]} 주변에서 순조로운 합의가 이루어질 조짐이에요`);else if(p.s===9)out.push(`당신의 ${POS[i]} 천간 癸(계수)가 올해의 丁(정화)과 충을 하니, ${BZ_PA[i].replace(', 혹은 ',' 또는 ')}와(과) 맞닿은 부분에서 의견 차이가 생기더라도 차분하게 풀어가 보세요`)});
  return out.length?[`천간별 흐름을 보면, ${out.join('. ')}.`]:[]};
 BZ.decade=X=>{let L;try{L=ldYun(X.inp)}catch(e){return []}const d=L.find(o=>o.year<=2027&&2027<o.year+10);if(!d)return [];const st=S.indexOf(d.gz[0]),bb=B.indexOf(d.gz[1]);if(st<0||bb<0)return [];const k=WD_K(X.R.dm,st),r=BZ_BR(bb,X.R.db);
  return [`지금 지나고 계신 대운은 ${d.year}년부터 ${d.year+9}년까지의 ${d.gz} 대운이에요. 이 대운의 천간은 당신의 ${WD_GODN[k]}성이라 ${BZ_GW[k]}에 집중하기 좋은 10년이랍니다.${r==='clash'?' 지지가 일지와 충을 이루니 동업자, 사업장 위치, 혹은 사업 형태 전반에 변화가 생기기 쉬운 시기예요.':r==='combine'?' 지지가 일지와 합을 이루니 오래 지속될 든든한 협력 관계를 맺기에 유리해요.':r==='same'?' 지지가 일지와 같은 글자라 당신 본연의 사업 스타일이 배로 강해지는 흐름이에요.':''}`]};
 BZ.decades=X=>{let L;try{L=ldYun(X.inp)}catch(e){return []}const dm=X.R.dm,rows=L.filter(o=>o.age+9>=20&&o.age<=68).slice(0,6);if(!rows.length)return [];
- const out=rows.map(o=>{const st=S.indexOf(o.gz[0]);if(st<0)return '';const k=WD_K(dm,st);return `${o.age}~${o.age+9}세 (${o.gz}), ${WD_GODN[k]}, ${BZ_GW[k]}${o.year<=2027&&2027<o.year+10?' (지금 이 대운)':''}`}).filter(Boolean);
+ const out=rows.map(o=>{const st=S.indexOf(o.gz[0]);if(st<0)return '';const k=WD_K(dm,st);return `${o.year<=2027&&2027<o.year+10?'지금 지나는 ':''}${o.age}~${o.age+9}세(${o.gz})는 ${WD_GODN[k]} 대운으로, ${BZ_GW[k]}에 알맞은 때예요`}).filter(Boolean);
  return [`당신의 대운으로 살펴보는 사업 10년 주기들이에요. ${out.join('. ')}. 보통 재성이나 식상이 천간에 들어오는 대운은 새로운 일을 시작하기에 좋고, 관성이나 인성이 들어오는 대운은 내실을 다지고 배움을 쌓기에 알맞답니다.`]};
 BZ.nextdec=X=>{let L;try{L=ldYun(X.inp)}catch(e){return []}const i=L.findIndex(o=>o.year<=2027&&2027<o.year+10),n=i>=0?L[i+1]:null;if(!n)return [];const st=S.indexOf(n.gz[0]);if(st<0)return [];const k=WD_K(X.R.dm,st);
  return [`다음 흐름을 보면, ${n.year}년(${n.age}세)부터는 ${WD_GODN[k]} 대운(${n.gz})이 새롭게 시작돼요. 그전 몇 년간 ${BZ_GW[k]} 위한 채비를 차근차근 해두시는 걸 추천드려요.`]};
@@ -2064,24 +2070,24 @@ const BZ_ACT=['파트너십 맺기','만들고 출시하기','판매하고 계�
 BZ.why=X=>{const dm=X.R.dm,ms=X.Bz.months,s=ms.slice().sort((a,b)=>b.sc-a.sc||a.m-b.m),out=[];
  s.slice(0,2).forEach(o=>out.push(`${YD_FM[o.m-1]}(${S[o.q.s]}${B[o.q.b]})에는 위로는 ${WD_GODN[WD_K(dm,o.q.s)]}성, 아래로는 ${WD_GODN[WD_K(dm,bMain[o.q.b])]}성이 들어와요. ${BZ_GW[WD_K(dm,o.q.s)]}에 힘을 쏟기 좋은 한 달이랍니다.`));
  const lo=s[s.length-1];out.push(`사업적으로 가장 차분하게 보내기 좋은 달은 당신의 ${WD_GODN[WD_K(dm,lo.q.s)]} 천간이 들어오는 ${YD_FM[lo.m-1]}(${S[lo.q.s]}${B[lo.q.b]})이에요. 큰 출시보다는 장부 정리, 보완 작업, 계획 점검에 시간을 활용해 보세요.`);return [out.join(' ')]};
-BZ.quarters=X=>{const ms=X.Bz.months,nm=['1월부터 3월','4월부터 6월','7월부터 9월','10월부터 12월'],out=[];for(let q=0;q<4;q++){const g=ms.filter(o=>Math.floor((o.m-1)/3)===q),sum=g.reduce((a,o)=>a+o.sc,0),top=g.slice().sort((a,b)=>b.sc-a.sc||a.m-b.m)[0];out.push(`${nm[q]}: ${sum>=4?'거래에 힘이 실리는 분기':sum>0?'충분히 풀어나갈 만한 분기':sum===0?'평탄하게 흘러가는 분기':'가진 것을 지키기 좋은 분기'}, 가장 진입하기 좋은 시기는 ${YD_FM[top.m-1]}이에요.`)}return [out.join(' ')]};
+BZ.quarters=X=>{const ms=X.Bz.months,nm=['1월부터 3월','4월부터 6월','7월부터 9월','10월부터 12월'],out=[];for(let q=0;q<4;q++){const g=ms.filter(o=>Math.floor((o.m-1)/3)===q),sum=g.reduce((a,o)=>a+o.sc,0),top=g.slice().sort((a,b)=>b.sc-a.sc||a.m-b.m)[0];out.push(`${nm[q]}은 ${sum>=4?'거래에 힘이 실리는 분기':sum>0?'충분히 풀어나갈 만한 분기':sum===0?'평탄하게 흘러가는 분기':'가진 것을 지키기 좋은 분기'}이고, 그중 시작하기 좋은 달은 ${YD_FM[top.m-1]}이에요.`)}return [out.join(' ')]};
 BZ.gmonths=X=>{const dm=X.R.dm,G=[[],[],[],[],[]];X.Bz.months.forEach(o=>G[WD_K(dm,o.q.s)>>1].push(YD_FM[o.m-1]));const nm=['협력의 달','출시의 달','매출의 달','문서의 달','배움의 달'];
  return [`매달 찾아오는 십성을 기준으로 살펴본 2027년 흐름이에요. ${nm.map((n,i)=>G[i].length?`${n}: ${BZ_L(G[i])}`:'').filter(Boolean).join('. ')}. 출시는 출시의 달에, 가격 인상이나 중요한 제안은 매출의 달에, 등록이나 계약은 가능한 한 문서의 달에 맞춰 진행해 보세요.`]};
-BZ.contacts=X=>{const R=X.R,out=[];X.Bz.months.forEach(o=>{const h=[],cl=[],cm=[];R.P.forEach((p,i)=>{if(!p)return;const r=BZ_BR(o.q.b,p.b);if(r==='clash')cl.push(POS[i]);else if(r==='combine')cm.push(POS[i])});if(cl.length)h.push(`사주의 ${BZ_L(cl)} 지지${cl.length>1?'들':''}와 충을 이뤄요`);if(cm.length)h.push(`사주의 ${BZ_L(cm)} 지지${cm.length>1?'들':''}와 합을 이뤄요`);if(h.length)out.push(`${YD_FM[o.m-1]}에는 ${h.length>1?h[0].replace(/이뤄요$/,'이루고')+' '+h[1]:h[0]}`)});
+BZ.contacts=X=>{const R=X.R,out=[];X.Bz.months.forEach(o=>{const h=[],cl=[],cm=[];R.P.forEach((p,i)=>{if(!p)return;const r=BZ_BR(o.q.b,p.b);if(r==='clash')cl.push(POS[i]);else if(r==='combine')cm.push(POS[i])});if(cl.length)h.push(`사주의 ${BZ_L(cl)} 지지와 충을 이뤄요`);if(cm.length)h.push(`사주의 ${BZ_L(cm)} 지지와 합을 이뤄요`);if(h.length)out.push(`${YD_FM[o.m-1]}에는 ${h.length>1?h[0].replace(/이뤄요$/,'이루고')+' '+h[1]:h[0]}`)});
  return [out.length?`내 사주 기둥과 직접 맞닿는 달들이에요. ${out.join('. ')}. 충이 드는 달은 이사나 재협상, 혹은 맞지 않는 것을 정리하기에 좋고, 합이 드는 달은 계약 체결이나 협력 관계를 맺기에 잘 맞아요.`:`2027년에는 사주 기둥과 직접 충하거나 합하는 달이 없어서, 사업의 한 해를 스스로 정한 속도에 맞춰 이끌어가실 수 있어요.`]};
-const BZ_PLN=[['이때 힘차게 밀고 나아가 보세요.','지금 출시하거나 제안해 보세요.','구매나 결정을 적극적으로 요청해 보세요.','판매하기에 가장 좋은 시기예요.'],['시작하기보다는 마무리하는 데 집중해 보세요.','쓰기보다는 회수하는 데 집중해 보세요.','현금을 지키고 미뤄둔 일들을 매듭지어 보세요.','이번 달엔 새로운 약속이나 계약은 잠시 미뤄두세요.'],['한 가지 일을 한 걸음 진전시켜 보세요.','지난달의 문의나 잠재 고객들을 다시 챙겨보세요.','상품 하나나 페이지 한 곳을 개선해 보세요.','굳이 없어도 되는 비용 하나를 줄여보세요.','고객 세 명과 직접 대화를 나눠보세요.','지금 잘 풀리고 있는 것들을 적어보세요.','작게라도 새로운 제안 하나를 시도해 보세요.','그동안 미뤄두었던 행정 업무들을 정리해 보세요.','제안이나 소개글을 한 줄로 명확하게 다듬어 보세요.','원가 대비 가격이 적절한지 점검해 보세요.','다음 도약을 종이 위에 차근차근 계획해 보세요.','잠시 가판대를 접고 쉬어가며 재충전해 보세요.']];
+const BZ_PLN=[['이때 힘차게 밀고 나아가 보세요.','지금 출시하거나 제안해 보세요.','구매나 결정을 적극적으로 요청해 보세요.','판매에 힘이 실리는 시기예요.'],['시작하기보다는 마무리하는 데 집중해 보세요.','쓰기보다는 회수하는 데 집중해 보세요.','현금을 지키고 미뤄둔 일들을 매듭지어 보세요.','이번 달엔 새로운 약속이나 계약은 잠시 미뤄두세요.'],['한 가지 일을 한 걸음 진전시켜 보세요.','지난달의 문의나 잠재 고객들을 다시 챙겨보세요.','상품 하나나 페이지 한 곳을 개선해 보세요.','굳이 없어도 되는 비용 하나를 줄여보세요.','고객 세 명과 직접 대화를 나눠보세요.','지금 잘 풀리고 있는 것들을 적어보세요.','작게라도 새로운 제안 하나를 시도해 보세요.','그동안 미뤄두었던 행정 업무들을 정리해 보세요.','제안이나 소개글을 한 줄로 명확하게 다듬어 보세요.','원가 대비 가격이 적절한지 점검해 보세요.','다음 도약을 종이 위에 차근차근 계획해 보세요.','잠시 가판대를 접고 쉬어가며 재충전해 보세요.']];
 const BZ_STGS=['새로운 시작','새로운 스타일 시도','보여주는 매력의 힘','스스로 일구는 추진력','온전한 저력','연륜과 경험의 힘','차근차근 꾸준하게','깊은 몰입','쌓고 지키기','날렵한 방향 전환','구체화되는 아이디어','든든한 주변의 조력'];
 BZ.planner=X=>{const dm=X.R.dm,cnt=[0,0,0];return X.Bz.months.map(o=>{const r=(Math.floor(o.q.s/2)-Math.floor(dm/2)+5)%5,k=ldStage(dm,o.q.b);return `${YD_FM[o.m-1]}(${S[o.q.s]}${B[o.q.b]}): ${BZ_ACT[r]}. 거래 기운은 ${YD_STGN(k)}(${BZ_STGH[k]}), ${BZ_STGS[k]}. ${(n=>{const c=o.sc>=2?0:o.sc<0?1:2,v=BZ_PLN[c],j=n[c]++;return v[(j+dm+(X.R.db||0))%v.length]})(cnt)}`})};
 BZ.launch=X=>{const dm=X.R.dm,ms=X.Bz.months,lm=ms.filter(o=>WD_K(dm,o.q.s)>>1===1||WD_K(dm,bMain[o.q.b])>>1===1),sm=ms.filter(o=>WD_K(dm,o.q.s)>>1===2),best=lm.slice().sort((a,b)=>b.sc-a.sc||a.m-b.m)[0];
- return [`${best?`2027년 무언가를 선보이기 가장 좋은 시기는 식상 기운이 사주와 만나는 ${YD_FM[best.m-1]}이에요`:'2027년에는 식상 기운이 강하게 들어오는 달이 없으니, 준비가 되었을 때 시작하시고 판매에 힘이 실리는 달에 집중해 보세요'}. ${sm.length?`가격 점검의 달: 천간에 재성이 처음 들어오는 ${YD_FM[sm[0].m-1]}이에요.`:'올해는 천간에 재성이 들어오는 달이 없으니, 연초에 미리 가격을 점검해 보세요.'}`]};
+ return [`${best?`2027년 무언가를 선보이기 가장 좋은 시기는 식상 기운이 사주와 만나는 ${YD_FM[best.m-1]}이에요`:'2027년에는 식상 기운이 강하게 들어오는 달이 없으니, 준비가 되었을 때 시작하시고 판매에 힘이 실리는 달에 집중해 보세요'}. ${sm.length?`가격을 점검하기 좋은 달은 천간에 재성이 처음 들어오는 ${YD_FM[sm[0].m-1]}이에요.`:'올해는 천간에 재성이 들어오는 달이 없으니, 연초에 미리 가격을 점검해 보세요.'}`]};
 BZ.ask=X=>{const n=BZ_N(X),ord=[...Array(10).keys()].sort((a,b)=>n[b]-n[a]||a-b),g=BZ_G(X),lo=[0,1,2,3,4].sort((a,b)=>g[a]-g[b]||a-b)[0];
- return [`사주를 바탕으로 곰곰이 되짚어볼 세 가지 질문이에요. 첫째: 지금 하시는 일은 ${BZ_GW[ord[0]]}에 맞는 일인가요? 둘째: 가장 옅은 영역인 ${BZ_GRPD[lo]} 부분을 나 대신 채워줄 수 있는 사람은 누구일까요? 셋째: 가장 좋은 달에 작게 시작해 본다면, 시험해 볼 수 있는 가장 작은 형태는 무엇일까요?`]};
+ return [`사주를 바탕으로 곰곰이 되짚어볼 세 가지 질문이에요. 첫째, 지금 하시는 일은 ${BZ_GW[ord[0]]}에 맞는 일인가요? 둘째, 가장 옅은 영역인 ${BZ_GRPD[lo]} 부분을 나 대신 채워줄 수 있는 사람은 누구일까요? 셋째, 가장 좋은 달에 작게 시작해 본다면, 시험해 볼 수 있는 가장 작은 형태는 무엇일까요?`]};
 BZ.plan=X=>{const ms=X.Bz.months,top=ms.slice().sort((a,b)=>b.sc-a.sc||a.m-b.m)[0],n=BZ_N(X),a=[...Array(10).keys()].sort((x,y)=>n[y]-n[x]||x-y)[0];
- return [`세 줄로 요약하는 2027년 사업 계획이에요. 첫째: 타고난 ${WD_GODN[a]} 기질을 바탕으로 ${BZ_GW[a]}에 힘써 보세요. 둘째: ${YD_FM[top.m-1]}을 가장 힘껏 밀어붙이는 달로 삼아보세요. 셋째: 한 해 내내 비상금을 확보하고 서류 작업을 잘 정돈해 두세요. 이는 생각을 정리해 보기 위한 흐름일 뿐이며, 결정은 언제나 당신의 몫이에요.`]};
+ return [`세 줄로 요약하는 2027년 사업 계획이에요. 첫째, 타고난 ${WD_GODN[a]} 기질을 바탕으로 ${BZ_GW[a]}에 힘써 보세요. 둘째, ${YD_FM[top.m-1]}을 가장 힘껏 밀어붙이는 달로 삼아보세요. 셋째, 한 해 내내 비상금을 확보하고 서류 작업을 잘 정돈해 두세요. 이는 생각을 정리해 보기 위한 흐름일 뿐이며, 결정은 언제나 당신의 몫이에요.`]};
 // v1.0 (D 9회차 12/13 07:4x) — 같은 지지 반복 문장 묶기(pstage·pillars·hidden·contacts), 시각 모름 'three branches', 귀인 복수.
 // v0.2 — pillars as business roles, element balance, pitch style, Day Master stage by pillar, month hidden stars, stem-combination months, side or full-time.
 const BZ_PILW=['가까이서 시작했거나 물려받은 일','본업과 대외적인 모습','혼자 일을 꾸려가는 방식','훗날 당신의 사업과 시도가 가닿을 곳'];
-BZ.pillars=X=>{const R=X.R,dm=R.dm,out=[],seen=[];R.P.forEach((p,i)=>{if(!p||i===2)return;const k=WD_K(dm,p.s);out.push(`${POS[i]} 기둥(${S[p.s]}${B[p.b]})은 ${BZ_PILW[i]}을(를) 나타내며 ${seen.includes(k)?`같은 ${WD_GODN[k]} 성향을 다시 담고 있어요`:`${BZ_GW[k]} 쪽으로 이끌리는 당신의 ${WD_GODN[k]} 성향을 담고 있어요`}`);seen.push(k)});
+BZ.pillars=X=>{const R=X.R,dm=R.dm,out=[],seen=[];R.P.forEach((p,i)=>{if(!p||i===2)return;const k=WD_K(dm,p.s);out.push(`${POS[i]} 기둥(${S[p.s]}${B[p.b]})은 ${BZ_PILW[i]}을(를) 나타내며 ${seen.includes(k)?`같은 ${WD_GODN[k]} 성향을 다시 담고 있어요`:`당신의 ${WD_GODN[k]} 성향, 곧 ${BZ_GW[k]}에 마음이 끌리는 기질을 담고 있어요`}`);seen.push(k)});
  const k=WD_K(dm,bMain[R.db]);out.push(seen.includes(k)?`일지(${B[R.db]})에도 ${WD_GODN[k]}이(가) 자리 잡고 있어서, 혼자 있을 때도 그런 끌림이 드러나요`:`일지(${B[R.db]})에 ${WD_GODN[k]}이(가) 자리해, 혼자 있을 때는 ${BZ_GW[k]}에 마음이 가는 편이에요`);return [`기둥별 풀이예요. ${out.join('. ')}.`]};
 const BZ_ELW={wood:['안목과 장기적인 계획','부진한 시기를 견뎌내는 끈기'],fire:['주목도와 설득력, 에너지','차분함과 뚝심'],earth:['신뢰와 운영 능력','시장이 움직일 때의 기민한 속도'],metal:['확고한 기준, 판단력, 비용 관리','손님을 대하는 따뜻함'],water:['아이디어와 인맥, 시장 감각','한 가지 통로에 집중하는 힘']};
 BZ.balance=X=>{const R=X.R,c=R.cnt,hi=R.order[0],lo=R.order[4],z=EL.filter(e=>!c[e]);
@@ -2097,10 +2103,10 @@ const BZ_YM={8:2,0:2,4:2,2:8,6:8,10:8,5:11,9:11,1:11,11:5,3:5,7:5};
 BZ.travel=X=>{const R=X.R,h=BZ_YM[R.db],hy=BZ_YM[R.P[0].b],set=new Set([h,hy]),at=[];R.P.forEach((p,i)=>{if(p&&set.has(p.b))at.push(POS[i])});const mo=X.Bz.months.filter(o=>set.has(o.q.b)).map(o=>YD_FM[o.m-1]);
  return [`당신의 역마살(驛馬殺)은 ${BZ_L([...set].map(b=>BA[b]))}에 해당해요. ${at.length?`사주의 ${BZ_L(at)} 기둥에 자리하고 있어서, 활동적으로 움직이는 일과 잘 맞아요. 온라인이나 배송, 해외 비즈니스, 행사 기획, 혹은 이동이 잦은 역할처럼 발로 뛰는 형태가 유리하답니다.`:'사주에 이 기운이 없어서, 이리저리 이동하기보다는 든든한 거점과 안방 시장, 단골손님을 바탕으로 차분히 키워가는 편이 더 잘 어울려요.'} 2027년에는 ${mo.length?BZ_L(mo)+'에 이 기운이 활기를 띠어요. 여행이나 새로운 시장 개척, 재고 회전에 좋은 달이에요':'이 기운이 들어오는 달이 없어요'}.`]};
 const BZ_NOB={0:[1,7],4:[1,7],6:[1,7],1:[0,8],5:[0,8],2:[11,9],3:[11,9],7:[2,6],8:[5,3],9:[5,3]};
-BZ.noble=X=>{const R=X.R,n=BZ_NOB[R.dm],at=[];R.P.forEach((p,i)=>{if(p&&n.includes(p.b))at.push(`${POS[i]} (${BA[p.b]})`)});const mo=X.Bz.months.filter(o=>n.includes(o.q.b)).map(o=>YD_FM[o.m-1]);
- return [`${S[R.dm]} 일간의 천을귀인(天乙貴人) 글자는 ${BA[n[0]]}와(과) ${BA[n[1]]}예요. ${at.length?`${at.length>1?`사주의 ${BZ_L(at)} 기둥에 자리하고 있어요`:`사주의 ${at[0]} 기둥에 하나 자리하고 있어요`}: 적절한 순간에 귀인이 나타나 새로운 시도를 돕는 흐름이니, 주저 말고 도움을 청해 보세요.`:'사주에 둘 다 들어있지 않아 돕는 이는 노력으로 찾아오는 편이에요. 의식적으로 네트워크를 쌓아가 보세요.'} 2027년에는 귀인의 기운이 ${mo.length?BZ_L(mo):'해당 월 없음'}에 다시 들어와요${mo.length?'; 이때 소개나 조언, 지원을 요청해 보세요':''}. 전통적으로 ${BA[n[0]]}년이나 ${BA[n[1]]}년에 태어난 사람도 당신에게 든든한 조력자가 되어 주기 쉬워요.`]};
+BZ.noble=X=>{const R=X.R,n=BZ_NOB[R.dm],at=[];R.P.forEach((p,i)=>{if(p&&n.includes(p.b))at.push(`${POS[i]}(${BA[p.b]})`)});const mo=X.Bz.months.filter(o=>n.includes(o.q.b)).map(o=>YD_FM[o.m-1]);
+ return [`${S[R.dm]} 일간의 천을귀인(天乙貴人) 글자는 ${BA[n[0]]}와(과) ${BA[n[1]]}예요. ${at.length?`${at.length>1?`사주의 ${BZ_L(at)} 기둥에 자리하고 있어요`:`사주의 ${at[0]} 기둥에 하나 자리하고 있어요`}: 적절한 순간에 귀인이 나타나 새로운 시도를 돕는 흐름이니, 주저 말고 도움을 청해 보세요.`:'사주에 둘 다 들어있지 않아 돕는 이는 노력으로 찾아오는 편이에요. 의식적으로 네트워크를 쌓아가 보세요.'} 2027년에는 귀인의 기운이 ${mo.length?BZ_L(mo):'해당 월 없음'}에 다시 들어와요${mo.length?'; 이때 소개나 조언, 지원을 요청해 보세요':''}. 전통적으로 ${BA[n[0]]}띠나 ${BA[n[1]]}띠인 사람도 당신에게 든든한 조력자가 되어 주기 쉬워요.`]};
 const BZ_HAB=[['동업자나 동료와의 주간 통화','역할과 업무를 서면으로 명확히 나누기','공유 대시보드'],['매주 경쟁사 동향 살펴보기','절대 양보하지 않는 최소 마진 기준','매달 달성할 명확한 목표 세우기'],['매주 작은 결과물이라도 꾸준히 출시하기','고객이 한눈에 볼 수 있는 포트폴리오나 메뉴','다음에 무엇을 만들지 고객에게 직접 묻기'],['한 달에 한 번 새로운 시도 해보기','내 방식이 왜 더 나은지 글로 정리해 두기','내가 잘못 짚었을 때 솔직히 말해줄 수 있는 멘토'],['매주 업데이트하는 영업 및 계약 목록','새로운 거래를 시작하기 전 고정 예비비 확보하기','어떤 제안을 거절할지에 대한 나만의 원칙'],['매달 정해진 날에 장부 정리하기','단골손님을 위한 제안','주기적으로 꼼꼼히 확인하는 예산안'],['한 장으로 정리한 위기 대응 계획','바쁜 시즌에 미리 챙겨둔 휴식','숫자를 보고 승부처 고르기'],['모든 일에 계약서 쓰기','각종 신고 일정이 적힌 달력','글로 명확히 적어 둔 업무 절차'],['방해받지 않는 깊은 몰입 시간','한 줄로 설명할 수 있는 나만의 틈새시장','배우고 연구한 것을 판매 상품으로 엮어내는 루틴'],['일 년에 하나씩 강의나 자격증 챙기기','조언을 구할 자문단','배운 내용을 글로 정리해 두기']];
-BZ.habits=X=>{const n=BZ_N(X),a=[...Array(10).keys()].sort((x,y)=>n[y]-n[x]||x-y)[0],h=BZ_HAB[a];return [`나의 대표 ${WD_GODN[a]}에 어울리는 세 가지 사업 습관이에요. 첫째: ${h[0]}. 둘째: ${h[1]}. 셋째: ${h[2]}.`]};
+BZ.habits=X=>{const n=BZ_N(X),a=[...Array(10).keys()].sort((x,y)=>n[y]-n[x]||x-y)[0],h=BZ_HAB[a];return [`나의 대표 ${WD_GODN[a]}에 어울리는 세 가지 사업 습관이에요. 첫째, ${h[0]}. 둘째, ${h[1]}. 셋째, ${h[2]}.`]};
 // v0.4 — month cards rewritten from the person's own month stars (no sentence repeats across the twelve cards).
 const BZ_MTIP=[['벌여 놓은 일들을 마무리하고 현금을 가까이 두기','하다 만 일을 매듭짓고 지출은 아끼기','새 물건을 사기 전에 받을 돈부터 챙기기','무리한 약속은 줄이고 현금을 가까이 두기'],['차분하게 나아가며 장부를 정리하기','가판대를 단정히 하고 가격을 안정적으로 유지하기','재고와 거래처, 청구서를 꼼꼼히 확인하기','새 손님을 찾기 전에 기존 손님부터 챙기기','시간을 낭비하게 만드는 과정 하나를 바로잡기','가격표와 기록을 새롭게 정리하기','미지급 청구서를 확인하고 챙기기','다음 출시 계획을 종이에 먼저 정리해 보기','지출을 일정하게 유지하고 기록을 깔끔하게 남기기','단골손님들에게 직접 감사 인사 전하기','어떤 것이 잘 팔렸고 어떤 것이 안 팔렸는지 돌아보기','다음 도약을 준비하며 잠시 쉬어가기'],['중요한 일 하나를 앞으로 진전시키기','이미 확보한 연락처나 기회 다시 챙겨보기','상품이나 페이지, 메뉴 항목 하나 다듬기','작은 제안 하나 건네보고 반응 확인하기','그동안 무심코 넘겼던 지출 하나 줄이기','고객 세 분께 기꺼이 더 지불할 의사가 있는 것이 무엇인지 물어보기','자꾸 미루게 되던 일 하나 끝마치기','한 줄 소개 날카롭게 다듬기','준비해두었던 제안서 발송하기','작은 예산으로 새로운 채널 하나 시도해보기','판매 흐름에서 가장 취약한 단계 손보기','고객의 손이 닿는 부분 하나의 완성도 높이기'],['본격적으로 힘 실어 밀어붙이기','세상에 선보이고, 제안하고, 결정을 요청하기','가장 좋은 제안을 최대한 많은 사람 앞에 꺼내놓기','눈독 들이고 있던 큰 계약에 과감히 도전해보기']];
 BZ.mtext=X=>{const B2=X.Bz;if(B2._bz)return '';B2._bz=1;const R=X.R,dm=R.dm;B2.months.forEach(o=>{const q=o.q,a=WD_K(dm,q.s),b=WD_K(dm,bMain[q.b]),r=BZ_BR(R.db,q.b);
@@ -2121,7 +2127,7 @@ BZ.say=(X,c)=>{const n=BZ_N(X),g=BZ_G(X),a=[...Array(10).keys()].sort((x,y)=>n[y
 // ───── Business v0.6 (NB08 D 2회차, 12/13 00시) — 2027 element balance for the business, and 2029–2031 read against the Day branch and business palace.
 const BZ_ELB={wood:'기획, 성장, 끈기 있게 쌓아 올리는 일',fire:'인지도, 마케팅, 활기찬 에너지',earth:'운영, 자산, 꾸준한 실행과 납품',metal:'가격 원칙, 계약, 비용 관리',water:'아이디어, 유통, 인적 네트워크와 데이터'};
 BZ.yelem=X=>{const R=X.R,c=R.cnt,f=c.fire||0,e=c.earth||0,dmE=EL[Math.floor(R.dm/2)],rel=el=>WD_GODN[WD_K(R.dm,el==='fire'?3:5)];
- const lo=R.order[4];let t=`2027년은 당신의 사주 위에 불 하나와 흙 하나를 얹어줍니다. 불 기운은 ${f}개에서 ${f+1}개로, 흙 기운은 ${e}개에서 ${e+1}개로 늘어나지요. 당신에게 불은 ${rel('fire')}(으)로, 흙은 ${rel('earth')}(으)로 작용하니, 올 한 해 당신의 일은 한편으로는 ${BZ_ELB.fire} 쪽으로, 다른 한편으로는 ${BZ_ELB.earth} 쪽으로 기울어질 거예요.`;
+ const lo=R.order[4];let t=`2027년은 당신의 사주 위에 불 하나와 흙 하나를 얹어줍니다. ${f?`불 기운은 ${f}개에서 ${f+1}개로`:'없던 불 기운이 1개 생기고'}, 흙 기운은 ${e?`${e}개에서 ${e+1}개로 늘어나지요`:'없던 흙 기운도 1개 생겨요'}. 당신에게 불은 ${rel('fire')}(으)로, 흙은 ${rel('earth')}(으)로 작용하니, 올 한 해 당신의 일은 한편으로는 ${BZ_ELB.fire} 쪽으로, 다른 한편으로는 ${BZ_ELB.earth} 쪽으로 기울어질 거예요.`;
  t+=lo==='fire'||lo==='earth'?` ${ELN[lo]} 기운이 당신에게 가장 옅은 편인데, 2027년이 그 빈틈을 채워주니 이 기운에 기대는 사업 영역을 손보고 다듬기에 참 좋은 해예요.`:` 당신에게 가장 옅은 기운인 ${ELN[lo]} 기운은 올 한 해 별다른 도움을 받지 못하니, ${BZ_ELB[lo]} 부분은 동업자나 직원, 혹은 적절한 도구의 힘을 빌릴 필요가 있어요.`;
  if(dmE==='fire'||dmE==='earth')t+=` 당신의 일간이 바로 ${ELN[dmE]} 기운 자체이기 때문에, 올해는 당신 자신에게도 기운이 바로 더해집니다. 활력이 넘치는 만큼 모든 일을 혼자 다 해내고 싶은 유혹도 커질 수 있어요.`;
  return [t]};
@@ -2172,7 +2178,7 @@ const KD_L=a=>a.length>2?a.slice(0,-1).join(', ')+' and '+a[a.length-1]:a.join('
 const KD_HAI={0:7,7:0,1:6,6:1,2:5,5:2,3:4,4:3,8:11,11:8,9:10,10:9};
 const KD_SHE={0:5,5:0,1:6,6:1,2:7,7:2,3:8,8:3,4:9,9:4};
 const KD_HEEL=['Earth','Metal','Water','Wood','Fire']; // 甲己→土 乙庚→金 丙辛→水 丁壬→木 戊癸→火 (index by min stem %5)
-function KD_br(a,b){if(a===b)return'same';if(HARM[a]===b)return'harm';if(TRIO.some(t=>t.includes(a)&&t.includes(b)))return'trio';if((a+6)%12===b)return'clash';if(KD_HAI[a]===b)return'hai';return'neutral'}
+function KD_br(a,b){if(a===b)return'same';if(HARM[a]===b)return'harm';if(TRIO.some(t=>t.includes(a)&&t.includes(b)&&(t[1]===a||t[1]===b)))return'trio';if((a+6)%12===b)return'clash';if(KD_HAI[a]===b)return'hai';return'neutral'}
 // 12/19 품질 순환(궁합): 기둥별·지지 그물에서 '중립'으로 나오던 형(刑 子卯·丑戌·戌未)·원진(怨嗔 寅酉·卯申·辰亥·巳戌)·파(破 子酉·丑辰·卯午) 구분 — 점수·달력은 그대로
 function KD_bx(a,b){const r=KD_br(a,b);if(r!=='neutral')return r;const k=Math.min(a,b)+'-'+Math.max(a,b);return['0-3','1-10','7-10'].includes(k)?'pen':['2-9','3-8','4-11','5-10'].includes(k)?'wonjin':['0-9','1-4','3-6'].includes(k)?'pa':'neutral'}
 const KD_XL=r=>({pen:'刑',wonjin:'怨嗔',pa:'破'})[r];
@@ -2417,7 +2423,7 @@ function loveMonths(R){return R.months.map(o=>({m:o.m,q:o.mp,sc:o.sc,text:(o.why
 function loveStarText(R){const n=R.stars.length,st=R.stars;return (n===0?'Your birth chart shows no visible partner star. That does not mean no love; it means love arrives through timing rather than by default. The months that bring the star matter more for you than for most, and 2027\'s are marked on the map.'
  :n===1?`You have one clear partner star, in your ${st[0]}. A focused heart: you want one meaningful person, not many options.`:n===2?`You have two partner stars (${st.join(', ')}). Two very different types pull at you. Choose on character, not chemistry.`
  :`You have ${['three','four','five','six','seven','eight'][n-3]||n} partner stars (${st.join(', ')}). Attention comes easily; decisions do not. Your lesson is choosing, then staying chosen.`)+(st.some(s=>s.startsWith('Month'))?' A star in the Month pillar says love tends to arrive through work, school or friends.':'')}
-function love2027(R){const db=R.db,yt=R.yt;let yb='';if(HARM[db]===7)yb=' Its branch, the Goat, harmonises with your partner seat: an open door for commitment.';else if((db+6)%12===7)yb=' Its branch, the Goat, clashes with your partner seat. A change in relationship status is likely: a move, a break, or a leap.';else if(db===7)yb=' Its branch, the Goat, doubles your partner seat. Whatever is unresolved in love gets louder.';else if(TRIO.some(t=>t.includes(db)&&t.includes(7)))yb=' Its branch, the Goat, teams up with your partner seat. Introductions and group settings work for you.';
+function love2027(R){const db=R.db,yt=R.yt;let yb='';if(HARM[db]===7)yb=' Its branch, the Goat, harmonises with your partner seat: an open door for commitment.';else if((db+6)%12===7)yb=' Its branch, the Goat, clashes with your partner seat. A change in relationship status is likely: a move, a break, or a leap.';else if(db===7)yb=' Its branch, the Goat, doubles your partner seat. Whatever is unresolved in love gets louder.';else if(TRIO.some(t=>t.includes(db)&&t.includes(7)&&(t[1]===db||t[1]===7)))yb=' Its branch, the Goat, teams up with your partner seat. Introductions and group settings work for you.';
  return (yt.r===R.pr?'The Heavenly Stem of 2027 is your partner star, the most direct love signal a year can give. ':'')+Y27[yt.r]+yb}
 
 // ───── chapters: char, scene, kick, title, lines(X), doc(X)
@@ -2452,7 +2458,7 @@ const CHAP={
  c_map:{char:'scribe',scene:'scribe-write',kick:'커리어 · 다섯 번째 장',title:'2027년 커리어 캘린더',lines:X=>['열두 달의 흐름이에요. 눈여겨볼 만한 때를 표시해 두었어요.',X.C.best.length?`빨간 원으로 표시한 <b>${['한','두','세','네','다섯','여섯'][X.C.best.length-1]||X.C.best.length} 달</b>은 준비된 노력이 가장 크게 힘을 발휘하기 쉬운 시기랍니다.`:'올해는 빨간 원으로 표시된 달이 없네요. 꾸준한 걸음이 운을 든든하게 이끌어 줄 거예요.'],doc:X=>para(CD.bestl(X))+mapHTML(X.C.months)+CD.why(X).map(para).join('')+CD.quarters(X).map(para).join('')+CD.contacts(X).map(para).join('')+CD.gmonths(X).map(para).join('')+CD.mstem(X).map(para).join('')+CD.mhidden(X).map(para).join('')+`<div class="card"><p class="dim" style="margin:0">2027년 업무 플래너</p><ul style="margin:8px 0 0;padding-left:18px">${CD.planner(X).map(t=>`<li style="margin:6px 0">${esc(t)}</li>`).join('')}</ul></div>`+CD.ask(X).map(para).join('')+CD.plan(X).map(para).join('')},
  // BUSINESS
  b_style:{char:'dok',scene:'dok-hero',kick:'사업 · 제1장',title:'나의 창업가 유형',lines:X=>['나만의 가게를 열고 싶으신 거군요. 좋아요, 어떤 상인의 기질을 타고났는지 한번 살펴볼까요?',`${ELN[EL[Math.floor(X.dm/2)]]} 창업가는 승기를 잡는 저마다의 특별한 방식이 있어요.`,...BZ.say(X,'style')],doc:X=>para(X.Bz.t.style)+BZ.dm(X).map(para).join('')+BZ.structure(X).map(para).join('')+BZ.palace(X).map(para).join('')+BZ.stage(X).map(para).join('')+BZ.pstage(X).map(para).join('')+BZ.pillars(X).map(para).join('')+BZ.counts(X).map(para).join('')+BZ.model(X).map(para).join('')+BZ.element(X).map(para).join('')+BZ.balance(X).map(para).join('')},
- b_engine:{char:'dok',scene:'dok-talk',kick:'사업 · 제2장',title:'나의 재물 엔진',lines:X=>['모든 사업은 저마다의 엔진으로 굴러가요. 무언가를 만드는 힘이거나, 능숙하게 유통하는 힘이지요.',`당신의 엔진은 <b>${{builder:'제작자의',dealer:'상인의',both:'두 개의',neither:'조용한'}[X.Bz.engine]}</b> 엔진이에요.`,...BZ.say(X,'engine')],doc:X=>para(X.Bz.t.engine)+BZ.chain(X).map(para).join('')+BZ.wind(X).map(para).join('')+BZ.price(X).map(para).join('')+BZ.product(X).map(para).join('')+BZ.cash(X).map(para).join('')+BZ.side(X).map(para).join('')+BZ.hidden(X).map(para).join('')+BZ.risk(X).map(para).join('')+BZ.habits(X).map(para).join('')},
+ b_engine:{char:'dok',scene:'dok-talk',kick:'사업 · 제2장',title:'나의 재물 엔진',lines:X=>['모든 사업은 저마다의 엔진으로 굴러가요. 무언가를 만드는 힘이거나, 능숙하게 유통하는 힘이지요.',`당신에게는 <b>${{builder:'제작자의',dealer:'상인의',both:'두 개의',neither:'조용한'}[X.Bz.engine]} 엔진</b>이 있어요.`,...BZ.say(X,'engine')],doc:X=>para(X.Bz.t.engine)+BZ.chain(X).map(para).join('')+BZ.wind(X).map(para).join('')+BZ.price(X).map(para).join('')+BZ.product(X).map(para).join('')+BZ.cash(X).map(para).join('')+BZ.side(X).map(para).join('')+BZ.hidden(X).map(para).join('')+BZ.risk(X).map(para).join('')+BZ.habits(X).map(para).join('')},
  b_partner:{char:'dok',scene:'dok-talk',kick:'사업 · 제3장',title:'동업 혹은 홀로서기',lines:X=>['자, 내 장터를 누구와 함께 꾸려가게 될까요?',X.Bz.peers>=3?'여러 사람의 손길이 닿네요. 꼼꼼히 잘 살펴보고 조율해야 해요.':X.Bz.peers?'어쩌면 마음 맞는 든든한 파트너 한 명일 수도 있겠어요.':'혼자서 꾸려갈 때 가장 멋지게 실력을 발휘하는 분이에요.',...BZ.say(X,'partner')],doc:X=>para(X.Bz.t.partner)+BZ.peerpos(X).map(para).join('')+BZ.spouse(X).map(para).join('')+BZ.allies(X).map(para).join('')+BZ.combine(X).map(para).join('')+BZ.customers(X).map(para).join('')+BZ.pitch(X).map(para).join('')+BZ.team(X).map(para).join('')+BZ.noble(X).map(para).join('')+BZ.travel(X).map(para).join('')+BZ.clashes(X).map(para).join('')+BZ.rules(X).map(para).join('')},
  b_2027:{char:'dok',scene:'dok-hero',kick:'사업 · 제4장',title:'사업운으로 보는 2027년',lines:X=>['사업으로 바라본 정미년',`올해는 당신에게 <b>${['비겁','식상','재성','관성','인성'][X.Bz.yt]}</b>의 기운으로 찾아와요. 창업가에게 이것이 어떤 흐름을 뜻하는지 짚어 드릴게요.`,...BZ.say(X,'y2027')],doc:X=>`<span class="big fire">丁</span><span class="big earth">未</span>`+para(X.Bz.t.y2027)+BZ.y27(X).map(para).join('')+BZ.yelem(X).map(para).join('')+BZ.goat(X).map(para).join('')+BZ.ygoat(X).map(para).join('')+BZ.ystage(X).map(para).join('')+BZ.ystems(X).map(para).join('')+BZ.y26(X).map(para).join('')+BZ.y28(X).map(para).join('')+BZ.later(X).map(para).join('')+BZ.decade(X).map(para).join('')+BZ.decades(X).map(para).join('')+BZ.nextdec(X).map(para).join('')},
  b_map:{char:'dok',scene:'dok-hero',kick:'사업 · 제5장',title:'2027년 사업 캘린더',lines:X=>['장터에도 문이 열리고 닫히는 때가 있지요. 언제가 바로 그 시기인지 알려드릴게요.',`<b>${BZ_FULL(X.Bz.best).join('·')}</b>에 힘을 실어 보세요.`,...BZ.say(X,'map')],doc:X=>para(BZ.best(X))+BZ.mtext(X)+mapHTML(X.Bz.months)+BZ.why(X).map(para).join('')+BZ.quarters(X).map(para).join('')+BZ.gmonths(X).map(para).join('')+BZ.contacts(X).map(para).join('')+BZ.mstem(X).map(para).join('')+BZ.mhidden(X).map(para).join('')+BZ.launch(X).map(para).join('')+`<div class="card"><p class="dim" style="margin:0">2027년 비즈니스 플래너</p><ul style="margin:8px 0 0;padding-left:18px">${BZ.planner(X).map(t=>`<li style="margin:6px 0">${esc(t)}</li>`).join('')}</ul></div>`+BZ.ask(X).map(para).join('')+BZ.plan(X).map(para).join('')+`<p class="tg">자신을 돌아보고 재미로 참고하는 내용이에요. 사업, 법률, 금융에 대한 조언이 아닙니다.</p>`},
@@ -3093,7 +3099,7 @@ function JA_loveStarText(R){const n=R.stars.length,st=R.stars.map(JA_STAR);retur
  :n===1?`배우자의 별은 하나, ${st[0]}에 있어요. 한결같은 마음. 수많은 선택지보다 의미 있는 한 사람을 원해요.`:n===2?`배우자의 별은 둘(${st.join('·')}). 전혀 다른 타입에 끌려요. 분위기나 기세가 아니라 사람 됨됨이를 보고 선택하세요.`
  :`배우자의 별은 ${n}개(${st.join('·')}). 주목은 쉽게 받지만 결정을 내리는 건 어려워해요. 당신의 과제는 선택하는 것, 그리고 선택했다면 꾸준히 이어가는 것이에요.`)+(st.some(s=>s.includes('월주'))?'월주에 있는 별은, 사랑이 일·학교·친구를 통해 찾아오기 쉽다는 것을 보여줘요.':'')}
 const JA_Y27=['2027년은 동료와 라이벌의 해예요. 친구를 통해 인연이 닿기도 하지만, 관심을 차지하기 위한 경쟁도 만만치 않아요.','2027년은 표현의 문이 열리는 해예요. 마음을 꺼내놓고, 표현하고, 설레는 시간. 매력은 한껏 피어나지만, 말씨에는 주의가 필요해요.','2027년은 쟁취하는 해예요. 선택받기를 기다리기보다, 원하는 것을 직접 찾으러 가는 한 해예요.','2027년은 약속의 해예요. 형태와 이름이 분명한 관계, 그리고 결단. 가벼웠던 사이는 진지해지거나 정리되거나 둘 중 하나예요.','2027년은 마음을 키워가는 해예요. 스릴보다는 편안함을 주는 사람을 찾게 되고, 지난 인연이 다시 돌아오기도 해요.'];
-function JA_love2027(R){const db=R.db,yt=R.yt;let yb='';if(HARM[db]===7)yb='올해의 지지 미(未)가 당신의 배우자 자리와 지합해요. 관계를 단단하게 다질 문이 열려 있어요.';else if((db+6)%12===7)yb='올해의 지지 미(未)가 당신의 배우자 자리와 충해요. 이사, 이별, 과감한 한 걸음처럼 관계의 모습이 크게 달라지기 쉬운 해예요.';else if(db===7)yb='올해의 지지 미(未)가 당신의 배우자 자리와 겹쳐요. 사랑에서 남겨둔 미련이 마음에 크게 맴도는 해예요.';else if(TRIO.some(t=>t.includes(db)&&t.includes(7)))yb='올해의 지지 미(未)가 당신의 배우자 자리와 삼합을 이뤄요. 소개나 모임이 든든한 내 편이 되어줄 거예요.';
+function JA_love2027(R){const db=R.db,yt=R.yt;let yb='';if(HARM[db]===7)yb='올해의 지지 미(未)가 당신의 배우자 자리와 지합해요. 관계를 단단하게 다질 문이 열려 있어요.';else if((db+6)%12===7)yb='올해의 지지 미(未)가 당신의 배우자 자리와 충해요. 이사, 이별, 과감한 한 걸음처럼 관계의 모습이 크게 달라지기 쉬운 해예요.';else if(db===7)yb='올해의 지지 미(未)가 당신의 배우자 자리와 겹쳐요. 사랑에서 남겨둔 미련이 마음에 크게 맴도는 해예요.';else if(TRIO.some(t=>t.includes(db)&&t.includes(7)&&(t[1]===db||t[1]===7)))yb='올해의 지지 미(未)가 당신의 배우자 자리와 삼합을 이뤄요. 소개나 모임이 든든한 내 편이 되어줄 거예요.';
  return (yt.r===R.pr?'2027년의 천간은 당신의 배우자별이에요. 한 해가 보내주는 사랑의 신호 중 가장 솔직하고 확실한 신호예요.':'')+JA_Y27[yt.r]+yb}
 const JA_PSTAR=R=>R.pr===3?'관성':'재성';
 function JA_LFIX(X){X.LM=JA_loveMonths(X.R);const mk=ms=>ms.map(o=>JA_FM[o.m-1]);X.Lb=mk(X.LM.slice().sort((a,b)=>b.sc-a.sc||a.m-b.m).slice(0,2).sort((a,b)=>a.m-b.m));X.Lc=mk(X.LM.filter(o=>o.sc<0))}
@@ -3415,7 +3421,7 @@ function KO_AEO(st){const L=st.slice(-1),P=st.slice(0,-1),y=KO_SY(L);if(!y)retur
 function KO_ADN(st){const y=KO_SY(st.slice(-1));return y&&y.jong===8?st.slice(0,-1)+KO_MK(y.cho,y.jung,0)+'는':st+'는'}
 function KO_FUT(st){const y=KO_SY(st.slice(-1));if(!y)return st+'을';return !y.jong?st.slice(0,-1)+KO_MK(y.cho,y.jung,8):y.jong===8?st:st+'을'}
 function KO_IMP(st){const y=KO_SY(st.slice(-1));return y&&(!y.jong||y.jong===8)?st+'라고':st+'으라고'}
-function KO_vfix(t){if(!/기 ?[하해할]|일이에요 ?[하해할쪽준]/.test(t))return t;
+function KO_vfix(t){t=t.replace(/일이에요이에요/g,'일이에요');if(!/기 ?[하해할]|일이에요 ?[하해할쪽준]/.test(t))return t;
  t=t.replace(/일이에요하기 좋은/g,'일에 좋은').replace(/일이에요 (쪽으로|쪽이)/g,'일 $1').replace(/일이에요 ?(?=하|해|할|준비)/g,'일을 ').replace(/일을 해볼/g,'일을 해 볼');
  return t.replace(/([가-힣]+)기(하기 좋은|해 보세요|해볼|해 볼|하는|할 |하라고|하게| 하는)/g,(m,x,sf)=>{if(KO_NOUNGI.test(x)&&x.length<=2)return m;
   if(sf==='하기 좋은')return x+'기에 좋은';if(sf==='해 보세요')return KO_AEO(x)+' 보세요';if(sf==='해볼'||sf==='해 볼')return KO_AEO(x)+' 볼';
@@ -3489,6 +3495,57 @@ const BZ_LT = { w: ' 일간이 약한 편이라 큰 거래는 따내는 만큼 �
   const _rw2 = BANKS.readWealth, _rb2 = BANKS.readBusiness;
   BANKS.readWealth = function (P, mp) { return RV_FIX(_rw2.apply(this, arguments), P); };
   BANKS.readBusiness = function (P, mp) { return RV_FIX(_rb2.apply(this, arguments), P); }; }
+// 12/19 고도화 품질 순환(직업 ②): 신강(ldSupport 'strong')이고 첫째 용신이 식상(관성이 없어 식상으로 설기)이면 식상 달(천간 또는 지지 본기) +1과 '출구' 문장, 신강이고 인성 용신이 아니면 관성 없는 인성 달에 '안주 주의' 문장(점수 그대로), 2027 식상·인성 해에도 1문장. 설명 문장은 종류마다 그해 첫 달 한 번, 식상 달이 '평범한 달' 문장이면 식상 문장으로 바꿈.
+// 근거: 비겁이 많고 재·관이 없거나 약하면 강한 비겁을 설기하는 식상을 용신(비겁용식상격·식신생재격, m.cafe.daum.net/1poetry/7NdS/402) · 인성에 의지해 신강하면 의존이 커지고 재성을 용신(m.cafe.daum.net/2040/MsI/6990). 용신 계산(ldYong)은 신강·관성 없음이면 식상을 용신으로 말하는데 직업 달력은 식상 달에 아무 점수·문장이 없어 '평범한 달'로 나오던 것.
+const C_ST = { s: ' 일간이 강한데 사주에 그 힘을 받아 줄 관성이 적어서, 식상이 일의 출구가 되어 줘요.', r: ' 일간이 이미 강한 편이라 인성이 더해지면 의욕보다 안주가 커질 수 있어요. 공부는 하되, 남이 볼 수 있는 결과물과 함께 묶으세요.', ys: ' 일간이 강한 당신의 사주에는 이 식상의 해가 꼭 필요한 출구예요. 뽑히기를 기다리기보다 내 결과물을 먼저 내보이세요.', yr: ' 다만 일간이 이미 강한 편이라, 이 인성의 해는 배운 것을 눈에 보이는 일로 바꿀 때 가장 좋아요. 준비만 더 쌓는 데서 멈추지 마세요.' };
+const C_SO = ['식상의 기운이 드러나는 달: 완성한 결과물을 보여 주고 내 이름을 걸기 좋아요.', '다시 식상의 기운: 내 기획을 제안하고, 내놓고, 발표해 보세요.', '또 한 번 식상의 기운: 만든 것을 가르치고 시연하고 나눠 보세요.'];
+{ const ST_G = (dm, s) => WD_K(dm, s) >> 1, _rc3 = BANKS.readCareer;
+  BANKS.readCareer = function (P, mp) { const C = _rc3.apply(this, arguments);
+    try { if (C && Array.isArray(C.months) && !C.__st && ldSupport(P) === 'strong') { C.__st = 1; const dm = P[2].s, u = ldYong(P).use; C.stu = u[0] === (Math.floor(dm / 2) + 1) % 5 ? 1 : u[0] === (Math.floor(dm / 2) + 4) % 5 ? 4 : 0;
+      if (C.stu === 1) { let ch = 0; C.months.forEach(o => { if (ST_G(dm, o.q.s) === 1 || ST_G(dm, bMain[o.q.b]) === 1) { o.sc += 1; o.st = 1; ch = 1; } });
+        if (ch) { C.st = 1; C.best = C.months.slice().sort((a, b) => b.sc - a.sc || a.m - b.m).slice(0, 2).map(o => MN[o.m - 1]); C.care = C.months.filter(o => o.sc < 0).map(o => MN[o.m - 1]); } } } } catch (e) {}
+    return C; };
+  ['v19', 'v20'].forEach(k => { if (_rc3[k]) BANKS.readCareer[k] = 1; });
+  const _vary2 = CD.vary; CD.vary = function (X) { const r = _vary2.apply(this, arguments); const C = X && X.C;
+    if (C && Array.isArray(C.months) && C.t && C.__st && !C.__stx) { C.__stx = 1; const dm = X.R.dm, used = {};
+      let ns = 0; const SV = (typeof CD_VAR === 'object' && CD_VAR.steady) || [];
+      C.months.forEach(o => { const rs = ST_G(dm, o.q.s), rb = ST_G(dm, bMain[o.q.b]); if (o.st) { const sv = SV.find(v => o.text.startsWith(v)); if (sv) o.text = C_SO[Math.min(ns++, C_SO.length - 1)] + o.text.slice(sv.length); } const k = o.st ? 's' : C.stu !== 4 && (rs === 4 || rb === 4) && rs !== 3 && rb !== 3 ? 'r' : ''; if (k && !used[k]) { used[k] = 1; o.stx = k; o.text += C_ST[k]; } });
+      const yk = C.yt === 1 && C.st ? 'ys' : C.yt === 4 && C.stu !== 4 ? 'yr' : ''; if (yk) { C.syt = yk; C.t.y2027 += C_ST[yk]; } }
+    return r; }; }
+// 12/19 고도화 품질 순환(연애 ③): 2027 연애 달력의 달 문장(LD.mseat)이 배우자궁(일지)과 원진(怨嗔 寅酉·卯申·辰亥·巳戌)·형(刑 子卯·丑戌·戌未)인 달에도 '배우자 자리에 닿지 않는 자유로운 달'로 나오던 것 바로잡기, 자형(辰午酉亥) 배우자궁의 같은 지지 달에 1구절. 점수·좋은 달·조심할 달은 그대로(해(害)와 같은 문장만 처리).
+// 근거: 원진은 민간 궁합·부부궁에서 가장 꺼리는 관계로 이유 없는 미움·오해(m.cafe.daum.net/2040/MsI/71626, tools.devcomma.com/calculators/wonjinsal) · 형은 의무·관계의 마찰, 辰午酉亥는 같은 글자끼리 자형(m.cafe.daum.net/2040/MgSK/8617). 궁합(KD_bx)·미래 배우자 시기는 이미 같은 짝을 구분함.
+const LS_T = { wj: (m, a) => `${m}의 ${a}은/는 배우자 자리와 원진(怨嗔)이에요. 예로부터 이유 없이 서운함이 쌓인다는 짝이라, 작은 짜증도 크게 느껴질 수 있어요. 마음에 걸리는 건 그날 부드럽게 말해 주세요.`, xg: (m, a) => `${m}의 ${a}은/는 배우자 자리와 형(刑)을 이뤄요. 묵은 마찰이나 해야 할 일이 다시 떠오르기 쉬우니, 지난 일을 다 꺼내기보다 실제 문제 하나만 정리해 보세요.`, self: ' 배우자 자리가 스스로를 찌르는 자형(自刑)의 글자이기도 해서, 같은 달에 예전 패턴이 되풀이되기 쉬워요. 반복하기보다 알아차려 보세요.' };
+{ const LS_WJ = { 2: 9, 9: 2, 3: 8, 8: 3, 4: 11, 11: 4, 5: 10, 10: 5 }, LS_XG = k => ['0-3', '1-10', '7-10'].includes(k), LS_SELF = new Set([4, 6, 9, 11]), _ms = LD.mseat;
+  LD.mseat = function (R, o) { try { const b = o.mp.b, d = R.db, r = ldBR(b, d);
+      if (!r) { const k = LS_WJ[d] === b ? 'wj' : LS_XG(Math.min(b, d) + '-' + Math.max(b, d)) ? 'xg' : ''; if (k) return LS_T[k](JA_FM[o.m - 1], JA_BA[b]); }
+      const t = _ms.apply(this, arguments); return r === 'same' && LS_SELF.has(d) && t ? t + LS_T.self : t; } catch (e) { return _ms.apply(this, arguments); } }; }
+// 12/19 고도화 품질 순환(연애 ④): 연애 '배우자 자리' 장(LD.seat)이 연주·월주·시주 지지가 배우자궁(일지)과 원진(寅酉·卯申·辰亥·巳戌)·형(子卯·丑戌·戌未)이어도 '다른 지지는 배우자 자리를 끌어당기지 않아 외부 압박 없이 선택'이라 말하던 것 바로잡기, 자형(辰午酉亥) 배우자궁이 다른 기둥에 겹치면 1구절. 점수·다른 장 무변경(문장만).
+// 근거: 원진은 부부궁에서 이유 없는 미움·오해(m.cafe.daum.net/2040/MsI/71626, tools.devcomma.com/calculators/wonjinsal) · 형은 의무·역할 마찰, 辰午酉亥 자형(m.cafe.daum.net/2040/MgSK/8617). 달력(LD.mseat, 연애 ③)·궁합·미래 배우자는 이미 같은 짝을 구분함.
+const SR_T = { wj: (p, i) => `당신의 ${p} 지지는 배우자 자리와 원진(怨嗔)이에요. 예로부터 이유 없이 서운함이 쌓인다는 짝이라, ${['가족의 기대나 오랜 인연', '일이나 날마다 보는 사람들', '', '마음속 걱정이나 앞날 계획'][i]} 쪽에서 까닭 모를 서운함이 연애로 번지기 쉬워요. 마음에 걸리는 작은 일은 그날 부드럽게 말해 두세요.`, xg: (p, i) => `당신의 ${p} 지지는 배우자 자리와 형(刑)을 이뤄요. 충처럼 부딪히지도, 합처럼 끌어당기지도 않지만 ${['집안 도리와 가족 의무', '일하는 시간과 집안일 나누기', '', '앞날 계획을 누가 정하는지'][i]}를 두고 마찰이 되풀이되기 쉬워요. 누가 무엇을 맡을지 일찍, 분명한 말로 정해 두면 대부분 가라앉아요.`, self: ' 이 십이지는 스스로를 찌르는 자형(自刑)의 글자이기도 해서, 같은 글자가 겹치면 연애에서 같은 실수를 되풀이하기 쉬워요. 그 패턴을 일찍 알아차려 보세요.' };
+{ const SR_WJ = { 2: 9, 9: 2, 3: 8, 8: 3, 4: 11, 11: 4, 5: 10, 10: 5 }, SR_XG = k => ['0-3', '1-10', '7-10'].includes(k), SR_SELF = new Set([4, 6, 9, 11]), _st = LD.seat;
+  LD.seat = function (X) { const out = _st.apply(this, arguments); try { const R = X.R, d = R.db, add = []; let n = 0, si = -1;
+      [0, 1, 3].forEach(i => { const p = R.P[i]; if (!p) return; const b = p.b, r = ldBR(b, d); if (r) { n++; if (r === 'same' && SR_SELF.has(d) && si < 0) si = n; return; }
+        const k = SR_WJ[d] === b ? 'wj' : SR_XG(Math.min(b, d) + '-' + Math.max(b, d)) ? 'xg' : ''; if (k) add.push(SR_T[k](JA_POS[i], i)); });
+      if (!add.length && si < 0) return out; const o = n ? out.slice() : out.slice(0, 1); if (si > 0) o[si] += SR_T.self; return o.concat(add); } catch (e) { return out; } }; }
+// 12/20 고도화 품질 순환(신년운세 ②): '2027년이 당신의 오행에 더해주는 것' 카드(Y.t.el)가 글자 수만 보고 '없는 오행을 채우면 안도감'·'가장 강한 오행이 더 늘면 번아웃 주의'라고 말해, 같은 리포트의 용신(ldYong: 억부·조후·통관)과 어긋나던 것 — 무작위 2,000명 중 약 21%는 채워지는 오행이 용신·희신이 아닌데 '안도감', 약 9%는 넘치는 오행이 용신·희신인데 '번아웃 주의'.
+// 수정(문장만, 점수·달력·좋은 달 무변경): 채움(fill) — 채워지는 불·흙 중 용신·희신이 있으면 '진짜 도움' 1문장, 없으면 '없는 오행이 곧 필요한 오행은 아님 + 이 사주의 핵심 오행' 1문장 덧붙임. 넘침(heavy) — 넘치는 오행이 용신·희신이면 '번아웃 주의' 대신 '필요한 오행이라 대체로 도움, 속도만 조절' 문장으로 바꿈(아니면 그대로). 같은 장 YD.balance의 '불 3개 이상 → 과해지지 않게 주의'도 불이 용신·희신이면 같은 취지로.
+// 근거: 용신은 부족한 오행이 아니라 사주의 균형(억부·조후·통관)에 필요한 오행으로 정한다(m.cafe.daum.net/1poetry/7NdS/402, masterseanchan.com/ko/blog/팔자에서-유용한-신이란-무엇인가-그리고-당신) · 없는 오행을 무조건 보충하는 것이 아니라 용신·기신 여부로 본다(brunch.co.kr/@fortunetelling/52).
+const YY_J = (w, a, b) => { const c = w.charCodeAt(w.length - 1); return w + ((c - 0xAC00) % 28 ? a : b); };
+const YY_T = { fu: e => ` 게다가 ${YY_J(e, '은', '는')} 당신 사주에 가장 필요한 오행(용신·희신) 가운데 하나라서, 이 안도감은 진짜예요. 그동안 힘들었던 일을 이 해에 바로잡아 보세요.`, fn: (e, u) => ` 다만 없는 오행이 곧 필요한 오행은 아니에요. 당신 사주가 가장 기대는 오행은 ${YY_J(u, '이니', '니')}, ${YY_J(e, '은', '는')} 해결책이라기보다 새로 익혀 가는 기운으로 받아들이세요.`, hu: e => `${YY_J(e, '은', '는')} 이미 당신의 가장 강한 오행인데, 2027년에는 그것이 더 더해져요. 그래도 ${YY_J(e, '은', '는')} 당신 사주에 가장 필요한 오행(용신·희신) 가운데 하나라서, 더해지는 기운은 대체로 도움이 돼요. 조심할 것은 속도뿐이니, 새 일은 한 번에 하나씩 맡으세요.`, bal: '다만 불은 당신 사주에 필요한 오행이라, 더해지는 기운이 대체로 도움이 돼요. 속도만 무리하지 않게 조절하세요.', bw: '그 분야에서 너무 과해지지 않도록 주의해 주세요.' };
+const YY_N = i => JA_EL[i];
+{ const YY_K = P => { const c = [0, 0, 0, 0, 0]; P.forEach(p => { if (p) { c[EL.indexOf(sEl(p.s))]++; c[EL.indexOf(bEl(p.b))]++; } }); const miss = [1, 2].filter(i => !c[i]), top = c.indexOf(Math.max(...c)), u = ldYong(P).use;
+    return miss.length ? { t: 'fill', e: miss, u, inU: miss.filter(i => u.includes(i)) } : (top === 1 || top === 2) ? { t: 'heavy', e: [top], u, inU: u.includes(top) ? [top] : [] } : { t: 'plain', u, inU: [] }; };
+  const _ry = BANKS.readYear; BANKS.readYear = function (P, mp, parts) { const r = _ry.apply(this, arguments);
+    try { if (r && r.t && !r.__yy) { r.__yy = 1; const k = YY_K(P); const nm = a => a.map(YY_N).join('·');
+      if (k.t === 'fill') { r.yy = k.inU.length ? 'fu' : 'fn'; r.yyx = { a: (k.inU.length ? YY_T.fu(nm(k.inU)) : YY_T.fn(nm(k.e), YY_N(k.u[0]))) }; }
+      else if (k.t === 'heavy' && k.inU.length) { r.yy = 'hu'; r.yyx = { r: YY_T.hu(YY_N(k.e[0])) }; }
+      if (r.yyx) { // 한·일 빌드는 build()에서 JA_YFIX가 Y.t를 통째로 새로 만들므로, Y.t에 값이 들어올 때마다 같은 처리를 다시 건다(숫자·다른 문장 무변경)
+        const fx = t => { if (t && typeof t.el === 'string' && !t.__yy) { Object.defineProperty(t, '__yy', { value: 1 }); t.el = r.yyx.r || (t.el.replace(/\s+$/, '') + r.yyx.a); } return t; };
+        let cur = fx(r.t); Object.defineProperty(r, 't', { get() { return cur; }, set(v) { cur = fx(v); }, enumerable: true, configurable: true }); } } } catch (e) {}
+    return r; };
+  const _bal = YD.balance; YD.balance = function (X) { const out = _bal.apply(this, arguments);
+    try { if ((X.R.cnt.fire || 0) >= 3 && ldYong(X.R.P).use.includes(1) && out[0] && out[0].includes(YY_T.bw)) { out[0] = out[0].replace(YY_T.bw, YY_T.bal); } } catch (e) {}
+    return out; }; }
 build(start);
 
 }</script>
