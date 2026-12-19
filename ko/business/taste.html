@@ -451,7 +451,7 @@ lunar-javascript/lunar.js:
     neutral: '양(未)이 일지와 무난한 관계를 이루고 있어, 올해는 주로 천간의 기운을 통해 흐름이 나타나게 됩니다.'};
   const Y_ZOD = { same: ' 내 띠와 같은 해를 맞이하는 본명년(本命年)이기도 해요. 전통 사주에서는 큰 모험을 조심하고 건강과 일상을 차분히 돌보기를 권하곤 한답니다.', clash: ' 내 띠와 충을 이루는 해이기도 해서, 전통 사주에서는 가족이나 주변 인간관계에 변화가 생길 수 있는 시기로 보곤 해요.', harm: ' 내 띠와 합을 이루는 해이기도 해요. 가족이나 오랜 친구들로부터 따뜻한 지지를 받을 수 있답니다.', trio: '', hai: '', neutral: '' };
   const Y_EL = {
-    fill: '2027년의 두 오행인 불과 흙에는 사주에 부족했던 {miss}의 기운이 담겨 있어요. 부족했던 오행을 채워주는 해는 마치 안도감을 주듯, 이전에는 유난히 힘들었던 일이 한결 수월하게 풀리곤 한답니다.',
+    fill: '2027년은 사주에 부족했던 {miss}의 기운을 채워 줘요. 부족했던 오행을 채워주는 해는 마치 안도감을 주듯, 이전에는 유난히 힘들었던 일이 한결 수월하게 풀리곤 한답니다.',
     heavy: '{top} 기운은 이미 사주에서 가장 강한 편인데, 2027년이 그 기운을 더 보태주네요. 넘치면 지나칠 수 있으니 번아웃이나 욱하는 마음, 무리한 약속은 살짝 조심해 주는 게 좋아요.',
     plain: '2027년의 불과 흙 기운은 사주의 부족함을 채우지도, 과하게 넘치게 하지도 않아요. 이번 해는 오행의 균형보다는 타이밍을 잘 맞추며 풀어나가는 흐름이에요.'};
   function readYear(P, mp, parts) {
@@ -513,6 +513,13 @@ lunar-javascript/lunar.js:
     pen: 'Your birth-year animals, the {x} and the {y}, form a punishment pair (hyeong), traditionally a sign of friction over duties and obligations between the two families.',
     wonjin: 'Your birth-year animals, the {x} and the {y}, form a wonjin pair (怨嗔), the year-animal match Korean grandmothers traditionally warn about. Take it as a reminder to talk through small resentments, not as a verdict.',
     pa: 'Your birth-year animals, the {x} and the {y}, form a break pair (pa), the mildest of the frictions; your year signs leave most of the story to the rest of the chart.' });
+  // 12/19 고도화(재물 ①): 신약(일간이 약함)일 때 재성 달·해는 '감당' 문장, 비겁·인성 달·해는 '지원' 문장을 덧붙인다(종류마다 그해 첫 달에만 한 번 — 같은 문장 반복 방지, 점수·좋은 달·조심할 달은 그대로).
+  // 근거: 신약하면 재성이 재생살이 되어 나를 해침(m.cafe.daum.net/2040/MgSK/4260), 신약에서 재성을 쓰는 것은 말단이 회장에 맞서는 격·재성이 왔다고 곧 돈이 아님(m.cafe.daum.net/2040/MgSK/3351). 점수까지 바꾸면 14~40%의 좋은 달·조심할 달이 바뀌어 보수적으로 문장만.
+  const W_LT = { w: ' 일간이 약한 편이라 재성의 달은 들어오는 만큼 감당할 것도 많아요. 돈 문제는 한 번에 하나씩, 결정하기 전에 도와줄 사람이나 장치를 먼저 마련하세요.', p: ' 일간이 약한 편인 당신에게는 이 비겁의 기운이 든든한 지원군이기도 해요. 믿을 만한 사람과 함께 벌되, 빌려주는 돈만은 따로 선을 그으세요.', r: ' 인성의 기운이 약한 일간을 채워 주어서, 이미 가진 돈을 지키기가 한결 쉬운 달이에요.', yw: ' 다만 일간이 약한 편이라, 이 해의 수입은 혼자보다 도움을 받아 관리할 때 남아요. 받쳐 줄 사람이나 장치 없이 들어오는 무리한 기회는 거절해도 괜찮아요.', yp: ' 일간이 약한 편인 당신에게 비겁의 해는 지원군의 해이기도 해요. 맞는 동업자가 있으면 돈을 지키기가 쉬워져요.', yr: ' 인성은 약한 일간에 가장 필요한 기운이라, 속도는 느려도 이 해는 재정을 안정시켜 줘요.' };
+  { const _readWealth = readWealth; readWealth = (P, mp) => { const r = _readWealth(P, mp); if (r.carry !== 'light') return r; const dm = r.dm;
+    const used = {}; r.months.forEach(o => { const rs = rel(dm, o.q.s), rb = rel(dm, bMain[o.q.b]); const k = rs === 2 || rb === 2 ? 'w' : rs === 0 ? 'p' : rs === 4 ? 'r' : ''; if (k && !used[k]) { used[k] = 1; o.lt = k; o.text += W_LT[k]; } });
+    const yk = r.yt === 2 ? 'yw' : r.yt === 0 ? 'yp' : r.yt === 4 ? 'yr' : ''; if (yk) { r.ylt = yk; r.t.y2027 += W_LT[yk]; }
+    return r; }; }
   { const _readCompat = readCompat; readCompat = (A, Bp, mp) => { const r = _readCompat(A, Bp, mp), a = A.P, b = Bp.P;
     if (r.sr === 'neutral') { const x = K_BX(a[2].b, b[2].b); if (x) { r.sx = x; r.t.seat = K_SEAT[x].replace('{x}', `${B[a[2].b]} (${BA[a[2].b]})`).replace('{y}', `${B[b[2].b]} (${BA[b[2].b]})`); } }
     if (r.zr === 'neutral') { const x = K_BX(a[0].b, b[0].b); if (x) { r.zx = x; r.t.zod = K_ZOD[x].replace('{x}', BA[a[0].b]).replace('{y}', BA[b[0].b]); } }
@@ -1085,7 +1092,7 @@ YD.decade=X=>{let L;try{L=ldYun(X.inp)}catch(e){return []}const d=L.find(o=>o.ye
  const end=d.year+10;if(end<=2029)t+=` The chapter turns in ${end}, so 2027 is a year to finish its business.`;else if(d.year>=2025)t+=' The chapter is still young, so 2027 is a year to set its direction.';return [t]};
 YD.quarters=X=>{const ms=X.Y.months,nm=['January to March','April to June','July to September','October to December'],K=[['L','love'],['W','money'],['C','work']],out=[];
  for(let q=0;q<4;q++){const g=ms.filter(o=>Math.floor((o.m-1)/3)===q);if(!g.length)continue;const tot=K.map(([k,n])=>({n,v:g.reduce((a,o)=>a+(o[k]||0),0)})).sort((a,b)=>b.v-a.v);
-  const top=g.slice().sort((a,b)=>b.sc-a.sc||a.m-b.m)[0];out.push(`${nm[q]}: the thread that leads is ${tot[0].n}${tot[2].v<0?`, while ${tot[2].n} needs care`:''}. Brightest: ${YD_FM[top.m-1]}, under ${S[top.q.s]}${B[top.q.b]}, your ${WD_GODN[WD_K(X.R.dm,top.q.s)]} stem.`)}return out};
+  const top=g.slice().sort((a,b)=>b.sc-a.sc||a.m-b.m)[0];out.push(`${nm[q]}: ${tot[0].v<=0?`a quieter stretch where no thread leads; ${tot[0].n} holds up best`:`the thread that leads is ${tot[0].n}`}${tot[2].v<0?`, while ${tot[2].n} needs care`:''}. Brightest: ${YD_FM[top.m-1]}, under ${S[top.q.s]}${B[top.q.b]}, your ${WD_GODN[WD_K(X.R.dm,top.q.s)]} stem.`)}return out};
 YD.keys=X=>{const ms=X.Y.months;const pick=k=>ms.slice().sort((a,b)=>(b[k]||0)-(a[k]||0)||a.m-b.m)[0];const l=pick('L'),w=pick('W'),c=pick('C');
  return [`Months to circle for 2027: ${(()=>{const g=[];[[l,'love'],[w,'money'],[c,'work']].forEach(([o,t])=>{const e=g.find(x=>x.m===o.m);e?e.t.push(t):g.push({m:o.m,t:[t]})});const J=t=>t.length<3?t.join(' and '):t.slice(0,-1).join(', ')+' and '+t[t.length-1];return g.length===1?`${YD_FM[g[0].m-1]}, for love, money and work alike`:g.length===2?`${YD_FM[g[0].m-1]} for ${J(g[0].t)}, and ${YD_FM[g[1].m-1]} for ${J(g[1].t)}`:`${YD_FM[g[0].m-1]} for love, ${YD_FM[g[1].m-1]} for money and ${YD_FM[g[2].m-1]} for work`})()}.${l.m===w.m&&w.m===c.m?' One month carries all three threads: your power month of the year.':l.m===w.m||w.m===c.m||l.m===c.m?' With two threads in one month, that month is a true power month for you.':''} Read these as tendencies to reflect on, not predictions.`]};
 // ───── Year depth v0.2 (NB08 A 46회차 초안, 미검사) — month detail, Day Master 2027 advice, three threads by element.
@@ -1131,15 +1138,17 @@ const YD_R=(dm,e)=>(e-Math.floor(dm/2)+5)%5; // 0 peer 1 output 2 wealth 3 offic
 const YD_EI=s=>Math.floor(s/2);
 const YD_L=a=>a.length>2?a.slice(0,-1).join(', ')+' and '+a[a.length-1]:a.join(' and ');
 const YD_GODP=['자립심과 나와 나란히 선 사람들','경쟁과 함께 나누는 자원','여유와 즐거움, 내가 만드는 것들','솔직함과 재능, 틀을 깨고 싶은 마음','기회와 움직이는 돈','꾸준한 수입과 알뜰한 관리','압박과 추진력, 나를 밀어붙이는 사람들','책임과 직위, 약속','공부와 직감, 남다른 관심사','지원과 배움, 나를 뒷받침해 주는 사람들'];
-const YD_FIRE=['Wood feeds Fire, so in 2027 this pillar gives more than it takes: life around {a} is where the year draws on you. Budget your energy there and do not say yes to everything.','the year\'s Fire matches it, so life around {a} feels louder in 2027. What is already working there gets stronger; what is not becomes hard to ignore.','Fire feeds Earth, so the year supports this pillar: life around {a} gains backing in 2027 and is a good place to build.','Fire refines Metal, so the year presses on this pillar: life around {a} is where you are tested in 2027, and where the effort shows by December.','Water tames Fire, so this pillar keeps the year in check: in {a} you set the pace of 2027 rather than the other way round.'];
+const YD_FIRE=['Wood feeds Fire, so in 2027 this pillar gives more than it takes: life around {a} is where the year draws on you. Budget your energy there and do not say yes to everything.','the year\'s Fire matches it, so life around {a} feels louder in 2027. What is already working there gets stronger; what is not becomes hard to ignore.','Fire feeds Earth, so the year supports this pillar: life around {a} gains backing in 2027 and is a good place to build.','Fire refines Metal, so the year presses on this pillar: life around {a} is where you are tested in 2027, and where the effort shows by December.','Water tames Fire, so this pillar keeps the year in check: you set the pace of 2027 in {a}, rather than the other way round.'];
 const YD_EARTH=['Underneath, the Goat\'s Earth presses on your {b}, so progress in {a} comes from steady effort, not luck.','Underneath, your {b} feeds the Goat\'s Earth, so life around {a} asks for more of your warmth this year.','Underneath, the Goat\'s Earth sits easily with your {b}: life around {a} has solid ground in 2027.','Underneath, the Goat\'s Earth feeds your {b}: quiet support reaches {a} as the year goes on.','Underneath, your {b} has to hold back the Goat\'s Earth, which can feel like life around {a} is stuck in mud for a while; patience pays.'];
 // relation of Earth (2) to branch element e: index by (2-e+5)%5 → 0 same, 1 e feeds earth, 2 e controls earth... map to YD_EARTH order
+// 12/19 품질: 丑(충)·戌(형·파)는 같은 흙이라도 '잘 어우러짐'이 아님 → 관계 문장으로
+const YD_EB={1:'Underneath, the Goat clashes with your {b}: the same element pulling in opposite directions, so expect life around {a} to be shaken up before it settles.',10:'Underneath, the Goat rubs against your {b}, a punishment-and-break pair in saju: the same element with a different temper, so small frictions around {a} need patience rather than force.'};
 const YD_ER=e=>[2,1,4,0,3][(2-e+5)%5];
 YD.pillars=X=>{const R=X.R,dm=R.dm,out=[];R.P.forEach((p,i)=>{if(!p)return;const k=WD_K(dm,p.s),ee=YD_EI(p.s),be=YD_EI(bMain[p.b]);
  let t=`Your ${POS[i]} pillar, ${S[p.s]}${B[p.b]}, governs ${YD_AREA[i]}.`;
  t+=i===2?` Its stem is you, ${ELN[EL[ee]]} sitting on the ${BA[p.b]}.`:` Its stem is your ${WD_GODN[k]} star, the part of you tied to ${YD_GODP[k]}.`;
  t+=' '+YD_FIRE[ee].replace('{a}',YD_AREA[i]).replace(/^./,c=>c.toUpperCase());
- t+=' '+YD_EARTH[YD_ER(be)].replace('{a}',YD_AREA[i]).replace('{b}',`${BA[p.b]} (${ELN[EL[be]]})`);
+ t+=' '+(YD_EB[p.b]||YD_EARTH[YD_ER(be)]).replace('{a}',YD_AREA[i]).replace('{b}',`${BA[p.b]} (${ELN[EL[be]]})`)+(p.b===6?' The Horse and the Goat are also a combining pair, so that warmth comes back to you.':p.b===3||p.b===11?` Still, the ${BA[p.b]} and the Goat belong to the same Wood team, so the friction stays mild and growth follows.`:'');
  out.push(t)});if(!R.P[3])out.push('Your birth hour is not known, so the fourth pillar, which speaks for your plans and the years ahead, is left blank here rather than guessed.');return out};
 YD.hidden=X=>{const R=X.R,dm=R.dm,out=[],G=[3,5,1];R.P.forEach((p,i)=>{if(!p)return;const h=WD_HID[p.b].filter(s=>G.includes(s));if(!h.length)return;
  out.push(`Your ${POS[i]} branch, the ${BA[p.b]}, already hides ${YD_L(h.map(s=>`${S[s]} (your ${WD_GODN[WD_K(dm,s)]})`))}, the same ${h.length>1?'stems':'stem'} the Goat carries. In 2027 that hidden side of ${YD_AREA[i]} comes to the surface: something you have carried quietly gets a chance to show.`)});
@@ -1163,21 +1172,24 @@ const YD_ELR=['your own element, so you will feel more like yourself, and more s
 YD.balance=X=>{const R=X.R,dm=R.dm,c=R.cnt,out=[];const f=c.fire||0,e=c.earth||0;
  const ff=f===0?'You hold no Fire of your own, so 2027 brings an element your chart lacks':f>=3?`You already hold ${f} Fire, so 2027 piles more onto a strong element`:`You hold ${f} Fire, so 2027 tops up an element you know`;
  out.push(`${ff}. For you, Fire is ${YD_ELR[YD_R(dm,1)]}.${f>=3?' Watch for overdoing it in that area.':f===0?' Expect it to feel new and a little unfamiliar.':''}`);
- const ef=e===0?'You hold no Earth either, so the Goat\'s Earth is the second new arrival':e>=3?`Your chart is already Earth-heavy (${e}), and the Goat adds more`:`You hold ${e} Earth, and the Goat adds a layer`;
+ const ef=e===0?(f===0?'You hold no Earth either, so the Goat\'s Earth is the second new arrival':'You hold no Earth, so the Goat\'s Earth is new to your chart'):e>=3?`Your chart is already Earth-heavy (${e}), and the Goat adds more`:`You hold ${e} Earth, and the Goat adds a layer`;
  out.push(`${ef}. For you, Earth is ${YD_ELR[YD_R(dm,2)]}.`);
  const miss=EL.filter(x=>!c[x]&&x!=='fire'&&x!=='earth');if(miss.length){const x=miss[0],xi=EL.indexOf(x),ms=X.Y.months.filter(o=>sEl(o.q.s)===x||bEl(o.q.b)===x).map(o=>YD_FM[o.m-1]);
   out.push(`Your chart has no ${ELN[x]}, and 2027 does not add it at year level. ${ms.length?`It visits in ${YD_L(ms)}, the months when ${YD_ELR[YD_R(dm,xi)].replace(/^your /,'your missing ').split(',')[0]} is easiest to reach.`:'It does not visit in any month either, so borrow it from people and places around you.'}`)}
  return out};
 const YD_TN={L:'Love',W:'Money',C:'Work'};
 YD.why=X=>{const R=X.R,dm=R.dm,ms=X.Y.months,out=[];
- const why=o=>{const q=o.q;let r=`${S[q.s]}${B[q.b]} brings your ${WD_GODN[WD_K(dm,q.s)]} stem`;const hit=[];R.P.forEach((p,i)=>{if(!p)return;if(HARM[p.b]===q.b)hit.push(`combines with your ${POS[i]} branch`);else if((p.b+6)%12===q.b)hit.push(`clashes with your ${POS[i]} branch`)});return r+(hit.length?' and '+YD_L(hit):'')};
- ['L','W','C'].forEach(k=>{const s=ms.slice().sort((a,b)=>(b[k]||0)-(a[k]||0)||a.m-b.m),hi=s[0],lo=s[s.length-1];
-  out.push(`${YD_TN[k]} peaks in ${YD_FM[hi.m-1]}: ${why(hi)}. It dips in ${YD_FM[lo.m-1]}: ${why(lo)}, so keep ${k==='L'?'expectations gentle':k==='W'?'spending small':'commitments light'} then.`)});return out};
+ const why=o=>{const q=o.q;let r=`${S[q.s]}${B[q.b]} brings your ${WD_GODN[WD_K(dm,q.s)]} stem`;const hit=[];R.P.forEach((p,i)=>{if(!p)return;if(HARM[p.b]===q.b)hit.push(`combines with your ${POS[i]} branch`);else if((p.b+6)%12===q.b)hit.push(`clashes with your ${POS[i]} branch`)});return r+(hit.length?', and it '+YD_L(hit):'')};
+ const seenH={},seenL={};['L','W','C'].forEach(k=>{const s=ms.slice().sort((a,b)=>(b[k]||0)-(a[k]||0)||a.m-b.m),hi=s[0],lo=s[s.length-1];
+  const kp=seenH[hi.m],kl=seenL[lo.m];seenH[hi.m]=seenH[hi.m]||YD_TN[k].toLowerCase();seenL[lo.m]=seenL[lo.m]||YD_TN[k].toLowerCase();const keep=`keep ${k==='L'?'expectations gentle':k==='W'?'spending small':'commitments light'} then`;
+  out.push(`${YD_TN[k]} peaks in ${YD_FM[hi.m-1]}${kp?`, the same month as ${kp}, for the same reason`:`: ${why(hi)}`}. It dips in ${YD_FM[lo.m-1]}${kl?`, as ${kl} does, so ${keep}`:`: ${why(lo)}, so ${keep}`}.`)});return out};
 const YD_ACT=['Stand your ground','Give out','Collect','Deliver','Take in'];
 const YD_ACTD=['work with equals and keep your own counsel','make, teach, publish or pitch','price, sell, ask and save','meet the standard set for you and finish on time','learn, rest and accept the help that is offered'];
 YD.planner=X=>{const dm=X.R.dm,K=[['L','love'],['W','money'],['C','work']];return X.Y.months.map(o=>{const r=YD_R(dm,YD_EI(o.q.s)),k=ldStage(dm,o.q.b),hi=[3,4,0,2].includes(k),lo=[6,7,9].includes(k);
  const lead=K.slice().sort((a,b)=>(o[b[0]]||0)-(o[a[0]]||0))[0][1];
  return `${YD_FM[o.m-1]} (${S[o.q.s]}${B[o.q.b]}): ${YD_ACT[r]}. As ${DMN[dm]}, ${YD_ACTD[r]}. Energy: ${YD_STGN(k)}${hi?', high':lo?', low':''}. Lead thread: ${lead}, so ${{love:['make time for the people closest to you','plan one evening with someone who matters','reach out to one person you have missed'],money:['review one number and act on it','check one bill or price and decide','move one sum to where it belongs'],work:['move one project a clear step forward','finish one task you have been putting off','show one piece of work to someone who decides']}[lead][o.m%3]}.`})};
+// 12/19 품질: 세 흐름이 모두 0 이하인 달(월 표 '쉬어 가기')에 플래너가 '이끄는 흐름: …'이라 하던 어긋남
+const YD_plan0=YD.planner;YD.planner=X=>YD_plan0(X).map((t,i)=>{const o=X.Y.months[i];return o&&Math.max(o.L||0,o.W||0,o.C||0)<=0?t.replace(/Lead thread: [^]*$/,'No thread leads this month, so rest and keep plans small.'):t});
 YD.halves=X=>{const ms=X.Y.months,out=[],K=[['L','love'],['W','money'],['C','work']];const h1=ms.filter(o=>o.m<=6),h2=ms.filter(o=>o.m>6);if(!h1.length||!h2.length)return [];
  const s=(g,k)=>g.reduce((a,o)=>a+(o[k]||0),0),first=K.filter(([k])=>s(h1,k)>s(h2,k)).map(x=>x[1]),second=K.filter(([k])=>s(h2,k)>s(h1,k)).map(x=>x[1]);
  out.push(`Split the year in two: ${first.length?`the first half favours ${YD_L(first)}`:'the first half is the quieter one'}, ${second.length?`the second half favours ${YD_L(second)}`:'and the second half stays even'}. ${first.length>=2?'Front-load the big moves before July.':second.length>=2?'Prepare in spring and move after July.':'Spread effort across the year.'}`);return out};
@@ -1196,7 +1208,7 @@ YD.steps=X=>{const R=X.R,out=[];R.P.forEach((p,i)=>{if(!p)return;out.push(`${POS
 const YD_PEOPLE=['동료·친구·형제(나와 나란히 서는 든든한 편)','경쟁자와 개성 강한 사람들(겨루며 나를 단련시키는 사람)','후배·팔로워, 그리고 내가 만든 것을 즐기는 사람들','청중(내가 생각을 말할 때 반응해 주는 사람들)','고객·구매자, 그리고 평소 울타리 밖의 인맥','생활의 동반자(예산과 일상을 함께 나누는 사람)','기준이 높은 사람들(상사·비평가·어려운 목표를 주는 사람)','결정권자(관리자·담당 공무원·계약서에 서명하는 사람)','남다른 분야의 선생님과 생각이 독특한 사람들','멘토·어른, 그리고 나를 보증해 주는 사람들'];
 YD.people=X=>{const dm=X.R.dm,a=WD_K(dm,3),b=WD_K(dm,5);return [`The people of your 2027: on the surface, ${YD_PEOPLE[a]}; underneath, ${YD_PEOPLE[b]}.${a===b?' Both layers point to the same group, so invest in it.':' Give time to both groups and notice which one brings you the year\'s best news.'}`]};
 const YD_HAB=[['keep one standing meeting with a friend','split shared costs clearly','say no to one group commitment a month'],['write down what is yours before you share it','compete on quality, not on price','keep one project you do not compare'],['make something every week','share what you make in public','turn a hobby into a small offer'],['pitch one new idea a month','put the frank feedback in writing','pick your battles with rules'],['keep a short list of opportunities and drop the weakest','set a cap on risky money','follow up within a day'],['review your budget monthly','automate one saving','finish what you start before adding more'],['break hard goals into weekly steps','protect sleep in deadline months','choose one demanding person to learn from'],['keep promises small and exact','update your CV or profile in spring','be on time, every time'],['protect quiet time for study','write down hunches and check them later','limit noisy inputs'],['ask for advice early','take a course or credential','thank the people who back you']];
-YD.habits=X=>{const k=WD_K(X.R.dm,3),h=YD_HAB[k];return [`Three habits that suit a ${WD_GODN[k]} year: ${h[0]}, ${h[1]} and ${h[2]}.`]};
+YD.habits=X=>{const k=WD_K(X.R.dm,3),h=YD_HAB[k];return [`Three habits that suit a ${WD_GODN[k]} year: ${h[0]}; ${h[1]}; and ${h[2]}.`]};
 const YD_MDO={L:['make time for one honest conversation','plan something you will both remember','let a new person closer than usual'],W:['send the invoice, ask the price, make the offer','review one number and act on it','close one deal you have been circling'],C:['ship the project you have been holding','ask for the role or the raise','put your work in front of the decision maker']};
 YD.top3=X=>{const dm=X.R.dm,ms=X.Y.months,K=['L','W','C'];return ms.slice().sort((a,b)=>b.sc-a.sc||a.m-b.m).slice(0,3).map((o,j)=>{const k=K.slice().sort((a,b)=>(o[b]||0)-(o[a]||0))[0];
  return `${['Best','Second best','Third best'][j]} month overall: ${YD_FM[o.m-1]}. ${S[o.q.s]}${B[o.q.b]} gives you your ${WD_GODN[WD_K(dm,o.q.s)]} star in the air and your Day Master in the ${YD_STGN(ldStage(dm,o.q.b))} stage. Its strongest thread is ${YD_TN[k].toLowerCase()}, so ${YD_MDO[k][(o.m+dm)%3]}.`})};
@@ -2626,7 +2638,7 @@ YD.decade=X=>{let L;try{L=ldYun(X.inp)}catch(e){return []}const d=L.find(o=>o.ye
  const end=d.year+10;if(end<=2029)t+=`이 대운은 ${end}년에 바뀌기 때문에, 2027년은 미처 끝내지 못한 일들을 정리하는 해예요.`;else if(d.year>=2025)t+='이 대운은 아직 시작된 지 얼마 되지 않았으니, 2027년은 방향을 정하는 해예요.';return [t]};
 YD.quarters=X=>{const ms=X.Y.months,nm=['1~3월','4~6월','7~9월','10~12월'],K=[['L','연애'],['W','재물'],['C','일']],out=[];
  for(let q=0;q<4;q++){const g=ms.filter(o=>Math.floor((o.m-1)/3)===q);if(!g.length)continue;const tot=K.map(([k,n])=>({n,v:g.reduce((a,o)=>a+(o[k]||0),0)})).sort((a,b)=>b.v-a.v);
-  const top=g.slice().sort((a,b)=>b.sc-a.sc||a.m-b.m)[0];out.push(`${nm[q]}: 맨 앞에 서는 것은 ${tot[0].n}${tot[2].v<0?`. ${tot[2].n}은(는) 조금 조심하세요`:''}. 가장 밝은 달은 ${JA_FM[top.m-1]}(${S[top.q.s]}${B[top.q.b]}, 당신의 ${JA_GOD[WD_K(X.R.dm,top.q.s)]}의 달)이에요.`)}return out};
+  const top=g.slice().sort((a,b)=>b.sc-a.sc||a.m-b.m)[0];out.push(`${nm[q]}: ${tot[0].v<=0?`앞서는 흐름 없이 조용한 시기예요. 그나마 나은 쪽은 ${tot[0].n} 쪽이에요`:`맨 앞에 서는 것은 ${tot[0].n}`}${tot[2].v<0?`. ${tot[2].n}은(는) 조금 조심하세요`:''}. 가장 밝은 달은 ${JA_FM[top.m-1]}(${S[top.q.s]}${B[top.q.b]}, 당신의 ${JA_GOD[WD_K(X.R.dm,top.q.s)]}의 달)이에요.`)}return out};
 YD.keys=X=>{const ms=X.Y.months;const pick=k=>ms.slice().sort((a,b)=>(b[k]||0)-(a[k]||0)||a.m-b.m)[0];const l=pick('L'),w=pick('W'),c=pick('C');
  return [`2027년, 캘린더에 표시해 두고 싶은 세 달: 연애는 ${JA_FM[l.m-1]}, 재물은 ${JA_FM[w.m-1]}, 일은 ${JA_FM[c.m-1]}이에요. ${l.m===w.m&&w.m===c.m?'한 달에 세 가지 흐름이 모두 모여요. 올해의 파워 달이에요.':l.m===w.m||w.m===c.m||l.m===c.m?'같은 달이 두 번 나오니, 그곳이 바로 당신의 파워 달이에요.':''}이것은 예언이 아니라, 지난 시간을 돌아보기 위한 경향으로 읽어주세요.`]};
 
@@ -2674,12 +2686,14 @@ const JA_FIRE=['나무는 불을 생(生)하므로, 2027년 이 기둥은 받기
 '불은 흙을 생(生)하므로, 올해는 이 기둥을 든든하게 받쳐줘요. 2027년 {a}은(는) 힘을 얻어 차곡차곡 쌓아가기 좋은 영역이에요.',
 '불은 쇠를 달구므로, 올해는 이 기둥에 부담과 압박을 주게 돼요. 2027년 {a}은(는) 시험을 치르는 자리이자, 12월에는 그 노력이 결실로 나타나는 곳이에요.',
 '물은 불을 제어하므로, 이 기둥이 한 해의 페이스를 쥐고 흔들리지 않게 해요. {a}에서는 2027년의 흐름에 휘둘리지 않고, 내가 직접 속도를 정할 수 있어요.'];
+// 12/19 품질: 丑(충)·戌(형·파)는 같은 흙이라도 '잘 어우러짐'이 아님
+const JA_EB={1:'그 아래에서는 미(未)가 나의 {b}와(과) 충(沖)을 이뤄요. 같은 흙끼리 반대 방향으로 당기는 자리라, {a}은(는) 한 번 흔들린 뒤에 자리를 잡아요.',10:'그 아래에서는 미(未)와 나의 {b}이(가) 형(刑)·파(破)로 부딪혀요. 같은 흙이라도 결이 달라서, {a}의 작은 마찰은 힘보다 인내로 풀어요.'};
 const JA_EARTH=['그 아래에서는 미(未)의 흙이 나의 {b}을(를) 눌러줘요. {a}의 전진은 요행보다는 꾸준한 노력에서 비롯돼요.','그 아래에서는 나의 {b}이(가) 미(未)의 흙을 생(生)해줘요. 올해 {a}은(는) 나의 따뜻한 손길을 평소보다 더 필요로 해요.','그 아래에서는 미(未)의 흙과 나의 {b}이(가) 서로 잘 어우러져요. 2027년 {a}에는 든든하고 안정적인 발판이 마련돼요.','그 아래에서는 미(未)의 흙이 나의 {b}을(를) 정성껏 키워줘요. 한 해가 흐를수록 {a}에 조용하고 든든한 힘이 전해져요.','그 아래에서는 나의 {b}이(가) 미(未)의 흙을 다스려주어야 해요. 한동안 {a}이(가) 진흙탕에 빠진 것처럼 느껴지더라도, 차분히 기다리면 반드시 보답을 받아요.'];
 YD.pillars=X=>{const R=X.R,dm=R.dm,out=[];R.P.forEach((p,i)=>{if(!p)return;const k=WD_K(dm,p.s),ee=YD_EI(p.s),be=YD_EI(bMain[p.b]);
  let t=`나의 ${JA_POS[i]}·${S[p.s]}${B[p.b]}은(는) ${JA_AREA[i]}을(를) 관장해요.`;
  t+=i===2?`그 천간은 나 자신—${JA_BA[p.b]} 위에 자리한 ${JA_EL[ee]}예요.`:`그 천간은 나의 ${JA_GOD[k]}이에요. ${JA_GODP[k]}와(과) 연관된 나의 한 부분이에요.`;
  t+=JA_FIRE[ee].replace('{a}',JA_AREA[i]);
- t+=JA_EARTH[YD_ER(be)].replace('{a}',JA_AREA[i]).replace('{b}',`${JA_EL[be]} 기운의 ${JA_BA[p.b]}`);
+ t+=(JA_EB[p.b]||JA_EARTH[YD_ER(be)]).replace('{a}',JA_AREA[i]).replace('{b}',`${JA_EL[be]} 기운의 ${JA_BA[p.b]}`)+(p.b===6?' 오(午)와 미(未)는 서로 합(合)을 이루는 짝이라, 그 따뜻함이 다시 나에게 돌아와요.':p.b===3||p.b===11?` 그래도 ${JA_BA[p.b]}와(과) 미(未)는 같은 나무 삼합의 한 팀이라, 마찰은 가볍고 뒤이어 자라나요.`:'');
  out.push(t)});if(!R.P[3])out.push('태어난 시간을 알지 못하여, 앞으로의 계획과 미래를 나타내는 네 번째 기둥(시주)은 짐작하지 않고 비워두었어요.');return out};
 YD.hidden=X=>{const R=X.R,dm=R.dm,out=[],G=[3,5,1];R.P.forEach((p,i)=>{if(!p)return;const h=WD_HID[p.b].filter(s=>G.includes(s));if(!h.length)return;
  out.push(`나의 ${JA_POS[i]} 지지·${JA_BA[p.b]}은(는) 미(未)와 같은 지장간 ${JA_L(h.map(s=>`${S[s]}(나의 ${JA_GOD[WD_K(dm,s)]})`))}을(를) 이미 품고 있어요. 2027년에는 ${JA_AREA[i]}의 숨겨진 모습이 밖으로 드러나요. 조용히 간직해 온 것들이 세상에 모습을 비출 기회예요.`)});
@@ -2702,7 +2716,7 @@ const JA_ELR=['당신 본인의 오행(비겁). 평소보다 나다워지고, �
 YD.balance=X=>{const R=X.R,dm=R.dm,c=R.cnt,out=[];const f=c.fire||0,e=c.earth||0;
  const ff=f===0?'당신의 사주에 불은 하나도 없어서, 2027년은 가지고 있지 않은 오행을 가져다줘요.':f>=3?`이미 불을 ${f}개 가지고 계셔서, 2027년은 강한 오행에 더욱 겹치게 돼요`:`당신은 불을 ${f}개 가지고 계셔서, 2027년은 익숙한 오행을 더해 줘요.`;
  out.push(`${ff}. 당신에게 불은, ${JA_ELR[YD_R(dm,1)]}. ${f>=3?'그 분야에서 너무 과해지지 않도록 주의해 주세요.':f===0?'신선하고, 조금 낯선 느낌이 들 것 같아요.':''}`);
- const ef=e===0?'흙도 없어서, 미(未)의 흙이 두 번째 새로운 방문자예요.':e>=3?`사주는 이미 흙이 많은 편(${e})인데, 미가 더 더해져요`:`당신은 흙을 ${e}개 가지고 계시고, 미(未)가 한 겹을 더 보태줘요.`;
+ const ef=e===0?(f===0?'흙도 없어서, 미(未)의 흙이 두 번째 새로운 방문자예요':'흙은 하나도 없어서, 미(未)의 흙이 새로 찾아온 손님이에요'):e>=3?`사주는 이미 흙이 많은 편(${e})인데, 미가 더 더해져요`:`당신은 흙을 ${e}개 가지고 계시고, 미(未)가 한 겹을 더 보태줘요.`;
  out.push(`${ef}. 당신에게 흙은, ${JA_ELR[YD_R(dm,2)]}.`);
  const miss=EL.filter(x=>!c[x]&&x!=='fire'&&x!=='earth');if(miss.length){const x=miss[0],xi=EL.indexOf(x),ms=X.Y.months.filter(o=>sEl(o.q.s)===x||bEl(o.q.b)===x).map(o=>JA_FM[o.m-1]);
   out.push(`당신의 사주에는 “${JA_EL[xi]}”이(가) 없고, 2027년에도 신년운세에서는 더해지지 않아요.${ms.length?`${JA_L(ms)}에는 찾아오니, 부족한 ${JA_EL[xi]}의 힘에 손이 닿기 쉬운 달이에요.`:'어느 달에도 나타나지 않으니, 주변 사람이나 장소에서 빌려보세요.'}`)}
@@ -2721,6 +2735,8 @@ const JA_LEADD={'연애':'가장 가까운 사람을 위해 시간을 내보세�
 YD.planner=X=>{const dm=X.R.dm,K=[['L','연애'],['W','돈'],['C','직업']];return X.Y.months.map(o=>{const r=YD_R(dm,YD_EI(o.q.s)),k=ldStage(dm,o.q.b),hi=[3,4,0,2].includes(k),lo=[6,7,9].includes(k);
  const lead=K.slice().sort((a,b)=>(o[b[0]]||0)-(o[a[0]]||0))[0][1];
  return `${JA_FM[o.m-1]}(${S[o.q.s]}${B[o.q.b]}): “${JA_ACT[r]}”의 달. ${JA_DMN[dm]}인 당신은 ${JA_ACTD[r]}. 에너지: ${JA_STGN(k)}${hi?'(높은 편)':lo?'(낮은 편)':''}. 중심 흐름은 ${lead}. ${JA_LEADD[lead]}.`})};
+// 12/19 품질: 쉬어 가기 달
+const KQ_plan0=YD.planner;YD.planner=X=>KQ_plan0(X).map((t,i)=>{const o=X.Y.months[i];return o&&Math.max(o.L||0,o.W||0,o.C||0)<=0?t.replace(/중심 흐름은 [^]*$/,'이달은 앞서는 흐름이 없으니, 쉬면서 정비하고 계획은 작게 잡아요.'):t});
 YD.halves=X=>{const ms=X.Y.months,out=[],K=[['L','연애'],['W','재물'],['C','일']];const h1=ms.filter(o=>o.m<=6),h2=ms.filter(o=>o.m>6);if(!h1.length||!h2.length)return [];
  const s=(g,k)=>g.reduce((a,o)=>a+(o[k]||0),0),first=K.filter(([k])=>s(h1,k)>s(h2,k)).map(x=>x[1]),second=K.filter(([k])=>s(h2,k)>s(h1,k)).map(x=>x[1]);
  out.push(`한 해를 둘로 나누어 보면, ${first.length?`상반기에는 ${JA_L(first)}에 순풍이 불고`:'상반기는 비교적 조용한 편이고'}, ${second.length?`하반기에는 ${JA_L(second)}에 순풍이 부는 흐름`:'하반기는 완만하게 흘러가는 편'}이에요. ${first.length>=2?'큰 움직임은 7월 전에 가져가 보세요.':second.length>=2?'봄에 차근차근 준비해서 7월 이후에 움직여 보세요.':'에너지를 한 해 동안 고르게 나누어 써 보세요.'}`);return out};
@@ -2773,7 +2789,7 @@ hai:'미는 당신의 일지와 해(害)의 관계예요. 가까운 사이에서
 neutral:'미는 당신의 일지와 중립적인 각도에 있어서, 이 해는 주로 천간(정)을 통해 작용해요.',
 pen:'미(未)는 당신의 일지 술(戌)과 형(刑)과 파(破)를 한꺼번에 이뤄요(축·술·미 삼형의 한 갈래). 가까운 곳에서 그동안의 약속, 곧 누가 무엇을 맡고 무엇을 책임지는지가 시험받아요. 차분하게 다시 정하고, 함께하는 계획은 글로 남겨 두세요. 벌이 아니라 넘어가야 할 마찰이에요.'};
 const JA_Y_ZOD={same:'게다가 태어나신 해의 띠가 돌아오는 해이기도 해요(본명년). 전통적으로는 큰 도약에는 신중을 기하고, 건강 습관에 신경을 쓰는 해로 여겨져요.',clash:'게다가 태어난 해의 간지와도 충이 돼요. 전통적으로 가족이나 인간관계에 변화가 생기는 해로 여겨진답니다.',harm:'게다가 태어난 해의 간지와도 지합을 이뤄요. 가족이나 오래된 친구들의 든든한 지지가 있어요.',trio:'',hai:'',neutral:'',pen:'게다가 태어난 해의 띠 술(戌)과도 형(刑)의 관계예요. 전통적으로 가족 안에서 역할과 약속을 두고 마찰이 생기기 쉬운 해로 여겨져요.'};
-const JA_Y_EL={fill:'2027년의 두 오행, 불과 흙 속에는 당신의 사주에 부족한 {miss} 기운이 들어 있어요. 부족한 오행을 가져다주는 해는 마음이 한결 놓이는 해가 되기 쉬워요. 어려웠던 일들이 조금 더 수월해진답니다.',
+const JA_Y_EL={fill:'2027년은 당신의 사주에 부족한 {miss} 기운을 가져다줘요. 부족한 오행을 가져다주는 해는 마음이 한결 놓이는 해가 되기 쉬워요. 어려웠던 일들이 조금 더 수월해진답니다.',
 heavy:'{top}은(는) 이미 당신의 가장 강한 오행인데, 2027년에는 그것이 더 더해져요. 좋은 것도 너무 많으면 부담이 될 수 있어요. 번아웃, 짜증, 너무 많은 일을 떠안는 것을 주의해 주세요.',
 plain:'2027년의 불과 흙은 당신 사주의 빈틈을 채우지도, 한쪽으로 치우치게 하지도 않아요. 이 해는 균형이 아니라 타이밍을 통해 작용한답니다.'};
 const JA_FOCUS={love:'연애',money:'돈',work:'직업'};
