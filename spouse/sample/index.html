@@ -70,7 +70,7 @@ h2{font-size:24px;font-weight:800;margin:6px 0 14px;line-height:1.35;letter-spac
 .bar.hot i{background:linear-gradient(180deg,#ff9d8f,#c63b38);box-shadow:0 0 18px rgba(226,83,79,.55),inset 0 1px 0 rgba(255,255,255,.5)}
 .bar.wed i{background:linear-gradient(180deg,#ffe0a8,#c9953f);box-shadow:0 0 18px rgba(240,194,122,.5),inset 0 1px 0 rgba(255,255,255,.5)}
 .bar em{font-style:normal;font-size:16px;font-weight:800}
-.bar span{font-size:16px;color:var(--mute)}
+.bar span{font-size:16px;color:var(--mute);white-space:nowrap}
 .legend{display:flex;gap:14px;margin-top:12px;font-size:16px;color:var(--sub);flex-wrap:wrap}
 .legend b{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:middle}
 .traits{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -102,6 +102,7 @@ h2{font-size:24px;font-weight:800;margin:6px 0 14px;line-height:1.35;letter-spac
 .toast.on{opacity:1}
 .foot{margin-top:36px;font-size:16px;color:var(--mute);line-height:1.6;border-top:1px solid var(--line);padding-top:16px}
 .foot a{color:var(--sub);display:inline-flex;align-items:center;min-height:44px}
+html[lang=ja] body{word-break:auto-phrase}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rise{opacity:1;transform:none}}
 </style>
 </head>
@@ -134,12 +135,12 @@ const L10N={
   pil:{hour:'時柱',day:'日柱・配偶者の座',month:'月柱',year:'年柱'},seatNote:d=>`赤い枠が日柱です。下の字「${d[1]}」が配偶者の座。この座と配偶者の星から読み解きました。`,
   sealP:'赤い糸がその人を見つけました',sealS:'タップして顔を見てみましょう',sealB:'肖像を開く',waitP:'肖像を描いています',waitS:'1日ほどでできあがり、メールでお知らせします。下の鑑定はすぐ読めます。',waitB:'鑑定を読む',
   cap:'鑑定をもとにAIが描いた架空の人物です・実在の人物ではありません',speaker:'Red Thread 鑑定士',
-  kEy:'KEY NUMBERS',kH:'その人との時間割',kMeet:'最初の出会いの時期',kWed:'結婚に向く時期',kLove:'これから1年の恋愛の流れ',kLoveP:'100点満点。確率ではなく、命式の流れを表す点数です。',ym:(y,m)=>[`${y}年${m}月`,'ごろ'],
-  tEy:'TIMELINE',tH:'年ごとに入ってくる縁の気',lgMeet:'出会いの年',lgWed:'結婚に向く年',tNote:'その年の気が配偶者の座・配偶者の星にどれだけ響くかを点数にしました。確率ではなく命式の流れの点数です。',
-  wEy:'WHO',wH:'その人はこんな人',saju:'四柱推命',fun:'お遊び',
-  yEy:'WHY',yH:'ふたりが合う理由',myEl:'あなたの命式の五行',why:(w,n,k)=>`${n===0?`あなたの命式には「${w}」がありません。`:`あなたの命式でいちばん少ないのは「${w}」です。`}${EXPL.ja[k]}`,
+  kEy:'だいじな数字',kH:'その人との時間割',kMeet:'最初の出会いの時期',kWed:'結婚に向く時期',kLove:'これから1年の恋愛の流れ',kLoveP:'100点満点。確率ではなく、命式の流れを表す点数です。',ym:(y,m)=>[`${y}年${m}月`,'ごろ'],
+  tEy:'年ごとの流れ',tH:'年ごとに入ってくる縁の気',lgMeet:'出会いの年',lgWed:'結婚に向く年',tNote:'その年の気が配偶者の座・配偶者の星にどれだけ響くかを点数にしました。確率ではなく命式の流れの点数です。',
+  wEy:'その人',wH:'その人はこんな人',saju:'四柱推命',fun:'お遊び',
+  yEy:'合う理由',yH:'ふたりが合う理由',myEl:'あなたの命式の五行',why:(w,n,k)=>`${n===0?`あなたの命式には「${w}」がありません。`:`あなたの命式でいちばん少ないのは「${w}」です。`}${EXPL.ja[k]}`,
   cH:'ぶつかりやすい点',cFix:'うまくいくひとこと',
-  sEy:'SHARE',sH:'友だちに見せる',sSave:'シェアカードを保存',sCopy:'リンクをコピー',sDone:'カードを保存しました。ストーリーや友だちに送ってみて。',sCopied:'リンクをコピーしました',sHold:'保存されない場合は、カードを長押しして保存してください。',
+  sEy:'シェア',sH:'友だちに見せる',sSave:'シェアカードを保存',sCopy:'リンクをコピー',sDone:'カードを保存しました。ストーリーや友だちに送ってみて。',sCopied:'リンクをコピーしました',sHold:'保存されない場合は、カードを長押しして保存してください。',
   nComp:'その人との相性',nCompS:'相手の誕生日で確認',nBaby:'ふたりの子どもの顔',nBabyS:'近日公開',
   foot:'成人向け・内省と娯楽のための鑑定です。肖像はAIが描いた架空の人物で、実在の人物ではありません。<b>四柱推命</b>の印は配偶者の座・配偶者の星・年ごとの気から読んだ項目、<b>お遊び</b>の印は四柱推命にない考え方（身長・MBTIなど）を傾向として表した項目です。同じ生年月日時なら、いつ見ても同じ結果です。予言や保証ではありません。',
   card:{t:'私の未来のパートナー',meet:'出会い',wed:'結婚に向く時期',love:'恋愛の流れ',cta:'sajudelo.com/ja/spouse で鑑定'},
@@ -167,6 +168,15 @@ const EXPL={
 const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const EORD=['Wood','Fire','Earth','Metal','Water'];
 function pad(n){return String(n).padStart(2,'0')}
+// 12/19 품질 ⑮: 화면 표시용 문장 다듬기(엔진 문장은 그대로, 표시만) — 문장 끝 마침표·일본어 문장 사이 띄어쓰기·연도 '年'·MBTI 줄 '—'·영어 소문자 시작
+function endDot(lang,s){s=String(s||'').trim();if(!s)return s;return /[。．.!?！？」)）]$/.test(s)?s:s+(lang==='ja'?'。':'.')}
+function bubble(lang,face,voice){const a=endDot(lang,face),b=String(voice||'').trim();if(lang==='ja')return (a+b).replace(/。\s+/g,'。');return b?a+' '+b:a}
+function fixItems(lang,items){return (items||[]).map((x,i)=>{let v=String(x.v==null?'':x.v);
+  if(lang==='ja'){v=v.replace(/。\s+/g,'。');
+    if(i===7)v=v.replace(/(\d{4})(?=、|（|\s*$)/g,'$1年');
+    v=v.replace(/^([EI][NS][TF][JP])に近いタイプ\s*—\s*(.+?)から（(.+)）$/,'$2から見ると、$1に近いタイプです（$3）');}
+  if(lang==='en'&&/^[a-z]/.test(v))v=v[0].toUpperCase()+v.slice(1);
+  return Object.assign({},x,{v})})}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2200)}
 function beacon(path){try{const u=new URLSearchParams(location.search).get('ref')||'';navigator.sendBeacon&&navigator.sendBeacon('https://delo-reading.deloshopdelo.workers.dev/v',JSON.stringify({p:path,u}))}catch(e){}}
@@ -186,13 +196,13 @@ function load(){
 }
 
 function render(D){
-  const lang=D.lang in L10N?D.lang:'en', T=L10N[lang], R=D.report, it=R.items, site=D.site||'https://sajudelo.com';
+  const lang=D.lang in L10N?D.lang:'en', T=L10N[lang], R=D.report, it=fixItems(lang,R.items), site=D.site||'https://sajudelo.com';
   document.documentElement.lang=lang;
   const P=(lang==='ko'&&R.pillarsKo)?Object.assign({},R.pillarsKo,R.pillars&&R.pillars.hour?{}:{hour:null}):(R.pillars||{}), order=['hour','day','month','year'];
   const pil=order.map(k=>{const v=P[k];return `<div class="pil${k==='day'?' day':''}${v?'':' empty'}"><b>${v?esc(v):'—'}</b><span>${T.pil[k]}</span></div>`}).join('');
   const [fy,fm]=R.firstMeetYM, [wy,wm]=R.marryYM, a=T.ym(fy,fm), b=T.ym(wy,wm);
   const hasP=!!D.portrait;
-  const TR=[[1,0],[3,0],[4,0],[11,0],[2,1],[6,1],[5,1],[7,1]];
+  const TR=[[1,0],[4,0],[3,1],[11,1],[2,1],[6,1],[5,1],[7,1]];
   const traits=TR.map(([i,full])=>`<div class="trait${full?' full':''}"><div class="t">${esc(it[i].k)}<small class="${it[i].basis==='fun'?'f':''}">${it[i].basis==='fun'?T.fun:T.saju}</small></div><p>${esc(it[i].v)}</p></div>`).join('');
   const E=R.elements||{}, w=R.weakEl;
   const el=EORD.map(k=>`<div class="${E[k]===0?'miss':''}${k===w?' fill':''}"><b>${E[k]||0}</b><span>${T.EL[k]}</span></div>`).join('');
@@ -210,7 +220,7 @@ function render(D){
   <p class="caption">${T.cap}</p>
   <div class="after" id="after">
     <section class="rise"><div class="speaker"><span class="av"></span>${T.speaker}</div>
-      <div class="bubble">${esc(it[0].v)} ${esc(R.voice||'')}</div></section>
+      <div class="bubble">${esc(bubble(lang,it[0].v,R.voice))}</div></section>
     <section class="rise"><div class="eyebrow">${T.kEy}</div><h2>${T.kH}</h2>
       <div class="keys">
         <div class="key"><div class="k">${T.kMeet}</div><div class="v">${esc(a[0])}<small>${esc(a[1])}</small></div></div>
@@ -218,8 +228,8 @@ function render(D){
         <div class="key wide"><div class="ring" style="--p:${R.love1}"><b>${R.love1}</b></div><div><div class="k">${T.kLove}</div><p>${T.kLoveP}</p></div></div>
       </div></section>
     <section class="rise"><div class="eyebrow">${T.tEy}</div><h2>${T.tH}</h2>
-      <div class="chart"><div class="bars" id="bars">${R.yearly.map(x=>`<div class="bar ${x.y===fy?'hot':x.y===wy?'wed':''}"><em>${x.s}</em><i data-h="${x.s}"></i><span>${x.y}</span></div>`).join('')}</div>
-      <div class="legend"><span><b style="background:#e2534f"></b>${T.lgMeet}</span><span><b style="background:#f0c27a"></b>${T.lgWed}</span></div></div>
+      <div class="chart"><div class="bars" id="bars">${R.yearly.map(x=>`<div class="bar ${x.y===fy?'hot':x.y===wy?'wed':''}"><em>${x.s}</em><i data-h="${x.s}"></i><span>${R.yearly.length>7?'’'+String(x.y).slice(2):x.y}</span></div>`).join('')}</div>
+      <div class="legend">${!R.meetAlready&&R.yearly.some(x=>x.y===fy)?`<span><b style="background:#e2534f"></b>${T.lgMeet}</span>`:''}<span><b style="background:#f0c27a"></b>${T.lgWed}</span></div></div>
       <p class="note">${T.tNote}</p></section>
     <section class="rise"><div class="eyebrow">${T.wEy}</div><h2>${T.wH}</h2><div class="traits">${traits}</div></section>
     <section class="rise"><div class="eyebrow">${T.yEy}</div><h2>${T.yH}</h2>
