@@ -43,6 +43,60 @@ ${bundles}
 <!-- shop:end -->`;
 }
 
+
+// 12/19 한국어 상점 개편(사장): 표지 그림 매대 · 처음이라면 · 받는 내용 · 믿을 수 있는 이유
+function sectionKo() {
+  const L = D.ko, t = L.t, R = L.ref;
+  const all = [...L.items, ...(L.soonItems || [])];
+  const used = new Set(all.flatMap(i => i.tags));
+  const chips = L.filters.filter(([k]) => k === 'all' || used.has(k))
+    .map(([k, v], i) => `<button type="button" class="shp-chip" data-f="${k}" aria-pressed="${i ? 'false' : 'true'}">${esc(v)}</button>`).join('');
+  const who = id => L.who[id] || { name: '흑선', reads: '흑선이 읽어 줘요', img: '' };
+  const cov = it => `/shop/cover/${L.covers[it.id] || it.id}.webp`;
+  const pick = id => all.find(i => i.id === id);
+  const picks = (L.picks || []).map(pick).filter(Boolean).map(it => {
+    const g = (L.gets[it.id] || []).map(x => `<li>${esc(x)}</li>`).join('');
+    return `<a class="sk-pick" href="${withRef(it.href, R)}" data-id="${it.id}"><span class="sk-pick-img"><img src="${cov(it)}" alt="" width="640" height="640" loading="eager"></span>
+<span class="sk-pick-b"><span class="sk-pick-n">${esc(it.name)}</span><span class="sk-pick-q">${esc(it.q)}</span><ul class="sk-gets">${g}</ul>
+<span class="sk-row"><span class="sk-price">${esc(it.price)}</span>${it.free ? `<span class="sk-badge">${esc(it.free)}</span>` : ''}<span class="sk-go">자세히 보기 →</span></span></span></a>`;
+  }).join('\n');
+  const tile = it => {
+    const w = who(it.who);
+    const badge = it.soon ? `<span class="sk-badge is-soon">곧 열려요</span>` : it.free ? `<span class="sk-badge">${esc(it.free)}</span>` : '';
+    const inner = `<span class="sk-cov"><img src="${cov(it)}" alt="" width="640" height="640" loading="lazy">${w.img ? `<img class="sk-who" src="${w.img}" alt="${esc(w.name)}" width="128" height="128" loading="lazy">` : ''}</span>
+<span class="sk-tn">${esc(it.name)}</span><span class="sk-tq">${esc(it.q)}</span><span class="sk-row"><span class="sk-price">${esc(it.price)}</span>${badge}</span>`;
+    return it.soon ? `<div class="sk-tile shp-card is-soon" data-tags="${it.tags.join(' ')}" data-id="${it.id}" aria-disabled="true">${inner}</div>`
+      : `<a class="sk-tile shp-card" data-tags="${it.tags.join(' ')}" data-id="${it.id}" href="${withRef(it.href, R)}">${inner}</a>`;
+  };
+  const bundleTile = L.bundles.map(b => `<a class="sk-tile sk-bundle shp-card" data-tags="love year" data-id="bundle" href="${withRef(b.href, R)}"><span class="sk-cov sk-cov2"><img src="/shop/cover/spouse.webp" alt="" width="640" height="640" loading="lazy"><img src="/shop/cover/year.webp" alt="" width="640" height="640" loading="lazy"></span>
+<span class="sk-tn">${esc(b.name)}</span><span class="sk-tq">두 개 같이 받으면 4,900원 아껴요</span><span class="sk-row"><span class="sk-price">${esc(b.price.replace('함께 ', ''))}</span><span class="sk-was">${esc(b.was.replace('따로 사면 ', ''))}</span><span class="sk-badge is-deal">묶음 할인</span></span></a>`).join('');
+  const tiles = all.filter(i => !i.soon).map(tile).join('\n') + '\n' + bundleTile + '\n' + all.filter(i => i.soon).map(tile).join('\n');
+  const free = L.free.map(f => `<a class="sk-free" href="${withRef(f.href, R)}"><b>${esc(f.title)}</b><span>${esc(f.sub)}</span><i aria-hidden="true">→</i></a>`).join('');
+  const crew = ['yeon', 'seon', 'kkebi'].map(k => { const w = L.who[k]; const role = { yeon: '연애·궁합·배우자', seon: '신년운세·직업·성격', kkebi: '재물·사업' }[k];
+    return `<li><img src="${w.img}" alt="" width="128" height="128" loading="lazy"><b>${esc(w.name)}</b><span>${role}</span></li>`; }).join('');
+  const langs = D.langs.map(([k, name, href]) => k === 'ko' ? `<span class="shp-lang is-on" lang="ko" aria-current="page">${name}</span>` : `<a class="shp-lang" lang="${k}" href="${href}">${name}</a>`).join('');
+  const n = all.filter(i => !i.soon).length;
+  return `<!-- shop:start (tools/shop/build.js sectionKo로 만든 구역 — 직접 고치지 말 것) -->
+<section class="shp sk" id="shop" data-lang="ko"><div class="shp-in">
+<header class="sk-hero"><img class="sk-hero-bg" src="/free/img/bg-market.webp" alt="" width="1200" height="800"><div class="sk-hero-in">
+<p class="sk-kick">붉은실 · 사주 상점</p><h1 class="sk-h1">태어난 날 하나로<br>읽는 <em>${n}가지</em> 이야기</h1>
+<p class="sk-lead">연애·결혼·돈·일·2027년까지. 내 사주로 계산한 풀이를 메일로 바로 보내 드려요.</p>
+<a class="sk-cta" href="${withRef('/ko/today/', R)}">무료 운세부터 보기 →</a>
+<ul class="sk-faces">${crew}</ul></div></header>
+<ul class="sk-trust"><li><b>결제하면 바로</b><span>메일로 결과 도착</span></li><li><b>잘못 넣었다면</b><span>무료로 다시 만들어 드려요</span></li><li><b>먼저 무료로</b><span>미리 보기·무료 운세</span></li></ul>
+<h2 class="sk-h">처음이라면 이것부터</h2>
+<div class="sk-picks">${picks}</div>
+<h2 class="sk-h">고민으로 찾기</h2>
+<div class="shp-chips sk-chips" role="group" aria-label="고민으로 찾기">${chips}</div>
+<div class="sk-grid">
+${tiles}
+</div>
+<h2 class="sk-h">무료로 바로 해 보기</h2><div class="sk-frees">${free}</div>
+<nav class="shp-langs" aria-label="다른 언어">${langs}</nav>
+</div></section>
+<!-- shop:end -->`;
+}
+
 function replaceBlock(html, block, fallback) {
   const re = /<!-- shop:start[\s\S]*?<!-- shop:end -->/;
   if (re.test(html)) return html.replace(re, block);
@@ -61,11 +115,11 @@ const ko = `<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta nam
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website"><meta property="og:url" content="https://sajudelo.com/ko/shop/"><meta property="og:title" content="붉은실 사주 상점 — 궁금한 것 하나만 고르세요"><meta property="og:description" content="미래 배우자·연애운·궁합·2027 신년운세·사주 MBTI. 오늘의 운세는 무료."><meta property="og:image" content="https://sajudelo.com/shop/og-ko.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700;800&family=Noto+Serif+KR:wght@600&family=Manrope:wght@600;700;800&display=swap">
-${HEAD}
+${HEAD}<link rel="stylesheet" href="/shop/shop-ko.css">
 <style>body{margin:0;background:#0a0b0e;color:#f2e8d5;font:18px/1.7 'Noto Sans KR','Apple SD Gothic Neo',sans-serif;overflow-x:clip}
 .kfoot{max-width:1080px;margin:0 auto;padding:28px 18px 56px;border-top:1px solid rgba(242,232,213,.14);font-size:16px;line-height:1.8;color:#a59c8e}.kfoot a{display:inline-flex;align-items:center;min-height:44px;margin-right:14px;color:#cfc5b4}</style>
 </head><body>
-${section('ko', { id: 'shop', h1: true })}
+${sectionKo()}
 <footer class="kfoot"><a href="/ko/info/">사업자 정보·환불 규정·개인정보 처리</a><br>결제 후 바로 만들어지는 디지털 콘텐츠라 결과를 보낸 뒤에는 청약철회가 제한돼요. 입력을 잘못했다면 무료로 다시 만들어 드려요.<br>참고와 재미를 위한 해석이에요. 의료·법률·금융 조언이 아니에요. 그림은 AI로 만든 캐릭터예요.<br>DELO(델로) · 대표 이원우 · 사업자등록번호 814-17-02064 · 통신판매업 제2026-성남분당A-0348호 · 경기도 성남시 분당구 매화로 51, 302-317 · 070-8065-7025 · deloshopdelo@gmail.com</footer>
 <script src="https://sajudelo.com/v.js" defer></script>
 </body></html>

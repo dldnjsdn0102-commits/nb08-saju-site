@@ -29,6 +29,23 @@ module.exports = {
     bundles: [
       { name: '미래 배우자 + 2027 신년운세', was: '따로 사면 19,800원', price: '함께 14,900원', note: '미래 배우자 주문 화면에서 ‘2027 신년운세도 같이 받기’를 고르면 돼요.', href: '/ko/' }
     ],
+    // 12/19 상점 개편(사장): 표지 그림·받는 내용·추천 묶음 — tools/shop/build.js sectionKo가 씀
+    covers: { spouse: 'spouse', love: 'love', compat: 'compat', year: 'year', mbti: 'mbti', wealth: 'wealth', career: 'career', business: 'business', akyeon: 'akyeon' },
+    gets: {
+      spouse: ['배우자의 성격·직업 분위기', '만나는 시기와 장소 힌트', '배우자 얼굴 그림'],
+      love: ['내가 끌리는 사람 유형', '연애가 잘 풀리는 달', '오래 가는 연애 습관'],
+      compat: ['두 사람 사주 나란히 비교', '잘 맞는 점·부딪히는 점', '2027 함께 좋은 달'],
+      year: ['2027 한 해 흐름', '열두 달 운세 달력', '조심할 달·기회의 달'],
+      mbti: ['사주로 본 네 글자 유형', '내 MBTI와 다른 점', '나만의 조합 풀이'],
+      wealth: ['돈이 들어오는 길', '돈이 새는 습관', '2027 돈 들어오는 달'],
+      career: ['나한테 맞는 일 분야', '일할 때 강점·약점', '움직이기 좋은 때'],
+      business: ['창업 적성', '맞는 업종·동업 궁합', '시작하기 좋은 시기'],
+      akyeon: ['조심할 띠·나를 돕는 띠', '부딪히기 쉬운 사람 유형', '2027 관계 달력']
+    },
+    picks: ['spouse', 'year', 'compat'],
+    soonItems: [
+      { id: 'akyeon', name: '흑선의 인연 장부', q: '나를 돕는 사람, 피해야 할 사람은?', price: '7,900원', who: 'heukseon', tags: ['love', 'two'], href: '/ko/akyeon/', soon: true }
+    ],
     t: {
       kicker: '붉은실 · 사주 상점', h1: '궁금한 것 하나만 고르세요.<br>내 사주로 바로 읽어 드려요.',
       lead: '태어난 날과 시각으로 계산한 나만의 풀이를 이메일로 보내 드려요. 먼저 무료로 해 봐도 좋아요.',
