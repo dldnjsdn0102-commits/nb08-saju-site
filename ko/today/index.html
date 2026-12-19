@@ -207,6 +207,7 @@ var WHY={stem:function(t,e){return "오늘의 천간이 "+e+" 기운으로, 내 
 var REL={wonjin:function(t){return "오늘의 지지가 "+(t==='love'?'내 일지(배우자 자리)':'내 일지')+"와 원진이라 작은 말에도 오해가 생기기 쉬워요. 하고 싶은 말은 분명하게 하세요"},
  punish:function(t){return "오늘의 지지가 "+(t==='love'?'내 일지(배우자 자리)':'내 일지')+"와 형(刑)이라 일이 꼬이기 쉬워요. 약속과 서류는 한 번 더 확인하세요"},
  self:function(t){return "오늘의 지지가 "+(t==='love'?'내 일지(배우자 자리)':'내 일지')+"와 같은 글자로 자형(自刑)이라 혼자 생각이 많아지기 쉬워요"}};
+var GM=function(t){return "오늘의 지지가 내 일주의 공망(空亡)이라 "+(t==='love'?'약속이나 연락이 흐지부지되기 쉬워요. 기대는 가볍게 두세요':'애쓴 만큼 채워지지 않기 쉬워요. 큰 결정보다 준비와 정리에 좋은 날이에요')};
 function band(s){return s>=62?2:s>=44?1:0}
 var BT=['쉬어 가기','무난','밝음'],BC=['t-lo','t-mid','t-hi'],BCOL=['#a59c8e','#90d3ca','#e2b866'];
 function hours(h){return hoursJ(h)}
@@ -248,7 +249,7 @@ function show(p,scroll){me=p;var inp=input(p);setSeat(inp);var day=new Date(now.
  $('h2day').textContent=(off?'내일':'오늘')+', '+D[1]+'월 '+D[2]+'일';
  var best=null,html='';
  window.TIMING.TOPICS.forEach(function(t){var r=window.TIMING.today(inp,t,D);last[t]=r;var b=band(r.s);
-  var ks=r.why.filter(function(k){return k!=='month'}),why=[];if(ks.indexOf('stem')>=0&&ks.indexOf('branch')>=0){why.push("오늘의 천간과 지지가 모두 "+ELN[r.el]+" 기운으로, 내 "+NAME[t]+" 오행이에요");ks=ks.filter(function(k){return k!=='stem'&&k!=='branch'})}why=why.concat(ks.map(function(k){return WHY[k](t,ELN[r.el])})).slice(0,r.rel?1:2);if(r.rel)why.push(REL[r.rel](t));
+  var ks=r.why.filter(function(k){return k!=='month'}),why=[];if(ks.indexOf('stem')>=0&&ks.indexOf('branch')>=0){why.push("오늘의 천간과 지지가 모두 "+ELN[r.el]+" 기운으로, 내 "+NAME[t]+" 오행이에요");ks=ks.filter(function(k){return k!=='stem'&&k!=='branch'})}why=why.concat(ks.map(function(k){return WHY[k](t,ELN[r.el])})).slice(0,(r.rel||r.gm)?1:2);if(r.rel)why.push(REL[r.rel](t));if(r.gm)why.push(GM(t));
   if(!why.length)why=['오늘은 '+ELJ[SE[r.gz[0]]]+' 기운의 날로, 내 '+NAME[t]+' 오행('+ELN[r.el]+')을 세게도 약하게도 하지 않는 조용한 날이에요'];
   if(!best||r.s>best.s)best={t:t,s:r.s};
   html+='<article class="tile">'+ring(r.s,BCOL[b])+'<div><h3>'+NAME[t]+'</h3><span class="tag '+BC[b]+'">'+BT[b]+'</span><p>'+LINES[t][b]+'</p><p class="rs">이유: '+why.join('. ')+'.</p><p class="hr">좋은 시간: '+hours(r.hour)+'</p></div></article>'});
