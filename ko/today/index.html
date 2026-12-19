@@ -194,7 +194,8 @@ var LINES={love:['마음이 쉬어 가는 날. 억지로 움직이지 않아도 
  money:['지갑이 쉬어 가는 날. 큰 결정은 다른 날에.','무난한 날. 지출은 단순하게, 계획대로.','돈 정리를 하거나 받을 것을 요청하기 좋은 날이에요.'],
  work:['쉬어 가는 날. 서두르기보다 점검과 정리를.','꾸준히 나아가는 날. 하던 일을 마무리해 보세요.','집중이 잘되는 날. 어려운 일부터 먼저.'],
  helper:['쉬어 가는 날. 내 속도대로.','도와준 사람에게 고마움을 전하기 좋은 날이에요.','누군가 손을 내밀어 줄 것 같아요. 먼저 말을 걸어 보세요.']};
-var WHY={stem:function(t,e){return "오늘의 천간이 "+e+" 기운으로, 내 사주에서 "+NAME[t]+"을(를) 뜻하는 오행이에요"},
+function JS(w){var c=w.charCodeAt(w.length-1)-44032;return c>=0&&c<11172&&c%28?'을':'를'}
+var WHY={stem:function(t,e){return "오늘의 천간이 "+e+" 기운으로, 내 사주에서 "+NAME[t]+JS(NAME[t])+" 뜻하는 오행이에요"},
  branch:function(t,e){return "오늘의 지지가 "+e+" 기운을 가져서 내 "+NAME[t]+" 오행과 같아요"},
  harmony:function(){return "오늘의 지지가 내 일지와 육합(잘 맞는 짝)이에요"},
  clash:function(){return "오늘의 지지가 내 일지와 충이라 조금 감점했어요"},
@@ -202,7 +203,10 @@ var WHY={stem:function(t,e){return "오늘의 천간이 "+e+" 기운으로, 내 
  noble:function(){return "내 사주의 천을귀인 날이에요"},
  output:function(){return "표현의 기운이 재물을 밀어 줘요"},
  support:function(){return "도움의 기운이 일을 밀어 줘요"},
- month:function(t,e){return "이번 달 기운도 "+e+"을(를) 가지고 있어요"}};
+ month:function(t,e){return "이번 달 기운도 "+e+JS(e)+" 가지고 있어요"}};
+var REL={wonjin:function(t){return "오늘의 지지가 "+(t==='love'?'내 일지(배우자 자리)':'내 일지')+"와 원진이라 작은 말에도 오해가 생기기 쉬워요. 하고 싶은 말은 분명하게 하세요"},
+ punish:function(t){return "오늘의 지지가 "+(t==='love'?'내 일지(배우자 자리)':'내 일지')+"와 형(刑)이라 일이 꼬이기 쉬워요. 약속과 서류는 한 번 더 확인하세요"},
+ self:function(t){return "오늘의 지지가 "+(t==='love'?'내 일지(배우자 자리)':'내 일지')+"와 같은 글자로 자형(自刑)이라 혼자 생각이 많아지기 쉬워요"}};
 function band(s){return s>=62?2:s>=44?1:0}
 var BT=['쉬어 가기','무난','밝음'],BC=['t-lo','t-mid','t-hi'],BCOL=['#a59c8e','#90d3ca','#e2b866'];
 function hours(h){return hoursJ(h)}
@@ -244,7 +248,7 @@ function show(p,scroll){me=p;var inp=input(p);setSeat(inp);var day=new Date(now.
  $('h2day').textContent=(off?'내일':'오늘')+', '+D[1]+'월 '+D[2]+'일';
  var best=null,html='';
  window.TIMING.TOPICS.forEach(function(t){var r=window.TIMING.today(inp,t,D);last[t]=r;var b=band(r.s);
-  var ks=r.why.filter(function(k){return k!=='month'}),why=[];if(ks.indexOf('stem')>=0&&ks.indexOf('branch')>=0){why.push("오늘의 천간과 지지가 모두 "+ELN[r.el]+" 기운으로, 내 "+NAME[t]+" 오행이에요");ks=ks.filter(function(k){return k!=='stem'&&k!=='branch'})}why=why.concat(ks.map(function(k){return WHY[k](t,ELN[r.el])})).slice(0,2);
+  var ks=r.why.filter(function(k){return k!=='month'}),why=[];if(ks.indexOf('stem')>=0&&ks.indexOf('branch')>=0){why.push("오늘의 천간과 지지가 모두 "+ELN[r.el]+" 기운으로, 내 "+NAME[t]+" 오행이에요");ks=ks.filter(function(k){return k!=='stem'&&k!=='branch'})}why=why.concat(ks.map(function(k){return WHY[k](t,ELN[r.el])})).slice(0,r.rel?1:2);if(r.rel)why.push(REL[r.rel](t));
   if(!why.length)why=['오늘은 '+ELJ[SE[r.gz[0]]]+' 기운의 날로, 내 '+NAME[t]+' 오행('+ELN[r.el]+')을 세게도 약하게도 하지 않는 조용한 날이에요'];
   if(!best||r.s>best.s)best={t:t,s:r.s};
   html+='<article class="tile">'+ring(r.s,BCOL[b])+'<div><h3>'+NAME[t]+'</h3><span class="tag '+BC[b]+'">'+BT[b]+'</span><p>'+LINES[t][b]+'</p><p class="rs">이유: '+why.join('. ')+'.</p><p class="hr">좋은 시간: '+hours(r.hour)+'</p></div></article>'});

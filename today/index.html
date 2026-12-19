@@ -203,6 +203,9 @@ var WHY={stem:function(t,e){return "Today's stem is "+e+", the element that stan
  output:function(){return "Your creative energy feeds money today"},
  support:function(){return "Support energy backs your work today"},
  month:function(t,e){return "This month's energy also carries "+e}};
+var REL={wonjin:function(t){return "Today's branch and "+(t==='love'?'your spouse seat (day branch)':'your day branch')+" are a wonjin (resentment) pair, so small misreadings come easily; say things plainly"},
+ punish:function(t){return "Today's branch and "+(t==='love'?'your spouse seat (day branch)':'your day branch')+" form a punishment pair (hyeong), so double-check details before you commit"},
+ self:function(t){return "Today repeats "+(t==='love'?'your spouse seat (day branch)':'your day branch')+", a self-punishment branch, so watch for overthinking"}};
 function band(s){return s>=62?2:s>=44?1:0}
 var BT=['Breather','Steady','Bright'],BC=['t-lo','t-mid','t-hi'],BCOL=['#a59c8e','#90d3ca','#e2b866'];
 function hours(h){var a=h.split('~').map(Number);function f(x){x=x%24;return (x%12||12)+(x<12?' am':' pm')}return f(a[0])+' – '+f(a[1])}
@@ -244,7 +247,7 @@ function show(p,scroll){me=p;var inp=input(p);setSeat(inp);var day=new Date(now.
  $('h2day').textContent=(off?'Tomorrow':'Today')+', '+MO[D[1]-1]+' '+D[2];
  var best=null,html='';
  window.TIMING.TOPICS.forEach(function(t){var r=window.TIMING.today(inp,t,D);last[t]=r;var b=band(r.s);
-  var ks=r.why.filter(function(k){return k!=='month'}),why=[];if(ks.indexOf('stem')>=0&&ks.indexOf('branch')>=0){why.push("Both today's stem and branch carry "+ELN[r.el]+", your "+NAME[t].toLowerCase()+" element");ks=ks.filter(function(k){return k!=='stem'&&k!=='branch'})}why=why.concat(ks.map(function(k){return WHY[k](t,ELN[r.el])})).slice(0,2);
+  var ks=r.why.filter(function(k){return k!=='month'}),why=[];if(ks.indexOf('stem')>=0&&ks.indexOf('branch')>=0){why.push("Both today's stem and branch carry "+ELN[r.el]+", your "+NAME[t].toLowerCase()+" element");ks=ks.filter(function(k){return k!=='stem'&&k!=='branch'})}why=why.concat(ks.map(function(k){return WHY[k](t,ELN[r.el])})).slice(0,r.rel?1:2);if(r.rel)why.push(REL[r.rel](t));
   if(!why.length)why=['Today runs on '+SE[r.gz[0]]+', while your '+NAME[t].toLowerCase()+' element is '+ELN[r.el]+', so the day neither feeds nor blocks it'];
   if(!best||r.s>best.s)best={t:t,s:r.s};
   html+='<article class="tile">'+ring(r.s,BCOL[b])+'<div><h3>'+NAME[t]+'</h3><span class="tag '+BC[b]+'">'+BT[b]+'</span><p>'+LINES[t][b]+'</p><p class="rs">Why: '+why.join('. ')+'.</p><p class="hr">Best hours: '+hours(r.hour)+'</p><a class="ghost more" href="#pick" data-go="'+t+'">This week for '+NAME[t].toLowerCase()+' ›</a></div></article>'});

@@ -175,7 +175,10 @@ var WHY={stem:function(t,e){return "the day's stem is "+e+", your "+NAME[t].toLo
  output:function(){return "your creative energy feeds money"},
  support:function(){return "support energy backs your work"},
  month:function(t,e){return "the month's energy also carries "+e}};
-function why(r,t){var ks=r.why.slice(),w=[];if(ks.indexOf('stem')>=0&&ks.indexOf('branch')>=0){w.push("both the day's stem and branch carry "+r.el+", your "+NAME[t].toLowerCase()+" element");ks=ks.filter(function(k){return k!=='stem'&&k!=='branch'})}w=w.concat(ks.map(function(k){return WHY[k](t,r.el)}));if(!w.length)w=['the day runs on '+SE[r.gz[0]]+' and neither feeds nor blocks your '+r.el+' '+NAME[t].toLowerCase()+' element'];var s=w.join('; ');return s.charAt(0).toUpperCase()+s.slice(1)+'.'}
+var REL={wonjin:function(t){return "the day's branch and "+(t==='love'?'your spouse seat (day branch)':'your day branch')+" are a wonjin (resentment) pair, so small misreadings come easily"},
+ punish:function(t){return "the day's branch and "+(t==='love'?'your spouse seat (day branch)':'your day branch')+" form a punishment pair (hyeong), so double-check details"},
+ self:function(t){return "the day repeats "+(t==='love'?'your spouse seat (day branch)':'your day branch')+", a self-punishment branch, so watch for overthinking"}};
+function why(r,t){var ks=r.why.slice(),w=[];if(ks.indexOf('stem')>=0&&ks.indexOf('branch')>=0){w.push("both the day's stem and branch carry "+r.el+", your "+NAME[t].toLowerCase()+" element");ks=ks.filter(function(k){return k!=='stem'&&k!=='branch'})}w=w.concat(ks.map(function(k){return WHY[k](t,r.el)}));if(r.rel)w.push(REL[r.rel](t));if(!w.length)w=['the day runs on '+SE[r.gz[0]]+' and neither feeds nor blocks your '+r.el+' '+NAME[t].toLowerCase()+' element'];var s=w.join('; ');return s.charAt(0).toUpperCase()+s.slice(1)+'.'}
 function band(s){return s>=62?2:s>=44?1:0}
 function hours(h){var a=h.split('~').map(Number);function f(x){x=x%24;return (x%12||12)+(x<12?' am':' pm')}return f(a[0])+' – '+f(a[1])}
 function dObj(s){var p=s.split('-').map(Number);return new Date(p[0],p[1]-1,p[2])}
