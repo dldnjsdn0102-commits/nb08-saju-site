@@ -5,7 +5,7 @@ const L = c => 'https://delo-reading.deloshopdelo.workers.dev/r/' + c.repeat(32)
 let ok = 0, bad = 0; const t = (c, m) => { c ? ok++ : (bad++, console.log('FAIL', m)); };
 async function scene(b, file, url, reply) {
   const p = await b.newPage({ viewport: { width: 390, height: 844 } }); const errs = [], bodies = []; p.on('pageerror', e => errs.push(e.message));
-  await p.route('https://sajudelo.com/**', r => r.fulfill({ contentType: 'text/html', body: R(file) }));
+  await p.route('https://sajudelo.com/**', r => /\/v\.js(\?|$)/.test(r.request().url()) ? r.fulfill({ contentType: 'application/javascript', body: '' }) : r.fulfill({ contentType: 'text/html', body: R(file) }));
   await p.route('https://maeumscore-pay.deloshopdelo.workers.dev/**', r => { const q = r.request(); bodies.push(JSON.parse(q.postData())); const x = reply(q); return x ? r.fulfill({ status: x[0], contentType: 'application/json', body: JSON.stringify(x[1]) }) : r.abort(); });
   await p.goto('https://sajudelo.com' + url); return { p, errs, bodies };
 }

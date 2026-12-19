@@ -3362,5 +3362,5 @@ var bar=document.createElement('div');bar.className='rt-taste-bar';bar.innerHTML
 function lock(){var s=[].slice.call(document.querySelectorAll('#deck .scr'));if(!s.length)return false;var t=[];s.forEach(function(x,i){if(i<OPEN)return;var k=x.querySelector('.kick,h2');t.push((k&&k.textContent.trim())||'');});
 s.forEach(function(x,i){if(i<OPEN||x.classList.contains('rt-lock'))return;x.classList.add('rt-lock');var b=document.createElement('div');b.className='rt-lockbox';
 b.innerHTML='<h2>맛보기는 여기까지예요</h2><p>지금까지는 예시 인물 하늘님(1994년 5월 20일 오전 9시 30분, 서울)의 실제 리포트 앞부분이에요. 이 뒤의 장은 결제 후 <b>내 생년월일·태어난 시각</b>으로 새로 만든 리포트에서 열려요. 앞부분도 내 사주로 다시 풀려요.</p><ul>'+t.map(function(v){return '<li>'+v.replace(/[<>&]/g,'')+'</li>'}).join('')+'</ul><a href="'+BUY+'">내 사주로 2027 신년운세 전체 받기</a>';x.appendChild(b);});return true;}
-if(!lock())document.addEventListener('DOMContentLoaded',lock);window.addEventListener('load',lock);})();</script></body>
+if(!lock())document.addEventListener('DOMContentLoaded',lock);window.addEventListener('load',lock);})();</script><script src="https://sajudelo.com/v.js" defer></script></body>
 </html>
