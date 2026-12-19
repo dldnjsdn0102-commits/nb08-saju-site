@@ -175,7 +175,7 @@ function fixItems(lang,items){return (items||[]).map((x,i)=>{let v=String(x.v==n
   if(lang==='ja'){v=v.replace(/。\s+/g,'。');
     if(i===7)v=v.replace(/(\d{4})(?=、|（|\s*$)/g,'$1年');
     v=v.replace(/^([EI][NS][TF][JP])に近いタイプ\s*—\s*(.+?)から（(.+)）$/,'$2から見ると、$1に近いタイプです（$3）');}
-  if(lang==='en'&&/^[a-z]/.test(v))v=v[0].toUpperCase()+v.slice(1);
+  if(lang==='en'){v=v.replace(/\b1 years\b/g,'1 year').replace(/especially in the turn of/g,'especially at the turn of');if(/^[a-z]/.test(v))v=v[0].toUpperCase()+v.slice(1)}
   return Object.assign({},x,{v})})}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2200)}
