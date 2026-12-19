@@ -54,18 +54,21 @@ function sectionKo() {
   const who = id => L.who[id] || { name: '흑선', reads: '흑선이 읽어 줘요', img: '' };
   const cov = it => `/shop/cover/${L.covers[it.id] || it.id}.webp`;
   const pick = id => all.find(i => i.id === id);
+  // 12/20 행 491: 상점→무료 미리보기 한 번에 — 카드마다 무료 단계 버튼(카드 링크와 형제, 중첩 링크 아님)
+  const tryBtn = it => it.try && !it.soon ? `<a class="sk-try" data-try="${it.id}" href="${withRef(it.try[1], R)}">${esc(it.try[0])} →</a>` : '';
   const picks = (L.picks || []).map(pick).filter(Boolean).map(it => {
     const g = (L.gets[it.id] || []).map(x => `<li>${esc(x)}</li>`).join('');
-    return `<a class="sk-pick" href="${withRef(it.href, R)}" data-id="${it.id}"><span class="sk-pick-img"><img src="${cov(it)}" alt="" width="640" height="640" loading="eager"></span>
+    return `<div class="sk-pick" data-id="${it.id}"><a class="sk-pick-a" href="${withRef(it.href, R)}"><span class="sk-pick-img"><img src="${cov(it)}" alt="" width="640" height="640" loading="eager"></span>
 <span class="sk-pick-b"><span class="sk-pick-n">${esc(it.name)}</span><span class="sk-pick-q">${esc(it.q)}</span><ul class="sk-gets">${g}</ul>
-<span class="sk-row"><span class="sk-price">${esc(it.price)}</span>${it.free ? `<span class="sk-badge">${esc(it.free)}</span>` : ''}<span class="sk-go">자세히 보기 →</span></span></span></a>`;
+<span class="sk-row"><span class="sk-price">${esc(it.price)}</span>${it.free && !it.try ? `<span class="sk-badge">${esc(it.free)}</span>` : ''}<span class="sk-go">자세히 보기 →</span></span></span></a>${tryBtn(it)}</div>`;
   }).join('\n');
   const tile = it => {
     const w = who(it.who);
-    const badge = it.soon ? `<span class="sk-badge is-soon">곧 열려요</span>` : it.free ? `<span class="sk-badge">${esc(it.free)}</span>` : '';
+    const badge = it.soon ? `<span class="sk-badge is-soon">곧 열려요</span>` : it.free && !it.try ? `<span class="sk-badge">${esc(it.free)}</span>` : '';
     const inner = `<span class="sk-cov"><img src="${cov(it)}" alt="" width="640" height="640" loading="lazy">${w.img ? `<img class="sk-who" src="${w.img}" alt="${esc(w.name)}" width="128" height="128" loading="lazy">` : ''}</span>
 <span class="sk-tn">${esc(it.name)}</span><span class="sk-tq">${esc(it.q)}</span><span class="sk-row"><span class="sk-price">${esc(it.price)}</span>${badge}</span>`;
     return it.soon ? `<div class="sk-tile shp-card is-soon" data-tags="${it.tags.join(' ')}" data-id="${it.id}" aria-disabled="true">${inner}</div>`
+      : it.try ? `<div class="sk-tile shp-card has-try" data-tags="${it.tags.join(' ')}" data-id="${it.id}"><a class="sk-tile-a" href="${withRef(it.href, R)}">${inner}</a>${tryBtn(it)}</div>`
       : `<a class="sk-tile shp-card" data-tags="${it.tags.join(' ')}" data-id="${it.id}" href="${withRef(it.href, R)}">${inner}</a>`;
   };
   const bundleTile = L.bundles.map(b => `<a class="sk-tile sk-bundle shp-card" data-tags="love year" data-id="bundle" href="${withRef(b.href, R)}"><span class="sk-cov sk-cov2"><img src="/shop/cover/spouse.webp" alt="" width="640" height="640" loading="lazy"><img src="/shop/cover/year.webp" alt="" width="640" height="640" loading="lazy"></span>
@@ -81,11 +84,11 @@ function sectionKo() {
 <header class="sk-hero"><img class="sk-hero-bg" src="/free/img/bg-market.webp" alt="" width="1200" height="800"><div class="sk-hero-in">
 <p class="sk-kick">붉은실 · 사주 상점</p><h1 class="sk-h1">태어난 날 하나로<br>읽는 <em>${n}가지</em> 이야기</h1>
 <p class="sk-lead">연애·결혼·돈·일·2027년까지. 내 사주로 계산한 풀이를 메일로 바로 보내 드려요.</p>
-<a class="sk-cta" href="${withRef('/ko/today/', R)}">무료 운세부터 보기 →</a>
+<div class="sk-ctas"><a class="sk-cta" href="${withRef('/ko/today/', R)}">무료 운세부터 보기 →</a><a class="sk-cta2" href="#picks">상품 먼저 보기 ↓</a></div>
 <ul class="sk-faces">${crew}</ul></div></header>
-<ul class="sk-trust"><li><b>결제하면 바로</b><span>메일로 결과 도착</span></li><li><b>잘못 넣었다면</b><span>무료로 다시 만들어 드려요</span></li><li><b>먼저 무료로</b><span>미리 보기·무료 운세</span></li></ul>
-<h2 class="sk-h">처음이라면 이것부터</h2>
+<h2 class="sk-h" id="picks">처음이라면 이것부터</h2>
 <div class="sk-picks">${picks}</div>
+<ul class="sk-trust"><li><b>결제하면 바로</b><span>메일로 결과 도착</span></li><li><b>잘못 넣었다면</b><span>무료로 다시 만들어 드려요</span></li><li><b>먼저 무료로</b><span>미리 보기·무료 운세</span></li></ul>
 <h2 class="sk-h">고민으로 찾기</h2>
 <div class="shp-chips sk-chips" role="group" aria-label="고민으로 찾기">${chips}</div>
 <div class="sk-grid">

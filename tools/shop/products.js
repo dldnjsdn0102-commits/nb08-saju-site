@@ -17,14 +17,14 @@ module.exports = {
       { title: '사주 MBTI 유형', sub: '내 사주의 네 글자, 유형까지 무료', href: '/ko/mbti/' }
     ],
     items: [
-      { id: 'spouse', name: '미래 배우자', q: '내가 결혼할 사람, 얼굴까지 볼 수 있을까?', price: '9,900원', free: '무료 미리 보기', who: 'yeon', tags: ['love'], href: '/ko/' },
-      { id: 'love', name: '연애운', q: '나는 어떤 사람에게 끌리고, 언제 만날까?', price: '9,900원', who: 'yeon', tags: ['love'], href: '/ko/love/' },
-      { id: 'compat', name: '궁합', q: '우리 둘, 정말 잘 맞는 사이일까?', price: '12,900원', who: 'yeon', tags: ['love', 'two'], href: '/ko/compat/' },
-      { id: 'year', name: '2027 신년운세', q: '정미년 2027, 나에게 어떤 해가 될까?', price: '9,900원', who: 'seon', tags: ['year'], href: '/ko/year/' },
-      { id: 'mbti', name: '사주 MBTI', q: '타고난 내 성격, 네 글자로 보면?', price: '4,900원', free: '유형은 무료', who: 'seon', tags: ['love', 'two'], href: '/ko/mbti/' },
-      { id: 'wealth', name: '재물운', q: '돈이 모이는 길은 어디에 있을까?', price: '9,900원', who: 'kkebi', tags: ['money'], href: '/ko/wealth/' },
-      { id: 'career', name: '직업운', q: '나한테 꼭 맞는 일은 뭘까?', price: '9,900원', who: 'seon', tags: ['work'], href: '/ko/career/' },
-      { id: 'business', name: '사업운', q: '내 사업, 지금 시작해도 될까?', price: '9,900원', who: 'kkebi', tags: ['money', 'work'], href: '/ko/business/' }
+      { id: 'spouse', name: '미래 배우자', q: '내가 결혼할 사람, 얼굴까지 볼 수 있을까?', price: '9,900원', free: '무료 미리 보기', who: 'yeon', tags: ['love'], href: '/ko/', try: ['무료 미리 보기', '/ko/#f'] },
+      { id: 'love', name: '연애운', q: '나는 어떤 사람에게 끌리고, 언제 만날까?', price: '9,900원', who: 'yeon', tags: ['love'], href: '/ko/love/', try: ['무료 맛보기', '/ko/love/taste.html'] },
+      { id: 'compat', name: '궁합', q: '우리 둘, 정말 잘 맞는 사이일까?', price: '12,900원', who: 'yeon', tags: ['love', 'two'], href: '/ko/compat/', try: ['무료 맛보기', '/ko/compat/taste.html'] },
+      { id: 'year', name: '2027 신년운세', q: '정미년 2027, 나에게 어떤 해가 될까?', price: '9,900원', who: 'seon', tags: ['year'], href: '/ko/year/', try: ['무료 맛보기', '/ko/year/taste.html'] },
+      { id: 'mbti', name: '사주 MBTI', q: '타고난 내 성격, 네 글자로 보면?', price: '4,900원', free: '유형은 무료', who: 'seon', tags: ['love', 'two'], href: '/ko/mbti/', try: ['유형 무료로 보기', '/ko/mbti/'] },
+      { id: 'wealth', name: '재물운', q: '돈이 모이는 길은 어디에 있을까?', price: '9,900원', who: 'kkebi', tags: ['money'], href: '/ko/wealth/', try: ['무료 맛보기', '/ko/wealth/taste.html'] },
+      { id: 'career', name: '직업운', q: '나한테 꼭 맞는 일은 뭘까?', price: '9,900원', who: 'seon', tags: ['work'], href: '/ko/career/', try: ['무료 맛보기', '/ko/career/taste.html'] },
+      { id: 'business', name: '사업운', q: '내 사업, 지금 시작해도 될까?', price: '9,900원', who: 'kkebi', tags: ['money', 'work'], href: '/ko/business/', try: ['무료 맛보기', '/ko/business/taste.html'] }
     ],
     bundles: [
       { name: '미래 배우자 + 2027 신년운세', was: '따로 사면 19,800원', price: '함께 14,900원', note: '미래 배우자 주문 화면에서 ‘2027 신년운세도 같이 받기’를 고르면 돼요.', href: '/ko/' }

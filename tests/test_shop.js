@@ -38,7 +38,8 @@ let fail = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); i
       ok(m.soonLinks === 0, `${lang} ${w} 곧 열려요 카드 링크 없음 (soon ${m.soon})`);
       const txt = m.text.replace(ALLOW[lang], ''); const bad = txt.match(new RegExp(BAD[lang].source, 'g'));
       ok(!bad, `${lang} ${w} 다른 언어 글자 0 ${bad ? bad.slice(0, 10).join('') : ''}`);
-      ok(m.links.every(h => h.includes('ref=' + lang + '_shop') || /^\/(ko\/shop\/|#readings|ja\/#shop)$/.test(h)), `${lang} ${w} 링크 ref=${lang}_shop`);
+      ok(m.links.every(h => h.includes('ref=' + lang + '_shop') || /^(\/(ko\/shop\/|#readings|ja\/#shop)|#picks)$/.test(h)), `${lang} ${w} 링크 ref=${lang}_shop`);
+      if (lang === 'ko') { const t = await pg.evaluate(() => { const cards = [...document.querySelectorAll('.sk-pick, .sk-grid .shp-card.has-try')]; const n = document.querySelectorAll('.sk-grid .shp-card:not(.is-soon):not(.sk-bundle)').length; return { n, withTry: cards.filter(c => c.matches('.sk-grid *') ).length, picks: document.querySelectorAll('.sk-pick .sk-try').length, nested: document.querySelectorAll('a a').length, toPicks: !!document.getElementById('picks') }; }); ok(t.withTry === t.n && t.picks >= 3 && t.nested === 0 && t.toPicks, `ko ${w} 카드마다 무료 단계 버튼(${t.withTry}/${t.n})·중첩 링크 0·#picks`); }
       if (w === 390) {
         // 모든 링크 200
         for (const h of [...new Set(m.links)]) { const u = new URL(h, BASE + PAGES[lang]); u.hash = ''; const rr = await pg.request.get(u.toString()); ok(rr.status() === 200, `${lang} 링크 200 ${h} (${rr.status()})`); }
