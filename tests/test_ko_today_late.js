@@ -7,11 +7,11 @@ const html=fs.readFileSync(path.join(root,'ko/today/index.html'),'utf8');
 const src=(html.match(/function input\(p\)\{[^\n]+/)||[])[0];ok(!!src,'input() found');
 const ctx={window:{}};vm.createContext(ctx);vm.runInContext(fs.readFileSync(path.join(root,'today/t-engine.js'),'utf8'),ctx);vm.runInContext(src,ctx);
 const T=ctx.window.TIMING;ok(T&&T.pillars,'t-engine loaded');
-let n=0,bad=0,badN=0,nextDay=0;
+let n=0,bad=0,badN=0,badY=0,nextDay=0;
 for(let t=Date.UTC(1930,0,1);t<Date.UTC(2015,0,1);t+=3*86400000){const d=new Date(t),y=d.getUTCFullYear(),m=d.getUTCMonth()+1,dd=d.getUTCDate();n++;
  const L=T.pillars(ctx.input({y,m,d:dd,g:'F',late:true})).day,E=T.pillars({y,m,d:dd,h:23,mi:45,tz:'Asia/Seoul',lon:126.98,gender:'F'}).day;if(L!==E)bad++;
- const N=T.pillars(ctx.input({y,m,d:dd,g:'F',late:false})).day,E2=T.pillars({y,m,d:dd,h:12,mi:0,tz:'Asia/Seoul',lon:126.98,gender:'F'}).day;if(N!==E2)badN++;if(L!==N)nextDay++}
-ok(!bad,'late = Seoul 23:45 engine day, '+n+' dates, diff '+bad);ok(!badN,'unchecked = date as is (Seoul noon), diff '+badN);
+ const N=T.pillars(ctx.input({y,m,d:dd,g:'F',late:false})).day,E2=T.pillars({y,m,d:dd,h:12,mi:0,tz:'Asia/Seoul',lon:126.98,gender:'F'}).day;if(N!==E2)badN++;if(T.pillars(ctx.input({y,m,d:dd,g:'F',late:false})).year!==T.pillars({y,m,d:dd,h:12,mi:0,tz:'Asia/Seoul',lon:126.98,gender:'F',hourUnknown:true}).year)badY++;if(L!==N)nextDay++}
+ok(!bad,'late = Seoul 23:45 engine day, '+n+' dates, diff '+bad);ok(!badN,'unchecked = date as is (Seoul noon), diff '+badN);ok(!badY,'unchecked year pillar = Seoul noon (paid time-unknown), diff '+badY);
 console.log('  체크 시 다음 날 일주인 날짜 '+nextDay+'/'+n+' (서머타임 해만 같은 날)');ok(nextDay/n>0.9,'late mostly next day');
 ok(/11시 30분~12시/.test(html),'label says 11:30~12');
 const srv=http.createServer((q,r)=>{let f=path.join(root,decodeURIComponent(q.url.split('?')[0].split('#')[0]));if(f.endsWith('/'))f+='index.html';fs.readFile(f,(e,d)=>{if(e){r.writeHead(404);r.end();return}r.writeHead(200,{'content-type':f.endsWith('.js')?'text/javascript':f.endsWith('.svg')?'image/svg+xml':'text/html; charset=utf-8'});r.end(d)})}).listen(0,async()=>{

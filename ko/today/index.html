@@ -219,8 +219,8 @@ mm.innerHTML='<option value="">월</option>'+MOJ.map(function(n,i){return '<opti
 m.innerHTML='<option value="">일</option>'+Array.from({length:31},function(_,i){return '<option value="'+(i+1)+'">'+(i+1)+'일</option>'}).join('');
 var yy='<option value="">년</option>';for(var i=now.getFullYear()-12;i>=1930;i--)yy+='<option value="'+i+'">'+i+'년</option>';y.innerHTML=yy;
 var g=null;document.querySelectorAll('[data-g]').forEach(function(b){b.onclick=function(){g=b.dataset.g;document.querySelectorAll('[data-g]').forEach(function(x){x.setAttribute('aria-pressed',x===b)})}});
-// 밤 출생: 한국 표준시(동경 135°)는 서울 태양시보다 약 32분 빠르므로 자시(다음 날)는 시계로 밤 11시 32분쯤부터. 체크하면 서울 시각 23:45로 계산(유료 리포트 엔진과 같은 태양시·서머타임·1954~61 UTC+8:30 처리)
-function input(p){return p.late?{y:p.y,m:p.m,d:p.d,h:23,mi:45,tz:'Asia/Seoul',lon:126.98,gender:p.g,hourUnknown:false}:{y:p.y,m:p.m,d:p.d,h:12,mi:0,tz:'UTC',lon:0,gender:p.g,hourUnknown:true}}
+// 밤 출생: 한국 표준시(동경 135°)는 서울 태양시보다 약 32분 빠르므로 자시(다음 날)는 시계로 밤 11시 32분쯤부터. 체크하면 서울 시각 23:45로 계산(유료 리포트 엔진과 같은 태양시·서머타임·1954~61 UTC+8:30 처리). 체크 안 하면 유료 리포트의 '시각 모름'과 같이 서울 정오(입춘날 띠가 유료와 같게)
+function input(p){return p.late?{y:p.y,m:p.m,d:p.d,h:23,mi:45,tz:'Asia/Seoul',lon:126.98,gender:p.g,hourUnknown:false}:{y:p.y,m:p.m,d:p.d,h:12,mi:0,tz:'Asia/Seoul',lon:126.98,gender:p.g,hourUnknown:true}}
 $('f').onsubmit=function(e){e.preventDefault();
  var p={y:+y.value,m:+mm.value,d:+m.value,g:g,late:$('late').checked};
  if(!p.y||!p.m||!p.d){$('err').textContent='태어난 년·월·일을 골라 주세요.';return}
