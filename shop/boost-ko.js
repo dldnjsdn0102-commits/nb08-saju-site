@@ -1,0 +1,51 @@
+/* 12/19 사장: 한국어 상품 페이지 구매 전환 보강 — 표지 그림·믿을 이유·하단 고정 구매 바.
+   주문 폼·결제 코드(#f, #go, 결제 스크립트)는 건드리지 않는다. 화면에 요소만 덧붙인다. */
+(function () {
+  var map = { '/ko/': 'spouse', '/ko/year/': 'year', '/ko/love/': 'love', '/ko/compat/': 'compat', '/ko/wealth/': 'wealth', '/ko/career/': 'career', '/ko/business/': 'business', '/ko/mbti/': 'mbti' };
+  var path = location.pathname.replace(/index\.html$/, '');
+  var id = map[path];
+  var form = document.getElementById('f'), go = document.getElementById('go'), h1 = document.querySelector('h1');
+  if (!id || !form || !go || !h1) return;
+  var css = document.createElement('style');
+  css.textContent =
+    '.bk-cover{display:block;width:100%!important;height:200px!important;max-width:none;object-fit:cover;border-radius:20px;margin:6px 0 16px;box-shadow:0 14px 30px rgba(0,0,0,.5);border:1px solid rgba(242,232,213,.14)}' +
+    '.bk-trust{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;list-style:none;margin:0 0 18px;padding:0}' +
+    '.bk-trust li{display:grid;gap:2px;padding:12px 8px;border-radius:14px;background:rgba(242,232,213,.06);border:1px solid rgba(242,232,213,.14);text-align:center}' +
+    '.bk-trust b{font-size:16px;color:#f4ead8}.bk-trust span{font-size:16px;line-height:1.35;color:#b9ad9a}' +
+    '.bk-start{font-size:20px;font-weight:800;color:#f4ead8;margin:22px 0 4px}.bk-start-sub{font-size:16px;color:#b9ad9a;margin:0 0 14px}' +
+    '.bk-bar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;align-items:center;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(12,12,16,.94);backdrop-filter:blur(8px);border-top:1px solid rgba(242,232,213,.16);transform:translateY(110%);transition:transform .25s ease}' +
+    '.bk-bar.on{transform:none}.bk-bar .p{font-size:20px;font-weight:800;color:#fff;white-space:nowrap}' +
+    '.bk-bar a{flex:1;display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;font-size:18px;font-weight:800;color:#fff;text-decoration:none;background:linear-gradient(180deg,#e0574b,#c63a2f 60%,#a9261e);box-shadow:0 3px 0 #6d1712}' +
+    '@media(min-width:720px){.bk-bar{justify-content:center}.bk-bar a{flex:0 0 340px}}';
+  document.head.appendChild(css);
+  // 1) 표지 그림: 제목 바로 위
+  var img = document.createElement('img');
+  img.className = 'bk-cover'; img.src = '/shop/cover/' + id + '.webp'; img.alt = ''; img.width = 640; img.height = 360; img.decoding = 'async';
+  h1.parentNode.insertBefore(img, h1);
+  // 2) 믿을 이유 + 입력 시작 안내: 폼 바로 위
+  var trust = document.createElement('ul');
+  trust.className = 'bk-trust';
+  trust.innerHTML = '<li><b>결제하면 바로</b><span>메일로 결과 도착</span></li><li><b>잘못 넣었다면</b><span>무료로 다시 만들어 드려요</span></li><li><b>시각 몰라도</b><span>아는 만큼 읽어 드려요</span></li>';
+  var start = document.createElement('div');
+  start.innerHTML = '<p class="bk-start">1분이면 끝나요</p><p class="bk-start-sub">생년월일과 받을 이메일만 넣으면 돼요.</p>';
+  form.parentNode.insertBefore(trust, form);
+  form.parentNode.insertBefore(start, form);
+  // 3) 하단 고정 구매 바: 제목을 지나면 보이고, 폼(결제 버튼)이 화면에 보이면 숨김
+  var priceEl = document.querySelector('.price');
+  var price = priceEl ? priceEl.textContent.trim() : '';
+  var bar = document.createElement('div');
+  bar.className = 'bk-bar';
+  bar.innerHTML = (price ? '<span class="p">' + price + '</span>' : '') + '<a href="#f">내 결과 받기</a>';
+  document.body.appendChild(bar);
+  bar.querySelector('a').addEventListener('click', function (e) {
+    e.preventDefault();
+    form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    var first = form.querySelector('input,select'); if (first) setTimeout(function () { try { first.focus({ preventScroll: true }); } catch (x) {} }, 500);
+    try { navigator.sendBeacon && navigator.sendBeacon('/out/ko-bar-' + id); } catch (x) {}
+  });
+  var goSeen = false;
+  function upd() { bar.classList.toggle('on', window.scrollY > 240 && !goSeen); }
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { goSeen = es[0].isIntersecting; upd(); }).observe(go);
+  window.addEventListener('scroll', upd, { passive: true });
+  document.body.style.paddingBottom = '84px';
+})();
