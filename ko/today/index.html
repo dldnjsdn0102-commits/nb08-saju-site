@@ -265,6 +265,9 @@ $('shr').onclick=function(){var t=Object.keys(last).map(function(k){return NAME[
  .then(function(blob){btn.textContent=CARD.btn;window.RTCard.share(blob,'my-luck-today.png',txt,CARD.url,btn,CARD.done);try{var _q=new URLSearchParams(location.search);navigator.sendBeacon('https://delo-reading.deloshopdelo.workers.dev/v?h='+encodeURIComponent(location.hostname)+'&p=/share/ko/today&r=&u='+encodeURIComponent(_q.get('utm_source')||_q.get('ref')||''))}catch(e){}}).catch(function(){btn.textContent=CARD.btn})};
 $('dt').textContent=(now.getMonth()+1)+'월 '+now.getDate()+'일';
 try{var s=JSON.parse(localStorage.getItem('rt_today')||'null');if(s&&s.y){y.value=s.y;mm.value=s.m;m.value=s.d;$('late').checked=!!s.late;g=s.g;document.querySelectorAll('[data-g]').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.g===g)});show(s,false)}}catch(_){}
+// 자정 넘김: 탭을 열어 둔 채 날짜가 바뀌면(휴대폰에서 다음 날 다시 볼 때) '오늘'을 새 날짜로
+function rollDay(){var t=new Date();if(t.getFullYear()===now.getFullYear()&&t.getMonth()===now.getMonth()&&t.getDate()===now.getDate())return;now=t;$('dt').textContent=(now.getMonth()+1)+'월 '+now.getDate()+'일';if(!me)return;if(off)$('tmr').click();else show(me,false)}
+document.addEventListener('visibilitychange',function(){if(!document.hidden)rollDay()});window.addEventListener('pageshow',rollDay);window.addEventListener('focus',rollDay);
 })();
 </script><script src="https://sajudelo.com/v.js" defer></script>
 <script src="/shop/boost-today-ko.js" defer></script>
