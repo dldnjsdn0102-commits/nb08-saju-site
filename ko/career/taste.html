@@ -561,14 +561,15 @@ lunar-javascript/lunar.js:
     const idea = Bz.engine === 'builder' ? '제품의 완성도를 먼저 높이고, 재성의 흐름에 맡겨보세요' : Bz.engine === 'dealer' ? '이미 잘 통하는 것을 판매하고, 제작은 다른 사람에게 맡겨보세요' : Bz.engine === 'both' ? '직접 만들고 판매하되, 바쁜 시기가 오기 전에 미리 사람을 구해두세요' : '두 역할을 혼자 다 짊어지기보다는, 제작자나 판매자와 손을 잡아보세요';
     const flow = Wr.output && Wr.n ? '사주에서 식상이 재성을 바로 생해주는(식상생재) 흐름이에요. 내가 만든 것이 중간 단계 없이 곧바로 재물이 될 수 있어요.' : Wr.output ? '식상은 있지만 눈에 띄는 재성이 약한 편이에요. 재능은 충분하니 가격 책정이 중요한 열쇠예요. 생각보다 조금 이르다 싶을 때 대가를 받아보세요.' : Wr.n ? '재성은 있지만 식상이 약한 편이에요. 무언가를 직접 만들기보다는 자리와 계약을 통해 재물이 들어와요. 상품을 사오거나 라이선스를 얻거나, 파트너와 함께해 보세요.' : '식상과 재성 모두 사주를 이끌지 못하니, 안정적인 수입을 먼저 다진 뒤 사업을 펼치는 편이 훨씬 안전해요.';
     return { lines: [`재물운과 사업운, 함께 읽어보기.`, `2027년을 위한 지침: ${idea}.`],
-      text: [flow, `재물운과 사업운이 모두 열리는 청신호의 달: ${join(green)}. 확장하고, 시작하고, 계약해 보세요.`, `재물은 흐르지만 사업은 출렁일 수 있어 확장은 피해야 할 달: ${join(hold)}. 수입은 챙기되 새로운 약속이나 계약은 미뤄두세요.`], green, hold };
+      text: [flow, green.length ? `재물운과 사업운이 모두 열리는 청신호의 달: ${join(green)}. 확장하고, 시작하고, 계약해 보세요.` : '2027년에는 재물운과 사업운이 같은 달에 함께 열리지 않으니, 되돌릴 수 있는 작은 걸음으로 넓혀 가세요.', hold.length ? `재물은 흐르지만 사업은 출렁여 확장을 미룰 달: ${join(hold)}. 수입은 챙기되 새로운 약속이나 계약은 미뤄 두세요.` : '재물은 들어오는데 사업만 출렁이는 달은 없어서, 그 이유로 확장을 미룰 필요는 없어요.'], green, hold };
   }
   function crossWork(Cr, Wr) {
     const both = [], title = [];
-    for (let i = 0; i < 12; i++) { const c = Cr.months[i].sc, w = Wr.months[i].sc; if (c > 0 && w > 0) both.push(MN[i]); else if (c > 0 && w <= 0) title.push(MN[i]); }
+    let best = null, bv = -1e9; // 12/20 품질 ㉛: 맞는 달이 여럿이면 첫 달 대신 두 점수 합이 가장 큰 달
+    for (let i = 0; i < 12; i++) { const c = Cr.months[i].sc, w = Wr.months[i].sc; if (c > 0 && w > 0) { both.push(MN[i]); if (c + w > bv) { bv = c + w; best = MN[i]; } } else if (c > 0 && w <= 0) title.push(MN[i]); }
     const mode = Cr.n > Wr.n ? '관성의 기운이 재성의 기운보다 강해요. 책임과 직책에 따라 가장 큰 보상을 얻는 편이에요. 직함을 먼저 챙기시면 보상은 자연스레 따라올 거예요.' : Wr.n > Cr.n ? '재성의 기운이 관성의 기운보다 강해요. 직급보다는 성과에 따라 보상을 받을 때 가장 유리해요. 성과급이나 수수료, 부수입 쪽으로 조율해 보세요.' : '관성과 재성의 기운이 균형을 이루고 있어요. 본업과 부수입의 영역을 서로 침범하지 않게 잘 나눠두면 함께 키워갈 수 있어요.';
-    return { lines: ['일과 재물, 나란히 살펴보기.', both.length ? `${both[0]}에 두 흐름이 딱 맞아떨어져요. 달력에 꼭 표시해 두세요.` : '2027년에는 둘의 흐름이 잘 겹치지 않으니, 그에 맞춰 계획을 세워보는 게 좋아요.'],
-      text: [mode, `일과 재물운이 함께 열리는 보상의 달: ${join(both)}. 이럴 때 더 큰 몫을 요청해 보세요.`, `일운은 열리지만 재물운은 조용한 타이틀의 달: ${join(title)}. 역할이나 직책은 먼저 맡되, 보상은 다음 평가 때 맞춰가 보세요.`], both };
+    return { lines: ['일과 재물, 나란히 살펴보기.', both.length ? `${best}에 두 흐름이 ${both.length > 1 ? '가장 잘' : '딱'} 맞아떨어져요. 달력에 꼭 표시해 두세요.` : '2027년에는 둘의 흐름이 잘 겹치지 않으니, 그에 맞춰 계획을 세워보는 게 좋아요.'],
+      text: [mode, both.length ? `일운과 재물운이 함께 열리는 보상의 달: ${join(both)}. 이럴 때 더 큰 몫을 요청해 보세요.` : '2027년에는 일운과 재물운이 함께 열리는 달이 없으니, 딱 맞는 달을 기다리기보다 정기 평가 때 더 큰 몫을 요청해 보세요.', title.length ? `일운은 열리지만 재물운은 조용한 직함의 달: ${join(title)}. 역할이나 직책은 먼저 맡고, 보상은 다음 평가 때 맞춰 보세요.` : '일운만 열리고 재물운이 조용한 달은 없어서, 새 역할과 더 나은 보상을 함께 이야기할 수 있어요.'], both };
   }
   function crossHeart(Lv, K, A, Bp, sexA, sexB) {
     const pr = s => s === 'm' ? 2 : 3; // partner star relation: man → wealth, woman → officer
@@ -576,17 +577,28 @@ lunar-javascript/lunar.js:
     const aStar = starEl(A.P[2].s, sexA) === sEi(Bp.P[2].s), bStar = starEl(Bp.P[2].s, sexB) === sEi(A.P[2].s);
     const embody = aStar && bStar ? `${K.nB} 님의 일간이 바로 ${K.nA} 님의 배우자별 오행이고, 반대로도 마찬가지예요. 고전 사주 해석에서는 인연이 맺어질 수 있는 가장 강력한 신호 중 하나로 본답니다.` : aStar ? `${K.nB} 님의 일간이 ${K.nA} 님의 배우자별 오행이라, ${K.nA} 님에게는 이유를 알기도 전에 ${K.nB} 님이 이상형처럼 와닿을 수 있어요.` : bStar ? `${K.nA} 님의 일간이 ${K.nB} 님의 배우자별 오행이라, ${K.nB} 님에게는 이유를 알기도 전에 ${K.nA} 님이 이상형처럼 와닿을 수 있어요.` : `두 분 모두 서로의 배우자별 오행은 아니어서, 정해진 운명이라기보다는 서로를 스스로 선택해 끌린 인연이에요. 그런 인연은 마음을 다해 가꾸어가기에 더 오래 지속되기도 하죠.`;
     const both = [];
-    for (let i = 0; i < 12; i++) if (Lv[i].sc > 0 && K.months[i].sc > 0) both.push(MN[i]);
-    return { lines: ['두 사람의 흐름 위에 포개어 본 애정 차트예요.', both.length ? `제가 고른다면 ${both[0]}이 가장 좋아 보여요.` : '두 분 모두에게 한 번에 환하게 켜지는 달은 없지만, 그 역시 나름의 의미를 보여준답니다.'],
-      text: [embody, `나만의 애정 차트와 둘의 차트가 함께 열리는 달: ${join(both)}. 여행이나 깊은 대화, 중요한 결정을 이때로 계획해 보세요.`] };
+    let best = null, bv = -1e9;
+    for (let i = 0; i < 12; i++) if (Lv[i].sc > 0 && K.months[i].sc > 0) { both.push(MN[i]); if (Lv[i].sc + K.months[i].sc > bv) { bv = Lv[i].sc + K.months[i].sc; best = MN[i]; } }
+    return { lines: ['내 연애 흐름을 두 사람의 흐름 위에 포개어 봤어요.', both.length ? `제가 고른다면 ${best}이 가장 좋아 보여요.` : '두 분 모두에게 한 번에 환하게 켜지는 달은 없지만, 그 역시 나름의 의미를 보여준답니다.'],
+      text: [embody, both.length ? `내 연애 흐름과 두 사람의 흐름이 함께 열리는 달: ${join(both)}. 여행이나 깊은 대화, 중요한 결정을 이때로 계획해 보세요.` : '내 연애 흐름과 두 사람의 흐름이 같은 달에 함께 열리지는 않으니, 중요한 대화는 가장 차분한 주에 잡아 보세요.'] };
   }
   function crossPower(parts) {
     const rows = [];
     for (let i = 0; i < 12; i++) { const L = parts.love[i].sc, Wv = parts.wealth[i].sc, C = parts.career[i].sc; rows.push({ m: MN[i], sum: L + Wv + C, L, W: Wv, C }); }
-    const top = rows.slice().sort((a, b) => b.sum - a.sum).slice(0, 3), low = rows.slice().sort((a, b) => a.sum - b.sum).slice(0, 2);
-    const forWhat = r => { const a = [['love', r.L], ['money', r.W], ['work', r.C]].sort((x, y) => y[1] - x[1]); return a[0][1] > 0 ? a[0][0] : 'rest'; };
-    return { lines: ['여러분의 모든 흐름을 하나의 캘린더에 담았어요.', `${top[0].m}, ${top[1].m}, ${top[2].m}이 가장 힘이 실리는 파워의 달이에요.`],
-      text: [`2027년 가장 힘이 실리는 3개의 달: ${top.map(r => `${r.m}(${({love:'연애',money:'재물',work:'일',rest:'휴식'})[forWhat(r)]})`).join(', ')}. 사랑과 돈, 일이 함께 열릴 때는 작은 움직임도 큰 결실로 이어지기 쉬워요.`, `가장 차분하게 흘러가는 두 달: ${low.map(r => r.m).join(' 그리고 ')}. 무리해서 밀어붙이기보다는 휴식하고, 돌아보며 준비하는 시간으로 삼아보세요.`, '아래의 각 달마다 어떤 흐름을 중심으로 이끌어가면 좋을지 보여드려요.'], rows: rows.map(r => ({ ...r, forWhat: forWhat(r) })) };
+    const byM = (x, y) => MN.indexOf(x.m) - MN.indexOf(y.m);
+    const top = rows.slice().sort((a, b) => b.sum - a.sum).slice(0, 3), topSet = new Set(top.map(r => r.m));
+    const low = rows.filter(r => !topSet.has(r.m)).sort((a, b) => a.sum - b.sum).slice(0, 2), lowSet = new Set(low.map(r => r.m));
+    // 12/20 품질 ㉛: 가장 차분한 두 달은 달력에서도 '쉬어 가기', 달 순서대로, '파워의 달'·'캘린더'·'그리고' 다듬음
+    const lead = r => { const a = [['love', r.L], ['money', r.W], ['work', r.C]].sort((x, y) => y[1] - x[1]); return a[0][1] > 0 ? a[0][0] : 'rest'; };
+    const forWhat = r => lowSet.has(r.m) ? 'rest' : lead(r);
+    const KN = { love: '연애', money: '재물', work: '일', rest: '고른 흐름' };
+    const ts = top.slice().sort(byM), tl = ts.map(lead), same = tl.every(t => t === tl[0]) && tl[0] !== 'rest';
+    const all3 = ts.filter(r => r.L > 0 && r.W > 0 && r.C > 0);
+    const p1 = same ? `2027년 가장 힘이 실리는 세 달: ${ts.map(r => r.m).join(', ')}. 세 달 모두 ${KN[tl[0]]} 흐름이 앞장서요.` : `2027년 가장 힘이 실리는 세 달: ${ts.map((r, k) => `${r.m}(${KN[tl[k]]})`).join(', ')}.`;
+    const p2 = all3.length === ts.length ? '이 세 달에는 연애와 재물, 일이 한꺼번에 열려 작은 움직임도 큰 결실로 이어지기 쉬워요.' : all3.length ? `${all3.length === 2 ? all3[0].m + '과 ' + all3[1].m : all3[0].m}에는 연애와 재물, 일이 한꺼번에 열려 작은 움직임도 큰 결실로 이어지기 쉬워요.` : '연애와 재물, 일이 한꺼번에 열리는 달은 없어요. 힘이 실리는 달마다 괄호 속 흐름 하나에 힘을 모아 보세요.';
+    const lw = low.slice().sort(byM);
+    return { lines: ['모든 흐름을 달력 한 장에 담았어요.', `${ts.map(r => r.m).join(', ')}이 가장 힘이 실리는 달이에요.`],
+      text: [p1 + ' ' + p2, `가장 차분하게 흘러가는 두 달: ${lw[0].m}과 ${lw[1].m}. 무리해서 밀어붙이기보다는 쉬고, 돌아보며 준비하는 시간으로 삼아 보세요.`, '아래 달력에 달마다 어떤 흐름에 힘을 실으면 좋을지 적어 두었어요.'], rows: rows.map(r => ({ ...r, forWhat: forWhat(r) })) };
   }
 
   window.BANKS = { readWealth, readCareer, readBusiness, readYear, readCompat, crossProsper, crossWork, crossHeart, crossPower, lvl, MN };
@@ -2053,7 +2065,7 @@ BZ.y27=X=>{const dm=X.R.dm,a=WD_K(dm,3),b=WD_K(dm,5);return [`사업 면에서 �
 BZ.goat=X=>{const dm=X.R.dm,h=WD_HID[7];return [`미토(未)의 지장간에는 ${h.map(s=>S[s]).join('·')} 세 천간이 숨어 있어서, 각각이 당신 사업의 물줄기가 되어줘요. ${h.map(s=>`${S[s]}은(는) 당신의 ${WD_GODN[WD_K(dm,s)]}성으로, ${BZ_GW[WD_K(dm,s)]}에 힘을 실어 주는 기운이에요`).join('. ')}.`]};
 BZ.ygoat=X=>{const R=X.R,out=[];R.P.forEach((p,i)=>{if(!p)return;const r=BZ_BR(p.b,7);if(r==='clash')out.push(`당신의 ${POS[i]} ${BA[p.b]}와(과) 충을 이루어 ${BZ_PA[i]} 주변에 변화를 가져와요`);else if(r==='combine')out.push(`당신의 ${POS[i]} ${BA[p.b]}와(과) 합을 이루어 ${BZ_PA[i]} 주변의 협력에 힘을 실어 줘요`);else if(r==='same')out.push(`당신의 ${POS[i]} ${BA[p.b]}와(과) 같은 글자라, ${BZ_PA[i].replace(', 혹은 ',' 또는 ')}에 관한 기존 흐름이 한층 더 뚜렷해져요`)});
  return [out.length?`미토(未)의 기운이 당신의 지지와 직접 맞닿아요. ${out.join('. ')}.`:`미토(未)이 당신의 지지와 충이나 합을 이루지 않아서, 2027년은 급작스러운 흔들림보다는 천간의 기운과 당신 자신의 선택을 통해 사업이 차분히 나아가게 돼요.`]};
-BZ.ystage=X=>{const k=ldStage(X.R.dm,7),t=BZ_STG[k],c=t.indexOf(':');return [`미토(未) 위에서 당신의 일간은 ${t.slice(0,c)}(${BZ_STGH[k]}) 단계에 놓여 있어요. 2027년 사업에 비추어 보면, ${t.slice(c+2)}.`]};
+BZ.ystage=X=>{const k=ldStage(X.R.dm,7),t=BZ_STG[k],c=t.indexOf(':');if(k===ldStage(X.R.dm,X.R.P[1].b))return [`미토(未) 위에서도 일간은 월지와 같은 ${t.slice(0,c)}(${BZ_STGH[k]}) 단계예요. 1장에서 본 장사 방식이 2027년 한 해 동안 한 번 더 힘을 받아요.`];return [`미토(未) 위에서 당신의 일간은 ${t.slice(0,c)}(${BZ_STGH[k]}) 단계에 놓여 있어요. 2027년 사업에 비추어 보면, ${t.slice(c+2)}.`]};
 BZ.ystems=X=>{const R=X.R,out=[];R.P.forEach((p,i)=>{if(!p)return;if(p.s===8)out.push(`당신의 ${POS[i]} 천간 壬(임수)이 올해의 丁(정화)과 합을 이루니, ${BZ_PA[i]} 주변에서 순조로운 합의가 이루어질 조짐이에요`);else if(p.s===9)out.push(`당신의 ${POS[i]} 천간 癸(계수)가 올해의 丁(정화)과 충을 하니, ${BZ_PA[i].replace(', 혹은 ',' 또는 ')}와(과) 맞닿은 부분에서 의견 차이가 생기더라도 차분하게 풀어가 보세요`)});
  return out.length?[`천간별 흐름을 보면, ${out.join('. ')}.`]:[]};
 BZ.decade=X=>{let L;try{L=ldYun(X.inp)}catch(e){return []}const d=L.find(o=>o.year<=2027&&2027<o.year+10);if(!d)return [];const st=S.indexOf(d.gz[0]),bb=B.indexOf(d.gz[1]);if(st<0||bb<0)return [];const k=WD_K(X.R.dm,st),r=BZ_BR(bb,X.R.db);
@@ -2069,7 +2081,7 @@ BZ.y28=X=>{const R=X.R,a=WD_K(R.dm,4),b=WD_K(R.dm,6),r=BZ_BR(8,R.db);return [`�
 const BZ_ACT=['파트너십 맺기','만들고 출시하기','판매하고 계약 맺기','체계 잡고 공식화하기','배우고 계획하기'];
 BZ.why=X=>{const dm=X.R.dm,ms=X.Bz.months,s=ms.slice().sort((a,b)=>b.sc-a.sc||a.m-b.m),out=[];
  s.slice(0,2).forEach(o=>out.push(`${YD_FM[o.m-1]}(${S[o.q.s]}${B[o.q.b]})에는 위로는 ${WD_GODN[WD_K(dm,o.q.s)]}성, 아래로는 ${WD_GODN[WD_K(dm,bMain[o.q.b])]}성이 들어와요. ${BZ_GW[WD_K(dm,o.q.s)]}에 힘을 쏟기 좋은 한 달이랍니다.`));
- const lo=s[s.length-1];out.push(`사업적으로 가장 차분하게 보내기 좋은 달은 당신의 ${WD_GODN[WD_K(dm,lo.q.s)]} 천간이 들어오는 ${YD_FM[lo.m-1]}(${S[lo.q.s]}${B[lo.q.b]})이에요. 큰 출시보다는 장부 정리, 보완 작업, 계획 점검에 시간을 활용해 보세요.`);return [out.join(' ')]};
+ const lo=ms.slice().sort((x,y)=>x.sc-y.sc||x.m-y.m)[0];out.push(`사업적으로 가장 차분하게 보내기 좋은 달은 당신의 ${WD_GODN[WD_K(dm,lo.q.s)]} 천간이 들어오는 ${YD_FM[lo.m-1]}(${S[lo.q.s]}${B[lo.q.b]})이에요. 큰 출시보다는 장부 정리, 보완 작업, 계획 점검에 시간을 활용해 보세요.`);return [out.join(' ')]};
 BZ.quarters=X=>{const ms=X.Bz.months,nm=['1월부터 3월','4월부터 6월','7월부터 9월','10월부터 12월'],out=[];for(let q=0;q<4;q++){const g=ms.filter(o=>Math.floor((o.m-1)/3)===q),sum=g.reduce((a,o)=>a+o.sc,0),top=g.slice().sort((a,b)=>b.sc-a.sc||a.m-b.m)[0];out.push(`${nm[q]}은 ${sum>=4?'거래에 힘이 실리는 분기':sum>0?'충분히 풀어나갈 만한 분기':sum===0?'평탄하게 흘러가는 분기':'가진 것을 지키기 좋은 분기'}이고, 그중 시작하기 좋은 달은 ${YD_FM[top.m-1]}이에요.`)}return [out.join(' ')]};
 BZ.gmonths=X=>{const dm=X.R.dm,G=[[],[],[],[],[]];X.Bz.months.forEach(o=>G[WD_K(dm,o.q.s)>>1].push(YD_FM[o.m-1]));const nm=['협력의 달','출시의 달','매출의 달','문서의 달','배움의 달'];
  return [`매달 찾아오는 십성을 기준으로 살펴본 2027년 흐름이에요. ${nm.map((n,i)=>G[i].length?`${n}: ${BZ_L(G[i])}`:'').filter(Boolean).join('. ')}. 출시는 출시의 달에, 가격 인상이나 중요한 제안은 매출의 달에, 등록이나 계약은 가능한 한 문서의 달에 맞춰 진행해 보세요.`]};
@@ -2404,7 +2416,7 @@ function chaptersOf(pid){const P=PRODUCTS[pid];if(!P.bundle)return P.ch.slice();
 // ───── doc helpers
 const para=t=>`<p class="lede">${esc(t)}</p>`;
 const card=(h,t)=>`<div class="card"><p class="dim" style="margin:0">${esc(h)}</p><p style="margin:6px 0 0">${esc(t)}</p></div>`;
-const ambNote=a=>`<p class="dim amb" style="margin:8px 0 0">태어난 시각을 모르는데, 이날은 절기가 바뀌어 새 달이 시작된 날이에요(그 지역 시각 약 ${a.hm}). 여기 ${a.yr?'연주·월주':'월주'}(${a.cur.replace(', ','·')})는 그날 대부분에 해당하는 것이고, ${a.hm} ${a.before?'이후':'이전'}에 태어났다면 ${a.yr?'연주·월주':'월주'}는 이렇게 돼요: ${a.alt.replace(', ','·')}.</p>`;
+const ambNote=a=>`<p class="dim amb" style="margin:8px 0 0">태어난 시각을 모르는데, 이날은 절기가 바뀌어 새 달이 시작된 날이에요(그 지역 시각 약 ${a.hm}). 여기 ${a.yr?'연주·월주':'월주'}(${a.cur.replace(', ','·')})는 그날 대부분에 해당하는 것이고, ${a.hm} ${a.before?'이후':'이전'}에 태어났다면 ${a.yr?'연주·월주':'월주'}는 ${a.alt.replace(', ','·')}이에요.</p>`;
 function chartHTML(P,label){const dm=P[2].s;return `${label?`<p class="dim" style="margin:14px 0 0">${esc(label)}</p>`:''}<div class="chart">`+[3,2,1,0].map(i=>{const p=P[i];const head=POS[i];
   if(!p)return `<div class="col"><span class="ph">${head}</span><div class="t none"><b>?</b><small>모름</small></div><div class="t none"><b>?</b><small>시각</small></div><span class="tg">시각 모름</span></div>`;
   const top=i===2?'일간':tg(dm,p.s).name;
@@ -2608,7 +2620,7 @@ function build(pid){CUR=pid;rtSolo(pid);X=compute();try{JA_YFIX(X)}catch(e){cons
  const met=window.__RT_ORDER&&__RT_ORDER.back;if(Array.isArray(met)&&met.includes(lead)&&INTRO_BACK[lead])intro.lines=[INTRO_BACK[lead],intro.lines[0]];
  let h=`<section class="scr${ip.fx?' intro-'+pid:''}" data-t="${esc(CH[lead].name)}"${ip.bg?` style="--ibg:${ip.bg}"`:''}><svg class="thread" viewBox="0 0 400 90" preserveAspectRatio="none"><path d="M0 40 C100 10,180 80,260 44 S360 30,400 40"/></svg>${sceneHTML(intro.art,'hero')}${ip.fx?FXL(ip.fx):''}<div class="in">
   <div class="optop"><p class="opener"><span>붉은실</span> · <b class="nm">${esc(X.inp.name||'당신')}</b>님의 ${esc(P.t)}</p><button type="button" class="pick" id="pickb">다른 풀이 ▾</button></div>
-  <div class="lines">${intro.lines.map(t=>`<p class="say" data-who="${CH[lead].name}">${fill(t,X)}</p>`).join('')}<p class="say" data-who="${CH[lead].name}">${esc(P.bundle?`오늘 밤에는 ${P.bundle.map(b=>PRODUCTS[b].t).join('·')}을 읽고, 모두 함께여야만 열리는 한 장을 더 볼게요.`:P.sub+'.')}${P.bundle&&new Set(chs.map(c=>CHAP[c].char).filter(Boolean)).size>1?' 장터의 다른 이들도 함께할 거예요.':''}</p></div>
+  <div class="lines">${intro.lines.map(t=>`<p class="say" data-who="${CH[lead].name}">${fill(t,X)}</p>`).join('')}<p class="say" data-who="${CH[lead].name}">${esc(P.bundle?`오늘 밤에는 ${(a=>{const s=a.join(', '),c=s.charCodeAt(s.length-1);return s+(c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28?'을':'를')})(P.bundle.map(b=>PRODUCTS[b].t))} 읽고, 모두 함께여야만 열리는 한 장을 더 볼게요.`:P.sub+'.')}${P.bundle&&new Set(chs.map(c=>CHAP[c].char).filter(Boolean)).size>1?' 장터의 다른 이들도 함께할 거예요.':''}</p></div>
   <div class="typing" hidden><i></i><i></i><i></i></div><p class="tg tapmore" hidden>눌러서 계속 ▼</p>
   <div class="choices" hidden><button type="button" class="ch1">당신은 누구인가요?</button><button type="button" class="ch2">풀이 시작하기</button></div>
   <p class="proto2">일러스트와 영상은 AI로 만들었어요</p></div></section>`;
@@ -2616,7 +2628,7 @@ function build(pid){CUR=pid;rtSolo(pid);X=compute();try{JA_YFIX(X)}catch(e){cons
   h+=`<section class="scr" data-t="${esc(c.title)}" data-ch="${id}"><svg class="thread" viewBox="0 0 400 90" preserveAspectRatio="none"><path d="M0 40 C90 ${60+i%3*8},190 ${18+i%4*6},280 42 S370 58,400 40"/></svg><div class="in"><div class="talk"><p class="kick">${esc(c.kick)}</p>${sceneHTML(scene,'pic')}
    <div class="lines" aria-live="polite">${c.lines(X,who).map(t=>`<p class="say" data-who="${CH[who].name}">${fill(t,X)}</p>`).join('')}</div><div class="typing" hidden><i></i><i></i><i></i></div><button type="button" class="showme" hidden>보여 줘 ▼</button></div>
    <div class="doc"><h2>${esc(c.title)}</h2>${c.doc(X)}</div></div></section>`});
- const share=pid==='business'?`내 2027년 사업이 잘 풀리는 달: ${BZ_FULL(X.Bz.best).join('·')}. 너는? → sajudelo.com/ko`:pid==='wealth'||pid==='prosperity'?`내 2027년 돈이 잘 도는 달: ${X.W.best.join('·')}. 너는? → sajudelo.com/ko`:pid==='career'||pid==='workpays'?`내 2027년 일이 잘 풀리는 달: ${X.C.best.join('·')}. 너는? → sajudelo.com/ko`:pid==='compat'||pid==='heart'?`우리 둘 궁합, ${DMN[X.dm]} + ${DMN[X.P2[2].s]}: ${X.K.level}. 너희는? → sajudelo.com/ko`:pid==='year'||pid==='glance'?`내 2027년 가장 좋은 달: ${X.Y.months.slice().sort((a,b)=>b.sc-a.sc||a.m-b.m).slice(0,3).map(o=>JA_FM[o.m-1]).join('·')}. 너는? → sajudelo.com/ko`:pid==='complete'||pid==='everything'?`내 2027년 연애·돈·일이 함께 좋은 달: ${X.XO.rows.slice().sort((a,b)=>b.sum-a.sum).slice(0,3).map(r=>r.m).join('·')}. 너는? → sajudelo.com/ko`:`나는 ${S[X.dm]}(${JA_SR[X.dm]}), ${JA_DMN[X.dm]}. 2027년 연애운 좋은 달: ${X.Lb.join('·')}. 너는? → sajudelo.com/ko`;
+ const share=pid==='business'?`내 2027년 사업이 잘 풀리는 달: ${BZ_FULL(X.Bz.best).join('·')}. 너는? → sajudelo.com/ko`:pid==='wealth'||pid==='prosperity'?`내 2027년 돈이 잘 도는 달: ${X.W.best.join('·')}. 너는? → sajudelo.com/ko`:pid==='career'||pid==='workpays'?`내 2027년 일이 잘 풀리는 달: ${X.C.best.join('·')}. 너는? → sajudelo.com/ko`:pid==='compat'||pid==='heart'?`우리 둘 궁합, ${DMN[X.dm]} + ${DMN[X.P2[2].s]}: ${X.K.level}. 너희는? → sajudelo.com/ko`:pid==='year'||pid==='glance'?`내 2027년 가장 좋은 달: ${X.Y.months.slice().sort((a,b)=>b.sc-a.sc||a.m-b.m).slice(0,3).map(o=>JA_FM[o.m-1]).join('·')}. 너는? → sajudelo.com/ko`:pid==='complete'||pid==='everything'?`내 2027년 연애와 돈, 일을 합쳐 가장 좋은 달: ${X.XO.rows.slice().sort((a,b)=>b.sum-a.sum).slice(0,3).sort((a,b)=>MN.indexOf(a.m)-MN.indexOf(b.m)).map(r=>r.m).join(', ')}. 너는? → sajudelo.com/ko`:`나는 ${S[X.dm]}(${JA_SR[X.dm]}), ${JA_DMN[X.dm]}. 2027년 연애운 좋은 달: ${X.Lb.join('·')}. 너는? → sajudelo.com/ko`;
  h+=`<section class="scr" data-t="마지막으로"><svg class="thread" viewBox="0 0 400 90" preserveAspectRatio="none"><path d="M0 40 C120 66,210 16,300 42 S376 50,400 40"/></svg><div class="in"><p class="kick">매듭</p><h2><span class="nm">${esc(X.inp.name||'당신')}</span>님, 매듭을 지어 둘게요</h2>
   <p class="say" data-who="${CH[lead].name}">${(!P.bundle&&INTRO_P[pid]&&INTRO_P[pid].knot)||(lead==='dok'?'돈은 들어왔다 나가요. 그 돈으로 무엇을 할지는 당신의 몫이에요.':lead==='scribe'?'기록은 판결이 아니에요. 다음 장은 당신이 써요.':'실은 운명이 아니에요. 당기는 힘이에요. 그걸로 무엇을 할지는 당신의 몫이에요.')}</p>
   <p class="dim">공유 카드</p><p id="share">${esc(share)}</p><button class="btn" id="copy" type="button">카드 문구 복사</button>
@@ -2695,15 +2707,15 @@ const JA_GODY=['2027년의 천간은 당신에게 “비견”이에요. 대등�
 '2027년의 천간은 당신에게 “정인”이에요. 든든한 지원을 받는 해예요. 스승이나 웃어른, 자격증, 당신을 지지해 주는 사람 덕분에 겉보기보다 수월하게 나아갈 수 있는 한 해가 돼요.'];
 const JA_GODB=['그 아래에서, 미(양)는 비견의 기운을 품고 있어요. 주변 사람들이 한 해의 토대를 만들어줘요.','그 아래에서, 미는 겁재의 기운을 품고 있어요. 나누는 것과 공평함이 조용한 테마예요.','그 아래에서, 미는 식신의 기운을 띠고 있어요. 당신이 만들어내는 것이 조용히 가치를 쌓아가요.','그 아래에서, 미는 상관의 기운을 띠고 있어요. 한 해의 밑바탕에 독립심이 흐르고 있답니다.','그 아래에서, 미는 편재의 기운을 띠고 있어요. 돈과 기회가 수면 아래에서 움직여요.','그 아래에서, 미는 정재의 기운을 띠고 있어요. 천천히 확실한 결실이 쌓여가요.','그 아래에서, 미는 편관의 기운을 띠고 있어요. 눈에 보이기보다 피부로 와닿는 부담감이에요.','그 아래에서, 미는 정관의 기운을 띠고 있어요. 책임과 질서가 한 해의 발판을 든든하게 받쳐줘요.','그 아래에서, 미는 편인의 기운을 띠고 있어요. 일상 아래에 무언가를 찾는 내적인 탐색의 마음이 흐르고 있어요.','그 아래에서, 미는 정인의 기운을 띠고 있어요. 나중에야 알아차릴 만큼 조용하고 든든한 버팀목이 있어요.'];
 const JA_STG=['장생: 새로운 시작의 해. 무언가를 시작하고 뿌리내릴 때까지 지켜보는 힘이 있어요.','목욕: 마음이 들뜨고 변화가 잦은 해. 설렘, 산만함, 새로운 취향. 닻을 하나 내려두는 게 좋아요.','관대: 한 걸음 밖으로 나아가는 해. 자신감을 갖고 나를 드러낼 수 있고, 주변에서도 이를 알아봐 줘요.','건록: 내 힘으로 당당히 서는 해. 내 실력을 믿고 의지하는 것이 가장 좋아요.','제왕: 힘이 가득 차오르는 해. 원하는 것을 향해 나아가 보세요. 다만, 혼자서 다 짊어지지는 마세요.','쇠: 기세보다는 경험으로 나아가는 해. 속도보다는 꾸준함이 이겨요.','병: 에너지가 잔잔한 해. 페이스를 지키고 심플한 습관을 유지해 보세요. 자연스럽게 지나가는 시기예요.','사: 한 가지에 깊이 몰입하는 해. 목표를 좁혀서 깊이 파고들어 보세요.','묘: 비축하고 갈무리하는 해. 새로 시작하기보다는 모으고, 정리하고, 하던 일을 마무리하는 해예요.','절: 흐름이 크게 바뀌는 해. 끝이 나야 다음 자리가 생겨나요. 저항하기보다는 변화를 계획해 보세요.','태: 품어 기르는 해. 계획은 조용히 형태를 갖춰가요. 남들에게 보여주기 전에 충분히 시간을 주세요.','양: 보살핌을 받는 해. 도움을 편안히 받아들이고, 천천히 키워나가 보세요.'];
-YD.godline=X=>{const dm=X.R.dm;return [JA_GODY[WD_K(dm,3)],JA_GODB[WD_K(dm,5)]+`미는 속에 정화(丁, 당신의 ${JA_GOD[WD_K(dm,3)]})와 을목(乙, 당신의 ${JA_GOD[WD_K(dm,1)]})도 품고 있어서, 올해는 세 층으로 읽어요. 땅에는 ${JA_GOD[WD_K(dm,5)]}, 하늘에는 ${JA_GOD[WD_K(dm,3)]}, 그리고 조용히 자라는 씨앗으로 ${JA_GOD[WD_K(dm,1)]}이 있어요.`]};
+YD.godline=X=>{const dm=X.R.dm;return [JA_GODY[WD_K(dm,3)],JA_GODB[WD_K(dm,5)]+`미는 속에 정화(丁, 당신의 ${JA_GOD[WD_K(dm,3)]})와 을목(乙, 당신의 ${JA_GOD[WD_K(dm,1)]})도 품고 있어서, 올해는 세 층으로 읽어요. 땅에는 ${JA_GOD[WD_K(dm,5)]}, 하늘에는 ${JA_GOD[WD_K(dm,3)]}, 그리고 조용히 자라는 씨앗으로 ${JA_GOD[WD_K(dm,1)]}이(가) 있어요.`]};
 YD.stage=X=>{const st=JA_STG[ldStage(X.R.dm,7)],c=st.indexOf(': ');return [`미의 해, 당신의 일간 ${S[X.R.dm]}은 십이운성의 “${JA_STGH(ldStage(X.R.dm,7))}”에 자리해요. ${st.slice(c+1)}`]};
 YD.stems=X=>{const R=X.R,out=[];R.P.forEach((p,i)=>{if(!p)return;const s=p.s;let t='';
  if(i===2){if(s===8)t='당신의 일간 임수(壬)는 올해 천간 정(丁)과 간합해요. 일에서도 사생활에서도, 가까운 인연이나 파트너십에 이끌리는 해예요.';else if(s===9)t='당신의 일간 계수(癸)는 올해 천간 정(丁)과 부딪쳐요. 인내심을 시험받는 해이니, 작은 마찰은 일찍 정리해 두세요.';else if(s===3)t='당신의 일간은 정의 불로, 해의 천간과 같아요. 한 해의 테마를 내 일처럼 강하게 느끼게 될 거예요.';}
- else{if(s===8)t=`올해 천간 정(丁)이 당신의 ${JA_POS[i]} 천간 임(壬)과 간합해요. 올해는 ${JA_AREA[i]}을 통해 약속이나 인연이 생겨나요.`;else if(s===9)t=`올해 천간 정(丁)이 당신의 ${JA_POS[i]} 천간 계(癸)와 부딪쳐요. 마찰은 먼저 ${JA_AREA[i]}에서 나타나니, 피하지 말고 곧게 마주해 보세요.`;else if(s===3)t=`당신의 ${JA_POS[i]}의 천간도 정이에요. 올해는 ${JA_AREA[i]}에서 가장 강하게 느껴질 거예요.`;}
+ else{if(s===8)t=`올해 천간 정(丁)이 당신의 ${JA_POS[i]} 천간 임(壬)과 간합해요. 올해는 ${JA_AREA[i]}을(를) 통해 약속이나 인연이 생겨나요.`;else if(s===9)t=`올해 천간 정(丁)이 당신의 ${JA_POS[i]} 천간 계(癸)와 부딪쳐요. 마찰은 먼저 ${JA_AREA[i]}에서 나타나니, 피하지 말고 곧게 마주해 보세요.`;else if(s===3)t=`당신의 ${JA_POS[i]}의 천간도 정이에요. 올해는 ${JA_AREA[i]}에서 가장 강하게 느껴질 거예요.`;}
  if(t)out.push(t)});if(!out.length)out.push('올해 천간 정(丁)은 당신 사주의 어떤 천간과도 합하지 않고 부딪치지도 않아요. 그 영향은 어느 한곳만이 아니라 일상 전체에 골고루 닿는답니다.');return out};
 YD.branches=X=>{const R=X.R,out=[];R.P.forEach((p,i)=>{if(!p)return;const b=p.b,h=`당신의 ${JA_POS[i]} 지지 ${JA_BA[b]}`;let t='';
  if(b===7)t=`${h}는 올해의 미(未)와 같은 글자예요. 올해는 ${JA_AREA[i]}의 모든 것이 겹쳐지며, 이미 가지고 있는 것이 더욱 크게 울려 퍼져요.`;
- else if(b===1)t=`${h}는 미(未)와 충(冲)의 관계예요. 올해는 ${JA_AREA[i]}에 움직임이 있을 것 같아요. 습관이나 장소, 약속의 변화 등이에요. 기다리기보다 미리 계획을 세워보세요.`;
+ else if(b===1)t=`${h}는 미(未)와 충(沖)의 관계예요. 올해는 ${JA_AREA[i]}에 움직임이 있을 것 같아요. 습관이나 장소, 약속의 변화 등이에요. 기다리기보다 미리 계획을 세워보세요.`;
  else if(HARM[b]===7)t=`${h}는 미(未)와 지합을 이뤄요. ${JA_AREA[i]} 쪽에서 협력을 얻기 좋은 온화한 한 해예요. 그 호의를 잘 활용해 보세요.`;
  else if(b===11||b===3)t=`${h}는 미(未)와 나무의 흐름(삼합)을 함께 나눠요. ${JA_AREA[i]}에서 천천히 착실한 성장을 기대할 수 있어요.`;
  else if(YD_HAI[b]===7)t=`${h}는 미(未)와 해(害)의 관계예요. ${JA_AREA[i]}에서는 작은 오해가 쌓이기 쉬워요. 분명하게 말로 표현해 보세요.`;
@@ -2712,12 +2724,12 @@ YD.branches=X=>{const R=X.R,out=[];R.P.forEach((p,i)=>{if(!p)return;const b=p.b,
 YD.decade=X=>{let L;try{L=ldYun(X.inp)}catch(e){return []}const d=L.find(o=>o.year&&o.year<=2027&&2027<o.year+10);if(!d)return [];const st=S.indexOf(d.gz[0]),bb=B.indexOf(d.gz[1]);if(st<0||bb<0)return [];
  let t=d.year===2027?`2027년은 새 10년 대운(${d.gz})이 시작되는 해예요.`:`2027년은 ${d.year}년에 시작된 10년 대운(${d.gz}) 안에 있어요.`;t+=` 이 대운을 이끄는 것은 당신의 ${JA_GOD[WD_K(X.R.dm,st)]}이에요. 한 해는 그 긴 계절 속의 날씨처럼 읽어주세요.`;
  if(bb===1)t+='이 대운의 지지인 축(丑)은 미(未)와 충을 이루므로, 2027년은 이 10년의 전환점 중 하나예요.';else if(bb===7)t+='이 대운의 지지도 미(未)라서, 2027년은 10년의 테마가 꽉 모이는 해예요.';else if(HARM[bb]===7)t+='이 대운의 지지는 미(未)와 지합을 이루므로, 2027년은 대운과 같은 방향으로 흘러가요.';
- const end=d.year+10;if(end<=2029)t+=`이 대운은 ${end}년에 바뀌기 때문에, 2027년은 미처 끝내지 못한 일들을 정리하는 해예요.`;else if(d.year===2027)t+='새 대운의 첫해이니, 2027년은 앞으로 10년의 방향을 정하는 해예요.';else if(d.year>=2025)t+='이 대운은 아직 시작된 지 얼마 되지 않았으니, 2027년은 방향을 정하는 해예요.';return [t]};
+ const end=d.year+10;if(end<=2029)t+=`이 대운은 ${end}년에 바뀌기 때문에, 2027년은 미처 끝내지 못한 일들을 정리하는 해예요.`;else if(d.year===2027)t+='앞으로 10년의 방향을 여기서 정하게 돼요.';else if(d.year>=2025)t+='이 대운은 아직 시작된 지 얼마 되지 않았으니, 2027년은 방향을 정하는 해예요.';return [t]};
 YD.quarters=X=>{const ms=X.Y.months,nm=['1~3월','4~6월','7~9월','10~12월'],K=[['L','연애'],['W','재물'],['C','일']],out=[];
  for(let q=0;q<4;q++){const g=ms.filter(o=>Math.floor((o.m-1)/3)===q);if(!g.length)continue;const tot=K.map(([k,n])=>({n,v:g.reduce((a,o)=>a+(o[k]||0),0)})).sort((a,b)=>b.v-a.v);
   const top=g.slice().sort((a,b)=>b.sc-a.sc||a.m-b.m)[0];out.push(`${nm[q]}: ${tot[0].v<=0?`앞서는 흐름 없이 조용한 시기예요. 그나마 나은 쪽은 ${tot[0].n} 쪽이에요`:`맨 앞에 서는 것은 ${tot[0].n}`}${tot[2].v<0?`. ${tot[2].n}은(는) 조금 조심하세요`:''}. 가장 밝은 달은 ${JA_FM[top.m-1]}(${S[top.q.s]}${B[top.q.b]}, 당신의 ${JA_GOD[WD_K(X.R.dm,top.q.s)]}의 달)이에요.`)}return out};
 YD.keys=X=>{const ms=X.Y.months;const pick=k=>ms.slice().sort((a,b)=>(b[k]||0)-(a[k]||0)||a.m-b.m)[0];const l=pick('L'),w=pick('W'),c=pick('C');
- return [`2027년, 캘린더에 표시해 두고 싶은 세 달: 연애는 ${JA_FM[l.m-1]}, 재물은 ${JA_FM[w.m-1]}, 일은 ${JA_FM[c.m-1]}이에요. ${l.m===w.m&&w.m===c.m?'한 달에 세 가지 흐름이 모두 모여요. 올해의 파워 달이에요.':l.m===w.m||w.m===c.m||l.m===c.m?'같은 달이 두 번 나오니, 그곳이 바로 당신의 파워 달이에요.':''}이것은 예언이 아니라, 지난 시간을 돌아보기 위한 경향으로 읽어주세요.`]};
+ return [`2027년, 캘린더에 표시해 두고 싶은 세 달: 연애는 ${JA_FM[l.m-1]}, 재물은 ${JA_FM[w.m-1]}, 일은 ${JA_FM[c.m-1]}이에요. ${l.m===w.m&&w.m===c.m?'한 달에 세 가지 흐름이 모두 모여요. 올해의 파워 달이에요.':l.m===w.m||w.m===c.m||l.m===c.m?'같은 달이 두 번 나오니, 그곳이 바로 당신의 파워 달이에요.':''}이것은 예언이 아니라, 스스로 돌아보며 참고할 흐름으로 읽어 주세요.`]};
 
 // ───── NB08 日本語版 年運 p2 (A 97회차) — p_year_v02·v03 일본어판. ja_year_p1.js 뒤에 둠.
 const JA_MTIP=['친구들이나 대등한 동료에게 의지해요','함께하는 계획이나 돈 문제는 종이에 적어 분명하게 해두세요.','무언가를 만들어 보여줘요','목소리를 내고, 제안하고, 새로운 방식을 시도해 봐요','좋은 기회를 하나 받아들이고, 리스크에 상한선을 정해요','습관·예산·약속을 정돈해요','압박감 때문에 결정을 서두르지 마세요','중요한 순간에, 꼭 얼굴을 비춰요','배우고, 쉬고, 생각한 뒤에 움직여요','내밀어 준 도움을 받아요'];
@@ -2733,7 +2745,7 @@ const JA_DMY=[
  '큰 바다와 같은 당신에게 2027년의 불은 모아야 할 것이에요. 돈이나 기회가 수면 위에서 반짝여요. 물결에 휩쓸려가지 않도록, 항구를 만들어 두세요.',
  '비의 기운을 가진 당신에게, 2027년은 공기가 건조해지는 해예요. 그 해의 불은 재물로, 흙은 부담감으로 다가와요. 한 번의 폭풍우보다는, 작은 비를 차근차근 더해가는 편이 결실을 맺어요.'];
 YD.months=X=>{const Y=X.Y;if(Y._yd)return;Y._yd=1;const R=X.R,dm=R.dm;
- Y.months.forEach(o=>{const q=o.q;let t=`${S[q.s]}은(는) 당신의 ${JA_GOD[WD_K(dm,q.s)]}예요. 이달의 한마디: ${JA_MTIP[WD_K(dm,q.s)].replace(/\.$/,'')}. 지지 ${JA_BA[q.b]}\u2060에는 ${JA_GOD[WD_K(dm,bMain[q.b])]}의 기운이 들어 있어요.`;
+ const fst={};Y.months.forEach(o=>{const q=o.q,f0=fst[q.s];if(!f0)fst[q.s]=o.m;let t=(f0?`${S[q.s]}은(는) ${f0}월과 같은 당신의 ${JA_GOD[WD_K(dm,q.s)]}예요. 한 번 더 챙길 한마디: ${JA_MTIP[WD_K(dm,q.s)].replace(/\.$/,'')}.`:`${S[q.s]}은(는) 당신의 ${JA_GOD[WD_K(dm,q.s)]}예요. 이달의 한마디: ${JA_MTIP[WD_K(dm,q.s)].replace(/\.$/,'')}.`)/* 12/20 품질: 11·12월 천간 문장이 1·2월과 같아 지워지던 것 */+` 지지 ${JA_BA[q.b]}\u2060에는 ${JA_GOD[WD_K(dm,bMain[q.b])]}의 기운이 들어 있어요.`;
   R.P.forEach((p,i)=>{if(!p)return;if((p.b+6)%12===q.b)t+=`당신의 ${JA_POS[i]} 지지와 충: ${JA_AREA[i]}에 움직임이 있을 것 같아요.`;else if(HARM[p.b]===q.b)t+=`당신의 ${JA_POS[i]} 지지와 지합: ${JA_AREA[i]}에 도움이 닿아요.`});
   o.text=(o.text||'')+t})};
 YD.dm=X=>[JA_DMY[X.R.dm]];
@@ -2742,19 +2754,19 @@ YD.threads=X=>{const R=X.R,dm=R.dm,ms=X.Y.months;
  const sp=X.inp.sex==='m'?2:3,w=hit(2),c=hit(3),o=hit(1),out=[];
  out.push(w.length?`돈: 당신의 재의 오행 “${eln(2)}”은(는) ${JA_L(w)}에 나타나요.`:`돈: 당신의 재물 오행인 “${eln(2)}”은 2027년 어느 달에도 나오지 않아요. 수입은 이미 하고 계신 일에서 들어와요.`);
  out.push(c.length?`직업: 직함이나 약속을 관장하는 관의 오행 “${eln(3)}”은(는) ${JA_L(c)}에 활발하게 움직여요.`:`일: 관의 오행 “${eln(3)}”은 2027년에는 조용해요. 그만큼 자신만의 규칙으로 움직이기 쉬운 해예요.`);
- out.push(o.length?`만들기: 당신의 식상 오행 “${eln(1)}”은 ${JA_L(o)}에 나타나요. 만들고·발표하고·제안하기에 좋은 달이에요.`:`만드는 것: 식상의 오행 “${eln(1)}”은 2027년에는 조용해요. 새롭게 만들기보다, 이미 있는 것을 전하는 한 해로 삼아보세요.`);
+ out.push(o.length?`만들기: 당신의 식상 오행 “${eln(1)}”은 ${JA_L(o)}에 나타나요. 만들고 발표하고 제안하기에 좋은 달이에요.`:`만드는 것: 식상의 오행 “${eln(1)}”은 2027년에는 조용해요. 새롭게 만들기보다, 이미 있는 것을 전하는 한 해로 삼아보세요.`);
  const s=hit(sp),so=ms.filter(o=>sEl(o.q.s)===el(sp)).map(o=>JA_FM[o.m-1]);out.push(s.length?`연애: 전통 사주에서 당신의 배우자 별은 “${eln(sp)}”이에요. 위의 ${sp===2?'재물':'일'} 흐름과 같은 오행이라, 그 달은 연애의 달이기도 해요${so.length?`. 가장 뚜렷하게 드러나는 달은 ${JA_L(so)}예요`:''}.`:`연애: 전통적인 파트너의 별인 “${eln(sp)}”은 2027년 어느 달에도 나타나지 않아요. 사랑은 우정이나 이미 곁에 있는 인연 속에서 천천히 싹터 갈 거예요.`);
  return out};
 const JA_STGN=k=>JA_STG[k].slice(0,JA_STG[k].indexOf(': '));
 const JA_STGHZ={'묘':'墓','병':'病','사':'死','쇠':'衰','양':'養','태':'胎','절':'絶'};const JA_STGH=k=>{const n=JA_STGN(k);return JA_STGHZ[n]?`${n}(${JA_STGHZ[n]})`:n},JA_STGI=k=>{const n=JA_STGN(k);return JA_STGHZ[n]?`${n}·${JA_STGHZ[n]}`:n};
 YD.mstage=X=>{const dm=X.R.dm,g={};X.Y.months.forEach(o=>{const k=ldStage(dm,o.q.b);(g[k]=g[k]||[]).push(JA_FM[o.m-1])});
  const hi=[3,4,0,2].filter(k=>g[k]),lo=[6,7,9].filter(k=>g[k]),out=[];
- const J=ks=>JA_L(ks.flatMap(k=>g[k].map(m=>({m,k}))).sort((a,b)=>JA_FM.indexOf(a.m)-JA_FM.indexOf(b.m)).map(o=>`${o.m}(${JA_STGI(o.k)})`));
+ const J=ks=>JA_L(ks.flatMap(k=>g[k].map(m=>({m,k}))).sort((a,b)=>JA_FM.indexOf(a.m)-JA_FM.indexOf(b.m)).map(o=>`${o.m} ${JA_STGH(o.k)}`));
  if(hi.length)out.push(`에너지가 가장 높은 시기는 ${J(hi)}예요. 무언가를 새로 시작하고, 부탁하고, 밀어붙이기 좋은 달이에요.`);
  if(lo.length)out.push(`가장 낮은 시기는 ${J(lo)}예요. 편안히 쉬어가고, 마무리 짓고, 계획을 작고 단정하게 유지하는 달이에요.`);
  if(g[8])out.push(`${JA_L(g[8])}은 일간이 “묘(墓)”로 들어가는 달이에요. 차곡차곡 비축하고, 모으고, 정리 정돈하기에 잘 어울려요.`);return out};
 YD.next=X=>{const dm=X.R.dm,db=X.R.db;let t=`미(未)의 다음을 살짝 내다보면, 2028년은 무신(원숭이)년이에요. 천간은 당신의 ${JA_GOD[WD_K(dm,4)]}, 지지 아래에는 ${JA_GOD[WD_K(dm,6)]}의 기운이 있어요`;
- t+=(db+6)%12===8?'. 게다가 당신의 일지와 충(冲)을 이루니, 주거의 변화는 2027년의 차분한 달에 맞춰 미리 계획해 보세요.':HARM[db]===8?'. 당신의 일지와 지합(支合)을 이루니, 가정이나 파트너십에 있어 자연스러운 흐름이 이어지는 해예요.':'. ';
+ t+=(db+6)%12===8?'. 게다가 당신의 일지와 충(沖)을 이루니, 주거의 변화는 2027년의 차분한 달에 맞춰 미리 계획해 보세요.':HARM[db]===8?'. 당신의 일지와 지합(支合)을 이루니, 가정이나 파트너십에 있어 자연스러운 흐름이 이어지는 해예요.':'. ';
  return [t+'2027년의 마지막 3개월 동안, 2028년으로 가져가고 싶은 것들을 미리 준비해 보세요.']};
 
 // ───── NB08 日本語版 年運 p3 (A 97회차) — p_year_v04 前半(pillars〜why) 일본어판. p2 뒤에 둠.
@@ -2776,7 +2788,7 @@ YD.pillars=X=>{const R=X.R,dm=R.dm,out=[];R.P.forEach((p,i)=>{if(!p)return;const
 YD.hidden=X=>{const R=X.R,dm=R.dm,out=[],G=[3,5,1];R.P.forEach((p,i)=>{if(!p)return;const h=WD_HID[p.b].filter(s=>G.includes(s));if(!h.length)return;
  out.push(`나의 ${JA_POS[i]} 지지 ${JA_BA[p.b]}은(는) 미(未)와 같은 지장간 ${JA_L(h.map(s=>`${S[s]}(나의 ${JA_GOD[WD_K(dm,s)]})`))}을(를) 이미 품고 있어요. 2027년에는 ${JA_AREA[i]}의 숨겨진 모습이 밖으로 드러나요. 조용히 간직해 온 것들이 세상에 모습을 비출 기회예요.`)});
  if(!out.length)out.push('나의 지지에는 미(未)의 지장간(정·기·을)이 하나도 없어요. 2027년이 가져다주는 것은 익숙한 것이 아닌 완전히 새로운 것들이에요. 배울 가치가 가득한 반가운 손님으로 맞아보세요.');return out};
-const JA_AGE=a=>a<20?'이야기는 이제 막 시작되었어요. 2027년은 내가 무엇을 좋아하는지 알아가는 해예요':a<30?'다양한 시도를 해보는 10년의 여정 중이에요. 2027년은 섣불리 결정하기보다 여러 선택지를 경험해보는 해예요':a<40?'차곡차곡 쌓아가는 10년의 여정 중이에요. 2027년은 어디에 온 힘을 쏟을지 정하는 해예요':a<50?'단단히 다져가는 시기예요. 2027년은 넓히기보다는 하나에 집중하는 것이 큰 결실로 이어져요':a<60?'결실의 시기예요. 2027년은 알고 있는 것을 살리는 해랍니다':a<70?'경험이 가장 큰 재산이 되는 시기예요. 2027년은 그것을 다음으로 건네주는 해랍니다':'모든 것을 두루 살피는 계절이에요. 2027년은 나에게 진정으로 소중한 것을 마주하는 해랍니다';
+const JA_AGE=a=>a<20?'이야기는 이제 막 시작되었어요. 2027년은 무엇을 좋아하는지 알아가는 해예요':a<30?'다양한 시도를 해보는 10년의 여정 중이에요. 2027년은 섣불리 결정하기보다 여러 선택지를 경험해보는 해예요':a<40?'차곡차곡 쌓아가는 10년의 여정 중이에요. 2027년은 어디에 온 힘을 쏟을지 정하는 해예요':a<50?'단단히 다져가는 시기예요. 2027년은 넓히기보다는 하나에 집중하는 것이 큰 결실로 이어져요':a<60?'결실의 시기예요. 2027년은 알고 있는 것을 살리는 해랍니다':a<70?'경험이 가장 큰 재산이 되는 시기예요. 2027년은 그것을 다음으로 건네주는 해랍니다':'모든 것을 두루 살피는 계절이에요. 2027년은 당신에게 진정으로 소중한 것을 마주하는 해랍니다';
 YD.animal=X=>{const R=X.R,yb=R.P[0].b,y=+String(X.inp.date||'').slice(0,4);let t=`당신은 ${JA_BA[yb]}년(${S[R.P[0].s]}${B[yb]})에 태어나셨어요.`;
  if(yb===7)t+='2027년은 당신이 태어난 띠(미)의 해예요. 예로부터 눈여겨보는 해라, 무리하기보다는 새로이 정돈하기에 알맞답니다.';
  else if(yb===1)t+='미(未)는 당신이 태어난 해의 띠와 정반대(충)의 위치예요. 2027년은 가족이나 주변 이웃 등 내 주변의 관계에 변화가 생기는 해랍니다. 계획은 유연하게 세워보세요.';
@@ -2840,8 +2852,8 @@ YD.top3=X=>{const dm=X.R.dm,ms=X.Y.months,K=['L','W','C'];return ms.slice().sort
 YD.strength=X=>{const R=X.R,dm=R.dm,c=R.cnt;const de=Math.floor(dm/2),sup=c[EL[de]]+c[EL[(de+4)%5]],tot=EL.reduce((a,e)=>a+c[e],0);
  const r1=YD_R(dm,1),r2=YD_R(dm,2),add=[r1,r2].filter(r=>r===0||r===4).length;const strong=sup*2>=tot;
  return [`신강·신약 체크: 당신의 ${tot}글자 중 ${sup}글자가 일간을 받쳐주고 있어, ${strong?'단단히 뿌리를 내린':'뿌리가 다소 얕은'} 상태로 한 해를 시작해요. ${add===2?'2027년의 두 오행은 모두 당신을 더욱 든든하게 받쳐줘요':add===1?'2027년의 두 오행 중 하나가 당신을 받쳐줘요':'2027년의 오행은 둘 다 당신을 직접 받쳐주지는 않아요'}. ${strong&&add?'좋은 기운이 너무 넘치는 것이 주의할 점이에요. 에너지는 남을 위하는 일과 밖으로 드러내는 성과에 쓰도록 해요.':strong?'딱 좋은 균형으로, 올 한 해는 당신이 쌓아둔 기운을 건강하게 펼쳐요.':add?'반가운 지원군이에요. 평소보다 더 많은 일을 맡아낼 든든한 뒷받침이 되어줘요.':'페이스를 지키며, 마음을 편안하게 가라앉혀 주는 사람이나 습관에 의지해 보세요.'}`]};
-YD.care=X=>{const dm=X.R.dm,ms=X.Y.months.filter(o=>o.sc<0).sort((a,b)=>a.sc-b.sc||a.m-b.m).slice(0,2);if(!ms.length)return ['2027년, 당신에게 점수가 마이너스가 되는 달은 하나도 없어요. 참 드문 일이에요. 그래도 분기마다 일주일은, 조용히 쉬어가는 시간을 가져보세요.'];
- return ms.map(o=>`${JA_FM[o.m-1]}은 정성스럽게 보내세요. ${S[o.q.s]}${B[o.q.b]}이(가) 당신의 ${JA_GOD[WD_K(dm,o.q.s)]}을(를) 가져오고, 일간은 십이운성 “${JA_STGH(ldStage(dm,o.q.b))}”에 서요. 크게 시작하기보다는 이렇게 써 보세요: ${JA_MTIP[WD_K(dm,o.q.s)].replace(/\.$/,'')}.`)};
+YD.care=X=>{const dm=X.R.dm,ms=X.Y.months.filter(o=>o.sc<0).sort((a,b)=>a.sc-b.sc||a.m-b.m).slice(0,2);if(!ms.length)return ['2027년, 당신에게 흐름이 아래로 꺾이는 달은 하나도 없어요. 참 드문 일이에요. 그래도 분기마다 일주일은, 조용히 쉬어가는 시간을 가져보세요.'];
+ return ms.map(o=>`${JA_FM[o.m-1]}은 정성스럽게 보내세요. ${S[o.q.s]}${B[o.q.b]}이(가) 당신의 ${JA_GOD[WD_K(dm,o.q.s)]}을(를) 가져오고, 일간은 십이운성 “${JA_STGH(ldStage(dm,o.q.b))}”에 서요. 크게 시작하기보다는 이 한마디를 따라 보세요. ${JA_MTIP[WD_K(dm,o.q.s)].replace(/\.$/,'')}.`)};
 YD.seat=X=>{const R=X.R,db=R.db,ms=X.Y.months,h=ms.filter(o=>HARM[db]===o.q.b||o.q.b===db).map(o=>JA_FM[o.m-1]),c=ms.filter(o=>(db+6)%12===o.q.b).map(o=>JA_FM[o.m-1]);
  return [`당신의 파트너 자리(일지)는 ${JA_BA[db]}. 2027년, 이 자리가 따뜻해지는 시기는 ${h.length?JA_L(h):'특정한 달은 아니에요'}${c.length?`. ${JA_L(c)}에는 흔들림이 있어, 파트너와의 계획을 조율해야 할 수도 있어요`:''}. ${h.length?'따뜻해지는 달에는 사랑에서 무엇을 바라는지 말로 표현해 보세요.':'올해의 사랑은 한 번에 타오르기보다 조금씩 자라나요.'}`]};
 YD.spread=X=>{const dm=X.R.dm,g={};X.Y.months.forEach(o=>{const n=JA_GOD[WD_K(dm,o.q.s)];g[n]=(g[n]||0)+1});const s=Object.entries(g).sort((a,b)=>b[1]-a[1]);
@@ -2876,7 +2888,7 @@ const JA_YFIX=X=>{const Y=X.Y;if(!Y||Y._ja)return;Y._ja=1;const P=X.R.P,cnt=[0,0
  Y.t={theme:JA_Y_THEME[Y.yt],goat:JA_Y_GOAT[Y.gr]+(JA_Y_ZOD[Y.zr]?' '+JA_Y_ZOD[Y.zr]:''),el:miss.length?JA_Y_EL.fill.replace('{miss}',miss.map(i=>JA_EL[i]).join('·')):(top===1||top===2)?JA_Y_EL.heavy.replace('{top}',JA_EL[top]):JA_Y_EL.plain};
  Y.months.forEach(o=>{const t3=[['love',o.L],['money',o.W],['work',o.C]].sort((a,b)=>b[1]-a[1]);o.text=t3[0][1]>0?`${JA_FM[o.m-1]}은(는) ${JA_FOCUS[t3[0][0]]}이(가) 앞서${t3[2][1]<0?`고, ${JA_FOCUS[t3[2][0]]} 쪽은 무리하지 않는 게 좋아요`:'는 달이에요'}.`:`${JA_FM[o.m-1]}은(는) 쉬어 가며 정돈하는 달이에요.${t3[2][1]<0?` ${JA_FOCUS[t3[2][0]]} 쪽은 특히 무리하지 마세요.`:''}`});
  const mk=ms=>ms.map(o=>JA_FM[o.m-1]);Y.best=mk(Y.months.slice().sort((a,b)=>b.sc-a.sc||a.m-b.m).slice(0,2));Y.care=mk(Y.months.filter(o=>o.sc<0))};
-const JA_bestLine=(b,c)=>`가장 강한 달: ${b.join('·')}. 조심스럽게 보낼 달: ${c.length?c.join(', '):'특별히 없어요'}.`;
+const JA_bestLine=(b,c)=>`가장 강한 달: ${b.slice().sort((x,y)=>parseInt(x)-parseInt(y)).join('·')}. 조심스럽게 보낼 달: ${c.length?c.join('·'):'특별히 없어요'}.`;
 const JA_GEN=v=>v>=3?'아주 좋음':v>=1?'좋음':v>=0?'무난함':v>=-1?'조심':'신중히';
 function JA_triHTML(ms){const bar=(v,c)=>`<i class="${c}" style="width:${Math.max(4,Math.min(100,(v+2)/6*100))}%"></i>`;
  return '<div class="tri-legend"><span class="lv">연애</span><span class="mn">재물</span><span class="wk">직업</span></div><div class="months">'+ms.map(o=>`<div class="mo tri"><div class="mh"><b>${JA_FM[o.m-1]}</b><span>${S[o.q.s]}${B[o.q.b]}</span><em>${JA_GEN(o.sc)}</em></div><div class="bars3">${bar(o.L,'lv')}${bar(o.W,'mn')}${bar(o.C,'wk')}</div><p>${esc(o.text)}</p></div>`).join('')+'</div>'}
@@ -2884,10 +2896,10 @@ const JA_SR=['갑','을','병','정','무토','기토','경','신','임','계수
 const JA_CHAP={
  chart:{scene:{yeon:'yeon-chart'},kick:'첫 장 · 사주 원국',title:'당신의 여덟 글자',
   lines:X=>[`이 여덟 글자가 바로 <b>{nm}</b>님이에요. 오른쪽에서 왼쪽으로 읽어 가요.`,`당신의 일간은 <b>${S[X.dm]}(${JA_SR[X.dm]})</b>, 상징은 ${JA_DMN[X.dm]}예요. 잘 기억해 두세요. 앞으로 말씀드릴 이야기는 모두 여기로 돌아와요.`],
-  doc:X=>chartHTML(X.P)+'<p class="tg">오른쪽에서 왼쪽으로: 연·월·일·시. 글자를 탭할 수 있어요.</p><p class="dim">일주의 가장 위 글자가 “일간”이에요. 모든 풀이는 여기서부터 시작해요.</p>'},
+  doc:X=>(()=>{try{return X.inp&&X.inp.name?JK_BORN(X.inp,X.inp.name,window.__RT_ORDER&&__RT_ORDER.inp2?1:0):''}catch(e){return ''}})()/* 품질 ㉛: 한국어판 원국 장에도 생년월일·시각(영어판 Born 줄과 같게) */+chartHTML(X.P)+'<p class="tg">오른쪽에서 왼쪽으로: 연·월·일·시. 글자를 탭할 수 있어요.</p><p class="dim">일주의 가장 위 글자가 “일간”이에요. 모든 풀이는 여기서부터 시작해요.</p>'},
  y_theme:{char:'yeon',scene:'yeon-year',kick:'2027년 · 제1장',title:'정미년, 당신에게',lines:X=>['2027년은 정미년(붉은 양의 해)예요.',`당신에게는 <b>${['사람','표현','얻고 쓰는 일','틀과 질서','도움과 배움'][X.Y.yt]}</b>의 해예요.`],doc:X=>`<span class="big fire">丁</span><span class="big earth">未</span>`+para(X.Y.t.theme)+YD.godline(X).map(para).join('')+YD.dm(X).map(para).join('')+YD.stage(X).map(para).join('')+card('2027년이 당신의 오행에 더해주는 것',X.Y.t.el)+YD.decade(X).map(para).join('')+YD.decyear(X).map(para).join('')+YD.animal(X).map(para).join('')+YD.balance(X).map(para).join('')+YD.strength(X).map(para).join('')+YD.people(X).map(para).join('')+YD.habits(X).map(para).join('')+YD.ask(X).map(para).join('')+YD.image(X).map(para).join('')},
  y_goat:{char:'yeon',scene:'yeon-seat',kick:'2027년 · 제2장',title:'가장 가까운 곳에서',lines:X=>['올해, 미가 당신의 집에 찾아와요.',`미(未)는 당신의 배우자 자리와 <b>${{same:'겹쳐요',harm:'육합을 이뤄요',trio:'삼합의 짝이 돼요',clash:'충이 돼요',hai:'해(害)의 관계가 돼요',neutral:'직접 얽히지 않아요',pen:'형(刑)·파(破)의 관계가 돼요'}[X.Y.gr]}</b>.`],doc:X=>para(X.Y.t.goat)+YD.branches(X).map(para).join('')+YD.stems(X).map(para).join('')+YD.pillars(X).map(para).join('')+YD.hidden(X).map(para).join('')+YD.pmonths(X).map(para).join('')+YD.steps(X).map(para).join('')+YD.seat(X).map(para).join('')+YD.dme(X).map(para).join('')},
- y_map:{char:'yeon',scene:'yeon-map',kick:'2027년 · 제3장',title:'당신의 2027년, 월별로',lines:X=>['12개월, 3가지 흐름: 연애·재물·일.',`가장 밝은 달은 <b>${X.Y.best.join('·')}</b>이에요.`],doc:X=>(YD.months(X),'')+para(JA_bestLine(X.Y.best,X.Y.care))+JA_triHTML(X.Y.months)+YD.quarters(X).map(para).join('')+YD.halves(X).map(para).join('')+YD.threads(X).map(para).join('')+YD.why(X).map(para).join('')+YD.mstage(X).map(para).join('')+YD.keys(X).map(para).join('')+YD.top3(X).map(para).join('')+YD.care(X).map(para).join('')+YD.spread(X).map(para).join('')+`<div class="card"><p class="dim" style="margin:0">2027년 플래너(월별)</p><ul style="margin:8px 0 0;padding-left:18px">${YD.planner(X).map(t=>`<li style="margin:6px 0">${esc(t)}</li>`).join('')}</ul></div>`+YD.next(X).map(para).join('')+YD.plan(X).map(para).join('')}};
+ y_map:{char:'yeon',scene:'yeon-map',kick:'2027년 · 제3장',title:'당신의 2027년, 월별로',lines:X=>['12개월, 3가지 흐름: 연애·재물·일.',`가장 밝은 달은 <b>${X.Y.best.slice().sort((a,b)=>parseInt(a)-parseInt(b)).join('·')}</b>이에요.`],doc:X=>(YD.months(X),'')+para(JA_bestLine(X.Y.best,X.Y.care))+JA_triHTML(X.Y.months)+YD.quarters(X).map(para).join('')+YD.halves(X).map(para).join('')+YD.threads(X).map(para).join('')+YD.why(X).map(para).join('')+YD.mstage(X).map(para).join('')+YD.keys(X).map(para).join('')+YD.top3(X).map(para).join('')+YD.care(X).map(para).join('')+YD.spread(X).map(para).join('')+`<div class="card"><p class="dim" style="margin:0">2027년 플래너(월별)</p><ul style="margin:8px 0 0;padding-left:18px">${YD.planner(X).map(t=>`<li style="margin:6px 0">${esc(t)}</li>`).join('')}</ul></div>`+YD.next(X).map(para).join('')+YD.plan(X).map(para).join('')}};
 
 // ───── NB08 日本語版 p6 (A 97회차) — 画面の言葉(命式表·キャラクター·商品名). 配列は中身だけ入れ替え(const のまま). 
 POS.splice(0,4,'연주','월주','일주','시주');
@@ -3000,7 +3012,7 @@ LD.peach=X=>{const R=X.R,out=R.peach.map((b,i)=>i?LD_PEACHSTYLE[b].replace('당�
  out.push(n>=2?`매력의 별(도화)이 사주 속에 ${JA_NUM(n)}번 나타나요. 사람들의 시선이 자연스럽게 쏠려요. 중요한 건 내가 진정으로 원하는 관심이 어떤 것인지 분명히 하는 거예요.`:n===1?'도화가 사주에 1개 있어요. 집중되어 있고 진실한, 하지만 항상 켜져 있지는 않은 매력이에요. 어울리는 상대 앞에서 가장 환하게 켜져요.':'스쳐 지나가는 설렘에 쉽게 휘둘리지 않는 것도 당신의 장점이에요. 당신의 마음이 움직였다면, 거기에는 분명한 의미가 있어요.');
  return out};
 LD.y27=X=>{const R=X.R,out=[LD_Y27DEEP[R.yt.r]];if(STEMHE_D[R.dm]===3)out.push(JA_STEMHE);
- [0,1,3].forEach(i=>{const p=R.P[i];if(!p)return;const r=ldBR(p.b,7);if(r==='clash')out.push(`2027년의 미(未)는 당신의 ${JA_POS[i]} 지지와도 충(冲)이 되기 때문에, 올해는 ${i===0?'가족 일이':i===1?'일이나 일상의 습관이':'개인적인 계획이'} 사랑과 시간을 다툴지도 몰라요.`);else if(r==='harm'||r==='trio')out.push(`2027년의 미(未)는 당신의 ${JA_POS[i]} 지지와도 이어지기 때문에, 사랑을 든든하게 받쳐 주는 힘이 ${i===0?'가족에게서':i===1?'일이나 인간관계에서':'스스로의 장기적인 계획에서'} 나와요.`)});
+ [0,1,3].forEach(i=>{const p=R.P[i];if(!p)return;const r=ldBR(p.b,7);if(r==='clash')out.push(`2027년의 미(未)는 당신의 ${JA_POS[i]} 지지와도 충(沖)이 되기 때문에, 올해는 ${i===0?'가족 일이':i===1?'일이나 일상의 습관이':'개인적인 계획이'} 사랑과 시간을 다툴지도 몰라요.`);else if(r==='harm'||r==='trio')out.push(`2027년의 미(未)는 당신의 ${JA_POS[i]} 지지와도 이어지기 때문에, 사랑을 든든하게 받쳐 주는 힘이 ${i===0?'가족에게서':i===1?'일이나 인간관계에서':'스스로의 장기적인 계획에서'} 나와요.`)});
  return out};
 LD.seasons=X=>{const q=[0,1,2,3].map(i=>X.LM.slice(i*3,i*3+3).reduce((a,o)=>a+o.sc,0));const nm=['1~3월','4~6월','7~9월','10~12월'];
  const hi=q.indexOf(Math.max(...q)),lo=q.indexOf(Math.min(...q));
@@ -3546,6 +3558,148 @@ const YY_N = i => JA_EL[i];
   const _bal = YD.balance; YD.balance = function (X) { const out = _bal.apply(this, arguments);
     try { if ((X.R.cnt.fire || 0) >= 3 && ldYong(X.R.P).use.includes(1) && out[0] && out[0].includes(YY_T.bw)) { out[0] = out[0].replace(YY_T.bw, YY_T.bal); } } catch (e) {}
     return out; }; }
+// 12/20 고도화 품질 순환(궁합 ④): 궁합 3장 '서로 주고받는 것'이 글자 수(없는 오행·2개 이상)로만 보완을 말하고, 두 사람 각자의 용신(ldYong: 억부·조후·통관, 다른 장·상품과 같은 함수)은 전혀 보지 않던 것 — 상대가 내 사주에 가장 필요한 오행을 얼마나 가졌는지 1문단 추가(점수·단계·달력·다른 문단 무변경).
+// 근거: 남성 사주에 수기가 절실히 필요한데 여성 사주에 수기가 강하면 내조의 공 — 상대 사주에 나의 약신 글자가 있는지 본다(경남신문 knnews.co.kr/news/articleView.php?idxno=1325665) · 궁합은 서로의 용신(사주의 균형을 맞추는 핵심)을 맞추는지 본다(inblog.ai/sajutight 궁합 비밀) · 없는 오행이 곧 필요한 오행은 아님(m.cafe.daum.net/1poetry/7NdS/402).
+const KY_J = (w, a, b) => { const c = w.charCodeAt(w.length - 1); return w + ((c - 0xAC00) % 28 ? a : b); };
+const KY_T = { lead: '오행 개수를 세는 것은 절반이에요. 궁합에서는 한 가지를 더 날카롭게 봐요. 서로가 상대 사주에 가장 필요한 오행, 곧 용신(用神)을 가지고 있느냐예요.',
+  s: (g, n, e) => `${g}님의 사주에는 ${n}님 사주에 가장 필요한 오행인 ${KY_J(e, '이', '가')} 넉넉해요. 그래서 ${g}님과 함께하는 시간은 ${n}님을 더 안정되고 힘 있게 만들어 줘요. 궁합에서 가장 크게 치는 도움이에요.`,
+  o: (g, n, e) => `${g}님은 ${n}님 사주에 가장 필요한 오행인 ${KY_J(e, '을', '를')} 조금 가지고 있어요. ${n}님에게 가볍지만 분명한 도움이에요.`,
+  h: (g, n, e, f) => `${g}님은 ${n}님에게 가장 필요한 ${KY_J(e, '은', '는')} 적지만, ${n}님 사주에 두 번째로 도움이 되는 오행(희신)인 ${KY_J(f, '이', '가')} 넉넉해요. 그래서 ${g}님의 도움은 균형을 바로 채우기보다 북돋아 주는 방식으로 돌아서 와요.`,
+  z: (g, n, e) => `${g}님은 ${n}님 사주에 가장 필요한 오행인 ${KY_J(e, '을', '를')} 거의 가지고 있지 않아요. 그래서 ${n}님의 균형은 ${n}님 자신의 습관과 다른 사람들에게서 와요. 궁합의 흠이 아니라, 이 궁합의 강점이 거기에 있지 않다는 뜻이에요.`,
+  both: '두 방향이 모두 성립해요. 명리에서 두 사주가 서로에게 줄 수 있는 가장 든든한 도움으로 꼽는 경우예요.' };
+const KY_N = i => JA_EL[i];
+{ const KY_one = (g, n, cG, u) => cG[u[0]] >= 2 ? ['s', KY_T.s(g, n, KY_N(u[0]))] : cG[u[0]] === 1 ? ['o', KY_T.o(g, n, KY_N(u[0]))] : u[1] !== u[0] && cG[u[1]] >= 2 ? ['h', KY_T.h(g, n, KY_N(u[0]), KY_N(u[1]))] : ['z', KY_T.z(g, n, KY_N(u[0]))];
+  const _fm = KD.fillMore; KD.fillMore = function (X) { const out = _fm.apply(this, arguments);
+    try { const { ca, cb } = KD_Q(X), [a, b] = KD_N(X), uA = ldYong(X.P).use, uB = ldYong(X.P2).use, x = KY_one(b, a, cb, uA), y = KY_one(a, b, ca, uB);
+      X.K.ky = x[0] + y[0]; out.push([KY_T.lead, x[1], y[1]].concat(x[0] === 's' && y[0] === 's' ? [KY_T.both] : []).join(' ')); } catch (e) {}
+    return out; }; }
+// 12/20 고도화 품질 순환(연애 ⑤, 점검 ⑤·⑪): 연애 리포트가 신살 중 도화만 보고 홍란(紅鸞)·천희(天喜)는 전혀 안 봄 — 미래 배우자 시기(spouse_timing.js HONGLUAN·TIANXI, 년지 기준)는 이미 쓰는데 연애 리포트만 빠짐. '사랑의 신호' 장(LD.signals) 끝에 1문단: 년지 기준 홍란·천희 지지와 2027년 그 달, 원국(월·일·시주)에 있으면 1문장, 2027 정미년이 홍란 해(申년생)·천희 해(寅년생)면 1문장, 도화 달과 겹치면 1문장. 점수·좋은 달·조심할 달·달력 무변경(문장만).
+// 근거: 홍란은 년지 기준 子→卯·丑→寅…(卯-年支 순서), 천희는 홍란의 충 자리 — 혼인·연애의 길신(m.cafe.daum.net/2040/MgSK/6967, m.cafe.daum.net/tongmaek/SpHL/1) · 미래 배우자 시기 엔진과 같은 표(점검 ⑪).
+const HX_T = { lead: (yb, h, x, mh, mx) => `태어난 해의 지지인 ${yb}에서 읽는 사랑의 별이 두 개 더 있어요. 연애와 청혼의 별 홍란(紅鸞)은 ${h}에, 기쁜 소식과 경사의 별 천희(天喜)는 ${x}에 있어요. 2027년에는 홍란이 ${mh}에, 천희가 ${mx}에 켜져요.`,
+  nat: a => ` 사주 원국에도 이미 ${a.map(([p, k]) => `${p}에 ${k === 'h' ? '홍란' : '천희'}`).join(', ')}이 있어서, 이 따뜻함은 달력이 가져다주는 것만이 아니라 사람들이 당신을 만날 때 느끼는 모습이기도 해요.`,
+  yh: ' 게다가 2027년은 양(未)의 해이고 양이 바로 당신의 홍란이라, 한 해 전체가 홍란의 해예요. 전통적으로 새 인연, 약혼, 결혼이 가장 많이 들어온다고 보는 해예요.',
+  yx: ' 게다가 2027년은 양(未)의 해이고 양이 바로 당신의 천희라, 한 해 전체가 천희의 해예요. 전통적으로 청혼부터 집안의 경사까지 사랑에 기쁜 소식이 드는 해로 봐요.',
+  pk: m => ` ${m.join('과 ')}에는 도화도 함께 들어서, 한 해 가운데 눈에 가장 잘 띄는 때예요.` };
+const HX_B = b => JA_BA[b], HX_M = m => JA_FM[m - 1], HX_P = i => JA_POS[i];
+{ const HX_H = yb => (15 - yb) % 12, _sg = LD.signals;
+  LD.signals = function (X) { const out = _sg.apply(this, arguments);
+    try { const R = X.R, yb = R.P[0].b, h = HX_H(yb), x = (h + 6) % 12, oh = R.months.find(o => o.mp.b === h), ox = R.months.find(o => o.mp.b === x); if (!oh || !ox) return out;
+      const nat = [1, 2, 3].filter(i => R.P[i] && (R.P[i].b === h || R.P[i].b === x)).map(i => [i, R.P[i].b === h ? 'h' : 'x']), y = h === 7 ? 'yh' : x === 7 ? 'yx' : '', pk = [oh, ox].filter(o => o.why.includes('peach')).sort((a, b) => a.m - b.m);
+      R.hx = { h, x, mh: oh.m, mx: ox.m, y, nat: nat.map(a => a[1] + a[0]).join(','), pk: pk.map(o => o.m).join(',') };
+      let t = HX_T.lead(HX_B(yb), HX_B(h), HX_B(x), HX_M(oh.m), HX_M(ox.m));
+      if (nat.length) t += HX_T.nat(nat.map(a => [HX_P(a[0]), a[1]]));
+      if (y) t += HX_T[y];
+      if (pk.length) t += HX_T.pk(pk.map(o => HX_M(o.m)));
+      out.push(t); } catch (e) {}
+    return out; }; }
+// 12/20 고도화 품질 순환(재물 ③, 점검 ④): 재물 리포트가 공망(空亡)을 전혀 안 봄 — 무료 오늘의 운세(timing.js voidOf)만 일주 공망을 씀. 3장 '돈이 새는 곳'(WD.vault 뒤)에 1문단: 일주 순공 두 지지, 연·월·시 지지 중 공망에 앉은 재성(본기)이 있으면 '벌기보다 지키기 어려움', 그 지지가 원국 다른 지지와 충·육합이면 '풀림(해공)'으로 완화, 신약이면 '짐도 가벼움'. 재성이 아닌 자리만 공망이면 그 영역만, 원국에 없으면 '빈 곳 없음'. 점수·좋은 달·다른 장 무변경(문장만).
+// 근거: 순중공망 표(甲子旬 戌亥…甲寅旬 子丑, 일지는 공망 불가 — tools.devcomma.com/calculators/gongmang, 6tail.cn lunar.xun), 十神空亡 '正财空亡 不利求财存财·偏财空亡 不利求财聚财'(sohu.com/a/324718853_100262664), 공망은 없앰이 아니라 '더 어려움'(masterseanchan.com 空亡 입문), 합·충 해공은 학파마다 다름(devcomma) — 그래서 '완화'로만 씀. 오늘의 운세 공망(행 477)과 같은 계산.
+const WV_JB = w => { const t = String(w).replace(/\(.*$/, '').replace(/[^가-힣]+$/, ''), k = t.charCodeAt(t.length - 1) - 0xAC00; return k >= 0 && k < 11172 && k % 28 !== 0; }, WV_WA = w => w + (WV_JB(w) ? '과' : '와'), WV_YE = w => w + (WV_JB(w) ? '이에요' : '예요');
+const WV_T = { lead: (a, b) => `사주에는 일주를 기준으로 세는 '비어 있는 지지' 두 개, 공망(空亡)도 있어요. 당신의 공망은 ${WV_WA(a)} ${WV_YE(b)}. 공망에 앉은 것은 분명히 있지만 손에 쥐기가 조금 더 어려워요.`,
+  w: (p, ba, ar) => ` ${p}의 ${ba} 지지에 있는 재성이 바로 그 공망에 앉아 있어요. 전통적으로는 버는 것보다 지키는 것이 어려운 돈으로 읽어요. ${ar} 쪽은 실제보다 넉넉해 보이기 쉬우니, 통장에 실제로 들어온 것만 세어 두세요.`,
+  w2: (p, ar) => ` ${p}의 지지에 있는 재성이 둘 다 공망에 앉아 있어요. 전통적으로는 버는 것보다 지키는 것이 어려운 돈으로 읽어요. ${ar} 쪽은 실제보다 넉넉해 보이기 쉬우니, 통장에 실제로 들어온 것만 세어 두세요.`,
+  res: (p, k) => ` 다만 ${p}의 지지가 그 자리와 ${k === 'c' ? '충' : '합'}을 이뤄요. 여러 학파에서 ${k === 'c' ? '충' : '합'}이 빈 지지를 깨운다고 보니, 당신은 이 작용이 한결 누그러져요.`,
+  lt: ' 일간을 받쳐 주는 힘이 가벼운 편이라 좋은 점도 있어요. 무게가 덜한 재성은 그만큼 당신에게 덜 요구해요.',
+  n: (p, ar) => ` ${p.length > 1 ? `공망은 ${WV_J(p)}의 지지에 걸려요` : `공망 하나가 ${p[0]}의 지지에 걸려요`}. ${ar} 영역이에요. 재성 자리는 아니라서 돈 자체는 단단해요. 다만 ${p.length > 1 ? '이 영역들' : ar} 쪽에서 들어올 돈은 보이는 것보다 조금 적게 잡아 두세요.`,
+  z: ' 두 지지 모두 당신의 사주에는 없어요. 그래서 재물 그림 안에 비어 있는 자리가 없고, 번 돈이 단단히 내려앉을 곳이 있어요.' };
+const WV_B = b => JA_BA[b], WV_P = i => JA_POS[i], WV_A = i => WD_AREA[i], WV_JA = a => a.join(', 그리고 '), WV_J = a => a.length > 1 ? a.slice(0, -1).map(WV_WA).join(' ') + ' ' + a[a.length - 1] : a[0];
+{ const _wv = WD.vault;
+  WD.vault = function (X) { const out = _wv.apply(this, arguments);
+    try { const R = X.R, dm = R.dm, d = R.P[2], v1 = ((d.b - d.s) % 12 + 22) % 12, vs = [v1, (v1 + 1) % 12];
+      const at = [0, 1, 3].filter(i => R.P[i] && vs.includes(R.P[i].b)), wi = at.filter(i => rel(dm, bMain[R.P[i].b]) === 2), ni = at.filter(i => !wi.includes(i));
+      let t = WV_T.lead(WV_B(vs[0]), WV_B(vs[1])), rs = null;
+      if (wi.length) { t += wi.length > 1 ? WV_T.w2(WV_J(wi.map(WV_P)), WV_JA(wi.map(WV_A))) : WV_T.w(WV_P(wi[0]), WV_B(R.P[wi[0]].b), WV_A(wi[0]));
+        for (const i of wi) { const b = R.P[i].b; for (let j = 0; j < 4 && !rs; j++) { if (j === i || !R.P[j] || at.includes(j)) continue; const c = R.P[j].b;
+          if ((b + 6) % 12 === c) rs = [j, 'c']; else if (HARM[b] === c) rs = [j, 'h']; } }
+        if (rs) t += WV_T.res(WV_P(rs[0]), rs[1]);
+        if (X.W.carry === 'light') t += WV_T.lt; }
+      else if (ni.length) t += WV_T.n(ni.map(WV_P), WV_JA(ni.map(WV_A)));
+      else t += WV_T.z;
+      R.wv = { vs: vs.join(','), w: wi.join(','), n: ni.join(','), rs: rs ? rs.join('') : '' };
+      out.push(t); } catch (e) {}
+    return out; }; }
+// 12/20 고도화 품질 순환(사업 ③, 점검 ②·③·⑪): 사업 4장 '2027년'의 두 문단을 바로잡기. 점수·달력·좋은 달·다른 장 무변경(문장만).
+// ① BZ.yelem(2027이 더하는 불·흙): 글자 수만 보고 '가장 옅은 오행을 채워 주니 좋은 해'라고 말해, 같은 리포트(묶음)의 용신(ldYong: 억부·조후·통관)과 어긋남 — 신년운세 ②(YY_T)와 같은 기준으로 불·흙이 용신·희신인지 1문장 덧붙임.
+// ② BZ.ygoat(未와 내 지지): 충·육합·같은 글자만 봐서 戌(未戌 형)·子(子未 해·원진)·卯(卯未 반합, 왕지 낀 쌍)가 있어도 '충도 합도 없어 흔들림 없이 나아간다'고 말함 — 연애 ③④·흑선의 인연 장부 ②·MBTI ②와 같은 표로 관계 1구절씩, 丑·戌이 다 있으면 축술미 삼형 1문장. 亥未(생지+고지)는 12/20 반합 규칙대로 제외.
+// 근거: 용신은 부족한 오행이 아니라 균형에 필요한 오행(m.cafe.daum.net/1poetry/7NdS/402, brunch.co.kr/@fortunetelling/52) · 未戌 형·丑戌未 삼형, 子未 육해·원진(m.cafe.daum.net/2040/MgSK/8617, tools.devcomma.com/calculators/wonjinsal) · 반합은 왕지(子午卯酉)가 낀 쌍만(12/20 행 504 근거와 같음).
+const BY_T = { y2: ' 불과 흙은 둘 다 당신 사주에 가장 필요한 기운(용신·희신)이라, 2027년에 더해지는 기운은 사업에 진짜 도움이 돼요. 기다리기보다 앞으로 밀고 나가기 좋은 해예요.',
+  y1: (e, w) => ` 그중 ${e} 기운은 당신 사주에 가장 필요한 기운(용신·희신) 가운데 하나라서, ${w} 쪽으로 기우는 흐름은 진짜 도움이 돼요. 그쪽에 힘을 실으세요.`,
+  yg: (u, lo) => ` 다만 옅은 기운이 곧 필요한 기운은 아니에요. 당신 사주가 가장 기대는 기운은 ${u} 기운이라, 올해의 ${lo} 기운은 빈틈을 메우는 데 쓰고 사업의 엔진으로 삼지는 마세요.`,
+  y0: u => ` 불과 흙 모두 당신 사주가 가장 기대는 기운(${u} 기운)은 아니라서, 올해의 흐름은 순풍이라기보다 잘 다스려야 할 물살이에요. 새로 벌이는 일은 감당할 수 있는 만큼만 잡으세요.`,
+  xg: (p, a, w) => `당신의 ${p} ${a}와는 형(刑, 未戌)을 이루어, ${w} 주변의 묵은 마찰과 의무가 다시 떠올라요. 되풀이되지 않게 서류로 정리해 두세요`,
+  hw: (p, a, w) => `당신의 ${p} ${a}와는 해(害)이자 원진(怨嗔, 子未)이라, ${w} 주변의 작은 오해가 말하지 않으면 커질 수 있어요. 조건은 글로 남겨 두세요`,
+  bh: (p, a, w) => `당신의 ${p} ${a}와는 반합(半合, 卯未 — 나무 쪽)을 이루어, ${w} 주변의 협력에 조용히 힘을 보태요`,
+  lead: a => `미토(未)가 당신의 지지와 충이나 온전한 합을 이루지는 않지만, 더 조용한 방식으로 맞닿아요. ${a}.`,
+  sam: ' 원국에 소와 개가 함께 있어, 2027년의 미(未)가 들어오면 축술미 삼형(三刑)이 갖춰져요. 계약·규정·의무를 한 해 내내 꼼꼼히 챙기세요.',
+  join: a => a.join('. '), tail: (o, a) => o.replace(/\.$/, '') + '. ' + a + '.' };
+{ const _ye = BZ.yelem, _yg = BZ.ygoat;
+  BZ.yelem = function (X) { const out = _ye.apply(this, arguments);
+    try { const R = X.R, u = ldYong(R.P).use, lo = R.order[4], inU = [1, 2].filter(e => u.includes(e)); let k = '', t = '';
+      if (inU.length === 2) { k = 'y2'; t = BY_T.y2; } else if (inU.length === 1) { k = 'y1'; const e = EL[inU[0]]; t = BY_T.y1(ELN[e], BZ_ELB[e]); }
+      else if (lo === 'fire' || lo === 'earth') { k = 'yg'; t = BY_T.yg(ELN[EL[u[0]]], ELN[lo]); } else { k = 'y0'; t = BY_T.y0(ELN[EL[u[0]]]); }
+      R.bye = k; if (out[0]) out[0] += t; } catch (e) {}
+    return out; };
+  BZ.ygoat = function (X) { const out = _yg.apply(this, arguments);
+    try { const R = X.R, add = [], bs = R.P.filter(Boolean).map(p => p.b);
+      R.P.forEach((p, i) => { if (!p) return; const b = p.b, f = b === 10 ? BY_T.xg : b === 0 ? BY_T.hw : b === 3 ? BY_T.bh : null; if (f) add.push(f(POS[i], BA[b], BZ_PA[i])); });
+      const sam = bs.includes(1) && bs.includes(10); R.byg = add.length + (sam ? 's' : '');
+      if (!add.length || !out[0]) return out;
+      const had = R.P.some(p => p && BZ_BR(p.b, 7));
+      return [(had ? BY_T.tail(out[0], BY_T.join(add)) : BY_T.lead(BY_T.join(add))) + (sam ? BY_T.sam : '')]; } catch (e) { return out; } }; }
+// 12/20 고도화 품질 순환(직업 ③, 점검 ③·⑪): 직업 4장 '2027년' CD.y27의 관록궁(월지) 문장이 충(丑)·같은 글자(未)·육합(午)만 봐서, 관록궁이 戌(未戌 형)·子(子未 해·원진)·卯(卯未 반합, 왕지 낀 쌍)여도 '충도 합도 없으니 변화는 스스로 고르는 것'이라고 말함 — 사업 ③(BZ.ygoat)·연애 ③④·흑선 ②와 같은 관계표로 그 문장만 바꿈. 원국에 丑·戌이 다 있으면 축술미 삼형 1문장. 亥未(생지+고지)는 12/20 반합 규칙대로 제외. 점수·달력·다른 문단 무변경(문장만).
+// 근거: 未戌 형·丑戌未 삼형(m.cafe.daum.net/2040/MgSK/8617, masterseanchan.com/bazi-chou-xu-wei-penalty) · 子未 육해·원진(tools.devcomma.com/calculators/wonjinsal) · 반합은 왕지(子午卯酉)가 낀 쌍만(12/20 반합 규칙).
+const CY_T = { 10: ' 양이 관록궁(개)과 형(刑, 未戌)을 이루니, 일터의 묵은 마찰이나 미뤄 둔 의무·서류가 올해 다시 떠오르기 쉬워요. 되풀이되지 않게 문서로 정리해 두세요.',
+  0: ' 양이 관록궁(쥐)과 해(害)이자 원진(怨嗔, 子未)을 이루니, 상사나 동료와의 작은 오해가 말하지 않고 두면 커지기 쉬워요. 일찍 말하고 합의는 글로 남기세요.',
+  3: ' 양이 관록궁(토끼)과 반합(半合, 卯未, 목 방향)을 이루니, 큰 변화보다는 조용히 협력 쪽으로 끌리는 해예요. 이미 굴러가는 팀이나 프로젝트에 합류하기 좋아요.',
+  sam: ' 사주에 소(丑)와 개(戌)가 이미 있어 양이 오면 축술미 삼형(丑戌未 三刑)이 갖춰지니, 올해는 일터의 규칙·계약·의무를 특히 꼼꼼히 챙기세요.' };
+const CY_NONE = / 양이 관록궁과 충도 합도 이루지 않으니, 일에서의 변화는 당신이 스스로 선택하는 바에 달려 있어요\.$/;
+{ const _cy = CD.y27;
+  CD.y27 = function (X) { const out = _cy.apply(this, arguments);
+    try { const R = X.R, mb = R.P[1].b, bs = R.P.filter(Boolean).map(p => p.b), sam = bs.includes(1) && bs.includes(10); let t = out[0];
+      R.cyg = (CY_T[mb] ? mb : '-') + (sam ? 's' : '');
+      if (typeof t !== 'string') return out;
+      if (CY_T[mb] && CY_NONE.test(t)) t = t.replace(CY_NONE, CY_T[mb]);
+      if (sam) t += CY_T.sam;
+      return [t].concat(out.slice(1)); } catch (e) { return out; } }; }
+// 12/20 고도화 품질 순환(신년운세 ③, 점검 ③·⑪): 신년운세 2장 YD.branches·YD.animal이 未와 원국 지지 관계를 일부만 봄 — ① 子未를 해(害)로만 말하고 원진(怨嗔)은 빠짐 ② 亥를 卯와 같이 '나무 흐름(삼합)을 나눈다'고 말함(12/20 반합 규칙: 왕지 낀 쌍만 — 亥未는 생지+고지라 묶이지 않음) ③ 원국에 丑·戌이 다 있어도 축술미 삼형, 亥·卯가 다 있어도 해묘미 삼합 완성, 巳·午가 다 있어도 사오미 방합 완성을 말하지 않음 ④ 띠 문장(영·일)에서 戌띠가 '충도 합도 없는 중립'으로 나옴(한국어는 이미 형·파). 문장만 바꿈 — 점수·달력·다른 장 무변경.
+// 근거: 子未 육해·원진(tools.devcomma.com/calculators/wonjinsal) · 丑戌未 삼형(m.cafe.daum.net/2040/MgSK/8617, masterseanchan.com/bazi-chou-xu-wei-penalty) · 삼합·방합은 세 글자가 모두 있어야 완성, 반합은 왕지 낀 쌍(koreascience.kr/article/JAKO201815540967884.pdf, m.cafe.daum.net/2040/MgSK/6967).
+const YG3_T = {"rat":" 쥐와 양은 원진(怨嗔)이기도 해서, 서운한 일을 쌓아 두면 오래가요. 마음에 걸리는 일은 그 주 안에 꺼내 보세요.",
+ "pigRe":/는 미\(未\)와 나무의 흐름\(삼합\)을 함께 나눠요\. (.+)에서 천천히 착실한 성장을 기대할 수 있어요\.$/,
+ "pig":(a)=>`는 미(未)와 같은 나무 삼합(亥卯未)의 식구지만, 가운데 묘(卯)가 없어 합으로 묶이지는 않아요. ${a}에서는 강한 끌림보다 은근히 뒤를 받쳐 주는 정도의 성장을 기대해 보세요.`,
+ "sam":"원국에 축(丑)과 술(戌)이 모두 있어서, 2027년의 미(未)가 들어오면 축술미 삼형(三刑)이 완성돼요. 규칙·계약·맡은 책임을 한 해 내내 꼼꼼히 챙기고, 약속은 글로 남겨 두세요.",
+ "trio":"원국에 해(亥)와 묘(卯)가 모두 있어서, 2027년의 미(未)가 해묘미 목국(木局) 삼합을 완성해요. 한 해 동안 나무 기운이 모여 배움·성장·새 계획에 힘이 실려요.",
+ "bang":"원국에 사(巳)와 오(午)가 모두 있어서, 2027년의 미(未)가 사오미 남방 화(火) 방합을 완성해요. 올해 천간의 정화(丁火)와 함께 불 기운이 한 해에서 가장 크게 울려요.",
+ "aDogOld":null,
+ "aDog":null,
+ "aRatOld":"당신의 띠와 미(未)는 해(害)의 관계예요. 가족 간의 엇갈림은 미리미리 풀어두는 것이 좋아요.",
+ "aRat":" 원진(怨嗔)이기도 해서 작은 서운함이 생각보다 오래가요.",
+ "aPigOld":"당신의 띠는 미(未)와 같은 나무 삼합의 한 팀이에요. 이 해는 당신에게 맞바람이 아니라, 뒤에서 밀어주는 바람이 되어줄 거예요.",
+ "aPig":"당신의 띠는 미(未)와 같은 나무 삼합의 식구지만, 가운데 묘(卯)가 없어 단단히 묶이지는 않아요. 이 해는 맞바람은 아니고, 살짝 등을 받쳐 주는 정도의 바람이에요."};
+{ const _yb = YD.branches, _ya = YD.animal, YG3_REL = b => b === 7 || b === 1 || HARM[b] === 7 || b === 11 || b === 3 || YD_HAI[b] === 7 || b === 10;
+  YD.branches = function (X) { const out = _yb.apply(this, arguments);
+    try { const R = X.R, ps = R.P.filter(Boolean), bs = ps.map(p => p.b), rel = ps.filter(p => YG3_REL(p.b)); let res = out.slice(), ratDone = false;
+      if (rel.length === out.length) rel.forEach((p, k) => { if (typeof res[k] !== 'string') return;
+        if (p.b === 0 && !ratDone) { res[k] = res[k] + YG3_T.rat; ratDone = true; }
+        else if (p.b === 11 && YG3_T.pigRe.test(res[k])) res[k] = res[k].replace(YG3_T.pigRe, (m, a) => YG3_T.pig(a)); });
+      const add = []; if (bs.includes(1) && bs.includes(10)) add.push(YG3_T.sam); if (bs.includes(11) && bs.includes(3)) add.push(YG3_T.trio); if (bs.includes(5) && bs.includes(6)) add.push(YG3_T.bang);
+      R.yg3 = add.length; return add.length && rel.length ? res.concat(add) : res; } catch (e) { return out; } };
+  YD.animal = function (X) { const out = _ya.apply(this, arguments);
+    try { const yb = X.R.P[0].b; let t = out[0]; if (typeof t !== 'string') return out;
+      if (yb === 10 && YG3_T.aDogOld && t.includes(YG3_T.aDogOld)) t = t.replace(YG3_T.aDogOld, YG3_T.aDog);
+      else if (yb === 0 && t.includes(YG3_T.aRatOld)) t = t.replace(YG3_T.aRatOld, YG3_T.aRatOld + YG3_T.aRat);
+      else if (yb === 11 && t.includes(YG3_T.aPigOld)) t = t.replace(YG3_T.aPigOld, YG3_T.aPig);
+      t = t.replace(/태어나셨어요\.(?=\S)/, '태어나셨어요. ').replace(/([.다요])(?=2027년 생일)/, '$1 ');
+      return [t].concat(out.slice(1)); } catch (e) { return out; } }; }
+/* 12/20 품질(신년운세 세 바퀴째): 2장 기둥·지장간 문단의 '나의'를 다른 문단과 같은 '당신의'로, 일지 관계는 위 상자와 같은 말이라 기둥별 목록에서는 빼기(쥐·양 원진 꼬리만 남김) */
+{ const _yp = YD.pillars, _yh = YD.hidden, _ybr = YD.branches,
+    YOU = t => typeof t === 'string' ? t.replace(/나의 /g, '당신의 ').replace(/나 자신/g, '당신 자신').replace(/나에게/g, '당신에게').replace(/나를 /g, '당신을 ').replace(/내가 직접 /g, '직접 ') : t;
+  YD.pillars = function (X) { return _yp.apply(this, arguments).map(YOU); };
+  YD.hidden = function (X) { return _yh.apply(this, arguments).map(YOU); };
+  YD.branches = function (X) { const out = _ybr.apply(this, arguments);
+    try { const gr = X.Y && X.Y.gr; if (!['harm', 'clash', 'same', 'hai', 'pen'].includes(gr)) return out;
+      return out.map(t => { if (typeof t !== 'string' || !t.startsWith('당신의 일주 지지')) return t; const k = t.indexOf('쥐와 양은 원진'); return k >= 0 ? t.slice(k).replace('쥐와 양은 원진', '일지의 쥐와 올해의 양은 원진') : null; }).filter(t => t !== null); } catch (e) { return out; } };
+  const _ybr2 = YD.branches, PIG = /^(당신의 \S+ 지지 해\(돼지\))는 미\(未\)와 같은 나무 삼합\(亥卯未\)의 식구지만, 가운데 묘\(卯\)가 없어 합으로 묶이지는 않아요\. (.+?)에서는 강한 끌림보다 은근히 뒤를 받쳐 주는 정도의 성장을 기대해 보세요\.$/;
+  YD.branches = function (X) { const out = _ybr2.apply(this, arguments); try { let n = 0; return out.map(t => { if (typeof t !== 'string') return t; const m = t.match(PIG); if (!m) return t; return n++ ? `${m[1]}도 같은 식구라, ${m[2]}에서도 은근한 뒷받침 정도를 기대해 보세요.` : t; }); } catch (e) { return out; } }; }
 build(start);
 
 }</script>
