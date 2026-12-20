@@ -163,7 +163,13 @@ details{border-color:var(--line)}summary{color:var(--moon)}
 
 <!-- hB-hero --><header class="hv"><div class="in"><div class="brand"><span class="mark" aria-hidden="true"></span>Korean Saju Reading</div>
 <p class="kick">Korean Saju · built from your birth minute</p><h1>What do you want to know?</h1>
-<a class="free1" href="/free/2027/?ref=en_home_free"><b>Free first:</b> your 2027 card in 30 seconds, no payment <span aria-hidden="true">→</span></a>
+<a class="free1" href="/free/2027/?ref=en_home_free"><b>Free first:</b> your 2027 card in 30 seconds, no payment <span aria-hidden="true">→</span></a><script>/* ih1 */(function(){try{var q=new URLSearchParams(location.search),c=function(v){return String(v||'').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,40)},r=c(q.get('ref')||q.get('utm_source'));
+try{r=sessionStorage.getItem('dref')||r}catch(x){}
+if(!/^ig(_en|$)/.test(r))return;var a=document.querySelector('a.free1');if(!a)return;
+var T={'birth-hour':'You saw the birth-hour post. See what your own birth hour adds to 2027,','zodiac-vs-daymaster':'Your zodiac animal is only one of eight characters. See your real 2027 sign,','eight-characters':'Find your eight characters and your 2027 card,','winter-born':'Born in winter? See how your season colors 2027,','result-sora':'Want a result card like that one? Get your own 2027 card,'};
+var k=r.replace(/^ig_en_?/,''),t=T[k]||'From Instagram? Start with your free 2027 card,';
+a.innerHTML='<b>Free:</b> '+t+' 30 seconds, no payment <span aria-hidden="true">→</span>';
+a.href='/free/2027/?ref=en_ig_free';a.setAttribute('data-ih1',k||'ig');}catch(e){}})();</script>
 <div class="tiles"><a href="order.html#love"><img src="img/t-love.webp" alt="" width="360" height="360"><span>My love life<em>Love · $14</em></span></a><a href="order.html#wealth"><img src="img/t-money.webp" alt="" width="360" height="360"><span>My money<em>Wealth · $14</em></span></a><a href="order.html#career"><img src="img/t-career.webp" alt="" width="360" height="360"><span>My work<em>Career · $14</em></span></a><a href="order.html#glance"><img src="img/t-year.webp" alt="" width="360" height="360"><span>My 2027<em>From $3</em></span></a></div>
 <div class="more"><a href="order.html#compat">Compatibility · $14</a><a href="order.html#pick3">Any 3 · $24</a><a href="#readings">All readings</a></div>
 <p class="fine2">Every reading is calculated from your own birth date, time and place. Illustrations generated with AI.</p>
