@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
 Sitemap: https://sajudelo.com/sitemap.xml
+Sitemap: https://sajudelo.com/sitemap-ko.xml
