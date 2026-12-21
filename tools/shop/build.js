@@ -71,8 +71,8 @@ function sectionKo() {
       : it.try ? `<div class="sk-tile shp-card has-try" data-tags="${it.tags.join(' ')}" data-id="${it.id}"><a class="sk-tile-a" href="${withRef(it.href, R)}">${inner}</a>${tryBtn(it)}</div>`
       : `<a class="sk-tile shp-card" data-tags="${it.tags.join(' ')}" data-id="${it.id}" href="${withRef(it.href, R)}">${inner}</a>`;
   };
-  const bundleTile = L.bundles.map(b => `<a class="sk-tile sk-bundle shp-card" data-tags="love year" data-id="bundle" href="${withRef(b.href, R)}"><span class="sk-cov sk-cov2"><img src="/shop/cover/spouse.webp" alt="" width="640" height="640" loading="lazy"><img src="/shop/cover/year.webp" alt="" width="640" height="640" loading="lazy"></span>
-<span class="sk-tn">${esc(b.name)}</span><span class="sk-tq">두 개 같이 받으면 4,900원 아껴요</span><span class="sk-row"><span class="sk-price">${esc(b.price.replace('함께 ', ''))}</span><span class="sk-was">${esc(b.was.replace('따로 사면 ', ''))}</span><span class="sk-badge is-deal">묶음 할인</span></span></a>`).join('');
+  const bundleTile = L.bundles.map(b => `<a class="sk-tile sk-bundle shp-card" data-tags="${esc(b.tags || 'love year')}" data-id="${esc(b.id || 'bundle')}" href="${withRef(b.href, R)}"><span class="sk-cov sk-cov2">${(b.covers || ['spouse', 'year']).map(c => `<img src="/shop/cover/${c}.webp" alt="" width="640" height="640" loading="lazy">`).join('')}</span>
+<span class="sk-tn">${esc(b.name)}</span><span class="sk-tq">${esc(b.tq || '두 개 같이 받으면 4,900원 아껴요')}</span><span class="sk-row"><span class="sk-price">${esc(b.price.replace(/^(함께|한 번에) /, ''))}</span><span class="sk-was">${esc(b.was.replace('따로 사면 ', ''))}</span><span class="sk-badge is-deal">묶음 할인</span></span></a>`).join('');
   const tiles = all.filter(i => !i.soon).map(tile).join('\n') + '\n' + bundleTile + '\n' + all.filter(i => i.soon).map(tile).join('\n');
   const free = L.free.map(f => `<a class="sk-free" href="${withRef(f.href, R)}"><b>${esc(f.title)}</b><span>${esc(f.sub)}</span><i aria-hidden="true">→</i></a>`).join('');
   const crew = ['yeon', 'seon', 'kkebi'].map(k => { const w = L.who[k]; const role = { yeon: '연애·궁합·배우자', seon: '신년운세·직업·성격', kkebi: '재물·사업' }[k];
