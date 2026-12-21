@@ -165,21 +165,27 @@ var ORDER=['love','money','work','helper'];
 var SE={甲:'Wood',乙:'Wood',丙:'Fire',丁:'Fire',戊:'Earth',己:'Earth',庚:'Metal',辛:'Metal',壬:'Water',癸:'Water'};
 var AN={子:'Rat',丑:'Ox',寅:'Tiger',卯:'Rabbit',辰:'Dragon',巳:'Snake',午:'Horse',未:'Goat',申:'Monkey',酉:'Rooster',戌:'Dog',亥:'Pig'};
 var DO={love:'A good day for a first message, a date, or saying what you feel.',money:'A good day to negotiate, send an invoice, or sort a money decision.',work:'A good day for an interview, an exam, a pitch, or deep focus.',helper:'A good day to ask for advice, a favor or an introduction.'};
+var DOW={love:'Still the strongest day for love in this stretch, with one catch noted below. Reach out, but keep plans light.',money:'Still the strongest money day in this stretch, with one catch noted below. Good for a decision, but read the fine print first.',work:'Still the strongest work day in this stretch, with one catch noted below. Go ahead, and leave some slack in the schedule.',helper:'Still the strongest day to ask for help in this stretch, with one catch noted below. Ask, and confirm the time and place.'};
+var DOQ={love:'The best of a quiet stretch for love. A short, easy message fits better than a big move.',money:'The best of a quiet stretch for money. Good for small sorting, not big commitments.',work:'The best of a quiet stretch for work. Good for steady progress rather than a big launch.',helper:'The best of a quiet stretch for help. A light check-in fits better than a big ask.'};
+var LOWOK={love:'The lowest score in this stretch, but still a steady day. Nothing to avoid; just save the big talk for a brighter day.',money:'The lowest score in this stretch, but still a steady day. Fine for routine spending; save big decisions for a brighter day.',work:'The lowest score in this stretch, but still a steady day. Keep working as usual; save the big push for a brighter day.',helper:'The lowest score in this stretch, but still a steady day. Fine for everyday asks; save the big favor for a brighter day.'};
+function warnOf(x){return !!(x.rel||x.gm||x.why.indexOf('clash')>=0)}
+function doFor(x,t){return band(x.s)===0?DOQ[t]:warnOf(x)?DOW[t]:DO[t]}
+function lowFor(x,t){return band(x.s)>0?LOWOK[t]:LOWTIP[t]}
 var LOWTIP={love:'Keep plans easy and expectations light.',money:'Hold off on big purchases or signing.',work:'Review and tidy instead of starting something big.',helper:'Lean on your own rhythm today.'};
 var WHY={stem:function(t,e){return "the day's stem is "+e+", your "+NAME[t].toLowerCase()+" element"},
  branch:function(t,e){return "the day's branch carries "+e+", your "+NAME[t].toLowerCase()+" element"},
  harmony:function(){return "the day's branch pairs with your own day branch"},
- clash:function(){return "the day's branch clashes with your day branch"},
+ clash:function(t){return {love:"the day's branch clashes with your spouse seat (day branch), so moods can swing fast; don't test each other",money:"the day's branch clashes with your day branch, so money tends to move out fast; hold off on impulse buys",work:"the day's branch clashes with your day branch, so plans can change suddenly; leave slack in your schedule",helper:"the day's branch clashes with your day branch, so plans with others can shift; confirm times and places"}[t]},
  peach:function(){return "a peach-blossom day for you"},
  noble:function(){return "a noble-helper day in your chart"},
  output:function(){return "your creative energy feeds money"},
  support:function(){return "support energy backs your work"},
- month:function(t,e){return "the month's energy also carries "+e}};
+ month:function(t,e){return "this month's energy carries "+e+", which lifts the day a little"}};
 var REL={wonjin:function(t){return "the day's branch and "+(t==='love'?'your spouse seat (day branch)':'your day branch')+" are a wonjin (resentment) pair, so small misreadings come easily"},
  punish:function(t){return "the day's branch and "+(t==='love'?'your spouse seat (day branch)':'your day branch')+" form a punishment pair (hyeong), so double-check details"},
  self:function(t){return "the day repeats "+(t==='love'?'your spouse seat (day branch)':'your day branch')+", a self-punishment branch, so watch for overthinking"}};
 var GM=function(t){return "the day's branch is one of the two empty (gongmang) branches of your day pillar, so "+(t==='love'?'plans can fizzle; keep expectations light':'effort can come back lighter than hoped')};
-function why(r,t){var ks=r.why.slice(),w=[];if(ks.indexOf('stem')>=0&&ks.indexOf('branch')>=0){w.push("both the day's stem and branch carry "+r.el+", your "+NAME[t].toLowerCase()+" element");ks=ks.filter(function(k){return k!=='stem'&&k!=='branch'})}w=w.concat(ks.map(function(k){return WHY[k](t,r.el)}));if(r.rel)w.push(REL[r.rel](t));if(r.gm)w.push(GM(t));if(!w.length)w=['the day runs on '+SE[r.gz[0]]+' and neither feeds nor blocks your '+r.el+' '+NAME[t].toLowerCase()+' element'];var s=w.join('; ');return s.charAt(0).toUpperCase()+s.slice(1)+'.'}
+function why(r,t){var ks=r.why.slice(),w=[];if(ks.indexOf('stem')>=0&&ks.indexOf('branch')>=0){w.push("both the day's stem and branch carry "+r.el+", your "+NAME[t].toLowerCase()+" element");ks=ks.filter(function(k){return k!=='stem'&&k!=='branch'})}w=w.concat(ks.map(function(k){return WHY[k](t,r.el)}));if(r.rel)w.push(REL[r.rel](t));if(r.gm)w.push(GM(t));if(w.length===1&&r.why.length===1&&r.why[0]==='month')w=['the day itself neither feeds nor blocks your '+NAME[t].toLowerCase()+' element ('+r.el+'), but the month\'s energy carries '+r.el+', which lifts the day a little'];if(!w.length)w=['the day runs on '+SE[r.gz[0]]+' and neither feeds nor blocks your '+r.el+' '+NAME[t].toLowerCase()+' element'];var s=w.join('; ');return s.charAt(0).toUpperCase()+s.slice(1)+'.'}
 function band(s){return s>=62?2:s>=44?1:0}
 function hours(h){var a=h.split('~').map(Number);function f(x){x=x%24;return (x%12||12)+(x<12?' am':' pm')}return f(a[0])+' – '+f(a[1])}
 function dObj(s){var p=s.split('-').map(Number);return new Date(p[0],p[1]-1,p[2])}
@@ -254,7 +260,7 @@ function sorted(L){return L.slice().sort(function(a,c){return c.s-a.s||a.date.lo
 function topic(t){var L=R.data[t],N=R.N,top=sorted(L),k=N===7?2:3,best=top.slice(0,k),low=top.slice(-2).reverse();
  $('bh').textContent='Your best '+(k===2?'2':'3')+' days for '+NAME[t].toLowerCase();
  $('bs').textContent=N===7?'Out of the next 7 days.':'Out of the next 30 days.';
- $('best').innerHTML=best.map(function(x,i){return '<article class="bd"><div class="sc">'+x.s+'</div><div class="rk">'+['BEST DAY','SECOND BEST','THIRD BEST'][i]+'</div><h3>'+nice(x.date)+'</h3><div class="hr">Best hours: '+hours(x.hour)+'</div><p>'+DO[t]+'</p><p class="why">Why: '+why(x,t)+'</p></article>'}).join('');
+ $('best').innerHTML=best.map(function(x,i){return '<article class="bd"><div class="sc">'+x.s+'</div><div class="rk">'+['BEST DAY','SECOND BEST','THIRD BEST'][i]+'</div><h3>'+nice(x.date)+'</h3><div class="hr">Best hours: '+hours(x.hour)+'</div><p>'+doFor(x,t)+'</p><p class="why">Why: '+why(x,t)+'</p></article>'}).join('');
  document.querySelectorAll('.bd').forEach(function(el,i){setTimeout(function(){el.classList.add('on')},RM?0:80+i*160)});
  $('ch').textContent=N===7?'All 7 days':'Your 30-day calendar';
  $('cs').textContent=N===7?'Tap a day to see its score and best hours.':'Gold = bright, teal = steady, dark = breather. Tap any day.';
@@ -268,7 +274,7 @@ function topic(t){var L=R.data[t],N=R.N,top=sorted(L),k=N===7?2:3,best=top.slice
   $('dayd').innerHTML='<b>'+nice(x.date)+' · '+x.s+' · '+['Breather','Steady','Bright'][band(x.s)]+'</b><br>Best hours: '+hours(x.hour)+'<br>'+why(x,t)}
  document.querySelectorAll('#chart [data-i]').forEach(function(e){e.onclick=function(){pick(+e.dataset.i)};e.onkeydown=function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();pick(+e.dataset.i)}}});
  pick(L.indexOf(best[0]));
- $('low').innerHTML=low.map(function(x){return '<div><b>'+nice(x.date)+' · '+x.s+'</b><br>'+LOWTIP[t]+'</div>'}).join('')}
+ $('low').innerHTML=low.map(function(x){return '<div><b>'+nice(x.date)+' · '+x.s+'</b><br>'+lowFor(x,t)+'<br><span class="why">Why: '+why(x,t)+'</span></div>'}).join('')}
 $('ics').onclick=function(){var ev=[],k=R.N===7?2:3;
  R.t.forEach(function(t){sorted(R.data[t]).slice(0,k).forEach(function(x){var h=x.hour.split('~').map(Number),d=x.date.replace(/-/g,''),p=function(n){return String(n%24).padStart(2,'0')};
   ev.push(['BEGIN:VEVENT','UID:'+d+'-'+t+'-'+R.key.slice(0,8)+'@sajudelo.com','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART:'+d+'T'+p(h[0])+'0000','DTEND:'+d+'T'+(h[1]===24||h[1]===0?'235900':p(h[1])+'0000'),'SUMMARY:Best day for '+NAME[t].toLowerCase()+' ('+x.s+')','DESCRIPTION:'+DO[t].replace(/,/g,'\\,')+' Red Thread · sajudelo.com/today/','END:VEVENT'].join('\r\n'))})});

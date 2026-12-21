@@ -173,21 +173,27 @@ var ORDER=['love','money','work','helper'];
 var SE={甲:'Wood',乙:'Wood',丙:'Fire',丁:'Fire',戊:'Earth',己:'Earth',庚:'Metal',辛:'Metal',壬:'Water',癸:'Water'};
 var AN={子:'Rat',丑:'Ox',寅:'Tiger',卯:'Rabbit',辰:'Dragon',巳:'Snake',午:'Horse',未:'Goat',申:'Monkey',酉:'Rooster',戌:'Dog',亥:'Pig'};
 var DO={love:'最初のメッセージ、デート、気持ちを伝えるのにいい日。',money:'交渉、請求、お金の決めごとにいい日。',work:'面接、試験、提案、集中作業にいい日。',helper:'相談、お願い、紹介を頼むのにいい日。'};
+var DOW={love:'この期間で恋愛にいちばん強い日ですが、下に注意点がひとつあります。連絡はしつつ、約束は軽めに。',money:'この期間で金運にいちばん強い日ですが、下に注意点がひとつあります。決めごとはいいですが、細かい条件を先に確認して。',work:'この期間で仕事にいちばん強い日ですが、下に注意点がひとつあります。進めてOK、ただ予定に余裕を。',helper:'この期間で人に頼るのにいちばん強い日ですが、下に注意点がひとつあります。お願いはしつつ、時間と場所をもう一度確認して。'};
+var DOQ={love:'恋愛は静かな期間の中でいちばんいい日。大きな一歩より、短く気軽なメッセージが合います。',money:'金運は静かな期間の中でいちばんいい日。大きな決断より、小さな整理に向いています。',work:'仕事は静かな期間の中でいちばんいい日。大きな始動より、着実に進めるのに向いています。',helper:'人の助けは静かな期間の中でいちばんいい日。大きなお願いより、軽い声かけが合います。'};
+var LOWOK={love:'この期間でいちばん低いスコアですが、ふだん通りの日です。避けることはなく、大事な話だけ明るい日に。',money:'この期間でいちばん低いスコアですが、ふだん通りの日です。日常の出費は問題なし、大きな決断だけ明るい日に。',work:'この期間でいちばん低いスコアですが、ふだん通りの日です。いつも通り進めて、大きな勝負だけ明るい日に。',helper:'この期間でいちばん低いスコアですが、ふだん通りの日です。日常の頼みごとは問題なし、大きなお願いだけ明るい日に。'};
+function warnOf(x){return !!(x.rel||x.gm||x.why.indexOf('clash')>=0)}
+function doFor(x,t){return band(x.s)===0?DOQ[t]:warnOf(x)?DOW[t]:DO[t]}
+function lowFor(x,t){return band(x.s)>0?LOWOK[t]:LOWTIP[t]}
 var LOWTIP={love:'予定は気楽に、期待は軽めに。',money:'大きな買い物や契約は見送って。',work:'大きく始めるより見直しと整理を。',helper:'今日は自分のペースで。'};
 var WHY={stem:function(t,e){return "その日の天干が「"+ELJ[e]+"」、あなたの"+NAME[t]+"の五行"},
  branch:function(t,e){return "その日の地支が「"+ELJ[e]+"」を持ち、あなたの"+NAME[t]+"の五行と同じ"},
  harmony:function(){return "その日の地支があなたの日支と六合"},
- clash:function(){return "その日の地支があなたの日支と冲"},
+ clash:function(t){return {love:"その日の地支があなたの日支（配偶者の座）と冲し、気持ちが揺れやすい。相手を試すような言葉は控えて",money:"その日の地支があなたの日支と冲し、お金が出ていきやすい。衝動買いは先送りに",work:"その日の地支があなたの日支と冲し、予定が急に変わりやすい。スケジュールに余裕を",helper:"その日の地支があなたの日支と冲し、人との約束が変わりやすい。時間と場所をもう一度確認して"}[t]},
  peach:function(){return "あなたの桃花の日"},
  noble:function(){return "あなたの天乙貴人の日"},
  output:function(){return "表現の気が金運を後押し"},
  support:function(){return "支えの気が仕事を後押し"},
- month:function(t,e){return "その月の気も「"+ELJ[e]+"」"}};
+ month:function(t,e){return "その月の気が「"+ELJ[e]+"」で、少し後押し"}};
 var REL={wonjin:function(t){return "その日の地支が"+(t==='love'?'あなたの日支（配偶者の座）':'あなたの日支')+"と怨嗔（えんしん）で、小さな誤解が生まれやすい"},
  punish:function(t){return "その日の地支が"+(t==='love'?'あなたの日支（配偶者の座）':'あなたの日支')+"と刑で、約束や書類はもう一度確認を"},
  self:function(t){return "その日の地支が"+(t==='love'?'あなたの日支（配偶者の座）':'あなたの日支')+"と同じ字の自刑で、考え込みやすい"}};
 var GM=function(t){return "その日の地支が日柱の空亡（くうぼう）にあたり、"+(t==='love'?'約束が立ち消えになりやすい':'頑張りが空回りしやすい')};
-function why(r,t){var ks=r.why.slice(),w=[];if(ks.indexOf('stem')>=0&&ks.indexOf('branch')>=0){w.push("天干も地支も「"+ELJ[r.el]+"」で、あなたの"+NAME[t]+"の五行");ks=ks.filter(function(k){return k!=='stem'&&k!=='branch'})}w=w.concat(ks.map(function(k){return WHY[k](t,r.el)}));if(r.rel)w.push(REL[r.rel](t));if(r.gm)w.push(GM(t));if(!w.length)w=['その日は「'+ELJ[SE[r.gz[0]]]+'」で、あなたの'+NAME[t]+'の五行「'+ELJ[r.el]+'」を強めも弱めもしない'];return w.join('、')+'。'}
+function why(r,t){var ks=r.why.slice(),w=[];if(ks.indexOf('stem')>=0&&ks.indexOf('branch')>=0){w.push("天干も地支も「"+ELJ[r.el]+"」で、あなたの"+NAME[t]+"の五行");ks=ks.filter(function(k){return k!=='stem'&&k!=='branch'})}w=w.concat(ks.map(function(k){return WHY[k](t,r.el)}));if(r.rel)w.push(REL[r.rel](t));if(r.gm)w.push(GM(t));if(w.length===1&&r.why.length===1&&r.why[0]==='month')w=['その日自体はあなたの'+NAME[t]+'の五行「'+ELJ[r.el]+'」を強めも弱めもしませんが、その月の気が「'+ELJ[r.el]+'」で、少し後押ししています'];if(!w.length)w=['その日は「'+ELJ[SE[r.gz[0]]]+'」で、あなたの'+NAME[t]+'の五行「'+ELJ[r.el]+'」を強めも弱めもしない'];return w.join('、')+'。'}
 function band(s){return s>=62?2:s>=44?1:0}
 function hours(h){return hoursJ(h)}
 function dObj(s){var p=s.split('-').map(Number);return new Date(p[0],p[1]-1,p[2])}
@@ -262,7 +268,7 @@ function sorted(L){return L.slice().sort(function(a,c){return c.s-a.s||a.date.lo
 function topic(t){var L=R.data[t],N=R.N,top=sorted(L),k=N===7?2:3,best=top.slice(0,k),low=top.slice(-2).reverse();
  $('bh').textContent=NAME[t]+'の一番いい'+(k===2?'2':'3')+'日';
  $('bs').textContent=N===7?'これから7日のうち。':'これから30日のうち。';
- $('best').innerHTML=best.map(function(x,i){return '<article class="bd"><div class="sc">'+x.s+'</div><div class="rk">'+['ベストの日','2番目','3番目'][i]+'</div><h3>'+nice(x.date)+'</h3><div class="hr">いい時間帯：'+hours(x.hour)+'</div><p>'+DO[t]+'</p><p class="why">理由：'+why(x,t)+'</p></article>'}).join('');
+ $('best').innerHTML=best.map(function(x,i){return '<article class="bd"><div class="sc">'+x.s+'</div><div class="rk">'+['ベストの日','2番目','3番目'][i]+'</div><h3>'+nice(x.date)+'</h3><div class="hr">いい時間帯：'+hours(x.hour)+'</div><p>'+doFor(x,t)+'</p><p class="why">理由：'+why(x,t)+'</p></article>'}).join('');
  document.querySelectorAll('.bd').forEach(function(el,i){setTimeout(function(){el.classList.add('on')},RM?0:80+i*160)});
  $('ch').textContent=N===7?'7日間のスコア':'30日カレンダー';
  $('cs').textContent=N===7?'日をタップするとスコアといい時間帯が出ます。':'金＝明るい日、青緑＝安定、暗い色＝ひと息。日をタップしてください。';
@@ -276,7 +282,7 @@ function topic(t){var L=R.data[t],N=R.N,top=sorted(L),k=N===7?2:3,best=top.slice
   $('dayd').innerHTML='<b>'+nice(x.date)+' · '+x.s+' · '+['ひと息','安定','明るい'][band(x.s)]+'</b><br>いい時間帯：'+hours(x.hour)+'<br>'+why(x,t)}
  document.querySelectorAll('#chart [data-i]').forEach(function(e){e.onclick=function(){pick(+e.dataset.i)};e.onkeydown=function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();pick(+e.dataset.i)}}});
  pick(L.indexOf(best[0]));
- $('low').innerHTML=low.map(function(x){return '<div><b>'+nice(x.date)+' · '+x.s+'</b><br>'+LOWTIP[t]+'</div>'}).join('')}
+ $('low').innerHTML=low.map(function(x){return '<div><b>'+nice(x.date)+' · '+x.s+'</b><br>'+lowFor(x,t)+'<br><span class="why">理由：'+why(x,t)+'</span></div>'}).join('')}
 $('ics').onclick=function(){var ev=[],k=R.N===7?2:3;
  R.t.forEach(function(t){sorted(R.data[t]).slice(0,k).forEach(function(x){var h=x.hour.split('~').map(Number),d=x.date.replace(/-/g,''),p=function(n){return String(n%24).padStart(2,'0')};
   ev.push(['BEGIN:VEVENT','UID:'+d+'-'+t+'-'+R.key.slice(0,8)+'@sajudelo.com','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART:'+d+'T'+p(h[0])+'0000','DTEND:'+d+'T'+(h[1]===24||h[1]===0?'235900':p(h[1])+'0000'),'SUMMARY:'+NAME[t]+'のいい日 ('+x.s+')','DESCRIPTION:'+DO[t].replace(/,/g,'\\,')+' Red Thread · sajudelo.com/ja/today/','END:VEVENT'].join('\r\n'))})});
