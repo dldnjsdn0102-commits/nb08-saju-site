@@ -202,7 +202,7 @@ function JS(w){var c=w.charCodeAt(w.length-1)-44032;return c>=0&&c<11172&&c%28?'
 var WHY={stem:function(t,e){return "오늘의 천간이 "+e+" 기운으로, 내 사주에서 "+NAME[t]+JS(NAME[t])+" 뜻하는 오행이에요"},
  branch:function(t,e){return "오늘의 지지가 "+e+" 기운을 가져서 내 "+NAME[t]+" 오행과 같아요"},
  harmony:function(){return "오늘의 지지가 내 일지와 육합(잘 맞는 짝)이에요"},
- clash:function(){return "오늘의 지지가 내 일지와 충이라 조금 감점했어요"},
+ clash:function(t){return {love:"오늘의 지지가 내 일지(배우자 자리)와 충이라 감정이 쉽게 출렁여요. 서로 떠보는 말은 피하세요",money:"오늘의 지지가 내 일지와 충이라 돈이 빨리 나가기 쉬워요. 충동구매는 미루세요",work:"오늘의 지지가 내 일지와 충이라 계획이 갑자기 바뀌기 쉬워요. 일정에 여유를 두세요",helper:"오늘의 지지가 내 일지와 충이라 사람과의 약속이 바뀌기 쉬워요. 시간과 장소를 한 번 더 확인하세요"}[t]},
  peach:function(){return "나에게 도화 날이라 매력이 잘 드러나요"},
  noble:function(){return "내 사주의 천을귀인 날이에요"},
  output:function(){return "표현의 기운이 재물을 밀어 줘요"},
@@ -212,6 +212,13 @@ var REL={wonjin:function(t){return "오늘의 지지가 "+(t==='love'?'내 일�
  punish:function(t){return "오늘의 지지가 "+(t==='love'?'내 일지(배우자 자리)':'내 일지')+"와 형(刑)이라 일이 꼬이기 쉬워요. 약속과 서류는 한 번 더 확인하세요"},
  self:function(t){return "오늘의 지지가 "+(t==='love'?'내 일지(배우자 자리)':'내 일지')+"와 같은 글자로 자형(自刑)이라 혼자 생각이 많아지기 쉬워요"}};
 var GM=function(t){return "오늘의 지지가 내 일주의 공망(空亡)이라 "+(t==='love'?'약속이나 연락이 흐지부지되기 쉬워요. 기대는 가볍게 두세요':'애쓴 만큼 채워지지 않기 쉬워요. 큰 결정보다 준비와 정리에 좋은 날이에요')};
+var LW={love:['무난하지만 아래 조심할 점이 하나 있어요. 말은 짧고 다정하게.','따뜻한 기운이 있지만 아래 조심할 점이 하나 있어요. 연락은 하되 약속은 가볍게.'],
+ money:['무난하지만 아래 조심할 점이 하나 있어요. 계획대로 쓰고 숫자는 한 번 더 확인하세요.','돈 정리에 좋은 기운이지만 아래 조심할 점이 하나 있어요. 요청은 하되 세부 사항을 확인하세요.'],
+ work:['꾸준히 나아가지만 아래 조심할 점이 하나 있어요. 보내기 전에 한 번 더 확인하세요.','집중이 잘되지만 아래 조심할 점이 하나 있어요. 어려운 일을 하고 두 번 확인하세요.'],
+ helper:['무난하지만 아래 조심할 점이 하나 있어요. 짧고 분명한 감사 인사가 좋아요.','도움이 가까이 있지만 아래 조심할 점이 하나 있어요. 분명하게 부탁하고 내용을 확인하세요.']};
+var LP={love:'마음이 쉬어 가는 날이지만 아래 좋은 점이 하나 있어요. 억지로 밀지 않아도 돼요.',money:'지갑이 쉬어 가는 날이지만 아래 좋은 점이 하나 있어요. 작은 일만 처리하세요.',work:'쉬어 가는 날이지만 아래 좋은 점이 하나 있어요. 점검과 작은 마무리에 쓰세요.',helper:'쉬어 가는 날이지만 아래 좋은 점이 하나 있어요. 작은 부탁은 통할 수 있어요.'};
+// 12/22 고도화(무료 오늘의 운세 ⑦): 영어판과 같은 기준. 점수·띠 무변경
+function lineFor(t,b,ks,r){var warn=r.rel||r.gm||ks.indexOf('clash')>=0,pos=ks.some(function(k){return k!=='clash'});if(warn&&b>0)return LW[t][b-1];if(b===0&&pos)return LP[t];return LINES[t][b]}
 function band(s){return s>=62?2:s>=44?1:0}
 var BT=['쉬어 가기','무난','밝음'],BC=['t-lo','t-mid','t-hi'],BCOL=['#a59c8e','#90d3ca','#e2b866'];
 function hours(h){return hoursJ(h)}
@@ -254,10 +261,10 @@ function show(p,scroll){me=p;var inp=input(p);setSeat(inp);var day=new Date(now.
  $('h2day').textContent=(off?'내일':'오늘')+', '+D[1]+'월 '+D[2]+'일';
  var best=null,html='';
  window.TIMING.TOPICS.forEach(function(t){var r=window.TIMING.today(inp,t,D);last[t]=r;var b=band(r.s);
-  var ks=r.why.filter(function(k){return k!=='month'}),why=[];if(ks.indexOf('stem')>=0&&ks.indexOf('branch')>=0){why.push("오늘의 천간과 지지가 모두 "+ELN[r.el]+" 기운으로, 내 "+NAME[t]+" 오행이에요");ks=ks.filter(function(k){return k!=='stem'&&k!=='branch'})}why=why.concat(ks.map(function(k){return WHY[k](t,ELN[r.el])})).slice(0,(r.rel||r.gm)?1:2);if(r.rel)why.push(REL[r.rel](t));if(r.gm)why.push(GM(t));
-  if(!why.length)why=['오늘은 '+ELJ[SE[r.gz[0]]]+' 기운의 날로, 내 '+NAME[t]+' 오행('+ELN[r.el]+')을 세게도 약하게도 하지 않는 조용한 날이에요'];
+  var ks=r.why.filter(function(k){return k!=='month'}),ks0=ks.slice(),why=[];if(ks.indexOf('stem')>=0&&ks.indexOf('branch')>=0){why.push("오늘의 천간과 지지가 모두 "+ELN[r.el]+" 기운으로, 내 "+NAME[t]+" 오행이에요");ks=ks.filter(function(k){return k!=='stem'&&k!=='branch'})}why=why.concat(ks.map(function(k){return WHY[k](t,ELN[r.el])})).slice(0,(r.rel||r.gm)?1:2);if(r.rel)why.push(REL[r.rel](t));if(r.gm)why.push(GM(t));
+  if(!why.length)why=[r.why.indexOf('month')>=0?'오늘 자체는 내 '+NAME[t]+' 오행('+ELN[r.el]+')을 세게도 약하게도 하지 않지만, 이번 달 기운이 '+ELN[r.el]+JS(ELN[r.el])+' 가지고 있어 조금 받쳐 줘요':'오늘은 '+ELJ[SE[r.gz[0]]]+' 기운의 날로, 내 '+NAME[t]+' 오행('+ELN[r.el]+')을 세게도 약하게도 하지 않는 조용한 날이에요'];
   if(!best||r.s>best.s)best={t:t,s:r.s};
-  html+='<article class="tile">'+ring(r.s,BCOL[b])+'<div><h3>'+NAME[t]+'</h3><span class="tag '+BC[b]+'">'+BT[b]+'</span><p>'+LINES[t][b]+'</p><p class="rs">이유: '+why.join('. ')+'.</p><p class="hr">좋은 시간: '+hours(r.hour)+'</p></div></article>'});
+  html+='<article class="tile">'+ring(r.s,BCOL[b])+'<div><h3>'+NAME[t]+'</h3><span class="tag '+BC[b]+'">'+BT[b]+'</span><p>'+lineFor(t,b,ks0,r)+'</p><p class="rs">이유: '+why.join('. ')+'.</p><p class="hr">좋은 시간: '+hours(r.hour)+'</p></div></article>'});
  $('tiles').innerHTML=html;
  var pg=window.TIMING.pillars(inp).day;var A=function(w){return /^[AEIOU]/.test(w)?'an ':'a '};$('pTx').textContent=(off?'내일':'오늘')+'은 '+gzJ(last.love.gz)+' 날이에요. 나는 '+gzJ(pg)+' 일주예요.';$('pGz').textContent=last.love.gz+'  ×  '+pg;
  $('out').hidden=false;if(scroll)$('out').scrollIntoView({behavior:RM?'auto':'smooth'});

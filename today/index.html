@@ -203,7 +203,7 @@ var LINES={love:['A breather day for the heart. Rest; nothing needs forcing.','S
 var WHY={stem:function(t,e){return "Today's stem is "+e+", the element that stands for "+NAME[t].toLowerCase()+" in your chart"},
  branch:function(t,e){return "Today's branch carries "+e+", your "+NAME[t].toLowerCase()+" element"},
  harmony:function(){return "Today's branch pairs with your own day branch (a six-harmony day)"},
- clash:function(){return "Today's branch clashes with your day branch, so we take points off"},
+ clash:function(t){return {love:"Today's branch clashes with your spouse seat (day branch), so moods can swing fast; don't test each other",money:"Today's branch clashes with your day branch, so money tends to move out fast; hold off on impulse buys",work:"Today's branch clashes with your day branch, so plans can change suddenly; leave slack in your schedule",helper:"Today's branch clashes with your day branch, so plans with others can shift; confirm times and places"}[t]},
  peach:function(){return "A peach-blossom day for you: charm runs high"},
  noble:function(){return "A noble-helper day in your chart"},
  output:function(){return "Your creative energy feeds money today"},
@@ -213,6 +213,13 @@ var REL={wonjin:function(t){return "Today's branch and "+(t==='love'?'your spous
  punish:function(t){return "Today's branch and "+(t==='love'?'your spouse seat (day branch)':'your day branch')+" form a punishment pair (hyeong), so double-check details before you commit"},
  self:function(t){return "Today repeats "+(t==='love'?'your spouse seat (day branch)':'your day branch')+", a self-punishment branch, so watch for overthinking"}};
 var GM=function(t){return "Today's branch is one of the two empty (gongmang) branches of your day pillar, so "+(t==='love'?'plans and messages can fizzle; keep expectations light':'effort can come back lighter than hoped; better for preparing and tidying than big commitments')};
+var LW={love:['Steady, with one thing to mind below. Keep words short and kind.','Warm energy around you, with one catch below. Reach out, but keep plans light.'],
+ money:['Steady, with one thing to mind below. Spend to plan and check the numbers twice.','Good energy for money matters, with one catch below. Sort and ask, but check the details.'],
+ work:['Steady progress, with one thing to mind below. Check before you send.','Focus comes easily, with one catch below. Take the hard task, then check it twice.'],
+ helper:['Steady, with one thing to mind below. A short, clear thank-you works best.','Help is near, with one catch below. Ask clearly and confirm the details.']};
+var LP={love:'A quieter day for the heart, with one bright spot below. No need to push.',money:'A quieter day for your wallet, with one bright spot below. Small steps only.',work:'A slower day, with one bright spot below. Use it for review and small wins.',helper:'A quieter day, with one bright spot below. A small ask may still land.'};
+// 12/22 고도화(무료 오늘의 운세 ⑦): 밝음 띠인데 아래 이유가 공망·원진·충 경고면 '약속에 좋아요' 문장과 부딪혀서 경고 있는 날 문장(LW), 쉬어 가기 띠인데 좋은 이유가 보이면 LP. 점수·띠 무변경
+function lineFor(t,b,ks,r){var warn=r.rel||r.gm||ks.indexOf('clash')>=0,pos=ks.some(function(k){return k!=='clash'});if(warn&&b>0)return LW[t][b-1];if(b===0&&pos)return LP[t];return LINES[t][b]}
 function band(s){return s>=62?2:s>=44?1:0}
 var BT=['Breather','Steady','Bright'],BC=['t-lo','t-mid','t-hi'],BCOL=['#a59c8e','#90d3ca','#e2b866'];
 function hours(h){var a=h.split('~').map(Number);function f(x){x=x%24;return (x%12||12)+(x<12?' am':' pm')}return f(a[0])+' – '+f(a[1])}
@@ -254,10 +261,10 @@ function show(p,scroll){me=p;var inp=input(p);setSeat(inp);var day=new Date(now.
  $('h2day').textContent=(off?'Tomorrow':'Today')+', '+MO[D[1]-1]+' '+D[2];
  var best=null,html='';
  window.TIMING.TOPICS.forEach(function(t){var r=window.TIMING.today(inp,t,D);last[t]=r;var b=band(r.s);
-  var ks=r.why.filter(function(k){return k!=='month'}),why=[];if(ks.indexOf('stem')>=0&&ks.indexOf('branch')>=0){why.push("Both today's stem and branch carry "+ELN[r.el]+", your "+NAME[t].toLowerCase()+" element");ks=ks.filter(function(k){return k!=='stem'&&k!=='branch'})}why=why.concat(ks.map(function(k){return WHY[k](t,ELN[r.el])})).slice(0,(r.rel||r.gm)?1:2);if(r.rel)why.push(REL[r.rel](t));if(r.gm)why.push(GM(t));
-  if(!why.length)why=['Today runs on '+SE[r.gz[0]]+', while your '+NAME[t].toLowerCase()+' element is '+ELN[r.el]+', so the day neither feeds nor blocks it'];
+  var ks=r.why.filter(function(k){return k!=='month'}),ks0=ks.slice(),why=[];if(ks.indexOf('stem')>=0&&ks.indexOf('branch')>=0){why.push("Both today's stem and branch carry "+ELN[r.el]+", your "+NAME[t].toLowerCase()+" element");ks=ks.filter(function(k){return k!=='stem'&&k!=='branch'})}why=why.concat(ks.map(function(k){return WHY[k](t,ELN[r.el])})).slice(0,(r.rel||r.gm)?1:2);if(r.rel)why.push(REL[r.rel](t));if(r.gm)why.push(GM(t));
+  if(!why.length)why=[r.why.indexOf('month')>=0?'Today itself neither feeds nor blocks your '+NAME[t].toLowerCase()+' element ('+ELN[r.el]+'), but this month\'s energy carries '+ELN[r.el]+', which lifts the day a little':'Today runs on '+SE[r.gz[0]]+', while your '+NAME[t].toLowerCase()+' element is '+ELN[r.el]+', so the day neither feeds nor blocks it'];
   if(!best||r.s>best.s)best={t:t,s:r.s};
-  html+='<article class="tile">'+ring(r.s,BCOL[b])+'<div><h3>'+NAME[t]+'</h3><span class="tag '+BC[b]+'">'+BT[b]+'</span><p>'+LINES[t][b]+'</p><p class="rs">Why: '+why.join('. ')+'.</p><p class="hr">Best hours: '+hours(r.hour)+'</p><a class="ghost more" href="#pick" data-go="'+t+'">This week for '+NAME[t].toLowerCase()+' ›</a></div></article>'});
+  html+='<article class="tile">'+ring(r.s,BCOL[b])+'<div><h3>'+NAME[t]+'</h3><span class="tag '+BC[b]+'">'+BT[b]+'</span><p>'+lineFor(t,b,ks0,r)+'</p><p class="rs">Why: '+why.join('. ')+'.</p><p class="hr">Best hours: '+hours(r.hour)+'</p><a class="ghost more" href="#pick" data-go="'+t+'">This week for '+NAME[t].toLowerCase()+' ›</a></div></article>'});
  $('tiles').innerHTML=html;
  document.querySelectorAll('[data-go]').forEach(function(a){a.onclick=function(){setP('w');sel=[a.dataset.go];draw()}});
  // week teaser for top topic

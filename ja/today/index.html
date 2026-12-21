@@ -205,7 +205,7 @@ var LINES={love:['心のひと息の日。無理に動かなくて大丈夫。',
 var WHY={stem:function(t,e){return "今日の天干が「"+e+"」、あなたの命式で"+NAME[t]+"を表す五行です"},
  branch:function(t,e){return "今日の地支が「"+e+"」を持ち、あなたの"+NAME[t]+"の五行と同じです"},
  harmony:function(){return "今日の地支があなたの日支と六合（相性のいい組み合わせ）です"},
- clash:function(){return "今日の地支があなたの日支と冲するため、少し減点しています"},
+ clash:function(t){return {love:"今日の地支があなたの日支（配偶者の座）と冲するため、気持ちが揺れやすい日です。相手を試すような言葉は控えて",money:"今日の地支があなたの日支と冲するため、お金が出ていきやすい日です。衝動買いは先送りに",work:"今日の地支があなたの日支と冲するため、予定が急に変わりやすい日です。スケジュールに余裕を",helper:"今日の地支があなたの日支と冲するため、人との約束が変わりやすい日です。時間と場所をもう一度確認して"}[t]},
  peach:function(){return "あなたにとって桃花の日。魅力が出やすい日です"},
  noble:function(){return "あなたの命式で天乙貴人の日です"},
  output:function(){return "あなたの表現の気が金運を後押しします"},
@@ -215,6 +215,13 @@ var REL={wonjin:function(t){return "今日の地支が"+(t==='love'?'あなた�
  punish:function(t){return "今日の地支が"+(t==='love'?'あなたの日支（配偶者の座）':'あなたの日支')+"と刑の関係で、物事がこじれやすい日です。約束や書類はもう一度確認を"},
  self:function(t){return "今日の地支が"+(t==='love'?'あなたの日支（配偶者の座）':'あなたの日支')+"と同じ字で自刑となり、ひとりで考え込みやすい日です"}};
 var GM=function(t){return "今日の地支があなたの日柱の空亡（くうぼう）にあたり、"+(t==='love'?'約束や連絡が立ち消えになりやすい日です。期待は軽めに':'頑張りが空回りしやすい日です。大きな決断より準備や整理を')};
+var LW={love:['安定。ただ下に気をつけたい点がひとつ。言葉は短く、やさしく。','あたたかい気が近くに。ただ下に気をつけたい点がひとつ。連絡はしても約束は軽めに。'],
+ money:['安定。ただ下に気をつけたい点がひとつ。計画どおりに使い、数字はもう一度確認を。','お金の整理に向く日。ただ下に気をつけたい点がひとつ。頼みごとは細部まで確認を。'],
+ work:['着実に進む日。ただ下に気をつけたい点がひとつ。送る前にもう一度確認を。','集中しやすい日。ただ下に気をつけたい点がひとつ。難しい仕事のあとは二度確認を。'],
+ helper:['安定。ただ下に気をつけたい点がひとつ。短くはっきりしたお礼がいちばん。','助けが近くに。ただ下に気をつけたい点がひとつ。はっきり頼み、内容を確認して。']};
+var LP={love:'心のひと息の日。ただ下にいい点がひとつ。無理に押さなくて大丈夫。',money:'お財布のひと息の日。ただ下にいい点がひとつ。小さなことだけ片づけて。',work:'ひと息の日。ただ下にいい点がひとつ。見直しと小さな仕上げに。',helper:'ひと息の日。ただ下にいい点がひとつ。小さな頼みごとなら通るかも。'};
+// 12/22 高度化(無料・今日の運勢 ⑦): 英語版と同じ基準。点数・帯は変更なし
+function lineFor(t,b,ks,r){var warn=r.rel||r.gm||ks.indexOf('clash')>=0,pos=ks.some(function(k){return k!=='clash'});if(warn&&b>0)return LW[t][b-1];if(b===0&&pos)return LP[t];return LINES[t][b]}
 function band(s){return s>=62?2:s>=44?1:0}
 var BT=['ひと息','安定','明るい'],BC=['t-lo','t-mid','t-hi'],BCOL=['#a59c8e','#90d3ca','#e2b866'];
 function hours(h){return hoursJ(h)}
@@ -256,10 +263,10 @@ function show(p,scroll){me=p;var inp=input(p);setSeat(inp);var day=new Date(now.
  $('h2day').textContent=(off?'明日':'今日')+'、'+D[1]+'月'+D[2]+'日';
  var best=null,html='';
  window.TIMING.TOPICS.forEach(function(t){var r=window.TIMING.today(inp,t,D);last[t]=r;var b=band(r.s);
-  var ks=r.why.filter(function(k){return k!=='month'}),why=[];if(ks.indexOf('stem')>=0&&ks.indexOf('branch')>=0){why.push("今日の天干も地支も「"+ELN[r.el]+"」で、あなたの"+NAME[t]+"の五行です");ks=ks.filter(function(k){return k!=='stem'&&k!=='branch'})}why=why.concat(ks.map(function(k){return WHY[k](t,ELN[r.el])})).slice(0,(r.rel||r.gm)?1:2);if(r.rel)why.push(REL[r.rel](t));if(r.gm)why.push(GM(t));
-  if(!why.length)why=['今日は「'+ELJ[SE[r.gz[0]]]+'」の日で、あなたの'+NAME[t]+'の五行「'+ELN[r.el]+'」を強めも弱めもしない、静かな日です'];
+  var ks=r.why.filter(function(k){return k!=='month'}),ks0=ks.slice(),why=[];if(ks.indexOf('stem')>=0&&ks.indexOf('branch')>=0){why.push("今日の天干も地支も「"+ELN[r.el]+"」で、あなたの"+NAME[t]+"の五行です");ks=ks.filter(function(k){return k!=='stem'&&k!=='branch'})}why=why.concat(ks.map(function(k){return WHY[k](t,ELN[r.el])})).slice(0,(r.rel||r.gm)?1:2);if(r.rel)why.push(REL[r.rel](t));if(r.gm)why.push(GM(t));
+  if(!why.length)why=[r.why.indexOf('month')>=0?'今日そのものはあなたの'+NAME[t]+'の五行「'+ELN[r.el]+'」を強めも弱めもしませんが、今月の気が「'+ELN[r.el]+'」を持っていて少し後押ししています':'今日は「'+ELJ[SE[r.gz[0]]]+'」の日で、あなたの'+NAME[t]+'の五行「'+ELN[r.el]+'」を強めも弱めもしない、静かな日です'];
   if(!best||r.s>best.s)best={t:t,s:r.s};
-  html+='<article class="tile">'+ring(r.s,BCOL[b])+'<div><h3>'+NAME[t]+'</h3><span class="tag '+BC[b]+'">'+BT[b]+'</span><p>'+LINES[t][b]+'</p><p class="rs">理由：'+why.join('。')+'。</p><p class="hr">いい時間帯：'+hours(r.hour)+'</p><a class="ghost more" href="#pick" data-go="'+t+'">今週の'+NAME[t]+' ›</a></div></article>'});
+  html+='<article class="tile">'+ring(r.s,BCOL[b])+'<div><h3>'+NAME[t]+'</h3><span class="tag '+BC[b]+'">'+BT[b]+'</span><p>'+lineFor(t,b,ks0,r)+'</p><p class="rs">理由：'+why.join('。')+'。</p><p class="hr">いい時間帯：'+hours(r.hour)+'</p><a class="ghost more" href="#pick" data-go="'+t+'">今週の'+NAME[t]+' ›</a></div></article>'});
  $('tiles').innerHTML=html;
  document.querySelectorAll('[data-go]').forEach(function(a){a.onclick=function(){setP('w');sel=[a.dataset.go];draw()}});
  // week teaser for top topic
