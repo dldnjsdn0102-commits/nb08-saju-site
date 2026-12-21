@@ -271,7 +271,7 @@ $('form').addEventListener('submit',e=>{e.preventDefault();
  $('pay').dataset.code=code;
  $('s1').hidden=true;$('s2').hidden=false;window.scrollTo({top:0});$('s2').querySelector('h1').focus?.()});
 $('edit').addEventListener('click',()=>{$('s2').hidden=true;$('s1').hidden=false;window.scrollTo({top:0})});
-function preview(code){try{let h=NB08Mini.build(code);if(window.NB08MiniLuxe)h=NB08MiniLuxe(h);document.open();document.write(h);document.close();window.scrollTo(0,0)}catch(e){$('payinfo').textContent='Sorry, the preview could not be made ('+e.message+'). Please check your details.'}}
+function preview(code){try{const pv=(document.querySelector('input[name=prod]:checked')||{}).value||'';let h=NB08Mini.build(code);if(window.NB08MiniLuxe)h=NB08MiniLuxe(h);document.open();document.write(h);document.close();if(pv)document.querySelectorAll('a[href="order.html"]').forEach(a=>a.setAttribute('href','order.html?'+(location.search.slice(1).replace(/(^|&)pv=1/g,'')?location.search.slice(1).replace(/(^|&)pv=1/g,'')+'&':'')+'pv=1#'+pv));window.scrollTo(0,0)}catch(e){$('payinfo').textContent='Sorry, the preview could not be made ('+e.message+'). Please check your details.'}}
 $('free').addEventListener('click',()=>preview($('pay').dataset.code));
 if(location.hash==='#free'){const b=document.querySelector('#form button[type=submit]');b.textContent='Show my free preview';$('form').addEventListener('submit',()=>{if(!$('s2').hidden&&$('pay').dataset.code)preview($('pay').dataset.code)})}
 // 출시 때 Gumroad 상품 주소만 넣으면 결제로 넘어감(커스텀 필드 'order'를 URL 파라미터로 미리 채움). 비어 있으면 시제품 안내만.
@@ -298,7 +298,7 @@ const picks=()=>[...document.querySelectorAll('input[name=p3]:checked')].map(x=>
 const needTwo=()=>!!(PROD&&PRODUCTS[PROD].two)||(PROD==='pick3'&&picks().includes('compat'))||(PROD==='everything'&&$('pwith').checked);
 const syncTwo=()=>{$('pwithl').hidden=PROD!=='everything';$('pbox').hidden=!needTwo();const n=picks().length;$('p3n').textContent=n===3?'3 chosen ✓':'Tick exactly 3 ('+n+' chosen).'};
 const setProd=v=>{if(!PRODUCTS[v])v='pdf';PROD=v;const P=PRODUCTS[v];if($('mmw')){$('mmw').hidden=v==='pdf';$('mmi').hidden=v==='pdf';}CHECKOUT_URL=OPEN.includes(v)?P.url:'';$('ph').textContent=P.h;$('pl').textContent=P.l;$('nx2').textContent=P.nx;
- document.querySelectorAll('input[name=prod]').forEach(r=>{r.checked=r.value===v});err('e-prod','');$('pick').querySelector('legend').removeAttribute('style');$('free').hidden=v!=='pdf';$('p3box').hidden=v!=='pick3';$('spbox').hidden=v!=='spouse';syncTwo();
+ document.querySelectorAll('input[name=prod]').forEach(r=>{r.checked=r.value===v});err('e-prod','');$('pick').querySelector('legend').removeAttribute('style');$('free').hidden=!['pdf','love','compat','year','glance','wealth','career','business'].includes(v);$('p3box').hidden=v!=='pick3';$('spbox').hidden=v!=='spouse';syncTwo();
  $('pay').textContent=CHECKOUT_URL?'Continue to secure checkout':'Checkout opens soon'};
 document.querySelectorAll('input[name=prod]').forEach(r=>r.addEventListener('change',()=>{setProd(r.value);try{history.replaceState(null,'','#'+r.value)}catch(e){}}));
 $('pwith').addEventListener('change',syncTwo);
