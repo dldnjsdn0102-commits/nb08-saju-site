@@ -105,7 +105,7 @@ function pil(v){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v);if(!m||+m[1]<1930||+
  const P=window.TIMING.pillars({y:+m[1],m:+m[2],d:+m[3],h:12,mi:0,tz:'UTC',lon:0,hourUnknown:true});
  const s=ST.indexOf(P.day[0]),b=BR.indexOf(P.day[1]),yb=BR.indexOf(P.year[1]);if(s<0||b<0||yb<0)return null;return{s,b,yb}}
 function chemi(A,B){const r1=stemRel(A.s,B.s),r2=brRel(A.b,B.b),r3=yRel(A.yb,B.yb);
- const j=((A.s*7+A.b*3+B.s*5+B.b*11)%4);let sc=60+r1[0]+r2[0]+r3+j;if(sc>99)sc=99;
+ const j=(((A.s+B.s)*7+(A.b+B.b)*3+A.s*B.s)%4);let sc=60+r1[0]+r2[0]+r3+j;if(sc>99)sc=99;
  const t=TT.find(x=>sc>=x[0])[1];return{sc,t,r1,r2}}
 window.CH={pil,chemi,stemRel,brRel};
 function ref(){const q=new URLSearchParams(location.search);return (window.DREF||q.get('ref')||'x5_val').replace(/[^a-z0-9_-]/gi,'').slice(0,40)}
