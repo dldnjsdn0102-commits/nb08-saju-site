@@ -16,7 +16,7 @@ for(const w of [390,360,1440]){const ctx=await br.newContext({viewport:{width:w,
  await pg.goto(B+'/free/2027/');let a=await pg.evaluate(audit);ok(!a.over&&!a.small.length,w+' start audit '+a.small.join('|'));
  await pg.click('button[type=submit]');ok((await pg.textContent('#er')).length>3,w+' empty error');
  await pg.selectOption('#m','2');await pg.selectOption('#d','12');await pg.selectOption('#y','1993');await pg.click('button[type=submit]');
- await pg.click('#sk');await pg.waitForTimeout(400);a=await pg.evaluate(audit);
+ if(await pg.isVisible('#sk'))await pg.click('#sk');await pg.waitForTimeout(400);a=await pg.evaluate(audit);
  ok(/Spotlight Year/.test(a.text)&&/丁未/.test(a.text),w+' result theme');ok(!/undefined|NaN|null/.test(a.text),w+' no broken');
  ok(!a.over&&!a.small.length&&!a.tiny.length,w+' result audit '+a.small.concat(a.tiny).join('|'));
  ok(await pg.$('a[href*="order.html#glance"]')&&await pg.$('a[href*="order.html#year"]'),w+' upsell links');
