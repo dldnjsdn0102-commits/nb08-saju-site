@@ -269,7 +269,7 @@ $('f').onsubmit=e=>{e.preventDefault();const y=+$('y').value,m=+$('m').value,d=+
  if(!y||!m||!d){$('er').textContent='Pick your month, day and year to continue.';return;}
  const dt=new Date(Date.UTC(y,m-1,d));if(dt.getUTCMonth()!==m-1){$('er').textContent=MN[m-1]+' has no day '+d+'. Please check the date.';return;}
  $('er').textContent='';try{R=LoveCard.read(y,m,d,$('late').checked);}catch(err){$('er').textContent='This card covers birthdays from 1921 to 2030.';return;}step=0;card();$('res').hidden=false;$('more').hidden=true;$('nx').hidden=false;$('sk').hidden=false;
- Promise.all([document.fonts?document.fonts.ready:0,$('gimg').decode?$('gimg').decode().catch(()=>0):0]).then(shareImg);$('res').scrollIntoView({behavior:'smooth'});say(0);};
+ Promise.all([document.fonts?document.fonts.ready:0,$('gimg').decode?$('gimg').decode().catch(()=>0):0]).then(shareImg);$('res').scrollIntoView({behavior:'smooth'});$('sk').onclick();};
 $('nx').onclick=()=>{if(step<R.lines.length-1)say(++step);else finish();};
 $('sk').onclick=()=>{clearTimeout(timer);$('bub').innerHTML='<small>Yeon</small>'+R.lines.map(esc).join(' ');finish();};
 $('cp').onclick=()=>{sh1b('copy');navigator.clipboard.writeText(R.share+' '+sh1u('copy')).then(()=>{$('cp').textContent='Copied';},()=>{$('cp').textContent=R.share;});};

@@ -199,7 +199,7 @@ $('f').onsubmit=e=>{e.preventDefault();const y=+$('y').value,m=+$('m').value,d=+
  if(!y||!m||!d){$('er').textContent='年・月・日を選んでください。';return;}
  const dt=new Date(Date.UTC(y,m-1,d));if(dt.getUTCMonth()!==m-1){$('er').textContent=MN[m-1]+'に'+d+'日はありません。日付を確かめてください。';return;}
  $('er').textContent='';try{R=DayCard.read(y,m,d,$('late').checked);}catch(err){$('er').textContent='このカードは1921年〜2030年生まれに対応しています。';return;}step=0;card();$('res').hidden=false;$('more').hidden=true;$('nx').hidden=false;$('sk').hidden=false;
- Promise.all([document.fonts?document.fonts.ready:0,$('gimg').decode?$('gimg').decode().catch(()=>0):0]).then(shareImg);$('res').scrollIntoView({behavior:'smooth'});say(0);};
+ Promise.all([document.fonts?document.fonts.ready:0,$('gimg').decode?$('gimg').decode().catch(()=>0):0]).then(shareImg);$('res').scrollIntoView({behavior:'smooth'});$('sk').onclick();};
 $('nx').onclick=()=>{if(step<R.lines.length-1)say(++step);else finish();};
 $('sk').onclick=()=>{clearTimeout(timer);$('bub').innerHTML='<small>ソン</small>'+R.lines.map(esc).join('');finish();};
 $('cp').onclick=()=>{sh1b('copy');navigator.clipboard.writeText(R.share+' '+sh1u('copy')).then(()=>{$('cp').textContent='コピーしました';},()=>{$('cp').textContent=R.share;});};
