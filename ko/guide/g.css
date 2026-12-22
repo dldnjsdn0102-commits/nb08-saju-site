@@ -48,3 +48,6 @@ footer a{display:inline-flex;align-items:center;min-height:44px;margin-right:14p
 .tbl td:first-child,.tbl th:first-child,.tbl .nw{white-space:nowrap}
 .tbl td,.tbl th{overflow-wrap:normal}.tbl th{white-space:nowrap}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;padding:0;list-style:none}.chips li{margin:0}.chips a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--moon2);text-decoration:none;font-weight:700;font-size:16px}
+
+/* 12/22 검색방: 좁은 화면(360px)에서 표 제목칸이 줄바꿈 안 돼 가로로 넘치던 것 — 첫 칸 외 제목은 줄바꿈 허용 */
+.tbl th:not(:first-child){white-space:normal}
