@@ -2,7 +2,7 @@
 const {chromium}=require('playwright');const http=require('http'),fs=require('fs'),path=require('path');
 const root=path.resolve(process.argv[2]);let fails=0;const ok=(c,m)=>{if(!c){fails++;console.log('FAIL',m)}else console.log('ok',m)};
 const srv=http.createServer((q,r)=>{let f=path.join(root,decodeURIComponent(q.url.split('?')[0].split('#')[0]));if(f.endsWith('/'))f+='index.html';fs.readFile(f,(e,d)=>{if(e){r.writeHead(404);r.end();return}r.writeHead(200,{'content-type':f.endsWith('.html')?'text/html':f.endsWith('.js')?'text/javascript; charset=utf-8':f.endsWith('.webp')?'image/webp':'image/svg+xml'});r.end(d)})}).listen(0);
-const K={'AAAAAAAA-BBBBBBBB-CCCCCCCC-DDDDDDDD':{ok:true,kind:'d30',n:2,order:'1993-02-12|M|0|love,money',date:'2026-12-16T03:00:00Z'},
+const K={'AAAAAAAA-BBBBBBBB-CCCCCCCC-DDDDDDDD':{ok:true,kind:'d30',n:2,order:'1991-02-12|M|0|love,money',date:'2026-12-16T03:00:00Z'},
  'EEEEEEEE-BBBBBBBB-CCCCCCCC-DDDDDDDD':{ok:true,kind:'week',n:4,order:'1996-05-21|F|0|love,money,work,helper',date:'2026-12-16T03:00:00Z'},
  'GGGGGGGG-BBBBBBBB-CCCCCCCC-DDDDDDDD':{ok:true,kind:'week',n:1,order:'',date:'2026-12-16T03:00:00Z'},
  'FFFFFFFF-BBBBBBBB-CCCCCCCC-DDDDDDDD':{ok:false,why:'refunded'}};
@@ -20,7 +20,7 @@ for(const w of [390,360,1440]){const ctx=await br.newContext({viewport:{width:w,
  ok((await pg.$$('.cal button')).length===30,w+' 30 calendar cells');ok((await pg.$$('[data-tab]')).length===2,w+' 2 tabs');
  ok(!a.over&&!a.small.length&&!a.tiny.length,w+' d30 audit '+a.small.concat(a.tiny).join('|'));
  // best day == engine
- const eng=await pg.evaluate(()=>{const L=window.TIMING.days({y:1993,m:2,d:12,h:12,mi:0,tz:'UTC',lon:0,gender:'M',hourUnknown:true},'money',[2026,12,16],30);return L.slice().sort((a,c)=>c.s-a.s||a.date.localeCompare(c.date))[0]});
+ const eng=await pg.evaluate(()=>{const L=window.TIMING.days({y:1991,m:2,d:12,h:12,mi:0,tz:'UTC',lon:0,gender:'M',hourUnknown:true},'money',[2026,12,16],30);return L.slice().sort((a,c)=>c.s-a.s||a.date.localeCompare(c.date))[0]});
  await pg.click('[data-tab=money]');await pg.waitForTimeout(500);const sc=await pg.textContent('.bd .sc');ok(sc==String(eng.s),w+' money best score = engine '+eng.s);
  await pg.click('.cal button >> nth=4');ok(/Best hours/.test(await pg.textContent('#dayd')),w+' tap day detail');
  if(w===390)await pg.screenshot({path:path.join(root,'tests/open-d30-390.png'),fullPage:true});

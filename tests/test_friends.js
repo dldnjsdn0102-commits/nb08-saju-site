@@ -9,7 +9,7 @@ for(const L of ['','ja/'])for(const w of [390,360,1440]){const ja=!!L;const ctx=
  await pg.route('**/*',r=>r.request().url().startsWith(B)?r.continue():r.abort());
  await pg.goto(B+'/'+L+'friends/');let a=await pg.evaluate(audit,ja);ok(!a.over&&!a.small.length&&!a.tiny.length,L+w+' start audit '+a.small.concat(a.tiny).join('|'));ok(!a.eng.length,L+w+' no English '+a.eng.join('|'));
  await pg.click('#go');ok((await pg.textContent('#err')).length>3,L+w+' empty error');
- await pg.fill('#nm',ja?'ゆい':'Ana');await pg.selectOption('#y','1993');await pg.selectOption('#m','2');await pg.selectOption('#d','12');await pg.click('#go');
+ await pg.fill('#nm',ja?'ゆい':'Ana');await pg.selectOption('#y','1991');await pg.selectOption('#m','2');await pg.selectOption('#d','12');await pg.click('#go');
  const link=await pg.inputValue('#lnk');ok(/friends\/\?ref=invite#i=/.test(link),L+w+' invite link '+link.slice(-30));
  // friend opens
  await pg.goto(link.replace(/^https?:\/\/[^/]+/,B));await pg.reload();await pg.waitForTimeout(300);

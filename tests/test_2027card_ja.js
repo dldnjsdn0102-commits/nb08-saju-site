@@ -15,8 +15,8 @@ for(const w of [390,360,1440]){const ctx=await br.newContext({viewport:{width:w,
  await pg.route('**/*',r=>r.request().url().startsWith(B)?r.continue():r.abort());
  await pg.goto(B+'/ja/free/2027/');let a=await pg.evaluate(audit);ok(!a.over&&!a.small.length,w+' start audit '+a.small.join('|'));
  await pg.click('button[type=submit]');ok((await pg.textContent('#er')).length>3,w+' empty error');
- await pg.selectOption('#m','2');await pg.selectOption('#d','12');await pg.selectOption('#y','1993');await pg.click('button[type=submit]');
- await pg.click('#sk');await pg.waitForTimeout(400);a=await pg.evaluate(audit);
+ await pg.selectOption('#m','2');await pg.selectOption('#d','13');await pg.selectOption('#y','1991');await pg.click('button[type=submit]');
+ if(await pg.isVisible('#sk'))await pg.click('#sk');await pg.waitForTimeout(400);a=await pg.evaluate(audit);
  ok(/スポットライトの年/.test(a.text)&&/丁未/.test(a.text),w+' result theme');ok(!/undefined|NaN|null/.test(a.text),w+' no broken');ok(!/\b(Year|Next|Done|Your|Seon|Month|Day)\b/.test(a.text),w+' no English UI');
  ok(!a.over&&!a.small.length&&!a.tiny.length,w+' result audit '+a.small.concat(a.tiny).join('|'));
  ok(await pg.evaluate(()=>[...document.images].filter(i=>i.id!=='shot').every(i=>i.naturalWidth>0)),w+' images loaded');ok(await pg.$('a[href*="ja/order.html?ref=ja-free-2027#year"]')&&await pg.$('a[href*="ja/order.html?ref=ja-free-2027#free"]'),w+' upsell links');

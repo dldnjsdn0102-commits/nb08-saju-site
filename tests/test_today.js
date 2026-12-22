@@ -9,18 +9,18 @@ for(const w of [390,360,1440]){const ctx=await br.newContext({viewport:{width:w,
  await pg.goto(B+'/today/');let a=await pg.evaluate(audit);ok(!a.over,w+' no overflow');ok(!a.small.length,w+' text>=16 '+a.small.join('|'));ok(!a.tiny.length,w+' tap>=44 '+a.tiny.join('|'));
  await pg.click('.btn[type=submit]');ok(/month, day and year/.test(await pg.textContent('#err')),w+' empty error');
  await pg.selectOption('#m','2');await pg.selectOption('#d','30');await pg.selectOption('#y','1995');await pg.click('[data-g=F]');await pg.click('.btn[type=submit]');ok(/does not have 30/.test(await pg.textContent('#err')),w+' bad date error');
- await pg.selectOption('#d','12');await pg.selectOption('#y','1993');await pg.click('[data-g=M]');await pg.click('.btn[type=submit]');
+ await pg.selectOption('#d','12');await pg.selectOption('#y','1991');await pg.click('[data-g=M]');await pg.click('.btn[type=submit]');
  await pg.waitForTimeout(400);ok(await pg.evaluate(()=>document.getElementById('stg').classList.contains('on')),w+' reveal stage shows');
  if(w===390)await pg.screenshot({path:'tests/today-stage-390.png'});
  await pg.waitForSelector('#out:not([hidden])',{timeout:6000});await pg.waitForTimeout(1600);
  const r=await pg.evaluate(()=>({t:document.getElementById('out').innerText,n:document.querySelectorAll('.tile.on').length,stage:document.getElementById('stg').classList.contains('on')}));
  ok(r.n===4&&!r.stage,w+' 4 tiles revealed');ok(!/undefined|NaN|null/.test(r.t),w+' no broken values');ok(/Best hours: \d/.test(r.t)&&/Why: /.test(r.t),w+' why + hours');
- const d=new Date();const exp=await pg.evaluate(D=>window.TIMING.today({y:1993,m:2,d:12,h:12,mi:0,tz:'UTC',lon:0,gender:'M',hourUnknown:true},'money',D),[d.getFullYear(),d.getMonth()+1,d.getDate()]);
+ const d=new Date();const exp=await pg.evaluate(D=>window.TIMING.today({y:1991,m:2,d:12,h:12,mi:0,tz:'UTC',lon:0,gender:'M',hourUnknown:true},'money',D),[d.getFullYear(),d.getMonth()+1,d.getDate()]);
  ok(r.t.includes('Money')&&(await pg.evaluate(()=>[...document.querySelectorAll('.tile')][1].querySelector('.ring b').textContent))==String(exp.s),w+' money tile = engine ('+exp.s+')');
  a=await pg.evaluate(audit);ok(!a.over,w+' result no overflow');ok(!a.small.length,w+' result text>=16 '+a.small.join('|'));ok(!a.tiny.length,w+' result tap>=44 '+a.tiny.join('|'));
  await pg.click('#picks [data-t=money]');await pg.click('#picks [data-t=helper]');ok(/save \$4\.98/.test(await pg.textContent('#pNote')),w+' month 3 picks save');
  await pg.click('[data-p=w]');ok(/save \$2\.98/.test(await pg.textContent('#pNote')),w+' week 3 picks save');
- const href=await pg.getAttribute('#buy','href');ok(href.startsWith('https://deloshop.gumroad.com/l/red-thread-this-week?wanted=true&variant=3%20topics&order=1993-02-12%7CM%7C0%7Clove%2Cmoney%2Chelper'),w+' buy link '+href);ok(/\$5\.99/.test(await pg.textContent('#buy')),w+' buy label');
+ const href=await pg.getAttribute('#buy','href');ok(href.startsWith('https://deloshop.gumroad.com/l/red-thread-this-week?wanted=true&variant=3%20topics&order=1991-02-12%7CM%7C0%7Clove%2Cmoney%2Chelper'),w+' buy link '+href);ok(/\$5\.99/.test(await pg.textContent('#buy')),w+' buy label');
  await pg.click('#tmr');await pg.waitForTimeout(800);ok(/^Tomorrow/.test(await pg.textContent('#h2day')),w+' tomorrow');
  if(w===390){await pg.click('#tmr');await pg.waitForTimeout(900);await pg.evaluate(()=>document.getElementById('out').scrollIntoView());await pg.screenshot({path:'tests/today-390.png',fullPage:true})}
  if(w===1440)await pg.screenshot({path:'tests/today-1440.png',fullPage:true});
