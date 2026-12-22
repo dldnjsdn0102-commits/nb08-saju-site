@@ -207,6 +207,17 @@ footer{text-align:center;font:15px/1.6 Manrope,sans-serif;color:#9a9184;padding:
     'No Metal shows in these six characters. Saying no and setting limits may feel hard; decluttering and clear deadlines add Metal.',
     'No Water shows in these six characters. Slowing down and resting may be your challenge; sleep, quiet and reflection add Water.'
   ];
+  // 12/23 고도화: 지장간(ext.js HIDDEN_ALL과 같은 표, 정기 제외 중기·여기의 오행). 겉 여섯 글자에 없는 오행이 지지 속에 숨어 있으면 '없음'이 아니라 '숨음'이라고 한 줄.
+  const HIDE = [[4], [4, 3], [1, 2], [0], [0, 4], [2, 3], [2, 1], [1, 0], [4, 2], [3], [3, 1], [0, 2]];
+  const andList = a => a.length < 3 ? a.join(' and ') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+  function hiddenLine(P, miss) {
+    const seats = [['year', P.year], ['month', P.month], ['day', P.day]];
+    const found = miss.map(e => [e, seats.filter(([, p]) => HIDE[p.b].includes(e))]).filter(([, s]) => s.length);
+    if (!found.length) return '';
+    const one = found.length === 1, s = found[0][1];
+    const where = one ? 'your ' + andList(s.map(([k, p]) => B[p.b] + ' ' + k)) + ' branch' + (s.length > 1 ? 'es' : '') : 'your branches';
+    return ' Still, ' + andList(found.map(([e]) => EL[e])) + (one ? ' hides' : ' hide') + ' inside ' + where + ', so ' + (one ? 'it is' : 'they are') + ' quiet rather than truly absent.';
+  }
   function read(y, m, d, late) {
     const P = pillars(y, m, d, late); const c = [0, 0, 0, 0, 0];
     for (const p of [P.year, P.month, P.day]) { c[Math.floor(p.s / 2)]++; c[Math.floor(bMain[p.b] / 2)]++; }
@@ -215,7 +226,7 @@ footer{text-align:center;font:15px/1.6 Manrope,sans-serif;color:#9a9184;padding:
     const lines = [
       'Six of your eight characters come from your birth date: ' + gz(P.year) + ' year, ' + gz(P.month) + ' month, ' + gz(P.day) + ' day.',
       lead.length === 1 ? STRONG[lead[0]] + ' It appears ' + max + ' times out of six.' : 'Your chart is shared between ' + lead.map(i => EL[i]).join(' and ') + ', each appearing ' + max + ' times: a many-sided mix with no single ruler.',
-      miss.length ? MISSING[miss[0]] + (miss.length > 1 ? ' ' + EL[miss[1]] + ' is missing too.' : '') : 'Every element appears at least once. That breadth usually means you can adapt to very different situations.',
+      miss.length ? MISSING[miss[0]] + (miss.length > 1 ? ' ' + andList(miss.slice(1).map(i => EL[i])) + (miss.length > 2 ? ' are' : ' is') + ' missing too.' : '') + hiddenLine(P, miss) : 'Every element appears at least once. That breadth usually means you can adapt to very different situations.',
       'You are ' + S[P.day.s] + ', ' + (P.day.s % 2 ? 'Yin' : 'Yang') + ' ' + EL[dm] + '. ' + (c[dm] >= 3 ? 'Your own element is plentiful, so you have energy to spend.' : c[dm] === 1 ? 'Your own element appears only in you, so the people and habits that support you matter a lot.' : 'Your own element appears twice, a solid but not heavy base.'),
       P.boundary ? 'You were born on a solar-term day, so your ' + P.jieKind + ' pillar depends on your birth time and place. The full chart checks it to the minute.' : 'Your birth time adds two more characters and can change this balance. The full chart includes them.'
     ];
