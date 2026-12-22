@@ -30,3 +30,7 @@ const srv=http.createServer((q,r)=>{let f=path.join(root,decodeURIComponent(q.ur
   ok(a&&a.fs>=16&&!a.over,p+' 390px label '+(a&&a.fs)+'px, overflow '+(a&&a.over));ok(!errs.length,p+' pageerror 0 '+errs.join('|'));
   if(p==='free/day-animal/')await pg.screenshot({path:path.join(require('os').tmpdir(),'late-label-390.png'),fullPage:false});await ctx.close()}
  await br.close();srv.close();console.log(fails?'FAILED '+fails:'ALL PASS');process.exit(fails?1:0)});
+// (12/23 추가) 일본어: 라벨이 말하는 도시별 변わり目 시각 = 엔진(경도 태양시)에서 일주가 바뀌는 첫 분 + 6개 페이지 문구
+{const JA='23時ごろ〜0時の間に生まれた（四柱推命では翌日として数えます。変わり目は出生地で前後し、東京は22時42分・大阪は22時58分・福岡は23時19分ごろから）';
+ for(const [n,lon,hm] of [['東京',139.69,'22:42'],['大阪',135.50,'22:58'],['福岡',130.40,'23:19']]){let bad=0;for(const [y,m,d] of [[1960,3,10],[1985,8,1],[2003,12,20]]){const r0=E.compute({y,m,d,h:12,mi:0,tz:'Asia/Tokyo',lon,gender:'M'}).pillars.day;let first=null;for(let k=0;k<=100&&!first;k++){const h=22+Math.floor(k/60),mi=k%60;if(E.compute({y,m,d,h,mi,tz:'Asia/Tokyo',lon,gender:'M'}).pillars.day!==r0)first=h+':'+String(mi).padStart(2,'0')}if(first!==hm)bad++}ok(!bad,'ja '+n+' turn '+hm+' = engine');}
+ for(const p of ['ja/free/day-animal/','ja/free/2027/','ja/today/','ja/today/open/','ja/friends/','friends/'])ok(fs.readFileSync(path.join(root,p,'index.html'),'utf8').includes(JA),p+' ja label');}
