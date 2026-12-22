@@ -20,6 +20,7 @@ for(const [nm,tz,lon,kr] of cities){let cb=0;for(let y=1960;y<=2005;y+=3)for(con
 ok(bad/tot<0.02,'card day = engine day when following the label, '+tot+' cases, mismatch '+bad+' (old "always tick" rule: '+oldBad+')');ok(oldBad>bad*10,'new rule much closer than old');
 const pages=['free/day-animal/','free/love-style/','free/five-elements/','free/2027/','today/','today/open/'];
 const LBL='Leave it unticked if clocks were on daylight saving time, or if you were born in Korea before 11:30 pm.';
+ok(fs.readFileSync(path.join(root,'friends/index.html'),'utf8').includes('leave unticked if clocks were on daylight saving time, or if born in Korea before 11:30 pm'),'friends label');
 for(const p of pages)ok(fs.readFileSync(path.join(root,p,'index.html'),'utf8').includes(LBL),p+' label');
 const srv=http.createServer((q,r)=>{let f=path.join(root,decodeURIComponent(q.url.split('?')[0].split('#')[0]));if(f.endsWith('/'))f+='index.html';fs.readFile(f,(e,d)=>{if(e){r.writeHead(404);r.end();return}r.writeHead(200,{'content-type':f.endsWith('.html')?'text/html; charset=utf-8':f.endsWith('.js')?'text/javascript':f.endsWith('.svg')?'image/svg+xml':'application/octet-stream'});r.end(d)})}).listen(0,async()=>{
  const U='http://127.0.0.1:'+srv.address().port;const br=await chromium.launch();
