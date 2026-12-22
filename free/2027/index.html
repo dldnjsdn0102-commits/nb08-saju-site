@@ -136,7 +136,10 @@ footer{text-align:center;font:15px/1.6 Manrope,sans-serif;color:#9a9184;padding:
     if (b === 7) return 'You were born on a Goat day, so the Goat year feels familiar: your own habits get louder, good and bad. Lean on the good ones.';
     if (b === 1) return 'Your Ox day branch faces the Goat across the circle (丑未 clash). In saju that points to change and movement at home or work, a good year to clear out what is stale.';
     if (b === 6) return 'Your Horse day branch pairs with the Goat (午未 combine). That points to easy chemistry and people who click with you this year.';
-    if (b === 3 || b === 11) return 'Your day branch shares a triangle with the Goat (亥卯未, Wood). That points to growth and plans that pick up support.';
+    // 12/23 고도화: 반합은 왕지(卯)가 낀 쌍만(ext.js branchRelations와 같은 규칙) — 亥未는 느슨한 사이, 戌未는 형·파
+    if (b === 3) return 'Your Rabbit day branch is the heart of the Wood triangle the Goat belongs to (卯未 half-combination). That points to growth and plans that pick up support.';
+    if (b === 11) return 'Your Pig day branch and the Goat belong to the same Wood triangle, but without the Rabbit in the middle the link stays loose, so the year works mostly through your Day stem, as above.';
+    if (b === 10) return 'Your Dog day branch and the Goat form a punishment pair (戌未 刑), which also counts as a break (破). Promises, papers and routines are worth double-checking; slow and careful beats fast this year.';
     if (b === 0) return 'Your Rat day branch and the Goat are an awkward pair (子未). Small misunderstandings are worth clearing up early and kindly.';
     return 'Your day branch keeps a calm distance from the Goat, so the year works mostly through your Day stem, as above.';
   }
