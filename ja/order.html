@@ -259,7 +259,7 @@ const PRODUCTS={year:{url:'https://deloshop.gumroad.com/l/red-thread-ja-year'+(A
  spouse:{url:'https://deloshop.gumroad.com/l/red-thread-ja-future-partner',sp:1,h:'未来のパートナー診断',l:'あなたの命式が引き寄せる人の見た目・性格・出会う時期と場所など14項目と、見た目をあなたが選べるAI肖像。内省とお楽しみのための鑑定です。入力は1分ほど。',nx:'鑑定のリンクは1日ほどでAI肖像と一緒にメールに届きます。アプリ不要、スマホでそのまま開けます。'},/* sp1-ja */
  lovecompat:{url:'https://deloshop.gumroad.com/l/red-thread-ja-love-compat',two:1,h:'恋愛＋相性セット',l:'あなたの恋愛の型と2027年の恋愛の流れ、そしてお相手との相性。ふたり分の生年月日を入力します（2分ほど）。',nx:'恋愛と相性、ふたつの鑑定のリンクが、ふつう1時間ほどでメールに届きます。'}};
 // 판매 열림 — 점검표 전 항목 ✓ 상품만(12/13 01시: PDF·Glance·Love·Wealth). 결제 주소가 비면 버튼은 'Checkout opens soon'.
-const OPEN=['year','spouse']; // 12/17: 恋愛＋相性은 파이프라인 일본어 연결 전이라 닫음, 미래 배우자 열림 // 12/13 16:3x 사업기획 방: 대표 '1시간 안' 결정(행 186)·발송 깨우기 설치·Gumroad 9개 등록 완료 → 점검표 전 항목 ✓ 상품 전부 열림
+const OPEN=['year','spouse','lovecompat']; // 12/22 카드 556: 恋愛＋相性 일본어 배달 연결(nb08-pipeline c4112e8) 뒤 열림 — // 12/17: 恋愛＋相性은 파이프라인 일본어 연결 전이라 닫음, 미래 배우자 열림 // 12/13 16:3x 사업기획 방: 대표 '1시간 안' 결정(행 186)·발송 깨우기 설치·Gumroad 9개 등록 완료 → 점검표 전 항목 ✓ 상품 전부 열림
 const SIX=['love','wealth','career','business','year','compat'];
 document.querySelectorAll('input[name=prod]').forEach(r=>{if(!OPEN.includes(r.value))r.closest('label').classList.add('soon')});
 let PROD=null,CHECKOUT_URL='';/* c1: no default reading */const ORDER_PARAM='order';
