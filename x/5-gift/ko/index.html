@@ -82,7 +82,7 @@ a{color:var(--gold)}
 <div class="mk">
 <div class="f"><label for="to">받는 분</label><input id="to" maxlength="12" placeholder="예: 엄마, 민지" autocomplete="off"></div>
 <div class="f"><label for="fr">보내는 분</label><input id="fr" maxlength="12" placeholder="예: 큰딸 지은" autocomplete="off"></div>
-<div class="f"><label for="oc">어떤 날</label><select id="oc"><option>새해 복 많이 받으세요</option><option>생일 축하해요</option><option>해피 밸런타인</option><option>화이트데이</option><option>기념일 축하해요</option><option>늘 고마워요</option></select></div>
+<div class="f"><label for="oc">어떤 날</label><select id="oc"><option>새해 복 많이 받으세요</option><option>생일 축하해요</option><option>해피 밸런타인</option><option>해피 화이트데이</option><option>기념일 축하해요</option><option>늘 고마워요</option></select></div>
 <div class="f"><label for="ms">한마디 <span style="font-weight:400;color:var(--mut)">(선택)</span></label><textarea id="ms" maxlength="60" placeholder="예: 생일로 읽은 2027년이에요. 올해도 건강하세요."></textarea><p class="hint" id="cnt">0 / 60</p></div>
 <canvas id="cv" width="1080" height="1350" aria-label="선물 카드 미리보기"></canvas>
 <div class="row2"><button class="btn" id="dl" type="button">카드 저장</button><button class="btn gh" id="sh" type="button">카드 보내기</button></div>
@@ -136,7 +136,7 @@ $('sh').addEventListener('click',async()=>{mark();beacon('/x/5-gift/ko/share');c
  if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'마음을 담은 선물',text:'태어난 날로 쓴 사주 풀이를 준비했어요. '+url});return}
  if(navigator.share){await navigator.share({title:'사주 풀이 선물하기',url});return}
  await navigator.clipboard.writeText(url);$('tt').textContent='링크를 복사했어요.'}catch(e){if(e&&e.name!=='AbortError')$('tt').textContent='여기서는 보낼 수 없어요. ‘카드 저장’을 눌러 주세요.'}});
-/* 날짜(KST)에 맞춰 '어떤 날' 기본값 */(function(){try{const d=new Date(Date.now()+9*36e5),md=(d.getUTCMonth()+1)*100+d.getUTCDate(),v=md<=207?'새해 복 많이 받으세요':md<=214?'해피 밸런타인':md<=314?'화이트데이':'생일 축하해요',s=$('oc');if([...s.options].some(o=>o.value===v))s.value=v}catch(e){}})();
+/* 날짜(KST)에 맞춰 '어떤 날' 기본값 */(function(){try{const d=new Date(Date.now()+9*36e5),md=(d.getUTCMonth()+1)*100+d.getUTCDate(),v=md<=207?'새해 복 많이 받으세요':md<=214?'해피 밸런타인':md<=314?'해피 화이트데이':'생일 축하해요',s=$('oc');if([...s.options].some(o=>o.value===v))s.value=v}catch(e){}})();
 draw();if(document.fonts){document.fonts.ready.then(draw);Promise.all(['700 72px "'+'Noto Serif KR'+'"','36px "'+'Noto Serif KR'+'"'].map(f=>document.fonts.load(f))).then(draw).catch(()=>{})}
 </script><script>/*x5pairgift*/(function(){function run(){try{var q=JSON.parse(sessionStorage.getItem('x5_pair')||'null');if(!q)return;var c=function(v,n){return String(v||'').replace(/[<>&"'`]/g,'').trim().slice(0,n)};
 [['to',q.n2],['fr',q.n1]].forEach(function(x){var e=document.getElementById(x[0]);if(!e||e.value)return;var v=c(x[1],+e.maxLength>0?+e.maxLength:12);if(!v)return;e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))})}catch(_){}}
