@@ -116,6 +116,24 @@ function pil(v){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v);if(!m||+m[1]<1930||+
 function chemi(A,B){const r1=stemRel(A.s,B.s),r2=brRel(A.b,B.b),r3=yRel(A.yb,B.yb);
  const j=(((A.s+B.s)*7+(A.b+B.b)*3+A.s*B.s)%4);let sc=60+r1[0]+r2[0]+r3+j;if(sc>99)sc=99;
  const t=TT.find(x=>sc>=x[0])[1];return{sc,t,r1,r2}}
+function x5wrap(g,t,w,cjk){const out=[];let line='';const parts=cjk?[...t]:t.split(' ');for(const p of parts){const s=line?(cjk?line+p:line+' '+p):p;if(g.measureText(s).width>w&&line){out.push(line);line=p}else line=s}if(line)out.push(line);return out}
+function x5dec(s){const d=document.createElement('textarea');d.innerHTML=s||'';return d.value.slice(0,12)}
+function x5chemiCard(o){const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+ const bg=g.createRadialGradient(540,520,60,540,600,900);bg.addColorStop(0,'#6a1717');bg.addColorStop(.6,'#2a0b0d');bg.addColorStop(1,'#120708');g.fillStyle=bg;g.fillRect(0,0,W,H);
+ const sans="'Inter','Noto Sans CJK KR','Noto Sans CJK JP',sans-serif";g.textAlign='center';
+ g.fillStyle='#f0c27a';g.font='600 38px '+sans;g.fillText(o.head,540,150);
+ const cx=540,cy=440,r=200;g.save();g.shadowColor='rgba(0,0,0,.6)';g.shadowBlur=50;g.shadowOffsetY=24;g.fillStyle='#1d0c0e';g.beginPath();g.arc(cx,cy,r+26,0,7);g.fill();g.restore();
+ g.lineWidth=30;g.strokeStyle='rgba(255,243,220,.12)';g.beginPath();g.arc(cx,cy,r,0,7);g.stroke();
+ const gr=g.createLinearGradient(cx-r,cy-r,cx+r,cy+r);gr.addColorStop(0,'#ff8a7a');gr.addColorStop(1,'#d8283a');g.strokeStyle=gr;g.lineCap='round';g.beginPath();g.arc(cx,cy,r,-Math.PI/2,-Math.PI/2+Math.PI*2*o.sc/100);g.stroke();
+ g.fillStyle='#fff3dc';g.font='900 150px '+sans;g.fillText(String(o.sc),cx,cy+40);g.font='600 34px '+sans;g.fillStyle='#f0c27a';g.fillText(o.unit,cx,cy+100);
+ g.fillStyle='#fff3dc';g.font='900 58px '+sans;let y=780;for(const l of x5wrap(g,o.title,900,o.cjk).slice(0,2)){g.fillText(l,540,y);y+=74}
+ g.font='600 40px '+sans;g.fillStyle='#f3e6d0';g.fillText(x5dec(o.na)+'  💞  '+x5dec(o.nb),540,y+10);y+=90;
+ g.font='500 36px '+sans;g.fillStyle='#d3c6b2';for(const l of x5wrap(g,o.line,860,o.cjk).slice(0,2)){g.fillText(l,540,y);y+=54}
+ g.save();const bx=230,by=1150,bw=620,bh=96;const bt=g.createLinearGradient(0,by,0,by+bh);bt.addColorStop(0,'#ff5a4a');bt.addColorStop(1,'#b81f1a');g.fillStyle=bt;g.shadowColor='rgba(0,0,0,.6)';g.shadowBlur=30;g.shadowOffsetY=14;g.beginPath();g.roundRect(bx,by,bw,bh,48);g.fill();g.restore();
+ g.fillStyle='#fff3dc';g.font='800 40px '+sans;g.fillText(o.cta,540,by+62);g.fillStyle='#f0c27a';g.font='600 34px '+sans;g.fillText(o.url,540,1300);return c}
+async function x5chemiShare(o,tt){const c=x5chemiCard(o);c.toBlob(async bl=>{if(!bl)return;const f=new File([bl],o.file,{type:'image/png'});
+ try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:o.txt});return}}catch(e){return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=o.file;document.body.appendChild(a);a.click();a.remove();tt.textContent=o.saved},'image/png')}
 window.CH={pil,chemi,stemRel,brRel};
 function ref(){const q=new URLSearchParams(location.search);return (window.DREF||q.get('ref')||'x5_val_ja').replace(/[^a-z0-9_-]/gi,'').slice(0,40)}
 function beacon(p){try{const q=new URLSearchParams(location.search);const u='https://delo-reading.deloshopdelo.workers.dev/v?h='+encodeURIComponent(location.hostname)+'&p='+encodeURIComponent(p)+'&r='+encodeURIComponent(document.referrer||'')+'&u='+encodeURIComponent(window.DREF||q.get('ref')||'x5_val_ja');navigator.sendBeacon?navigator.sendBeacon(u):(new Image().src=u)}catch(e){}}
@@ -151,9 +169,10 @@ function show(A,B,na,nb){const R=chemi(A,B);
  '<div class="offer"><h2>2027年、あなたの恋が動く月</h2><p>バレンタインのあとも続く一年を、あなたの命式から月ごとに。恋愛・仕事・お金の流れと、動くといい月・休むといい月がわかります。</p><ul><li>あなたの八字と五行のバランス</li><li>2027年（丁未）の12か月の流れ</li><li>メールでお届け · '+JAP+'</li></ul>'+
  '<a class="btn" id="buy" href="/ja/order.html?ref='+ref()+'#year">2027年の年運を見る · '+JAP+'</a>'+
  '<p style="margin:12px 0 0;font-size:16px">まだ出会う前の人を知りたいなら → <a id="buy2" href="/ja/order.html?ref='+ref()+'#spouse">未来のパートナー（¥1,980）</a></p></div>'+
- '<div class="row2"><button class="btn gh" id="sh" type="button">'+(INV?'結果をシェアする':'お相手に送る')+'</button><button class="btn gh" id="again" type="button">ほかの人とも試す</button></div><p class="toast" id="tt"></p>';
+ '<div class="row2"><button class="btn gh" id="sh" type="button">'+(INV?'結果をシェアする':'お相手に送る')+'</button><button class="btn gh" id="again" type="button">ほかの人とも試す</button></div><button class="btn gh" id="img" type="button" style="margin-top:10px;width:100%">画像で保存・シェア（ストーリー用）</button><p class="toast" id="tt"></p>';
  $('out').hidden=false;$('out').scrollIntoView({behavior:'smooth',block:'start'});beacon('/x/5-valentine/ja/preview');
  $('buy').addEventListener('click',()=>beacon('/x/5-valentine/ja/cta'));$('buy2').addEventListener('click',()=>beacon('/x/5-valentine/ja/cta-spouse'));
  $('again').addEventListener('click',()=>{$('out').hidden=true;window.scrollTo({top:0,behavior:'smooth'});$('b1').focus()});
+ $('img').addEventListener('click',()=>{beacon('/share/x5-valentine-ja-img');x5chemiShare({head:'ふたりの四柱推命 相性スコア',sc:R.sc,unit:'相性スコア',title:R.t,na,nb,line:R.r2[1]+' — '+R.r2[2],cjk:true,cta:'誕生日だけで無料',url:'sajudelo.com/x/5-valentine/ja',file:'saju-aisho.png',txt:'ふたりの四柱推命 相性スコアは '+R.sc+' 点💞 '+sendLink(A,na==='あなた'?'':na),saved:'画像を保存しました。ストーリーやLINEで送ってください。'},$('tt'))});
  $('sh').addEventListener('click',()=>share(sendLink(A,na==='あなた'?'':na),'ふたりの四柱推命 相性スコアは '+R.sc+' 点💞 あなたの生年月日を入れて確かめてみて →','tt'));}
 </script></body></html>
