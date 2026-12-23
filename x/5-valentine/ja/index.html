@@ -72,7 +72,7 @@ html,body{overflow-x:clip}
 <div class="f"><label for="b2">お相手の生年月日</label><input id="b2" type="date" min="1930-01-01" max="2012-12-31" value="1995-08-21"><div class="err" id="e-b2" hidden></div><p class="hint">お相手の生年月日がわからないときは、あなたの分だけ入れてリンクを送れば、お相手が自分で入れられます。</p></div></div>
 <button class="btn" id="go" type="button">ふたりのスコアを見る（無料）</button>
 <p class="hint">登録もメールも不要。計算はこの画面の中だけで行い、生年月日は送信されません。</p>
-<button class="btn gh" id="solo" type="button" style="margin-top:12px">お相手の生年月日がわからない — 診断を送る</button>
+<button class="btn gh" id="solo" type="button" style="margin-top:12px">生年月日を知らない → お相手に送る</button>
 <p class="toast" id="t0"></p>
 <div id="out" hidden style="margin-top:22px"></div>
 <footer><a href="/ja/order.html?ref=x5_val_ja#year">2027年の年運（有料）</a> · <a href="/ja/order.html?ref=x5_val_ja#spouse">未来のパートナー</a> · <a href="/ja/today/?ref=x5_val_ja">今日の運勢（無料）</a> · <a href="/ja/tokushoho/">特定商取引法に基づく表記</a> · <a href="/policy.html">プライバシー</a><br>楽しみとふり返りのための四柱推命の診断です。おふたりの関係のゆくえを予言・保証するものではありません。<br>DELO（デロ）· 韓国四柱推命 Red Thread · <a href="mailto:deloshopdelo@gmail.com">deloshopdelo@gmail.com</a></footer>
@@ -83,7 +83,7 @@ html,body{overflow-x:clip}
 const JAP=(()=>{let v='';try{v=(new URLSearchParams(location.search).get('p')||'').toLowerCase();if(v!=='a'&&v!=='b')v=localStorage.getItem('nb08jaab')||'';if(v!=='a'&&v!=='b')v=Math.random()<.5?'a':'b';localStorage.setItem('nb08jaab',v)}catch(e){v=v==='b'?'b':'a'}return v==='b'?'¥1,480':'¥1,980'})();
 const $=id=>document.getElementById(id);
 const ST='甲乙丙丁戊己庚辛壬癸',BR='子丑寅卯辰巳午未申酉戌亥',SK=['甲（木）','乙（木）','丙（火）','丁（火）','戊（土）','己（土）','庚（金）','辛（金）','壬（水）','癸（水）'],BK=['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
-const EL=['木','火','土','金','水'],EM=['🌳','🔥','⛰️','⚔️','🌊'];
+const EL=['木','火','土','金','水'],EM=['🌳','🔥','⛰️','💍','🌊'];
 const esc=s=>String(s||'').replace(/[<>&"'`]/g,'').trim().slice(0,10);
 /* 천간 관계 */
 function stemRel(a,b){const ea=Math.floor(a/2),eb=Math.floor(b/2);
