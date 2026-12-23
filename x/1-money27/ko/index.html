@@ -67,7 +67,7 @@ a{color:#ffb8ad}
 <div id="out" hidden style="margin-top:24px"></div>
 <footer><a href="/ko/wealth/?ref=x1_money27_ko">재물운 리포트</a> · <a href="/x/1-year-ko/?ref=x1_money27_ko">2027 내 사주의 한 글자(무료)</a> · <a href="/ko/guide/재성-없는-사주/">재성이 없는 사주</a> · <a href="/ko/info/">사업자 정보·환불 규정</a><br>자신을 돌아보기 위한 재미 콘텐츠예요. 미래를 장담하지 않으며, 투자·금융 조언이 아니에요.</footer>
 </div>
-<script src="/today/t-engine.js"></script><script src="https://sajudelo.com/v.js" defer></script>
+<script src="/today/t-engine.js"></script><script src="/today/k-months.js"></script><script src="https://sajudelo.com/v.js" defer></script>
 <script>
 const $=id=>document.getElementById(id);
 const ST='甲乙丙丁戊己庚辛壬癸',SK='갑을병정무기경신임계',EL=['양의 나무','음의 나무','양의 불','음의 불','양의 흙','음의 흙','양의 쇠','음의 쇠','양의 물','음의 물'];
@@ -96,7 +96,7 @@ function jcard(G,sg){const W=1080,H=1350,c=document.createElement('canvas');c.wi
 try{const sv=JSON.parse(localStorage.getItem('rt_today')||'null');if(sv&&sv.y>=1930&&sv.y<=2012&&sv.m&&sv.d){$('bd').value=sv.y+'-'+String(sv.m).padStart(2,'0')+'-'+String(sv.d).padStart(2,'0');if(sv.g==='M'||sv.g==='F')document.querySelector('input[name=g][value='+sv.g+']').checked=true;$('late').checked=!!sv.late}}catch(_){}
 $('go').addEventListener('click',()=>{const e=$('e-bd');e.hidden=true;const v=$('bd').value,late=$('late').checked,gd=document.querySelector('input[name=g]:checked').value;
  const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v);if(!m||+m[1]<1930||+m[1]>2012){e.textContent='1930년부터 2012년 사이의 생년월일을 넣어 주세요.';e.hidden=false;$('bd').focus();return}
- let R;try{const P=window.TIMING.pillars({y:+m[1],m:+m[2],d:+m[3],h:late?23:12,mi:late?30:0,tz:'UTC',lon:0,gender:gd});const ds=ST.indexOf(P.day[0]);if(ds<0)throw 0;const BM='癸己甲乙戊丙丁己庚辛戊壬',BR='子丑寅卯辰巳午未申酉戌亥',SEAT=[['연 천간',P.year[0]],['연 지지',BM[BR.indexOf(P.year[1])]],['월 천간',P.month[0]],['월 지지',BM[BR.indexOf(P.month[1])]],['일 지지',BM[BR.indexOf(P.day[1])]]];const W=[];let st=0,wf=0;for(const [n,c] of SEAT){const k=ST.indexOf(c);if(k<0)continue;const gg=god(ds,k);if(gg==='정재'||gg==='편재'){W.push(n);if(gg==='정재')st++;else wf++}}R={ds,g:god(ds,3),W,st,wf}}catch(err){e.textContent='이 날짜를 계산하지 못했어요. 확인하고 다시 눌러 주세요.';e.hidden=false;return}
+ let R;try{const P=window.TIMING.pillars({y:+m[1],m:+m[2],d:+m[3],h:late?23:12,mi:late?30:0,tz:'UTC',lon:0,gender:gd});const ds=ST.indexOf(P.day[0]);if(ds<0)throw 0;const BM='癸己甲乙戊丙丁己庚辛戊壬',BR='子丑寅卯辰巳午未申酉戌亥',SEAT=[['연 천간',P.year[0]],['연 지지',BM[BR.indexOf(P.year[1])]],['월 천간',P.month[0]],['월 지지',BM[BR.indexOf(P.month[1])]],['일 지지',BM[BR.indexOf(P.day[1])]]];const W=[];let st=0,wf=0;for(const [n,c] of SEAT){const k=ST.indexOf(c);if(k<0)continue;const gg=god(ds,k);if(gg==='정재'||gg==='편재'){W.push(n);if(gg==='정재')st++;else wf++}}R={ds,g:god(ds,3),W,st,wf,mm:-1};try{if(window.K_MONTHS){const K=K_MONTHS({y:+m[1],m:+m[2],d:+m[3],h:late?23:12,mi:late?30:0,tz:'UTC',lon:0,gender:gd,hourUnknown:!late}),A=K.months.map(o=>o.W);let k=0;A.forEach((x,j)=>{if(x>A[k])k=j});if(A[k]>0)R.mm=k}}catch(_){}}catch(err){e.textContent='이 날짜를 계산하지 못했어요. 확인하고 다시 눌러 주세요.';e.hidden=false;return}
  try{if(v!=='1995-01-01'&&!localStorage.getItem('rt_today'))localStorage.setItem('rt_today',JSON.stringify({y:+m[1],m:+m[2],d:+m[3],g:gd,late:late}))}catch(_){}
  const G=GOD[R.g],me=SK[R.ds]+'('+ST[R.ds]+', '+EL[R.ds]+')',N=R.W.length,WE=['흙','흙','쇠','쇠','물','물','나무','나무','불','불'][R.ds];
  const KW=N===0?'겉으로 드러난 재성 없음':'재성 '+['','하나','둘','셋','넷','다섯'][N]+'('+N+'개)';
@@ -107,8 +107,8 @@ $('go').addEventListener('click',()=>{const e=$('e-bd');e.hidden=true;const v=$(
  '<ul class="hl"><li>내 일간은 <b>'+me+'</b>, 그래서 재성 오행은 <b>'+WE+'</b>'+(/[쇠무]$/.test(WE)?'예요.':'이에요.')+(N?' 재성 자리: <b>'+R.W.join(', ')+'</b>.':'')+(N?' ('+(R.st?gl('정재'):'')+(R.st&&R.wf?' · ':'')+(R.wf?gl('편재'):'')+' 풀이 보기)':' ('+gl('재성-없는-사주')+' 풀이 보기)')+'</li>'+
  '<li>2027년(丁, 음의 불)은 나에게 <b>'+R.g+'</b>'+(/재$/.test(R.g)?'로':'으로')+' 와요 — '+G[1]+'.</li>'+
  (FS==null?'':'<li>🤝 친구의 재성은 <b>'+FS+'개</b>, 나는 <b>'+N+'개</b>예요.</li>')+
- '<li class="lk">🔒 돈이 새기 쉬운 곳과 담을 수 있는 그릇</li><li class="lk">🔒 2027 재물 달력 — 가장 열리는 달과 조심할 달</li></ul></div></div>'+
- '<p class="fine">무료 세기는 다섯 글자(태어난 시각 제외)만 보고, 리포트와 같은 규칙을 써요: 재성은 내 일간이 다스리는 글자예요. 리포트는 태어난 시각과 2027년 달마다의 흐름까지 더해 봐요.</p>'+
+ (R.mm>=0?'<li>💰 2027년 재물운이 가장 강한 달: <b>'+(R.mm+1)+'월</b>. 재물운 리포트의 \'가장 강한 달\'에도 들어 있어요.</li>':'')+'<li class="lk">🔒 돈이 새기 쉬운 곳과 담을 수 있는 그릇</li><li class="lk">🔒 '+(R.mm>=0?'나머지 2027 재물 달력 — 또 하나의 강한 달과 조심할 달':'2027 재물 달력 — 가장 열리는 달과 조심할 달')+'</li></ul></div></div>'+
+ '<p class="fine">무료 세기는 다섯 글자(태어난 시각 제외)만 보고, 리포트와 같은 규칙을 써요: 재성은 내 일간이 다스리는 글자예요. 재물 달은 리포트와 같은 2027년 달 점수로 골랐어요. 리포트는 태어난 시각과 열두 달 재물 달력 전체까지 더해 봐요.</p>'+
  '<div class="offer"><div class="pr"><span>재물운 리포트</span><span>'+PR+'</span></div><p>내가 돈을 버는 방식, 새는 곳, 2027 재물 달력을 내 사주로 풀어 드려요.</p><ul><li>재성 — 몇 개이고 어디에 숨어 있는지(시각 포함)</li><li>2027 정미년 재물 흐름과 달마다 재물 달력</li><li>결제 후 1시간 안에 이메일로 결과 링크 · 입력을 잘못했다면 무료로 다시 만들어 드려요</li></ul>'+
  '<a href="/ko/wealth/taste.html?ref=x1_money27_ko_taste" style="display:flex;align-items:center;min-height:48px;margin:0 0 12px;font-size:16px;font-weight:700;color:#f0c27a">결제 전에 예시 리포트 앞부분 먼저 읽어 보기 →</a>'+
  '<a class="btn" id="buy" href="'+BUY+'">내 재물운 리포트 열기 · '+PR+'</a></div>'+
