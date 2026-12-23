@@ -83,7 +83,8 @@ html,body{overflow-x:clip}
 <div id="out" hidden style="margin-top:22px"></div>
 <footer><a href="/ja/order.html?ref=x5_val_ja#year">2027年の年運（有料）</a> · <a href="/ja/order.html?ref=x5_val_ja#spouse">未来のパートナー</a> · <a href="/ja/today/?ref=x5_val_ja">今日の運勢（無料）</a> · <a href="/ja/tokushoho/">特定商取引法に基づく表記</a> · <a href="/policy.html">プライバシー</a><br>楽しみとふり返りのための四柱推命の診断です。おふたりの関係のゆくえを予言・保証するものではありません。<br>DELO（デロ）· 韓国四柱推命 Red Thread · <a href="mailto:deloshopdelo@gmail.com">deloshopdelo@gmail.com</a></footer>
 </div>
-<script src="/x/5-ja.js"></script><script src="/today/t-engine.js"></script><script src="https://sajudelo.com/v.js" defer></script>
+<script src="/x/5-ja.js"></script><script>/*x5ja-static: 年運 결제 불가 동안(x/5-ja.js) 바닥글의 年運 링크 숨김(未来のパートナー는 이미 있음)*/(function(){if(!(window.X5JA&&window.X5JA.year===false))return;
+var f=document.querySelector('footer a[href="/ja/order.html?ref=x5_val_ja#year"]');if(f){var n=f.nextSibling;if(n&&n.nodeType===3&&/·/.test(n.textContent))n.remove();f.remove()}})();</script><script src="/today/t-engine.js"></script><script src="https://sajudelo.com/v.js" defer></script>
 <script>
 // 일본어 주문서(ja/order.html)와 같은 가격 그룹(nb08jaab)으로 年運 가격 표시
 const JAP=(()=>{let v='';try{v=(new URLSearchParams(location.search).get('p')||'').toLowerCase();if(v!=='a'&&v!=='b')v=localStorage.getItem('nb08jaab')||'';if(v!=='a'&&v!=='b')v=Math.random()<.5?'a':'b';localStorage.setItem('nb08jaab',v)}catch(e){v=v==='b'?'b':'a'}return v==='b'?'¥1,480':'¥1,980'})();

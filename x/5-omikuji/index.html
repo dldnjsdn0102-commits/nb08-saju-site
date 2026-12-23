@@ -86,7 +86,9 @@ html,body{overflow-x:clip}
 </section>
 <footer><a href="/ja/order.html?ref=x5_omikuji#year">2027年の年運（有料鑑定）</a> · <a href="/ja/today/?ref=x5_omikuji">無料・今日の運勢</a> · <a href="/ja/tokushoho/">特定商取引法に基づく表記</a><br>これは神社・寺院のおみくじではなく、四柱推命をもとにした遊びとしての占いです。未来を保証したり、決断の代わりをするものではありません。<br>運営 DELO（韓国・個人事業者）</footer>
 </div>
-<script src="/x/5-ja.js"></script><script src="/today/t-engine.js"></script><script src="https://sajudelo.com/v.js" defer></script>
+<script src="/x/5-ja.js"></script><script>/*x5ja-static: 年運 결제 불가 동안(x/5-ja.js) 본문·바닥글의 年運 링크를 살 수 있는 未来のパートナー로*/(function(){if(!(window.X5JA&&window.X5JA.year===false))return;
+var d=document.querySelector('a[href="/ja/order.html?ref=x5_omikuji_about#year"]');if(d&&d.parentNode)d.parentNode.innerHTML='出会う時期や相手の人物像まで読む<a href="/ja/order.html?ref=x5_omikuji_about_fp#spouse">未来のパートナー診断（有料）</a>があります。まずは無料の<a href="/ja/free/2027/?ref=x5_omikuji_about">2027年のわたし</a>もどうぞ。';
+var f=document.querySelector('footer a[href="/ja/order.html?ref=x5_omikuji#year"]');if(f){f.href='/ja/order.html?ref=x5_omikuji_ft_fp#spouse';f.textContent='未来のパートナー診断（有料）'}})();</script><script src="/today/t-engine.js"></script><script src="https://sajudelo.com/v.js" defer></script>
 <script>
 // 일본어 주문서(ja/order.html)와 같은 가격 그룹(nb08jaab)으로 年運 가격 표시
 const JAP=(()=>{let v='';try{v=(new URLSearchParams(location.search).get('p')||'').toLowerCase();if(v!=='a'&&v!=='b')v=localStorage.getItem('nb08jaab')||'';if(v!=='a'&&v!=='b')v=Math.random()<.5?'a':'b';localStorage.setItem('nb08jaab',v)}catch(e){v=v==='b'?'b':'a'}return v==='b'?'¥1,480':'¥1,980'})();
