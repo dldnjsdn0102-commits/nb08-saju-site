@@ -55,7 +55,7 @@ footer a,.fine a{display:inline-flex;align-items:center;min-height:44px}</style>
 <div class="f"><label for="nm">이름(닉네임도 돼요)</label><input id="nm" maxlength="12" autocomplete="nickname" placeholder="예: 지민"><div class="err" id="e-nm" hidden></div></div>
 <div class="f"><label for="bd">생년월일 (양력)</label><input id="bd" type="date" min="1930-01-01" max="2012-12-31" value="1995-01-01"><div class="err" id="e-bd" hidden></div></div>
 <div class="f"><label for="bt">태어난 시각</label><input id="bt" type="time" value="12:00"><label class="chk"><input type="checkbox" id="bu"> 시각을 몰라요</label><p class="hint">몰라도 괜찮아요. 세 기둥으로 읽어 드려요.</p></div>
-<div class="r2"><div class="f"><label for="bp">태어난 곳</label><select id="bp"><option value="">골라 주세요</option><option value="126.98">서울</option><option value="129.08">부산</option><option value="128.6">대구</option><option value="126.71">인천</option><option value="126.85">광주</option><option value="127.38">대전</option><option value="129.31">울산</option><option value="127.29">세종</option><option value="127.01">경기</option><option value="127.73">강원</option><option value="127.49">충북</option><option value="126.8">충남</option><option value="127.15">전북</option><option value="126.46">전남</option><option value="128.73">경북</option><option value="128.69">경남</option><option value="126.53">제주</option><option value="x">해외</option></select><div class="err" id="e-bp" hidden></div></div>
+<div class="r2"><div class="f"><label for="bp">태어난 곳</label><select id="bp"><option value="">모르면 서울로</option><option value="126.98">서울</option><option value="129.08">부산</option><option value="128.6">대구</option><option value="126.71">인천</option><option value="126.85">광주</option><option value="127.38">대전</option><option value="129.31">울산</option><option value="127.29">세종</option><option value="127.01">경기</option><option value="127.73">강원</option><option value="127.49">충북</option><option value="126.8">충남</option><option value="127.15">전북</option><option value="126.46">전남</option><option value="128.73">경북</option><option value="128.69">경남</option><option value="126.53">제주</option><option value="x">해외 (시각 빼고 세 기둥으로)</option></select><div class="err" id="e-bp" hidden></div></div>
 <div class="f"><label for="sx">성별</label><select id="sx"><option value="F">여성</option><option value="M">남성</option></select></div></div>
 <button class="btn" id="pvb" type="button">무료로 내 사주 MBTI 보기</button>
 <p class="hint">입력한 생일은 이 화면에서 계산하고 이 브라우저에만 남겨요(다음에 다시 안 넣게). 어디에도 보내지 않아요. 친구에게 가는 링크에는 이름과 유형 네 글자만 담겨요.</p>
@@ -78,10 +78,10 @@ const er=(id,m)=>{const e=$(id);e.textContent=m||'';e.hidden=!m};
 function readIn(){['e-nm','e-bd','e-bp'].forEach(i=>er(i));const nm=$('nm').value.trim().replace(/[<>&"'|~^]/g,''),bd=$('bd').value,bp=$('bp').value;let bad=null;
  if(!nm){er('e-nm','이름을 적어 주세요.');bad=bad||'nm'}
  if(!/^\d{4}-\d{2}-\d{2}$/.test(bd)){er('e-bd','생년월일을 넣어 주세요.');bad=bad||'bd'}
- if(!bp){er('e-bp','태어난 곳을 골라 주세요.');bad=bad||'bp'}else if(bp==='x'){er('e-bp','해외 출생은 준비 중이에요. 곧 열어 드릴게요.');bad=bad||'bp'}
+ const abroad=bp==='x',lonV=(!bp||abroad)?'126.98':bp;
  if(bad){$(bad).focus();return null}
- const unk=$('bu').checked,t=unk?'12:00':($('bt').value||'12:00');const [y,m,d]=bd.split('-').map(Number),[hh,mi]=t.split(':').map(Number);
- return {nm,inp:{y,m,d,h:hh,mi,tz:'Asia/Seoul',lon:Number(bp),gender:$('sx').value,hourUnknown:unk,my:''}}}
+ const unk=$('bu').checked||abroad,t=unk?'12:00':($('bt').value||'12:00');const [y,m,d]=bd.split('-').map(Number),[hh,mi]=t.split(':').map(Number);
+ return {nm,inp:{y,m,d,h:hh,mi,tz:'Asia/Seoul',lon:Number(lonV),gender:$('sx').value,hourUnknown:unk,my:''}}}
 function chem(me,R){if(!FROM)return null;const same=[0,1,2,3].filter(i=>me[i]===FROM[i]).length;
  if(FROM===me)return{tag:'거울 조합',line:'같은 유형이라 말 안 해도 통하는 사이. 대신 둘 다 같은 데서 막히기 쉬워요.'};
  if(R.good.some(g=>g.type===FROM))return{tag:'찰떡 조합',line:'사주 MBTI로 보면 서로 모자란 쪽을 채워 주는, 잘 맞는 유형이에요.'};
