@@ -192,7 +192,7 @@ $('pv').addEventListener('submit',async e=>{e.preventDefault();const er=$('per')
  const out=$('pres');out.hidden=false;
  out.innerHTML=`<h3>あなたの相手の第一印象</h3>
  <div class="it"><b>${esc(it[0].k)}</b>${esc(it[0].v)}</div>
- <div class="it"><b>出会いの年</b>${esc(r.firstMeetYM[0])}年 — 月・場所・きっかけは本編で。</div>
+ <div class="it"><b>${r.mature?'縁の気がいちばん強い年':'出会いの年'}</b>${esc(r.firstMeetYM[0])}年 — 月・場所・きっかけは本編で。</div>
  <div class="it lock"><b>本編でわかること</b>身長と体型・性格・タイプ・年の差・仕事・恋愛スタイル・出会いの月・恋愛の流れの点数・結婚に向く時期・出会う場所・ぶつかりやすい点・相性がいい理由・AIポートレート</div>
  <a class="buy" href="/ja/order.html?ref=ja-spouse#spouse">14項目すべて＋ポートレート — ¥1,980</a>
  <p class="fine">${known?'':'時刻不明のため、残り3つの柱で読んでいます。'}占い・エンターテインメントとしてお楽しみください。</p>`;

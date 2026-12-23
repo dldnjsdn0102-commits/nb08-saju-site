@@ -201,7 +201,7 @@ $('pv').addEventListener('submit',async e=>{e.preventDefault();const er=$('per')
  const out=$('pres');out.hidden=false;
  out.innerHTML=`<h3>${P==='They'?'Your person':P==='She'?'Your woman':'Your man'}, at a glance</h3>
  <div class="it"><b>${esc(it[0].k)}</b>${esc(it[0].v)}</div>
- <div class="it"><b>Your first-meeting year</b>${esc(r.firstMeetYM[0])} — the month, where and how are in your full reading.</div>
+ <div class="it"><b>${r.mature?'Your strongest year for connection':'Your first-meeting year'}</b>${esc(r.firstMeetYM[0])} — the month, where and how are in your full reading.</div>
  <div class="it lock"><b>In your full reading</b>Height and build · nature · type · age gap · work · how they love · first-meeting month · love-flow score · best time to settle down · where you meet · what you clash over · why you fit · and their AI portrait.</div>
  <a class="buy" href="/order.html#spouse">Unlock all 14 + the portrait — $14</a>
  <p class="fine">${known?'':'No birth time: we read the other three pillars. '}For reflection and fun — not a prediction.</p>`;
