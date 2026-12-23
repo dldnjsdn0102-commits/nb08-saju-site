@@ -5,6 +5,6 @@ var p=location.pathname.replace(/index\.html$/,'');if(!/^\/x\/1-[a-z0-9-]+\//.te
 var k='x1land:'+p;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
 var q=new URLSearchParams(location.search);
 var r=String(q.get('ref')||q.get('utm_source')||'').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,40)||'direct';
-var u='https://delo-reading.deloshopdelo.workers.dev/v?h='+encodeURIComponent(location.hostname)+'&p='+encodeURIComponent(p+'land/'+r)+'&r='+encodeURIComponent(document.referrer||'')+'&u=';
+var u='https://delo-reading.deloshopdelo.workers.dev/v?'+(navigator.webdriver?'w=1&':'')+'h='+encodeURIComponent(location.hostname)+'&p='+encodeURIComponent(p+'land/'+r)+'&r='+encodeURIComponent(document.referrer||'')+'&u=';
 navigator.sendBeacon?navigator.sendBeacon(u):(new Image().src=u);
 }catch(e){}})();

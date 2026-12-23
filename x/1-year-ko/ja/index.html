@@ -87,7 +87,7 @@ function god(d,o){const ed=Math.floor(d/2),eo=Math.floor(o/2),same=(d%2)===(o%2)
  return [['比肩','劫財'],['食神','傷官'],['偏財','正財'],['偏官','正官'],['偏印','印綬']][k][same?0:1]}
 let AB='a';try{AB=localStorage.getItem('nb08jaab')||'';if(AB!=='a'&&AB!=='b'){AB=Math.random()<.5?'a':'b';localStorage.setItem('nb08jaab',AB)}}catch(e){AB=AB==='b'?'b':'a'}
 const PR=AB==='b'?'¥1,480':'¥1,980';
-function beacon(p){try{const q=new URLSearchParams(location.search);const u='https://delo-reading.deloshopdelo.workers.dev/v?h='+encodeURIComponent(location.hostname)+'&p='+encodeURIComponent(p)+'&r='+encodeURIComponent(document.referrer||'')+'&u='+encodeURIComponent(window.DREF||q.get('ref')||'x1_yearko_ja');navigator.sendBeacon?navigator.sendBeacon(u):(new Image().src=u)}catch(e){}}
+function beacon(p){try{const q=new URLSearchParams(location.search);const u='https://delo-reading.deloshopdelo.workers.dev/v?'+(navigator.webdriver?'w=1&':'')+'h='+encodeURIComponent(location.hostname)+'&p='+encodeURIComponent(p)+'&r='+encodeURIComponent(document.referrer||'')+'&u='+encodeURIComponent(window.DREF||q.get('ref')||'x1_yearko_ja');navigator.sendBeacon?navigator.sendBeacon(u):(new Image().src=u)}catch(e){}}
 function jcard(G,sg){const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');const F="'Hiragino Sans','Noto Sans JP',sans-serif",FS="'Hiragino Mincho ProN','Noto Serif JP',serif";
  const bg=g.createRadialGradient(W*.85,0,40,W*.6,H*.3,H);bg.addColorStop(0,'#5a1c1e');bg.addColorStop(.6,'#160f12');bg.addColorStop(1,'#0b0a0d');g.fillStyle=bg;g.fillRect(0,0,W,H);
  g.textAlign='center';g.fillStyle='#f0c27a';g.font='700 38px '+F;g.fillText('丁未 · 2027年 · わたしの通変星',W/2,150);

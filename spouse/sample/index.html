@@ -179,7 +179,7 @@ function fixItems(lang,items){return (items||[]).map((x,i)=>{let v=String(x.v==n
   return Object.assign({},x,{v})})}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2200)}
-function beacon(path){try{const u=new URLSearchParams(location.search).get('ref')||'';navigator.sendBeacon&&navigator.sendBeacon('https://delo-reading.deloshopdelo.workers.dev/v',JSON.stringify({p:path,u}))}catch(e){}}
+function beacon(path){try{const u=new URLSearchParams(location.search).get('ref')||'';(new Image()).src='https://delo-reading.deloshopdelo.workers.dev/v?'+(navigator.webdriver?'w=1&':'')+'h='+encodeURIComponent(location.hostname)+'&p='+encodeURIComponent(path)+'&r=&u='+encodeURIComponent(u)}catch(e){}}
 
 // ── 데이터 읽기 ──
 function load(){

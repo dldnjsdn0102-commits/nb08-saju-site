@@ -22,7 +22,7 @@ input:focus,select:focus{outline:3px solid var(--red);outline-offset:1px}
 .buy[disabled]{opacity:.6}
 .price{font-size:24px;font-weight:800;margin:0 0 6px}
 .fine{font-size:15px;color:#bdb19e;margin:12px 0 0}
-footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;font-size:14px;color:#a99f8f;line-height:1.7}footer a{display:inline-flex;align-items:center;min-height:44px}
+footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;font-size:16px;color:#a99f8f;line-height:1.7}footer a{display:inline-flex;align-items:center;min-height:44px}
 a{color:#ffb8ad}
 .pv{word-break:keep-all;overflow-wrap:anywhere;background:linear-gradient(160deg,#2a1214,#17151a);border:1px solid rgba(224,87,74,.5);border-radius:20px;padding:22px 18px;margin:0 0 22px;text-align:center}
 .pv .ty{font-size:56px;font-weight:900;letter-spacing:.06em;line-height:1.1;margin:6px 0;color:#ffd2c9}
@@ -66,7 +66,7 @@ $('f').setAttribute('data-abroad3','1');(()=>{const s=$('bp');let h=null,was=fal
  h.textContent=ab?'해외 출생은 태어난 시각 없이 세 기둥(년·월·일)으로 읽어 드려요. 생년월일은 태어난 나라 날짜로 넣어 주세요.':'';h.hidden=!ab;
  if(ab){was=$('bu').checked;$('bu').checked=true;$('bu').disabled=true;$('bt').disabled=true}else if($('bu').disabled){$('bu').disabled=false;$('bu').checked=was;$('bt').disabled=was}})})();
 const er=(id,m)=>{const e=$(id);e.textContent=m||'';e.hidden=!m};
-const beacon=p=>{try{const q=new URLSearchParams(location.search),ref=q.get('ref')||q.get('utm_source')||'';const V='https://delo-reading.deloshopdelo.workers.dev/v?h='+encodeURIComponent(location.hostname)+'&p='+encodeURIComponent(p)+'&r='+encodeURIComponent(document.referrer||'')+'&u='+encodeURIComponent(ref);navigator.sendBeacon?navigator.sendBeacon(V):(new Image().src=V)}catch(e){}};
+const beacon=p=>{try{const q=new URLSearchParams(location.search),ref=q.get('ref')||q.get('utm_source')||'';const V='https://delo-reading.deloshopdelo.workers.dev/v?'+(navigator.webdriver?'w=1&':'')+'h='+encodeURIComponent(location.hostname)+'&p='+encodeURIComponent(p)+'&r='+encodeURIComponent(document.referrer||'')+'&u='+encodeURIComponent(ref);navigator.sendBeacon?navigator.sendBeacon(V):(new Image().src=V)}catch(e){}};
 function readIn(){['e-nm','e-bd','e-bp','e-mb'].forEach(i=>er(i));const nm=$('nm').value.trim().replace(/[|~^]/g,''),bd=$('bd').value;let bp=$('bp').value;let bad=null;
  if(!nm){er('e-nm','이름을 적어 주세요.');bad=bad||'nm'}
  if(!/^\d{4}-\d{2}-\d{2}$/.test(bd)){er('e-bd','생년월일을 넣어 주세요.');bad=bad||'bd'}else if((bd<'1930-01-01'||bd>'2012-12-31')){er('e-bd','1930년~2012년 사이 생년월일을 넣어 주세요.');bad=bad||'bd'}

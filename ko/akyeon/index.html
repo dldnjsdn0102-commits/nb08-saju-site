@@ -73,7 +73,7 @@ $('f').setAttribute('data-abroad3','1');(()=>{const s=$('bp');let h=null,was=fal
  h.textContent=ab?'해외 출생은 태어난 시각 없이 세 기둥(년·월·일)으로 읽어 드려요. 생년월일은 태어난 나라 날짜로 넣어 주세요.':'';h.hidden=!ab;
  if(ab){was=$('bu').checked;$('bu').checked=true;$('bu').disabled=true;$('bt').disabled=true}else if($('bu').disabled){$('bu').disabled=false;$('bu').checked=was;$('bt').disabled=was}})})();
 const er=(id,m)=>{const e=$(id);e.textContent=m||'';e.hidden=!m};
-const beacon=p=>{try{const q=new URLSearchParams(location.search),ref=q.get('ref')||q.get('utm_source')||'';const V='https://delo-reading.deloshopdelo.workers.dev/v?h='+encodeURIComponent(location.hostname)+'&p='+encodeURIComponent(p)+'&r='+encodeURIComponent(document.referrer||'')+'&u='+encodeURIComponent(ref);navigator.sendBeacon?navigator.sendBeacon(V):(new Image().src=V)}catch(e){}};
+const beacon=p=>{try{const q=new URLSearchParams(location.search),ref=q.get('ref')||q.get('utm_source')||'';const V='https://delo-reading.deloshopdelo.workers.dev/v?'+(navigator.webdriver?'w=1&':'')+'h='+encodeURIComponent(location.hostname)+'&p='+encodeURIComponent(p)+'&r='+encodeURIComponent(document.referrer||'')+'&u='+encodeURIComponent(ref);navigator.sendBeacon?navigator.sendBeacon(V):(new Image().src=V)}catch(e){}};
 function readIn(){['e-nm','e-bd','e-bp'].forEach(i=>er(i));const nm=$('nm').value.trim().replace(/[|~^]/g,''),bd=$('bd').value;let bp=$('bp').value;let bad=null;
  if(!nm){er('e-nm','이름을 적어 주세요.');bad=bad||'nm'}
  if(!/^\d{4}-\d{2}-\d{2}$/.test(bd)){er('e-bd','생년월일을 넣어 주세요.');bad=bad||'bd'}else if((bd<'1930-01-01'||bd>'2012-12-31')){er('e-bd','1930년~2012년 사이 생년월일을 넣어 주세요.');bad=bad||'bd'}

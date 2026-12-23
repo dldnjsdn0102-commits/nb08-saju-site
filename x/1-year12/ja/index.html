@@ -8,7 +8,6 @@
 <meta property="og:image:alt" content="2027年のあなたの明るい月 — 無料の韓国式四柱推命">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="website">
-<link rel="alternate" hreflang="en" href="https://sajudelo.com/x/1-year12/"><link rel="alternate" hreflang="ja" href="https://sajudelo.com/x/1-year12/ja/">
 <style>
 :root{color-scheme:dark;--bg:#0b0a0d;--ink:#f4ead8;--mut:#cfc3b0;--red:#e0574a;--gold:#f0c27a;--line:rgba(244,234,216,.16);--card:#17151a;--err:#ff9b8f}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(110% 45% at 85% 0,#3a1416 0,#0b0a0d 62%) no-repeat,#0b0a0d;color:var(--ink);font:18px/1.75 'Hiragino Sans','Noto Sans JP',system-ui,-apple-system,sans-serif}
@@ -72,7 +71,7 @@ const $=id=>document.getElementById(id);
 const MN=['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
 let AB='a';try{AB=localStorage.getItem('nb08jaab')||'';if(AB!=='a'&&AB!=='b'){AB=Math.random()<.5?'a':'b';localStorage.setItem('nb08jaab',AB)}}catch(e){AB=AB==='b'?'b':'a'}
 const PR=AB==='b'?'¥1,480':'¥1,980';
-function beacon(p){try{const q=new URLSearchParams(location.search);const u='https://delo-reading.deloshopdelo.workers.dev/v?h='+encodeURIComponent(location.hostname)+'&p='+encodeURIComponent(p)+'&r='+encodeURIComponent(document.referrer||'')+'&u='+encodeURIComponent(window.DREF||q.get('ref')||'x1_year12_ja');navigator.sendBeacon?navigator.sendBeacon(u):(new Image().src=u)}catch(e){}}
+function beacon(p){try{const q=new URLSearchParams(location.search);const u='https://delo-reading.deloshopdelo.workers.dev/v?'+(navigator.webdriver?'w=1&':'')+'h='+encodeURIComponent(location.hostname)+'&p='+encodeURIComponent(p)+'&r='+encodeURIComponent(document.referrer||'')+'&u='+encodeURIComponent(window.DREF||q.get('ref')||'x1_year12_ja');navigator.sendBeacon?navigator.sendBeacon(u):(new Image().src=u)}catch(e){}}
 function months(inp){const T=window.TIMING,res={};for(const t of T.TOPICS){const r=T.days(inp,t,[2027,1,1],365),a=Array.from({length:12},()=>[0,0]);for(const x of r){const i=+x.date.slice(5,7)-1;a[i][0]+=x.s;a[i][1]++}res[t]=a.map(v=>v[0]/v[1])}
  const all=Array.from({length:12},(_,i)=>T.TOPICS.reduce((p,t)=>p+res[t][i],0)/T.TOPICS.length);return{res,all}}
 

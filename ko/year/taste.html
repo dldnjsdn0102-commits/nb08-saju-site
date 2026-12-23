@@ -306,7 +306,7 @@ lunar-javascript/lunar.js:
   const W_KIND = ['정재는 차분하고 인내심 있는 기운이에요. 월급이나 적금처럼 정해진 때에 차곡차곡 들어오는 수입을 뜻하죠.', '편재는 역동적으로 움직이는 기운이에요. 계약금이나 수수료, 부수입처럼 파도처럼 밀려오는 돈의 흐름을 말해요.', '두 가지 기운을 모두 품고 계시네요. 탄탄한 기본 바탕이 되어주는 정재와, 기회에 따라 출렁이는 편재를 함께 지니고 있어요.'];
   const W_OUTPUT = [
     '사주에 재능을 수입으로 바꾸어 주는 식상이 보이지 않네요. 자신의 아이디어를 직접 팔기보다는 직책이나 기술, 혹은 다른 사람의 시스템을 통해 수익을 올리는 편이에요. 부수입을 원하신다면 현재 본업에서 이미 쓰고 있는 기술부터 활용해 보세요.',
-    '식상이 하나 있어 당신의 재능을 수입으로 이어 주고 있어요. 사람들이 기꺼이 값을 치를 만한 능력이 있으니, 그것이 무엇인지 명확하게 이름 붙이는 것만으로도 절반은 해낸 셈이에요.',
+    '식상이 하나 있어 당신의 재능을 수입으로 이어 주고 있어요. 사람들이 기꺼이 값을 치를 만한 능력이 있으니, 그 능력이 무엇인지 분명하게 이름 붙이는 것만으로도 절반은 해낸 셈이에요.',
     '사주에 식상의 기운이 강하네요. 아이디어와 말솜씨, 손재주나 서비스가 자연스럽게 흘러나오며, 사주에서는 식상이 재성을 생해 준다고 해요. 단순히 관리만 하기보다는 무언가를 직접 만들거나 가르칠 때 재물이 가장 빠르게 불어나는 편이에요.'];
   const W_RIVAL = { high: '사주에 비견과 겁재(비겁)의 기운이 강하네요. 친구나 동료, 경쟁자가 내 밥상을 함께 나누는 형국이라 공동으로 다루는 돈에서 새어나가기 쉬워요. 아무리 믿는 사이라도 약속은 문서로 명확히 남겨 두는 것이 좋아요.', mid: '비겁의 기운이 알맞게 자리하고 있네요. 돈을 함께 벌어 주기도 하지만 때로는 빌려 가기도 하는 동료나 지인들이 있어요. 돈을 빌려줄 때는 그냥 주어도 괜찮을 만큼만 건네는 게 마음 편해요.', low: '비겁의 기운이 적은 편이라, 금전적인 문제를 혼자 짊어지려는 경향이 있어요. 재정에 대해 터놓고 이야기 나눌 수 있는 사람을 한 명쯤 곁에 두어 보세요.' };
   const W_CARRY = { strong: '일간이 든든하게 힘을 받고 있어, 더 큰 목표나 과감한 결정 등 금전적인 책임을 넉넉히 감당할 수 있는 힘이 있어요. 다만 쉬워 보인다고 일을 너무 넓게 벌려 기운이 분산될 수 있으니 조심하는 게 좋아요.', balanced: '일간이 사주의 다른 기운들과 적절히 균형을 이루고 있어요. 때가 좋을 때는 더 적극적으로 나서고, 그렇지 않을 때는 물러서는 유연함이 좋아요. 월별 흐름을 살펴보면 그 타이밍을 아실 수 있을 거예요.', light: '일간의 힘이 다소 약한 편이라, 한 번에 너무 큰 금전적 압박을 받으면 쉽게 지칠 수 있어요. 든든한 팀이나 멘토, 궂은일을 대신해 주는 시스템의 도움을 받을 때 재물운이 가장 편안하게 흘러가요.' };
@@ -1584,7 +1584,7 @@ CD.gmonths=X=>{const dm=X.R.dm,G=[[],[],[],[],[]];X.C.months.forEach(o=>G[WD_K(d
 // 9) More two-colon sentences found by test_colon2 (60명 중 58명): Tomb stage meaning, employer questions, stem-by-stem 2027, several wealth pillars.
 CD_STG[8]='묘(墓): 일터에서 기록과 재물, 지식을 차곡차곡 갈무리하는 분이시네요. 모으고 지키며 가치를 쌓아가요.';
 const CD_pst8=CD.pstage;CD.pstage=X=>CD_pst8(X).map(t=>t.replace(/(you stand in [^;,]+\)), your /g,'$1, 즉 그대의 '));
-CD.qa=X=>{const R=X.R,a=WD_K(R.dm,R.P[1].s),b=WD_K(R.dm,bMain[R.P[1].b]);return [`사주가 고용주에게 건넬 만한 질문 하나는 "${CD_QA[a]}"입니다.${a!==b?` 관록궁의 숨은 자리에서 나오는 질문 "${CD_QA[b]}"도 함께 물어볼 만해요.`:''} 그들이 들려주는 답은 직함보다도 그곳이 나와 맞는지 더 많은 것을 알려줄 거예요.`]};
+CD.qa=X=>{const R=X.R,a=WD_K(R.dm,R.P[1].s),b=WD_K(R.dm,bMain[R.P[1].b]);return [`사주로 골라 본, 고용주에게 건넬 질문은 이거예요. "${CD_QA[a]}"${a!==b?` 관록궁의 숨은 자리에서 나오는 질문 "${CD_QA[b]}"도 함께 물어볼 만해요.`:''} 그들이 들려주는 답은 직함보다도 그곳이 나와 맞는지 더 많은 것을 알려줄 거예요.`]};
 const CD_PW9=['초년의 커리어와 집안에서 잘 아는 분야','본업과 일상의 업무','사생활과 배우자','말년의 커리어와 후대에 남겨줄 것'];
 CD.ystems=X=>{const R=X.R,out=[];R.P.forEach((p,i)=>{if(!p)return;if(p.s===8)out.push(`${POS[i]} 천간의 임(壬)수가 올해의 정(丁)화와 합을 이루니, ${CD_PW9[i]} 쪽에서 계약이나 협력 관계가 성사되기 쉬워요.`);else if(p.s===9)out.push(`${POS[i]} 천간의 계(癸)수가 올해의 정(丁)화와 충을 이루니, ${CD_PW9[i]} 쪽에서 이견이 생길 수 있어 차분하게 풀어가시는 게 좋아요.`);else if(p.s===3&&i!==2)out.push(`${POS[i]} 천간이 올해와 같은 정(丁)화라, ${CD_PW9[i]}에는 올 한 해의 기운이 낯설지 않고 익숙하게 느껴져요.`)});
  return out.length?[out.join(' ')]:[]};
@@ -1594,7 +1594,7 @@ const CD_pay8=CD.pay;CD.pay=X=>{const ch=CD_CH(X),wp=[...new Set(ch.filter(c=>c.
 // Tendencies for reflection, not career advice.
 // 1) Employer question: 'From the hidden side of your career palace' contradicted 'no hidden second track' (e.g. Rabbit) → 'From the branch beneath it'.
 // 2) Star count: tied leaders ('Peer 2, Resource 2 … Peer leads') → both named as leading together.
-CD.qa=X=>{const R=X.R,a=WD_K(R.dm,R.P[1].s),b=WD_K(R.dm,bMain[R.P[1].b]);return [`사주가 고용주에게 건넬 만한 질문 하나는 "${CD_QA[a]}"입니다.${a!==b?` 관록궁 아래 지지 ${BA[R.P[1].b]}에서 나오는 질문 "${CD_QA[b]}"도 함께 물어볼 만해요.`:''} 그들이 들려주는 답은 직함보다도 그곳이 나와 맞는지 더 많은 것을 알려줄 거예요.`]};
+CD.qa=X=>{const R=X.R,a=WD_K(R.dm,R.P[1].s),b=WD_K(R.dm,bMain[R.P[1].b]);return [`사주로 골라 본, 고용주에게 건넬 질문은 이거예요. "${CD_QA[a]}"${a!==b?` 관록궁 아래 지지 ${BA[R.P[1].b]}에서 나오는 질문 "${CD_QA[b]}"도 함께 물어볼 만해요.`:''} 그들이 들려주는 답은 직함보다도 그곳이 나와 맞는지 더 많은 것을 알려줄 거예요.`]};
 CD.counts=X=>{const ch=CD_CH(X),n=[0,0,0,0,0];ch.forEach(c=>n[c.k>>1]++);const tot=ch.length,ord=[0,1,2,3,4].sort((a,b)=>n[b]-n[a]||a-b);
  const miss=ord.filter(g=>!n[g]),lead=ord.filter(g=>n[g]===n[ord[0]]);
  const ls=lead.length===1?`${CD_GRP[lead[0]]}이(가) 이끌고 있어, 일터에서의 삶은 ${CD_GRPD[lead[0]]}을(를) 중심으로 움직여요.`:lead.length===2?`${CD_GRP[lead[0]]}와(과) ${CD_GRP[lead[1]]}이(가) 각각 ${n[lead[0]]}개로 함께 이끌고 있어, 일터에서의 삶은 ${CD_GRPD[lead[1]]}만큼이나 ${CD_GRPD[lead[0]]}을(를) 중심으로 돌아가요.`:`${CD_L(lead.map(g=>CD_GRP[g]))}이(가) 각각 ${n[lead[0]]}개로 고르게 균형을 이루고 있어, 한 가지 주제에 얽매이지 않고 ${CD_L(lead.map(g=>CD_GRPD[g].split(/,| and /)[0]))} 사이를 유연하게 오가며 일하게 돼요.`;
@@ -2825,7 +2825,10 @@ const JA_DMY=[
  '비의 기운을 지닌 당신에게, 2027년은 공기가 건조해지는 해예요. 그 해의 불은 재물로, 흙은 부담감으로 다가와요. 한 번의 폭풍우보다는, 작은 비를 차근차근 더해가는 편이 결실을 맺어요.'];
 YD.months=X=>{const Y=X.Y;if(Y._yd)return;Y._yd=1;const R=X.R,dm=R.dm;
  const fst={};Y.months.forEach(o=>{const q=o.q,f0=fst[q.s];if(!f0)fst[q.s]=o.m;let t=(f0?`${S[q.s]}은(는) ${f0}월과 같은 천간이고, 당신에게는 ${JA_GOD[WD_K(dm,q.s)]}예요. 이번 달 한마디: ${KQ_MTIP2[WD_K(dm,q.s)]}.`:`${S[q.s]}은(는) 당신의 ${JA_GOD[WD_K(dm,q.s)]}예요. 이달의 한마디: ${JA_MTIP[WD_K(dm,q.s)].replace(/\.$/,'')}.`)/* 12/20 품질: 11·12월 천간 문장이 1·2월과 같아 지워지던 것 */+` 지지 ${JA_BA[q.b]}\u2060에는 ${JA_GOD[WD_K(dm,bMain[q.b])]}의 기운이 들어 있어요.`;
-  R.P.forEach((p,i)=>{if(!p)return;if((p.b+6)%12===q.b)t+=`당신의 ${JA_POS[i]} 지지와 충을 이뤄 ${JA_AREA[i]}에 움직임이 있을 것 같아요.`;else if(HARM[p.b]===q.b)t+=`당신의 ${JA_POS[i]} 지지와 지합을 이뤄 ${JA_AREA[i]}에 도움이 닿아요.`});
+  /* 12/24 한국어점검: 같은 달에 두 기둥 이상이 같은 관계면 '당신의 ○주 지지와 지합을 이뤄…'가 연달아 되풀이되던 것 → 한 문장으로 묶음, 충·지합이 함께면 둘째 문장은 '한편 ○주 지지와는' */
+  const KC=[],KH=[];R.P.forEach((p,i)=>{if(!p)return;if((p.b+6)%12===q.b)KC.push(i);else if(HARM[p.b]===q.b)KH.push(i)});
+  const KP=a=>a.map(i=>JA_POS[i]).join('·'),KA=a=>a.map(i=>JA_AREA[i]).join(', '),KM=a=>a.length>1?'모두 ':'';let k1=0;
+  [[KC,'충을 이뤄','움직임이 있을 것 같아요'],[KH,'지합을 이뤄','도움이 닿아요']].forEach(([a,r,e])=>{if(!a.length)return;t+=k1++?`한편 ${KP(a)} 지지와는 ${KM(a)}${r} ${KA(a)}에 ${e}.`:`당신의 ${KP(a)} 지지와 ${KM(a)}${r} ${KA(a)}에 ${e}.`});
   o.text=(o.text||'')+t})};
 YD.dm=X=>[JA_DMY[X.R.dm]];
 YD.threads=X=>{const R=X.R,dm=R.dm,ms=X.Y.months;

@@ -280,7 +280,7 @@ cd.onpointerleave=()=>{cd.style.transform='';};
 <script id="sh1js">/* sh1-share: share bar + beacons (NB08 A 97회차) */
 var SH1_SLUG='love-style';
 function sh1u(ch){return 'https://sajudelo.com/free/'+SH1_SLUG+'/?ref=share-'+ch;}
-function sh1b(ch){try{var u='https://delo-reading.deloshopdelo.workers.dev/v?h='+encodeURIComponent(location.hostname)+'&p='+encodeURIComponent('/share/'+SH1_SLUG+'/'+ch)+'&r=&u=share-'+ch;if(navigator.sendBeacon)navigator.sendBeacon(u);else{var i=new Image();i.src=u;}}catch(e){}}
+function sh1b(ch){try{var u='https://delo-reading.deloshopdelo.workers.dev/v?'+(navigator.webdriver?'w=1&':'')+'h='+encodeURIComponent(location.hostname)+'&p='+encodeURIComponent('/share/'+SH1_SLUG+'/'+ch)+'&r=&u=share-'+ch;if(navigator.sendBeacon)navigator.sendBeacon(u);else{var i=new Image();i.src=u;}}catch(e){}}
 function sh1t(){return (typeof R!=='undefined'&&R&&R.share)?R.share:'My Korean saju card. What\'s yours?';}
 function sh1set(){var t=sh1t();
  document.getElementById('sh-wa').href='https://wa.me/?text='+encodeURIComponent(t+' '+sh1u('wa'));

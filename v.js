@@ -6,7 +6,7 @@ var c=function(v){return String(v||'').toLowerCase().replace(/[^a-z0-9_-]/g,'').
 var R=c(q.get('ref')||q.get('utm_source')),F=R;
 try{var S=sessionStorage.getItem('dref');if(S)F=S;else if(R)sessionStorage.setItem('dref',R)}catch(x){}
 window.DREF=F;
-function send(p){var u=W+'?h='+encodeURIComponent(L.hostname)+'&p='+encodeURIComponent(p)+'&r='+encodeURIComponent(document.referrer||'')+'&u='+encodeURIComponent(F||'');
+function send(p){var u=W+'?'+(navigator.webdriver?'w=1&':'')+'h='+encodeURIComponent(L.hostname)+'&p='+encodeURIComponent(p)+'&r='+encodeURIComponent(document.referrer||'')+'&u='+encodeURIComponent(F||'');
 if(navigator.sendBeacon)navigator.sendBeacon(u);else{var i=new Image();i.src=u;}}
 send(L.pathname);
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h;try{h=new URL(a.href,L.href)}catch(x){return}
