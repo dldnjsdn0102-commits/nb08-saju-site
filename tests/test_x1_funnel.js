@@ -1,0 +1,44 @@
+// 실험방 1 — 다섯 실험 페이지 공통 손님 길 검사: node tests/test_x1_funnel.js .
+// 견본 날짜 알림 · 생일 이어 쓰기(rt_today) · 받은 사람 카드 · 결제 버튼 ref 이어 주기 · 앱 안 브라우저 이미지 대체 · 390px 넘침/pageerror
+const {chromium}=require('playwright');const http=require('http'),fs=require('fs'),path=require('path');
+const root=path.resolve(process.argv[2]||'.');
+const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]);if(p.endsWith('/'))p+='index.html';const f=path.join(root,p);
+ if(!fs.existsSync(f)||fs.statSync(f).isDirectory()){r.writeHead(200,{'content-type':'text/html'});return r.end('<html>stub</html>')}
+ r.writeHead(200,{'content-type':f.endsWith('.js')?'text/javascript':'text/html; charset=utf-8'});fs.createReadStream(f).pipe(r)});
+let fail=0;const ok=(c,m)=>{if(!c){fail++;console.log('FAIL',m)}};
+const IG='Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Instagram 330.0.0.0';
+const P=[
+ {u:'/x/1-year12/',base:'x1_year12',recv:'?ref=x1_year12_r&fm=3-8',sub:'x1_year12_today'},
+ {u:'/x/1-year12/ja/',base:'x1_year12_ja',recv:'?ref=x1_year12_ja_r&fm=1-6',sub:'x1_year12_ja_g_teibi'},
+ {u:'/x/1-year-ko/',base:'x1_yearko',recv:'?ref=x1_yearko_r&fs=4',sub:'x1_yearko_g_x'},
+ {u:'/x/1-year-ko/ja/',base:'x1_yearko_ja',recv:'?ref=x1_yearko_ja_r&fs=2',sub:'x1_yearko_ja_g_tsuhensei'},
+ {u:'/x/1-mbti-pair/',base:'x1_mbtipair',recv:'?f=INFP&n=a&ref=x1_mbtipair_r',sub:'x1_mbtipair_shop',mb:1}];
+(async()=>{await new Promise(r=>srv.listen(0,r));const B='http://127.0.0.1:'+srv.address().port;const br=await chromium.launch();
+ const mk=async(o={})=>{const c=await br.newContext({viewport:{width:390,height:844},acceptDownloads:true,...o});const p=await c.newPage();p.errs=[];p.on('pageerror',e=>p.errs.push(e.message));
+  await p.route('**/*',rt=>rt.request().url().startsWith(B)?rt.continue():rt.fulfill({status:204,body:''}));return [c,p]};
+ const fill=async(p,x,date)=>{if(x.mb){await p.fill('#nm','하늘');await p.selectOption('#bp','126.98')}if(date)await p.fill('#bd',date)};
+ const go=x=>x.mb?'#pvb':'#go';const shown=p=>p.evaluate(()=>{const o=document.querySelector('#out:not([hidden]),#pv:not([hidden])');return !!(o&&o.innerText.trim().length>20)});
+ for(const x of P){
+  // 1 견본 날짜: 첫 클릭 알림, 두 번째 결과
+  let [c,p]=await mk();await p.goto(B+x.u);await fill(p,x);await p.click(go(x));await p.waitForTimeout(150);
+  ok(!(await shown(p))&&await p.evaluate(()=>!document.getElementById('e-bd').hidden),x.u+' sample warn');
+  await p.click(go(x));await p.waitForTimeout(150);ok(await shown(p),x.u+' sample second click');
+  ok(await p.evaluate(()=>document.documentElement.scrollWidth<=390),x.u+' overflow');ok(!p.errs.length,x.u+' pageerror '+p.errs);await c.close();
+  // 2 이어 쓰기: rt_today 값은 알림 없이 바로 결과
+  [c,p]=await mk();await c.addInitScript(()=>localStorage.setItem('rt_today',JSON.stringify({y:1990,m:7,d:4,g:'M',late:false})));
+  await p.goto(B+x.u);ok(await p.inputValue('#bd')==='1990-07-04',x.u+' prefill');await fill(p,x);await p.click(go(x));await p.waitForTimeout(150);ok(await shown(p),x.u+' prefill first click');await c.close();
+  // 3 받은 사람 카드 + 결제 버튼 ref
+  [c,p]=await mk();await p.goto(B+x.u+x.recv);ok(await p.evaluate(()=>!!document.querySelector('.frc,#inv:not([hidden])')),x.u+' recv card');
+  ok(await p.evaluate(s=>document.querySelector(s).getBoundingClientRect().bottom,go(x))<=(x.mb?960:844),x.u+' recv button position');await c.close();
+  [c,p]=await mk();await p.goto(B+x.u+'?ref='+x.sub);await fill(p,x,'1997-05-12');await p.click(go(x));await p.waitForTimeout(150);
+  if(x.mb)ok((await p.getAttribute('#buy','href')).includes('ref='+x.sub),x.u+' buy ref');
+  else{await p.click('#buy');await p.waitForTimeout(200);ok(p.url().includes('ref='+x.sub),x.u+' buy ref '+p.url())}
+  await c.close();
+  [c,p]=await mk();await p.goto(B+x.u+'?ref=zz');await fill(p,x,'1997-05-12');await p.click(go(x));await p.waitForTimeout(150);
+  ok((await p.getAttribute('#buy','href')).includes('ref='+x.base),x.u+' buy base ref');await c.close();
+  // 4 앱 안 브라우저: 이미지 화면 띄우기
+  [c,p]=await mk({userAgent:IG});await p.goto(B+x.u);await fill(p,x,'1997-05-12');await p.click(go(x));await p.waitForTimeout(1000);
+  const hasShi=!!(await p.$('#shi'));ok(hasShi,x.u+' image button');if(hasShi)await p.click('#shi');const ov=hasShi&&await p.waitForSelector('div[role=dialog] img',{timeout:8000}).then(()=>true).catch(()=>false);ok(ov,x.u+' inapp overlay');
+  if(ov){await p.click('div[role=dialog] button');ok(await p.evaluate(()=>!document.querySelector('div[role=dialog]')),x.u+' overlay close')}await c.close();
+ }
+ await br.close();srv.close();console.log(fail?'FAIL '+fail:'ALL PASS');process.exit(fail?1:0)})();
