@@ -64,7 +64,7 @@ footer a{display:inline-flex;min-height:44px;align-items:center;margin-right:16p
  <p class="kick">新着 · 未来のパートナー</p>
  <h1>あなたの赤い糸は、誰につながっている？</h1>
  <p class="lead">韓国の四柱推命（サジュ）では、命式の中に<em>配偶者の座</em>と<em>配偶者の星</em>があります。それをもとに、あなたが惹かれる相手の見た目や性格、出会いの時期と場所を読み解き、見た目をあなたが選べるAIポートレートを添えてお届けします。</p>
- <a class="buy" href="/ja/order/#spouse">未来のパートナー診断を申し込む — ¥1,980</a>
+ <a class="buy" href="/ja/order.html?ref=ja-spouse#spouse">未来のパートナー診断を申し込む — ¥1,980</a>
  <a class="sub" href="#try" style="display:inline-flex;align-items:center;min-height:48px;color:var(--teal);font-size:17px;margin-top:6px">まずは無料プレビューで ↓</a>
  <p class="fine">生年月日・時刻・出生地から計算します。占い・エンターテインメントとしてお楽しみください（予言や保証ではありません）。</p>
 </div></header>
@@ -141,7 +141,7 @@ footer a{display:inline-flex;min-height:44px;align-items:center;margin-right:16p
 
 <section>
  <div class="price"><b>¥1,980</b><span>診断1件・ポートレート1枚（決済は米ドル換算）</span></div>
- <a class="buy" href="/ja/order/#spouse">未来のパートナー診断を申し込む</a>
+ <a class="buy" href="/ja/order.html?ref=ja-spouse#spouse">未来のパートナー診断を申し込む</a>
  <div class="more"><a href="/ja/free/day-animal/?ref=spouse-jp">無料：あなたの日柱の動物 →</a></div>
 </section>
 </main>
@@ -179,7 +179,7 @@ $('pv').addEventListener('submit',async e=>{e.preventDefault();const er=$('per')
  <div class="it"><b>${esc(it[0].k)}</b>${esc(it[0].v)}</div>
  <div class="it"><b>出会いの年</b>${esc(r.firstMeetYM[0])}年 — 月・場所・きっかけは本編で。</div>
  <div class="it lock"><b>本編でわかること</b>身長と体型・性格・タイプ・年の差・仕事・恋愛スタイル・出会いの月・恋愛の流れの点数・結婚に向く時期・出会う場所・ぶつかりやすい点・相性がいい理由・AIポートレート</div>
- <a class="buy" href="/ja/order/#spouse">14項目すべて＋ポートレート — ¥1,980</a>
+ <a class="buy" href="/ja/order.html?ref=ja-spouse#spouse">14項目すべて＋ポートレート — ¥1,980</a>
  <p class="fine">${known?'':'時刻不明のため、残り3つの柱で読んでいます。'}占い・エンターテインメントとしてお楽しみください。</p>`;
  out.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
  try{const q=new URLSearchParams(location.search);navigator.sendBeacon&&navigator.sendBeacon('https://delo-reading.deloshopdelo.workers.dev/v?h='+encodeURIComponent(location.hostname)+'&p=%2Fja%2Fspouse%2Fpreview&r=&u='+encodeURIComponent(q.get('utm_source')||q.get('ref')||''))}catch(x){}

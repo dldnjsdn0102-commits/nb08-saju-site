@@ -88,6 +88,7 @@ footer{text-align:center;font:15px/1.6 Manrope,sans-serif;color:#9a9184;padding:
 <p style="color:var(--moon2)">このカードが読んだのは2文字だけ。命式には8文字あり、どの月が輝くか、恋愛・お金・仕事がどこに着地するかはそこで決まります。</p>
 <div class="up"><p class="upt"><b>2027年の年運</b></p><p>あなたの命式から、2027年（丁未）の流れを月ごとに読みます。入力は1分ほどです。</p><a class="btn" href="https://sajudelo.com/ja/order.html?ref=ja-free-2027#year">2027年の年運を見る · <span data-ab="year">¥1,980</span></a></div>
 <p style="color:var(--moon2);margin:14px 0 0">まずは無料で？ <a href="https://sajudelo.com/ja/order.html?ref=ja-free-2027#free" style="color:var(--teal2)">無料の1ページ命式</a>や<a href="https://sajudelo.com/ja/today/?ref=ja-free-2027" style="color:var(--teal2)">今日の運勢（無料）</a>もどうぞ。</p>
+<!-- x1-link-ja (카드 654) --><p style="margin:14px 0 0"><a href="https://sajudelo.com/x/1-year12/ja/?ref=x1_year12_ja_free" style="display:inline-flex;align-items:center;min-height:44px;font-size:16px;color:var(--teal2);text-decoration:underline">2027年、あなたが輝く月は？ 無料の月ハイライト&nbsp;→</a></p>
 <button class="btn ghost" id="again" type="button">ほかの誕生日で試す</button>
 </div></div></main>
 <footer>DELO · 韓国四柱推命 · 自分をふり返るための読みもの・お楽しみです。未来の予言や助言ではありません。イラストはAIで生成しています。<br><a href="https://sajudelo.com/policy.html">プライバシー</a> · <a href="https://sajudelo.com/ja/today/?ref=ja-free-2027">今日の運勢（無料）</a> · <a href="https://sajudelo.com/free/2027/">English</a></footer>
@@ -217,6 +218,7 @@ document.getElementById('sh-img').onclick=function(){var b=this,img=document.get
  if(!img||!img.src){return;}
  fetch(img.src).then(function(r){return r.blob();}).then(function(bl){var f=new File([bl],'my-saju-card.png',{type:bl.type||'image/png'});
   if(navigator.canShare&&navigator.canShare({files:[f]})){return navigator.share({files:[f],text:t});}
+  if(window.x1Show&&x1Show(bl))return;
   var a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='my-saju-card.png';document.body.appendChild(a);a.click();a.remove();b.textContent='画像を保存しました — ストーリーに投稿してね';
  }).catch(function(){});};
-</script></body></html>
+</script><script>/*x1inapp*/window.x1Show=function(bl){try{if(!/Instagram|FBAN|FBAV|KAKAOTALK|NAVER|Line\/|Threads|TikTok|musical_ly|; wv\)/i.test(navigator.userAgent))return false;var u=URL.createObjectURL(bl),o=document.createElement('div');o.setAttribute('role','dialog');o.style.cssText='position:fixed;inset:0;z-index:9999;background:rgba(8,6,9,.97);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;gap:14px';var i=new Image();i.src=u;i.alt='';i.style.cssText='max-width:100%;max-height:70vh;border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.6);-webkit-touch-callout:default';var t=document.createElement('p');t.textContent='画像を長押しして保存し、ストーリーに投稿してね。';t.style.cssText='color:#f4ead8;font-size:17px;font-weight:700;text-align:center;margin:0;line-height:1.5';var b=document.createElement('button');b.type='button';b.textContent='閉じる';b.style.cssText='min-height:48px;min-width:140px;border-radius:14px;border:1.5px solid rgba(240,194,122,.7);background:#1c171f;color:#f4ead8;font-size:16px;font-weight:700';b.onclick=function(){o.remove();URL.revokeObjectURL(u)};o.appendChild(i);o.appendChild(t);o.appendChild(b);document.body.appendChild(o);return true}catch(e){return false}};</script></body></html>
