@@ -129,8 +129,12 @@ function x5chemiCard(o){const W=1080,H=1350,c=document.createElement('canvas');c
  g.font='500 36px '+sans;g.fillStyle='#d3c6b2';for(const l of x5wrap(g,o.line,860,o.cjk).slice(0,2)){g.fillText(l,540,y);y+=54}
  g.save();const bx=230,by=1150,bw=620,bh=96;const bt=g.createLinearGradient(0,by,0,by+bh);bt.addColorStop(0,'#ff5a4a');bt.addColorStop(1,'#b81f1a');g.fillStyle=bt;g.shadowColor='rgba(0,0,0,.6)';g.shadowBlur=30;g.shadowOffsetY=14;g.beginPath();g.roundRect(bx,by,bw,bh,48);g.fill();g.restore();
  g.fillStyle='#fff3dc';g.font='800 40px '+sans;g.fillText(o.cta,540,by+62);g.fillStyle='#f0c27a';g.font='600 34px '+sans;g.fillText(o.url,540,1300);return c}
+function x5show(c,h,x){const d=document.createElement('div');d.setAttribute('role','dialog');d.style.cssText='position:fixed;inset:0;z-index:99;background:rgba(10,6,7,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:18px';
+ const i=new Image();i.src=c.toDataURL('image/png');i.alt='';i.style.cssText='max-width:100%;max-height:70vh;border-radius:14px;box-shadow:0 20px 40px rgba(0,0,0,.6)';const p=document.createElement('p');p.textContent=h;p.style.cssText='color:#f6ecdc;font-size:16px;text-align:center;margin:0;line-height:1.6';
+ const b=document.createElement('button');b.type='button';b.textContent=x;b.style.cssText='min-height:48px;padding:0 28px;border-radius:999px;border:1px solid rgba(246,236,220,.4);background:transparent;color:#f6ecdc;font-size:16px;font-weight:700';b.onclick=()=>d.remove();d.append(i,p,b);document.body.appendChild(d);b.focus()}
 async function x5chemiShare(o,tt){const c=x5chemiCard(o);c.toBlob(async bl=>{if(!bl)return;const f=new File([bl],o.file,{type:'image/png'});
  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:o.txt});return}}catch(e){return}
+ if(/Instagram|FBAN|FBAV|KAKAOTALK|Line\/|NAVER|Threads|; wv\)/i.test(navigator.userAgent)){x5show(c,'Press and hold the image to save it, then post it to your Story.','Close');return}
  const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=o.file;document.body.appendChild(a);a.click();a.remove();tt.textContent=o.saved},'image/png')}
 window.CH={pil,chemi,stemRel,brRel};
 function ref(){const q=new URLSearchParams(location.search);return (window.DREF||q.get('ref')||'x5_val').replace(/[^a-z0-9_-]/gi,'').slice(0,40)}

@@ -125,8 +125,12 @@ function x5omiCard(o){const W=1080,H=1350,c=document.createElement('canvas');c.w
  y+=24;g.strokeStyle='rgba(179,36,28,.35)';g.lineWidth=2;g.beginPath();g.moveTo(260,y);g.lineTo(820,y);g.stroke();y+=62;
  g.font='700 34px '+sans;g.fillStyle='#b3241c';g.fillText(o.wl,540,y);y+=56;g.font='500 36px '+sans;g.fillStyle='#3a1a14';for(const l of x5wrap(g,o.wish,640,o.cjk).slice(0,3)){g.fillText(l,540,y);y+=58}
  g.fillStyle='#fff3dc';g.font='800 44px '+sans;g.fillText(o.cta,540,1210);g.fillStyle='#f0c27a';g.font='600 36px '+sans;g.fillText(o.url,540,1270);return c}
+function x5show(c,h,x){const d=document.createElement('div');d.setAttribute('role','dialog');d.style.cssText='position:fixed;inset:0;z-index:99;background:rgba(10,6,7,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:18px';
+ const i=new Image();i.src=c.toDataURL('image/png');i.alt='';i.style.cssText='max-width:100%;max-height:70vh;border-radius:14px;box-shadow:0 20px 40px rgba(0,0,0,.6)';const p=document.createElement('p');p.textContent=h;p.style.cssText='color:#f6ecdc;font-size:16px;text-align:center;margin:0;line-height:1.6';
+ const b=document.createElement('button');b.type='button';b.textContent=x;b.style.cssText='min-height:48px;padding:0 28px;border-radius:999px;border:1px solid rgba(246,236,220,.4);background:transparent;color:#f6ecdc;font-size:16px;font-weight:700';b.onclick=()=>d.remove();d.append(i,p,b);document.body.appendChild(d);b.focus()}
 async function x5omiShare(o,tt){const c=x5omiCard(o);c.toBlob(async bl=>{if(!bl)return;const f=new File([bl],o.file,{type:'image/png'});
  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:o.txt});return}}catch(e){return}
+ if(/Instagram|FBAN|FBAV|KAKAOTALK|Line\/|NAVER|Threads|; wv\)/i.test(navigator.userAgent)){x5show(c,'Press and hold the image to save it, then post it to your Story.','Close');return}
  const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=o.file;document.body.appendChild(a);a.click();a.remove();tt.textContent=o.saved},'image/png')}
 window.OM={god,rel,calc};
 function ref(){const q=new URLSearchParams(location.search);return (window.DREF||q.get('ref')||'x5_omikuji_en').replace(/[^a-z0-9_-]/gi,'').slice(0,40)}
