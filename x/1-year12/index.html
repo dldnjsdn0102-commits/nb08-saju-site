@@ -69,7 +69,7 @@ $('go').addEventListener('click',()=>{const v=$('bd').value,e=$('e-bd');e.hidden
  const late=$('late').checked,g=document.querySelector('input[name=g]:checked').value;
  const inp={y:+m[1],m:+m[2],d:+m[3],h:late?23:12,mi:late?30:0,tz:'UTC',lon:0,gender:g,hourUnknown:!late};
  let R;try{R=months(inp)}catch(err){e.textContent='Something went wrong with that date. Please check it and try again.';e.hidden=false;return}
- const top=rank(R.all).slice(0,2),lv=rank(R.res.love)[0];
+ const top=rank(R.all).slice(0,2).sort((x,y)=>x-y),lv=rank(R.res.love)[0];
  const bestTopic=i=>{let b='love',bv=-1;for(const t in R.res)if(R.res[t][i]>bv){bv=R.res[t][i];b=t}return TL[b]};
  const cells=MN.map((n,i)=>top.includes(i)?'<div class="m hot"><b>'+n+'</b><span>bright</span></div>':'<div class="m lk"><b>'+n+'</b><span>'+'· · ·'+'</span></div>').join('');
  $('out').innerHTML='<div class="stage"><div class="card3"><p class="yr">丁未 · FIRE GOAT</p><p class="yt">Your 2027</p><div class="grid">'+cells+'</div>'+
