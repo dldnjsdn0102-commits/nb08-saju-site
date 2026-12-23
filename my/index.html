@@ -48,4 +48,5 @@ $('f').addEventListener('submit',async e=>{e.preventDefault();err('');const emai
  try{const r=await fetch(W,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email,no})});const j=await r.json().catch(()=>({}));
   if(r.status===429)err(T.limit);else if(!j.ok)err(T.nomatch);else show(j.items||[])}
  catch(e){err(T.net)}
- $('bt').disabled=false;$('bt').textContent=T.find})})()</script><script src="https://sajudelo.com/v.js" defer></script></body></html>
+ $('bt').disabled=false;$('bt').textContent=T.find})})()</script><script src="https://sajudelo.com/v.js" defer></script><script src="/x/1-next/next.js" defer></script>
+</body></html>

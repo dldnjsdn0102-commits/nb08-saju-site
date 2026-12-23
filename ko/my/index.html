@@ -48,4 +48,5 @@ $('f').addEventListener('submit',async e=>{e.preventDefault();err('');const emai
  try{const r=await fetch(W,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email,no})});const j=await r.json().catch(()=>({}));
   if(r.status===429)err('오늘 찾기 횟수를 넘었어요. 내일 다시 해 주시거나 받은 메일에 답장해 주세요.');else if(!j.ok)err('맞는 주문을 찾지 못했어요. 결제할 때 쓴 이메일과 주문 번호를 확인해 주세요.');else show(j.items||[])}
  catch(e){err('연결이 잠시 불안정해요. 잠시 뒤 다시 눌러 주세요.')}
- $('bt').disabled=false;$('bt').textContent='리포트 찾기'})})()</script></body></html>
+ $('bt').disabled=false;$('bt').textContent='리포트 찾기'})})()</script><script src="/x/1-next/next.js" defer></script>
+</body></html>
