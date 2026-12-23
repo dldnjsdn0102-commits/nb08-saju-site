@@ -147,7 +147,7 @@ function beacon(p){try{const q=new URLSearchParams(location.search);const u='htt
 /* 초대 링크로 들어온 경우: 보낸 사람의 일주·띠만(생년월일 아님) */
 let INV=null;(function(){const q=new URLSearchParams(location.search);const p=parseInt(q.get('p'),10),y=parseInt(q.get('y'),10);
  if(p>=0&&p<120&&y>=0&&y<12){const s=Math.floor(p/12),b=p%12;if(s%2===b%2){INV={s,b,yb:y,n:esc(q.get('n'))||'お友だち'};
-  const iv=$('inv');iv.style.display='block';iv.innerHTML='<b>'+INV.n+'</b>さんから四柱推命の相性診断が届きました。あなたの生年月日を入れると、ふたりのスコアがすぐに出ます。';
+  const iv=$('inv');iv.style.display='block';/* 呼び名がすでに敬称ならさんを付けない */iv.innerHTML='<b>'+INV.n+'</b>'+(/(さん|さま|様|ちゃん|くん|君)$|^(ダーリン|ハニー|彼氏|彼女|母|父|ママ|パパ|お友だち)$/.test(INV.n)?'':'さん')+'から四柱推命の相性診断が届きました。あなたの生年月日を入れると、ふたりのスコアがすぐに出ます。';
   $('n2').value=INV.n;$('b2').closest('.pp').style.display='none';$('solo').style.display='none';
   document.querySelector('#pa .lb').textContent='あなた'}}})();
 function sendLink(A,nm){const p=A.s*12+A.b;return location.origin+'/x/5-valentine/ja/?ref=x5_val_ja_r&p='+p+'&y='+A.yb+(nm?'&n='+encodeURIComponent(nm):'')}
