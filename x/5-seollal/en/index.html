@@ -158,4 +158,10 @@ function show(A,nm){const R=duk(A),who=nm||T.me,P=PRICE;const it=T.items;
  if(T.line){const Lk=$('line');const upd=()=>{Lk.href='https://social-plugins.line.me/lineit/share?url='+encodeURIComponent(sendLink(nm,esc($('to').value)))+'&text='+encodeURIComponent(txt())};upd();$('to').addEventListener('input',upd);Lk.addEventListener('click',()=>{upd();beacon('/share/'+L.ref.replace(/_/g,'-')+'-line')})}
  $('img').addEventListener('click',()=>{beacon('/share/'+L.ref.replace(/_/g,'-')+'-img');const to=esc($('to').value);imgShare({to,from:nm,kw:R.kw,t:R.t,txt:txt()+' '+sendLink(nm,to)},$('tt'))});
  $('sh').addEventListener('click',()=>{const to=esc($('to').value);share(sendLink(nm,to),txt(),'tt')});}
-</script></body></html>
+</script><script>/*x5back: 결제·상품 링크를 눌렀다가 뒤로 오면 결과를 다시 띄움(같은 탭 sessionStorage만, 서버로 안 보냄). 다시 띄울 때 비콘은 안 셈*/(function(){var K='x5back:'+location.pathname;
+function vals(){var o={};document.querySelectorAll('input[id]').forEach(function(i){o[i.id]=i.type==='checkbox'?i.checked:i.value});return o}
+document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';if(!/order\.html|^\/ko\/(year|love|compat)\/|gumroad\.com/.test(h))return;var o=document.getElementById('out');if(!o||o.hidden)return;try{sessionStorage.setItem(K,JSON.stringify(vals()))}catch(_){}},true);
+function rs(){var v;try{v=JSON.parse(sessionStorage.getItem(K)||'null');sessionStorage.removeItem(K)}catch(_){return}if(!v)return;var o=document.getElementById('out'),g=document.getElementById('go');if(!g||(o&&!o.hidden&&o.innerText.trim().length>20))return;
+for(var k in v){var i=document.getElementById(k);if(!i||i.type==='hidden')continue;if(i.type==='checkbox')i.checked=!!v[k];else if(typeof v[k]==='string')i.value=v[k]}
+document.querySelectorAll('input[type=date]').forEach(function(i){i.dataset.t='1'});var b0=window.beacon;if(typeof b0==='function')window.beacon=function(){};try{g.click()}catch(_){}setTimeout(function(){if(typeof b0==='function')window.beacon=b0},2500)}
+addEventListener('pageshow',function(){setTimeout(rs,80)})})();</script></body></html>
