@@ -30,8 +30,18 @@
   trust.innerHTML = '<li><b>보통 몇 분</b><span>메일로 결과 도착</span></li><li><b>잘못 넣었다면</b><span>무료로 다시 만들어 드려요</span></li><li><b>시각 몰라도</b><span>아는 만큼 읽어 드려요</span></li>';
   var start = document.createElement('div');
   start.innerHTML = '<p class="bk-start">1분이면 끝나요</p><p class="bk-start-sub">생년월일·이메일·휴대폰 번호를 넣으면 돼요.</p>';
-  form.parentNode.insertBefore(trust, form);
-  form.parentNode.insertBefore(start, form);
+  /* 12/24 한국어점검: 사주 MBTI처럼 무료 결과를 본 뒤에야 주문 폼이 열리는 페이지(form hidden)는
+     '이메일·휴대폰 번호를 넣으면 돼요' 안내가 무료 버튼 바로 밑에 떠서 무료인데도 번호가 필요한 것처럼 보였고,
+     하단 바 '내 결과 받기'를 눌러도 숨은 폼으로는 움직이지 않았음 → 안내는 폼 안(구성 상자 뒤)에, 바는 맨 위 입력칸으로. */
+  var gated = form.hidden;
+  if (gated) {
+    start.innerHTML = '<p class="bk-start">1분이면 끝나요</p><p class="bk-start-sub">이메일·휴대폰 번호만 넣으면 돼요.</p>';
+    var anchor = form.querySelector('.f') || form.firstChild;
+    form.insertBefore(trust, anchor); form.insertBefore(start, anchor);
+  } else {
+    form.parentNode.insertBefore(trust, form);
+    form.parentNode.insertBefore(start, form);
+  }
   // 3) 하단 고정 구매 바: 제목을 지나면 보이고, 폼(결제 버튼)이 화면에 보이면 숨김
   var priceEl = document.querySelector('.price');
   var price = priceEl ? priceEl.textContent.trim() : '';
@@ -41,8 +51,9 @@
   document.body.appendChild(bar);
   bar.querySelector('a').addEventListener('click', function (e) {
     e.preventDefault();
-    form.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    var first = form.querySelector('input,select'); if (first) setTimeout(function () { try { first.focus({ preventScroll: true }); } catch (x) {} }, 500);
+    var tgt = form.hidden ? (document.getElementById('nm') || h1).closest('.f') || h1 : form;
+    tgt.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    var first = tgt.matches('input,select') ? tgt : tgt.querySelector('input,select'); if (first) setTimeout(function () { try { first.focus({ preventScroll: true }); } catch (x) {} }, 500);
     try { var u = 'https://delo-reading.deloshopdelo.workers.dev/v?'+(navigator.webdriver?'w=1&':'')+'h=' + encodeURIComponent(location.hostname) + '&p=' + encodeURIComponent('/out/ko-bar-' + id) + '&r=' + encodeURIComponent(document.referrer || '') + '&u=' + encodeURIComponent(window.DREF || ''); navigator.sendBeacon ? navigator.sendBeacon(u) : (new Image().src = u); } catch (x) {}
   });
   var goSeen = false;
