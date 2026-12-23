@@ -47,4 +47,8 @@ const P=[
   const r=await p.evaluate(()=>{const a=document.getElementById('fp'),b=document.getElementById('buy');if(!a)return null;const ra=a.getBoundingClientRect(),rb=b.getBoundingClientRect();return {h:a.getAttribute('href'),ht:ra.height,below:ra.top>rb.bottom,fs:Math.min(...[...a.querySelectorAll('span,b')].map(e=>parseFloat(getComputedStyle(e).fontSize)))}});
   ok(r&&r.h==='/ja/order.html?ref='+x.base+'_fp#spouse',x.u+' fp href '+(r&&r.h));ok(r&&r.ht>=44&&r.below&&r.fs>=16,x.u+' fp size/pos '+JSON.stringify(r));
   ok(await p.evaluate(()=>document.documentElement.scrollWidth<=390),x.u+' fp overflow');ok(!p.errs.length,x.u+' fp pageerror '+p.errs);await c.close()}
+ // 8 Enter로 보기: 생일 칸에서 Enter → 결과(견본 날짜면 알림 먼저)
+ for(const x of P){const [c,p]=await mk();await p.goto(B+x.u);await fill(p,x);await p.focus('#bd');await p.keyboard.press('Enter');await p.waitForTimeout(150);
+  ok(!(await shown(p))&&await p.evaluate(()=>!document.getElementById('e-bd').hidden),x.u+' enter sample warn');
+  await p.fill('#bd','1992-03-15');await p.focus('#bd');await p.keyboard.press('Enter');await p.waitForTimeout(200);ok(await shown(p),x.u+' enter shows');ok(!p.errs.length,x.u+' enter pageerror '+p.errs);await c.close()}
  await br.close();srv.close();console.log(fail?'FAIL '+fail:'ALL PASS');process.exit(fail?1:0)})();
