@@ -148,10 +148,11 @@ async function x5dukShare(o,tt){const c=x5dukCard(o);c.toBlob(async bl=>{if(!bl)
 window.SL={pil,duk,tenGod};
 function ref(){const q=new URLSearchParams(location.search);return (window.DREF||q.get('ref')||'x5_seollal').replace(/[^a-z0-9_-]/gi,'').slice(0,40)}
 function beacon(p){try{const q=new URLSearchParams(location.search);const u='https://delo-reading.deloshopdelo.workers.dev/v?h='+encodeURIComponent(location.hostname)+'&p='+encodeURIComponent(p)+'&r='+encodeURIComponent(document.referrer||'')+'&u='+encodeURIComponent(window.DREF||q.get('ref')||'x5_seollal');navigator.sendBeacon?navigator.sendBeacon(u):(new Image().src=u)}catch(e){}}
+/* 호칭: 엄마·할머니처럼 가족 호칭이나 '…님'으로 끝나면 님을 붙이지 않음(엄마님 X) */const KIN=/^(외?할머니|외?할아버지|엄마|아빠|어머니|아버지|어머님|아버님|언니|오빠|누나|형|동생|여보|자기|이모|고모|삼촌|외삼촌|큰아빠|작은아빠|큰엄마|작은엄마|장모님|장인어른|시어머니|시아버지|할매|할배|아들|딸|가족)$/;function hon(n){return KIN.test(n)||/님$/.test(n)?n:n+'님'}function ga(n){const c=n.charCodeAt(n.length-1)-0xAC00;return n+(c>=0&&c<11172&&c%28?'이':'가')}
 /* 덕담을 받은 경우: 보낸 사람 이름·받는 분 호칭만(생년월일 없음) */
 let INV=null;(function(){const q=new URLSearchParams(location.search);const f=esc(q.get('f')),to=esc(q.get('to'));
  if(f||to){INV={f:f||'가족',to:to};const iv=$('inv');iv.style.display='block';
-  iv.innerHTML='<b>'+INV.f+'</b>님이 '+(INV.to?'<b>'+INV.to+'</b>께 ':'')+'설날 덕담 카드를 보냈어요. 생년월일을 넣으면 사주로 본 나만의 새해 덕담이 나와요.';}})();
+  iv.innerHTML='<b>'+(KIN.test(INV.f)||/님$/.test(INV.f)?ga(INV.f).replace(/(이|가)$/,'</b>$1'):INV.f+'</b>님이')+' '+(INV.to?'<b>'+INV.to+'</b>께 ':'')+'설날 덕담 카드를 보냈어요. 생년월일을 넣으면 사주로 본 나만의 새해 덕담이 나와요.';}})();
 function sendLink(f,to){return location.origin+'/x/5-seollal/?ref=x5_seollal_r'+(f?'&f='+encodeURIComponent(f):'')+(to?'&to='+encodeURIComponent(to):'')}
 async function share(url,txt,el){beacon('/share/x5-seollal');
  try{if(navigator.share){await navigator.share({title:'2027 설날 사주 덕담 카드',text:txt,url});return}}catch(e){return}
@@ -162,7 +163,7 @@ $('go').addEventListener('click',()=>{const e=$('e-b1');e.hidden=true;{const x=$
 function show(A,nm){const R=duk(A),who=nm||'나';
  $('out').innerHTML='<div class="card"><div class="top"><div class="seal"><span><b>'+R.kw+'</b><small>2027 키워드</small></span></div>'+
  '<div><p class="ttl">'+R.t+'</p><p class="nm">'+who+' · '+SK[A.s]+BK[A.b]+'일주 · 새해 기운은 '+R.ten+'</p></div></div>'+
- '<p class="dd">'+(nm?nm+'님, ':'')+'새해 복 많이 받으세요. '+R.msg+'</p>'+
+ '<p class="dd">'+(nm?hon(nm)+', ':'')+'새해 복 많이 받으세요. '+R.msg+'</p>'+
  '<ul class="items"><li><b>띠</b><span>'+R.tti+'</span></li>'+
  '<li class="lk"><b>좋은 달</b><span>2027년 가장 힘이 실리는 두 달과 그때 할 일</span></li>'+
  '<li class="lk"><b>조심할 달</b><span>무리하지 말아야 할 달과 피하면 좋은 선택</span></li>'+
