@@ -51,4 +51,8 @@ const P=[
  for(const x of P){const [c,p]=await mk();await p.goto(B+x.u);await fill(p,x);await p.focus('#bd');await p.keyboard.press('Enter');await p.waitForTimeout(150);
   ok(!(await shown(p))&&await p.evaluate(()=>!document.getElementById('e-bd').hidden),x.u+' enter sample warn');
   await p.fill('#bd','1992-03-15');await p.focus('#bd');await p.keyboard.press('Enter');await p.waitForTimeout(200);ok(await shown(p),x.u+' enter shows');ok(!p.errs.length,x.u+' enter pageerror '+p.errs);await c.close()}
+ // 9 결제 버튼 누르고 뒤로 오면 결과 다시 보임(미리보기 비컨은 다시 안 셈)
+ for(const x of P){const [c,p]=await mk();const bc=[];await p.goto(B+x.u);await fill(p,x,'1992-03-15');await p.click(go(x));await p.waitForTimeout(200);
+  p.on('request',q=>{if(q.url().includes('/v?'))bc.push(new URL(q.url()).searchParams.get('p'))});await p.click('#buy');await p.waitForTimeout(300);await p.goBack();await p.waitForTimeout(500);
+  ok(await shown(p),x.u+' back restore');ok(!bc.some(v=>/preview/.test(v||'')),x.u+' back no preview beacon '+bc);ok(!p.errs.length,x.u+' back pageerror '+p.errs);await c.close()}
  await br.close();srv.close();console.log(fail?'FAIL '+fail:'ALL PASS');process.exit(fail?1:0)})();
