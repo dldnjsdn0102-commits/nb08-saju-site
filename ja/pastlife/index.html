@@ -65,6 +65,7 @@ html[lang=en] body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Robot
 </style></head><body><div class="in">
 <div class="top"><a href="/ja/">赤い糸 ・ 韓国四柱推命</a><a href="/ja/order.html">すべての鑑定</a></div>
 <div class="hero"><div class="scr"><div class="sh"><b>前世</b><span>色あせた帳簿</span></div><div class="sl">印</div></div><div class="t"><p class="kick">赤い糸 ・ 前世帳簿</p><h1>前世のわたしは<br><em>何だった？</em></h1></div></div>
+<div id="frm" hidden style="margin:14px 0 0;padding:12px 16px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.04));font-size:16px;box-shadow:0 10px 22px rgba(0,0,0,.35)">💌 <b style="color:var(--gold2)">お友だちから届いた前世帳簿です。</b>生年月日を入れると、あなたの前世カードも無料で見られます。 <a href="#nm" style="display:inline-flex;align-items:center;min-height:44px;color:var(--gold2);font-weight:700">ここから入力 ↓</a></div>
 <p class="lead">四柱推命の印——華蓋・駅馬・桃花・文昌貴人・羊刃・天乙貴人——と、命式でいちばん重い五行の役割（十神）を照らし合わせ、十二の前世からひとつを選んで一冊の帳簿に綴ります。その生の風景と四つの季節、やり残したこと、今世に残った才能と癖まで。</p>
 <div class="three"><div><b>12</b>の前世</div><div><b>8</b>つの章</div><div><b>6</b>つの印</div><div><b>4</b>目覚め月</div></div>
 <h2>十二の前世、あなたはどれ？</h2><div class="a12"><div><i>珠</i>山寺の修行者</div><div><i>筆</i>書院の絵師</div><div><i>錢</i>シルクロードの商人</div><div><i>書</i>海を渡った使者</div><div><i>琴</i>宮廷の楽師</div><div><i>扇</i>市場の語り部</div><div><i>冊</i>王宮書庫の学者</div><div><i>旗</i>国境を守った将軍</div><div><i>草</i>薬草園の庭師</div><div><i>勺</i>宿場の料理人</div><div><i>鎚</i>村の鍛冶屋</div><div><i>印</i>村役人</div></div>
@@ -118,5 +119,6 @@ $('pvb').addEventListener('click',()=>{const I=readIn();if(!I)return;let P;try{P
  $('pv').innerHTML=h;$('pv').hidden=false;$('f').hidden=false;beacon(TX.pvp);
  $('shb').addEventListener('click',async()=>{const tx='前世のわたしは「'+P.title+'」だったみたい——あなたは？';beacon(TX.shp);try{if(navigator.share){await navigator.share({title:document.title.split(' | ')[0],text:tx,url:TX.shu});return}}catch(e){if(e&&e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(tx+' '+TX.shu);$('shm').textContent=TX.copied}catch(e){$('shm').textContent=tx+' '+TX.shu}$('shm').hidden=false});$('pv').scrollIntoView({behavior:'smooth',block:'start'})});
+try{if(/_share$/.test(new URLSearchParams(location.search).get('ref')||'')){const fr=$('frm');fr.hidden=false;fr.querySelector('a').addEventListener('click',e=>{e.preventDefault();$('nm').focus();$('nm').scrollIntoView({behavior:'smooth',block:'center'})})}}catch(e){}
 $('go').addEventListener('click',()=>beacon('/out/'+L+'-pastlife'));
 }</script></body></html>
