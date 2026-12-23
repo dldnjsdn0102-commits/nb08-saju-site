@@ -8,6 +8,7 @@
 <meta property="og:image:alt" content="韓国四柱推命の鑑定を贈る">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#0b0a0d;--ink:#f4ead8;--mut:#d0c4b1;--red:#e0574a;--gold:#f0c27a;--line:rgba(244,234,216,.16);--err:#ff9b8f}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(120% 46% at 80% 0,#3f1a12 0,#0b0a0d 62%) no-repeat,#0b0a0d;color:var(--ink);font:17px/1.8 'Hiragino Sans','Noto Sans JP',system-ui,-apple-system,sans-serif;overflow-wrap:anywhere}
@@ -101,7 +102,7 @@ const $=id=>document.getElementById(id);
 function ref(){const q=new URLSearchParams(location.search);return (q.get('ref')||'x5_gift_ja').replace(/[^a-z0-9_-]/gi,'').slice(0,40)}
 function beacon(p){try{const u='https://delo-reading.deloshopdelo.workers.dev/v?h='+encodeURIComponent(location.hostname)+'&p='+encodeURIComponent(p)+'&r='+encodeURIComponent(document.referrer||'')+'&u='+encodeURIComponent(ref());navigator.sendBeacon?navigator.sendBeacon(u):(new Image().src=u)}catch(e){}}
 document.querySelectorAll('.cta').forEach(a=>{a.href='/ja/order.html?ref='+ref()+'#'+a.dataset.p;a.addEventListener('click',()=>beacon('/x/5-gift/ja/cta-'+a.dataset.p))});
-const JF='"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif';const cv=$('cv'),cx=cv.getContext('2d'),W=1080,H=1350;
+const JF='"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif';const cv=$('cv'),cx=cv.getContext('2d'),W=1080,H=1350;
 function wrap(t,x,y,maxW,lh,maxL){const ch=[...t];let line='',n=0;for(let i=0;i<ch.length;i++){const tt=line+ch[i];if(cx.measureText(tt).width>maxW&&line){if(n>=maxL-1){cx.fillText(line.slice(0,-1)+'…',x,y);return y}cx.fillText(line,x,y);y+=lh;n++;line=ch[i]}else line=tt}
  if(line)cx.fillText(line,x,y);return y}
 function draw(){const to=$('to').value.trim(),fr=$('fr').value.trim(),oc=$('oc').value,ms=$('ms').value.trim();
@@ -135,5 +136,5 @@ $('sh').addEventListener('click',async()=>{mark();beacon('/x/5-gift/ja/share');c
  if(navigator.share){await navigator.share({title:'韓国四柱推命の鑑定をギフトに',url});return}
  await navigator.clipboard.writeText(url);$('tt').textContent='リンクをコピーしました。'}catch(e){if(e&&e.name!=='AbortError')$('tt').textContent='ここでは送れません。「カードを保存」を使ってください。'}});
 /* 날짜(KST)에 맞춰 '어떤 날' 기본값 */(function(){try{const d=new Date(Date.now()+9*36e5),md=(d.getUTCMonth()+1)*100+d.getUTCDate(),v=md<=107?'あけましておめでとう':md<=214?'ハッピーバレンタイン':md<=314?'ホワイトデー':'お誕生日おめでとう',s=$('oc');if([...s.options].some(o=>o.value===v))s.value=v}catch(e){}})();
-draw();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+draw();if(document.fonts){document.fonts.ready.then(draw);Promise.all(['700 72px "'+'Noto Serif JP'+'"','36px "'+'Noto Serif JP'+'"'].map(f=>document.fonts.load(f))).then(draw).catch(()=>{})}
 </script></body></html>
