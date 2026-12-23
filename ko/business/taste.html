@@ -3755,6 +3755,9 @@ const Y7_T={clash:(p,a)=>`2027년의 미(未)는 당신의 ${p.join('·')} 지�
       if (g.link.length) keep.push(Y7_T.link(g.link.map(i => JA_POS[i]), g.link.map(i => Y7_S[i])));
       const bs = R.P.filter(Boolean).map(p => p.b); if (bs.includes(1) && bs.includes(10)) keep.push(Y7_T.sam);
       return keep; } catch (e) { return out; } }; }
+// 12/23 한국어점검(연애 2027): '2027년의 미(未)는 당신의 …' 문장이 둘 이어질 때 머리 되풀이 → 둘째부터 좋은 관계(이어짐)면 '한편 미(未)는 …', 나머지는 '또 미(未)는 …'(문장만)
+{ const _y8 = LD.y27, H = '2027년의 미(未)는 당신의 '; LD.y27 = function (X) { const out = _y8.apply(this, arguments);
+    try { let n = 0; return out.map(t => { if (typeof t !== 'string' || !t.startsWith(H)) return t; if (n++ === 0) return t; return (t.includes('지지와도 이어지기') ? '한편 미(未)는 당신의 ' : '또 미(未)는 당신의 ') + t.slice(H.length); }); } catch (e) { return out; } }; }
 // 12/20 고도화 품질 순환(재물 ③, 점검 ④): 재물 리포트가 공망(空亡)을 전혀 안 봄 — 무료 오늘의 운세(timing.js voidOf)만 일주 공망을 씀. 3장 '돈이 새는 곳'(WD.vault 뒤)에 1문단: 일주 순공 두 지지, 연·월·시 지지 중 공망에 앉은 재성(본기)이 있으면 '벌기보다 지키기 어려움', 그 지지가 원국 다른 지지와 충·육합이면 '풀림(해공)'으로 완화, 신약이면 '짐도 가벼움'. 재성이 아닌 자리만 공망이면 그 영역만, 원국에 없으면 '빈 곳 없음'. 점수·좋은 달·다른 장 무변경(문장만).
 // 근거: 순중공망 표(甲子旬 戌亥…甲寅旬 子丑, 일지는 공망 불가 — tools.devcomma.com/calculators/gongmang, 6tail.cn lunar.xun), 十神空亡 '正财空亡 不利求财存财·偏财空亡 不利求财聚财'(sohu.com/a/324718853_100262664), 공망은 없앰이 아니라 '더 어려움'(masterseanchan.com 空亡 입문), 합·충 해공은 학파마다 다름(devcomma) — 그래서 '완화'로만 씀. 오늘의 운세 공망(행 477)과 같은 계산.
 const WV_JB = w => { const t = String(w).replace(/\(.*$/, '').replace(/[^가-힣]+$/, ''), k = t.charCodeAt(t.length - 1) - 0xAC00; return k >= 0 && k < 11172 && k % 28 !== 0; }, WV_WA = w => w + (WV_JB(w) ? '과' : '와'), WV_YE = w => w + (WV_JB(w) ? '이에요' : '예요');
