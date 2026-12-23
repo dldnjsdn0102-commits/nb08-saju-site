@@ -228,6 +228,19 @@ $('dd').innerHTML+=Array.from({length:31},(_,i)=>`<option>${i+1}</option>`).join
 $('tzsel').innerHTML='<option value="">Choose time zone…</option>'+Object.keys(ZL).sort().map(z=>`<option value="${z}">${z.replace(/_/g,' ')} (${ZL[z][0]})</option>`).join('');
 let place=null,act=-1,items=[];
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
+// city1: 도시 검색 보강 — 구두점 무시·별칭·한 글자 오타 허용 (C 항목 [이름,나라,zone,경도])
+const nk=s=>norm(s).normalize('NFC').replace(/\./g,'').replace(/[,'’\-()]/g,' ').replace(/\bsaint\b/g,'st').replace(/\bfort\b/g,'ft').replace(/\bmount\b/g,'mt').replace(/\s+/g,' ').trim();
+const CAL={"nyc":"New York|USA","new york city":"New York|USA","ny":"New York|USA","manhattan ny":"New York|USA","brooklyn":"New York|USA","queens ny":"New York|USA","bronx":"New York|USA","the bronx":"New York|USA","staten island":"New York|USA","la":"Los Angeles|USA","hollywood":"Los Angeles|USA","sf":"San Francisco|USA","dc":"Washington, D.C.|USA","washington dc":"Washington, D.C.|USA","washington":"Washington, D.C.|USA","philly":"Philadelphia|USA","saigon":"Ho Chi Minh City|Vietnam","hcmc":"Ho Chi Minh City|Vietnam","bombay":"Mumbai|India","calcutta":"Kolkata|India","madras":"Chennai|India","bangalore":"Bengaluru|India","gurgaon":"Gurugram|India","peking":"Beijing|China","kiev":"Kyiv|Ukraine","yangon":"Rangoon|Myanmar","cdmx":"Mexico City|Mexico","ciudad de mexico":"Mexico City|Mexico","mexico df":"Mexico City|Mexico","hongkong":"Hong Kong|Hong Kong","koln":"Cologne|Germany","munchen":"Munich|Germany","den haag":"The Hague|Netherlands","kl":"Kuala Lumpur|Malaysia","pusan":"Busan|South Korea","inchon":"Incheon|South Korea","taegu":"Daegu|South Korea","kwangju":"Gwangju|South Korea","taejon":"Daejeon|South Korea","cheju":"Jeju|South Korea","soul":"Seoul|South Korea","서울":"Seoul|South Korea","부산":"Busan|South Korea","인천":"Incheon|South Korea","대구":"Daegu|South Korea"};
+const cK=c=>c._k||(c._k=[nk(c[0]),nk(c[0]+' '+c[1])]);
+function d1(a,b){if(a===b)return true;const la=a.length,lb=b.length;if(Math.abs(la-lb)>1)return false;let i=0;while(i<la&&i<lb&&a[i]===b[i])i++;if(la===lb)return a.slice(i+1)===b.slice(i+1)||(a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2));return la>lb?a.slice(i+1)===b.slice(i):a.slice(i)===b.slice(i+1)}
+function cfind(q){const k=nk(q);if(k.length<2)return[];const out=[],seen=new Set(),add=c=>{const id=c[0]+'|'+c[1];if(!seen.has(id)){seen.add(id);out.push(c)}};
+ const byId=id=>C.find(c=>c[0]+'|'+c[1]===id);if(CAL[k]){const c=byId(CAL[k]);if(c)add(c)}
+ if(/[^\x00-\x7f]/.test(k))for(const a in CAL)if(a!==k&&a.startsWith(k)){const c=byId(CAL[a]);if(c)add(c)}
+ for(const c of C){if(out.length>=8)break;if(cK(c)[0].startsWith(k))add(c)}
+ for(const c of C){if(out.length>=8)break;if(cK(c)[1].includes(k))add(c)}
+ if(!out.length&&k.length>=4&&!/[^\x00-\x7f]/.test(k))for(const c of C){if(out.length>=5)break;const n=cK(c)[0];if(d1(k,n.slice(0,k.length))||d1(k,n.slice(0,k.length+1))||d1(k,n.slice(0,k.length-1)))add(c)}
+ return out.slice(0,8)}
+
 // UTC offset (minutes) of zone at a local wall time; also whether DST applied (compare Jan/Jul min)
 function off(zone,y,mo,d,h,mi){
  const guess=Date.UTC(y,mo-1,d,h,mi);
@@ -236,7 +249,7 @@ function off(zone,y,mo,d,h,mi){
  let o1=(p(guess)-guess)/6e4;let o2=(p(guess-o1*6e4)-(guess-o1*6e4))/6e4;return o2;}
 const fmtOff=m=>'UTC'+(m<0?'−':'+')+Math.floor(Math.abs(m)/60)+(Math.abs(m)%60?':'+String(Math.abs(m)%60).padStart(2,'0'):'');
 function dstNote(zone,y,mo,d,h,mi){const o=off(zone,y,mo,d,h,mi),a=off(zone,y,1,15,12,0),b=off(zone,y,7,15,12,0);return {o,dst:a!==b&&o===Math.max(a,b)}}
-function render(){const q=norm($('city').value);items=q.length<2?[]:C.filter(c=>norm(c[0]).startsWith(q)||norm(c[0]+' '+c[1]).includes(q)).slice(0,8);
+function render(){const q=norm($('city').value);items=q.length<2?[]:cfind(q);
  const L=$('clist');act=-1;if(!items.length){L.hidden=true;$('city').setAttribute('aria-expanded','false');if(q.length>=2&&!place)$('tz').textContent='No match yet — keep typing, or tick "My city isn’t listed".';return}
  L.innerHTML=items.map((c,i)=>`<li role="option" id="o${i}" data-i="${i}">${c[0]}<small>${c[1]}</small></li>`).join('');L.hidden=false;$('city').setAttribute('aria-expanded','true');$('tz').textContent=''}
 function pick(c){place={name:c[0],country:c[1],zone:c[2],lon:c[3]};$('city').value=c[0]+', '+c[1];$('clist').hidden=true;$('city').setAttribute('aria-expanded','false');showTz()}
@@ -307,7 +320,7 @@ document.querySelectorAll('input[name=p3]').forEach(c=>c.addEventListener('chang
 $('p-mo').innerHTML+=M.map((m,i)=>`<option value="${i+1}">${m}</option>`).join('');
 $('p-dd').innerHTML+=Array.from({length:31},(_,i)=>`<option>${i+1}</option>`).join('');
 let pplace=null,pitems=[];
-function prender(){const q=norm($('p-city').value);pitems=q.length<2?[]:C.filter(c=>norm(c[0]).startsWith(q)||norm(c[0]+' '+c[1]).includes(q)).slice(0,8);const L=$('p-clist');
+function prender(){const q=norm($('p-city').value);pitems=q.length<2?[]:cfind(q);const L=$('p-clist');
  if(!pitems.length){L.hidden=true;$('p-city').setAttribute('aria-expanded','false');return}
  L.innerHTML=pitems.map((c,i)=>`<li role="option" data-i="${i}">${c[0]}<small>${c[1]}</small></li>`).join('');L.hidden=false;$('p-city').setAttribute('aria-expanded','true')}
 function ppick(c){pplace={name:c[0],country:c[1],zone:c[2],lon:c[3]};$('p-city').value=c[0]+', '+c[1];$('p-clist').hidden=true;$('p-tz').textContent='✓ '+c[2].replace(/_/g,' ')}
