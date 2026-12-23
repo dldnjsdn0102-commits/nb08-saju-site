@@ -1,0 +1,133 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>2027 Saju Fortune Slip — free Korean Saju New Year draw · Red Thread</title><meta name="robots" content="noindex">
+<meta name="description" content="Enter your birthday and draw a free 2027 fortune slip from Korean Saju — the Year of the Fire Goat (丁未), read from your day pillar.">
+<meta property="og:title" content="2027 Saju Fortune Slip · Red Thread"><meta property="og:description" content="Free, birthday only. Draw your 2027 fortune slip with Korean Saju.">
+<style>
+:root{color-scheme:dark;--bg:#0c0a0b;--ink:#f6ecdc;--mut:#d3c6b2;--red:#d8352a;--gold:#f0c27a;--line:rgba(246,236,220,.16);--card:#18141a;--err:#ff9b8f}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(120% 50% at 80% 0,#4a1312 0,#0c0a0b 60%) no-repeat,#0c0a0b;color:var(--ink);font:17px/1.7 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+.in{max-width:560px;margin:0 auto;padding:24px max(5vw,18px) 60px}
+.kick{color:#ff8a7e;font-weight:800;letter-spacing:.08em;font-size:16px;margin:8px 0}
+h1{font-family:'Noto Serif JP','Hiragino Mincho ProN',serif;font-size:clamp(28px,7.6vw,38px);line-height:1.3;margin:0 0 12px;font-weight:700}
+.lead{color:#e8dcc8;margin:0 0 18px}
+.inv{margin:0 0 18px;padding:14px 16px;border-radius:14px;background:linear-gradient(180deg,rgba(201,48,42,.28),rgba(120,20,16,.22));border:1px solid rgba(240,194,122,.45);color:#fff3dc;font-size:16px;box-shadow:0 10px 24px -12px rgba(0,0,0,.6)}
+.f{margin:0 0 18px}label,.lb{display:block;font-weight:700;margin:0 0 6px;font-size:17px}
+input{width:100%;min-height:52px;font-size:18px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+input:focus{outline:3px solid var(--red);outline-offset:1px}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:400;font-size:16px;margin:0}.chk input{width:24px;min-height:24px;flex:0 0 24px;accent-color:#c0322b}
+.hint{font-size:16px;color:var(--mut);margin:4px 0 0}.err{color:var(--err);font-size:16px;margin-top:4px}
+.btn{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;min-height:58px;border:0;border-radius:16px;font-weight:800;font-size:18px;cursor:pointer;text-decoration:none;color:#fff;padding:8px 16px;
+ background:linear-gradient(180deg,#e0453c,#a8261f);box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 -3px 0 rgba(0,0,0,.25) inset,0 10px 24px rgba(192,50,43,.38);transition:transform .12s}
+.btn:active{transform:translateY(2px)}
+.btn.gh{background:linear-gradient(180deg,#26202a,#141217);border:1.5px solid rgba(224,87,74,.7);box-shadow:0 1px 0 rgba(255,255,255,.12) inset,0 8px 20px rgba(0,0,0,.45);font-size:16px}
+/* おみくじ筒（3D） */
+.tube{display:flex;justify-content:center;margin:6px 0 18px;perspective:700px}
+.tb{position:relative;width:92px;height:150px;border-radius:14px 14px 10px 10px;background:linear-gradient(90deg,#7a1410 0,#c9302a 28%,#e2564a 45%,#b02720 70%,#5e0f0c 100%);
+ box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 22px 30px -10px rgba(0,0,0,.7),0 0 0 3px rgba(240,194,122,.55);transform:rotateX(8deg) rotate(-8deg)}
+.tb::before{content:'';position:absolute;left:8px;right:8px;top:-10px;height:20px;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,#2a0b0a,#5e0f0c 70%);box-shadow:0 0 0 3px rgba(240,194,122,.55)}
+.tb b{position:absolute;inset:26px 0 0;writing-mode:vertical-rl;margin:auto;font-family:'Noto Serif JP',serif;font-size:24px;color:#ffe7b5;letter-spacing:.12em;text-shadow:0 1px 0 #5e0f0c}
+.tb i{position:absolute;left:50%;top:-34px;width:8px;height:40px;margin-left:-4px;border-radius:3px;background:linear-gradient(90deg,#d8b98a,#f6e2bd,#c7a676);box-shadow:0 2px 4px rgba(0,0,0,.4);opacity:0}
+.shake .tb{animation:sh .9s ease-in-out}.shake .tb i{animation:st .9s ease-out forwards}
+@keyframes sh{0%,100%{transform:rotateX(8deg) rotate(-8deg)}20%{transform:rotateX(8deg) rotate(14deg)}40%{transform:rotateX(8deg) rotate(-18deg)}60%{transform:rotateX(8deg) rotate(12deg)}80%{transform:rotateX(8deg) rotate(-10deg)}}
+@keyframes st{0%,60%{opacity:0;transform:translateY(20px)}100%{opacity:1;transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){.shake .tb{animation:none}.shake .tb i{animation:none;opacity:1}}
+/* おみくじ札 */
+.stage{perspective:1000px;margin:8px 0 18px}
+.slip{position:relative;border-radius:10px;padding:0 0 16px;background:linear-gradient(180deg,#fbf5e8,#efe3c8);color:#2a1a12;
+ box-shadow:0 1px 0 #fff inset,0 26px 40px -14px rgba(0,0,0,.75),0 0 0 1px rgba(120,60,20,.25);transform:rotateX(6deg);transform-origin:50% 100%;animation:op .7s ease-out}
+@keyframes op{from{transform:rotateX(70deg);opacity:0}to{transform:rotateX(6deg);opacity:1}}
+.slip::after{content:'';position:absolute;inset:0;border-radius:10px;background:linear-gradient(115deg,rgba(255,255,255,.5),transparent 35%);pointer-events:none}
+.sh{background:linear-gradient(180deg,#c9302a,#9d1f19);color:#fff3dc;text-align:center;border-radius:10px 10px 0 0;padding:10px 12px;font-size:16px;letter-spacing:.1em;font-weight:700}
+.top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;padding:16px 16px 6px;align-items:center}
+.gr{writing-mode:vertical-rl;font-family:'Noto Serif JP','Hiragino Mincho ProN',serif;font-size:52px;font-weight:800;line-height:1.1;color:#b3241c;letter-spacing:.06em;
+ margin:0 auto;padding:12px 10px;border:3px double #b3241c;border-radius:8px;background:#fffaf0;box-shadow:0 6px 14px rgba(179,36,28,.18)}
+.en{font-size:16px;font-weight:800;letter-spacing:.06em;color:#b3241c;margin:0 0 2px;text-transform:uppercase}
+.kw{font-family:Georgia,'Noto Serif',serif;font-size:20px;font-weight:700;margin:0 0 6px;line-height:1.5}
+.sg{font-size:16px;color:#7a4a2a;margin:0}
+.items{margin:6px 16px 0;padding:0;border-top:1px solid rgba(120,60,20,.25)}
+.items li{list-style:none;display:grid;grid-template-columns:84px 1fr;gap:10px;padding:10px 0;border-bottom:1px dashed rgba(120,60,20,.25);font-size:16px}
+.items li b{font-family:'Noto Serif JP',serif;color:#9d1f19;font-size:17px}
+.items li.lk span{filter:blur(5px);user-select:none}
+.items li.lk b::after{content:' 🔒';font-size:13px}
+.fine{font-size:16px;color:#c8bba6;margin:12px 0 0}
+.offer{margin:18px 0 0;border-radius:18px;padding:18px 16px;background:linear-gradient(180deg,#221b20,#151215);border:1px solid rgba(240,194,122,.45);box-shadow:0 14px 30px -12px rgba(0,0,0,.6)}
+.offer h2{font-family:'Noto Serif JP',serif;font-size:21px;margin:0 0 8px}
+.offer p{margin:0 0 10px;font-size:16px}.offer ul{margin:0 0 14px;padding-left:20px;font-size:16px;color:#e8dcc8}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.toast{font-size:16px;color:var(--gold);text-align:center;min-height:24px;margin:8px 0 0}
+footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;font-size:16px;color:#ab9f8d;line-height:1.8}
+a{color:#ffb8ad}
+html,body{overflow-x:clip}
+</style></head><body><div class="in">
+<p class="kick">Red Thread · New Year luck draw</p>
+<h1>Your 2027<br>Saju Fortune Slip</h1>
+<p class="lead">2027 is the Year of the Fire Goat (丁未) in Korean Saju. Enter your birthday and draw a fortune slip that shows how the year meets the day you were born. Free, birthday only.</p>
+<div class="inv" id="inv" hidden></div>
+<div class="tube" id="tube" aria-hidden="true"><div class="tb"><i></i><b>2027 運</b></div></div>
+<div class="f"><label for="bd">Your birthday</label><input id="bd" type="date" min="1930-01-01" max="2012-12-31" value="1995-01-01"><div class="err" id="e-bd" hidden></div></div>
+<div class="f"><label class="chk"><input type="checkbox" id="late"> I was born between 11 pm and midnight</label><p class="hint">Don't know your birth time? Leave it unchecked.</p></div>
+<button class="btn" id="go" type="button">Draw my fortune (free)</button>
+<p class="hint">No sign-up, no email. Your birthday is worked out on this screen and never sent to us.</p>
+<div id="out" hidden style="margin-top:22px"></div>
+<footer><a href="/order.html?ref=x5_omikuji_en#year">2027 Year Ahead Reading (paid)</a> · <a href="/today/?ref=x5_omikuji_en">Free daily reading</a> · <a href="/policy.html">Refunds &amp; privacy</a><br>A Saju fortune slip for fun and reflection — not a temple or shrine fortune. It does not predict or guarantee the future or replace your own decisions.<br>DELO · Korean Saju Reading · <a href="mailto:deloshopdelo@gmail.com">deloshopdelo@gmail.com</a></footer>
+</div>
+<script src="/today/t-engine.js"></script><script src="https://sajudelo.com/v.js" defer></script>
+<script>
+// English edition of x5-omikuji (same experiment, language edition). Paid link: /order.html#year ($14)
+const PRICE='$14';
+const $=id=>document.getElementById(id);
+const ST='甲乙丙丁戊己庚辛壬癸',BR='子丑寅卯辰巳午未申酉戌亥';
+const STN=['Yang Wood','Yin Wood','Yang Fire','Yin Fire','Yang Earth','Yin Earth','Yang Metal','Yin Metal','Yang Water','Yin Water'];
+/* Ten Gods → points · headline · wish */
+const GOD={
+'比肩':[1,'Companion','A year your allies multiply and you walk on your own feet','Team up and it comes true. Don\'t carry it all alone.'],
+'劫財':[0,'Rob Wealth','A year you grow stronger by competing','No rush — make your share clear and it comes true.'],
+'食神':[2,'Eating God','A year what you love starts bearing fruit','What you keep doing for the joy of it takes real shape.'],
+'傷官':[0,'Hurting Officer','A year you break out of your shell','One change in how you say things wins people over. Turn sharpness into talent.'],
+'偏財':[1,'Indirect Wealth','A year people and chances move fast','The wider you reach, the more doors open — just watch what goes out.'],
+'正財':[2,'Direct Wealth','A year steady effort keeps adding up','Keep your small promises to yourself and it surely comes true.'],
+'偏官':[0,'Seven Killings','A year tests turn into strength','What feels like a burden becomes skill — and gets you there.'],
+'正官':[2,'Direct Officer','A year your role and trust settle in','What you take on under your own name gets recognized.'],
+'偏印':[1,'Indirect Resource','A year you go deep on your own','Narrow it to one thing and dig — an unexpected path opens.'],
+'正印':[2,'Direct Resource','A year help and learning flow in','Leaning on others is the shortcut. Good luck with mentors, exams and paperwork.']};
+function god(d,o){const ed=Math.floor(d/2),eo=Math.floor(o/2),same=(d%2)===(o%2);const k=(eo-ed+5)%5;
+ return [['比肩','劫財'],['食神','傷官'],['偏財','正財'],['偏官','正官'],['偏印','正印']][k][same?0:1]}
+/* day branch × 未 (Goat) → points · relation · love */
+function rel(b){const c=BR[b];
+ if(c==='午')return[2,'Six Harmony','Someone easy to be with comes closer naturally. Fine to move early in the year.'];
+ if(c==='亥'||c==='卯')return[1,'Three Harmony','Love shows up through your circle. Say yes to introductions and get-togethers.'];
+ if(c==='未')return[1,'Same Goat','The more yourself you are, the more you attract. Don\'t bend to fit.'];
+ if(c==='丑')return[-1,'Clash','Crossed wires untangle when you talk. Don\'t rush to a verdict.'];
+ if(c==='子'||c==='戌')return[-1,c==='子'?'Harm':'Punishment','Take in their words once before you answer — it gets much better.'];
+ return[0,'Neutral','A slow-growing bond. Give it a season and see.'];}
+const GR=[[3,'大吉','Great Fortune'],[2,'吉','Good Fortune'],[1,'中吉','Middle Fortune'],[0,'小吉','Small Fortune'],[-9,'末吉','Late-Blooming Fortune']];
+function calc(v,late){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v);if(!m||+m[1]<1930||+m[1]>2012)return null;
+ const P=window.TIMING.pillars({y:+m[1],m:+m[2],d:+m[3],h:late?23:12,mi:late?30:0,tz:'UTC',lon:0,hourUnknown:!late});
+ const ds=ST.indexOf(P.day[0]),db=BR.indexOf(P.day[1]);if(ds<0||db<0)return null;
+ const g=god(ds,3),r=rel(db),sc=GOD[g][0]+r[0];const G=GR.find(x=>sc>=x[0]);return{ds,db,g,r,sc,gr:G[1],en:G[2]}}
+function beacon(p){try{const q=new URLSearchParams(location.search);const u='https://delo-reading.deloshopdelo.workers.dev/v?h='+encodeURIComponent(location.hostname)+'&p='+encodeURIComponent(p)+'&r='+encodeURIComponent(document.referrer||'')+'&u='+encodeURIComponent(window.DREF||q.get('ref')||'x5_omikuji_en');navigator.sendBeacon?navigator.sendBeacon(u):(new Image().src=u)}catch(e){}}
+window.OM={god,rel,calc};
+function ref(){const q=new URLSearchParams(location.search);return (window.DREF||q.get('ref')||'x5_omikuji_en').replace(/[^a-z0-9_-]/gi,'').slice(0,40)}
+$('go').addEventListener('click',()=>{const e=$('e-bd');e.hidden=true;{const x=$('bd');if(!x.dataset.t&&x.value===x.defaultValue){x.dataset.t='1';e.textContent='Is '+x.value+' really your birthday? It\'s a sample date — change it, or tap again if it\'s right.';e.hidden=false;x.focus();return}}let R=null;
+ try{R=calc($('bd').value,$('late').checked)}catch(err){R=null}
+ if(!R){e.textContent='Please enter a birthday between 1930 and 2012.';e.hidden=false;$('bd').focus();return}
+ const t=$('tube');t.classList.remove('shake');void t.offsetWidth;t.classList.add('shake');
+ const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;setTimeout(()=>show(R),rm?0:900);});
+function show(R){const G=GOD[R.g],me=ST[R.ds]+' '+STN[R.ds];
+ $('out').innerHTML='<div class="stage"><div class="slip"><div class="sh">2027 · 丁未 FIRE GOAT · SAJU</div>'+
+ '<div class="top"><div class="gr">'+R.gr+'</div><div><p class="en">'+R.en+'</p><p class="kw">'+G[2]+'</p><p class="sg">Your day stem is '+me+'. The Fire of 2027 reaches you as <i>'+G[1]+'</i>, and your day branch meets the Goat in <i>'+R.r[1]+'</i>.</p></div></div>'+
+ '<ul class="items"><li><b>Wish</b><span>'+G[3]+'</span></li><li><b>Love</b><span>'+R.r[2]+'</span></li>'+
+ '<li class="lk"><b>Work</b><span>Months to move and months to wait are clearly split this year</span></li>'+
+ '<li class="lk"><b>Money</b><span>A big gap between months money comes in and goes out — prepare by spring</span></li>'+
+ '<li class="lk"><b>Month by month</b><span>January to December, your strong months and careful months</span></li></ul></div></div>'+
+ '<p class="fine">This free slip uses only your day pillar (the two characters of the day you were born) and the 2027 year pillar. The paid Year Ahead reading uses your full chart — year, month, day (and hour) — and goes month by month.</p>'+
+ '<div class="offer"><h2>2027 Year Ahead Reading</h2><p>How this slip plays out across twelve months, written from your own chart.</p><ul><li>Month-by-month flow: when to move, when to be careful</li><li>Work, money and love through the year</li><li>Usually arrives by email within about an hour · '+PRICE+'</li></ul>'+
+ '<a class="btn" id="buy" href="/order.html?ref='+ref()+'#year">Read my 12 months · '+PRICE+'</a></div>'+
+ '<div class="row2"><button class="btn gh" id="sh" type="button">Send to a friend</button><button class="btn gh" id="again" type="button">Try another date</button></div><p class="toast" id="tt"></p>';
+ $('out').hidden=false;$('out').scrollIntoView({behavior:'smooth',block:'start'});beacon('/x/5-omikuji/en/preview');
+ $('buy').addEventListener('click',()=>beacon('/x/5-omikuji/en/cta'));
+ $('again').addEventListener('click',()=>{$('out').hidden=true;window.scrollTo({top:0,behavior:'smooth'});$('bd').focus()});
+ $('sh').addEventListener('click',async()=>{const url=location.origin+'/x/5-omikuji/en/?ref=x5_omikuji_en_r&g='+encodeURIComponent(R.gr),txt='I drew "'+R.en+'" ('+R.gr+') on my 2027 Korean Saju fortune slip. Free, birthday only — what\'s yours?';beacon('/share/x5-omikuji-en');
+  try{if(navigator.share){await navigator.share({title:'2027 Saju Fortune Slip',text:txt,url});return}}catch(e){return}
+  try{await navigator.clipboard.writeText(txt+' '+url);$('tt').textContent='Link copied. Paste it into a DM or text.'}catch(e){$('tt').textContent=url}});}
+{const g=new URLSearchParams(location.search).get('g');const G=GR.find(x=>x[1]===g);if(G){const e=document.getElementById('inv');e.textContent='Your friend drew "'+G[2]+'". What does 2027 hold for you? Enter your birthday and draw.';e.hidden=false}}
+</script></body></html>
