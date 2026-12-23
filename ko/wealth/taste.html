@@ -1489,7 +1489,7 @@ CD.pay=X=>{const R=X.R,dm=R.dm,ch=CD_CH(X),out=CD_pay0(X).slice();
 // 2b) no-Officer / no-Resource lines dropped here: core already prints them (C_OFF[0], C_RES[0]).
 // 6) Month cards: 'Resource energy for a fourth time' ordinals → plain variants.
 const CD_LJ=a=>a.length<2?a.join(''):a.slice(0,-1).join('; ')+'; 그리고 '+a[a.length-1];
-const CD_PA2=['사회생활 초기나 가족이 잘 아는 분야를 통해서','본업과 일상 업무에서','가까운 사람·배우자와 본인의 기질을 통해서','커리어 후반이나 다음 세대에 물려주는 일을 통해서'];
+const CD_PA2=['사회생활 초기나 가족이 잘 아는 분야에서','본업과 일상 업무에서','가까운 사람·배우자와 본인의 기질에서','커리어 후반이나 다음 세대에 물려주는 일에서'];  // 12/23 한국어점검: '…를 통해서' 세 번 잇던 번역투 → '…에서'
 const CD_RES2='사주에 인성(Resource)의 기운이 뚜렷하게 자리 잡고 있네요. 크게 애쓰지 않아도 좋은 스승이나 배움, 자격증 같은 기회들이 자연스레 찾아오기 쉬워요. 이를 목적을 가지고 알차게 활용해 보시고, 배운 것을 실제로 펼쳐볼 날을 미리 정해 두시면 좋답니다.';
 CD.place=X=>{const ch=CD_CH(X),out=[];const at=g=>[...new Set(ch.filter(c=>c.k>>1===g).map(c=>c.i))];const o=at(3),r=at(4);
  out.push(o.length?`관성이 ${CD_L(o.map(i=>POS[i]))} 기둥에 자리하고 있어, 직책과 책임감이 ${o.map(i=>CD_PA2[i]).reduce((a,x,j,A)=>a+(j?(j===A.length-1?', 그리고 ':', '):'')+x,'')} 드러나는 편이에요.`:'');
