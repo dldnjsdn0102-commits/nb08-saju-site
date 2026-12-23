@@ -106,7 +106,9 @@ summary{color:#f2e8d5}
 /* g16 (12/13) — 16px floor + 44px tap targets */
 .brand,.k{font-size:16px;min-height:44px;padding:12px 16px}.lbl,.answer .lbl,.note,.col,.tile span,.tbl th,.tbl td,footer,small,.cta small,li span,.draft{font-size:16px}footer a{display:inline-block;padding:12px 6px;min-height:44px}
 .tbl th,.tbl td{padding:9px 4px;white-space:normal;overflow-wrap:normal}.tbl td small{display:block}
-.rel{list-style:none;padding-left:0}.rel li+li{border-top:1px solid rgba(127,127,127,.18)}.rel a{display:block;padding:12px 0}</style></head>
+.rel{list-style:none;padding-left:0}.rel li+li{border-top:1px solid rgba(127,127,127,.18)}.rel a{display:block;padding:12px 0}
+/* 12/23 검색: 320px 폰에서 표가 페이지를 가로로 밀던 것 → 좁은 화면에선 표 안에서만 옆으로 넘기기(g.css와 같은 규칙) */
+@media (max-width:360px){.tbl{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.tbl th,.tbl td{padding:10px 6px}}</style></head>
 <body>
 <header><div class="wrap">
 <a class="brand" href="../../"><i aria-hidden="true"></i>Korean Saju Reading</a>

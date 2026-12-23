@@ -68,7 +68,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const Q=new URLSearchParams(location.search);
 const FT=(Q.get('f')||'').toUpperCase(),FROM=/^[EI][SN][TF][JP]$/.test(FT)?FT:'';
-const FN=FROM?(Q.get('n')||'친구').replace(/[<>&"'|~^]/g,'').slice(0,12)||'친구':'';
+const FN=FROM?(Q.get('n')||'친구').replace(/[<>&"'|~^\u0000-\u001f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g,'').slice(0,12)||'친구':'';
 const REF=(Q.get('ref')||Q.get('utm_source')||(FROM?'x1_mbtipair_r':'x1_mbtipair')).toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,40);
 var beacon=p=>{try{const V='https://delo-reading.deloshopdelo.workers.dev/v?h='+encodeURIComponent(location.hostname)+'&p='+encodeURIComponent(p)+'&r='+encodeURIComponent(document.referrer||'')+'&u='+encodeURIComponent(REF);navigator.sendBeacon?navigator.sendBeacon(V):(new Image().src=V)}catch(e){}};
 const toast=m=>{const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2200)};
@@ -78,6 +78,7 @@ const er=(id,m)=>{const e=$(id);e.textContent=m||'';e.hidden=!m};
 function readIn(){['e-nm','e-bd','e-bp'].forEach(i=>er(i));const nm=$('nm').value.trim().replace(/[<>&"'|~^]/g,''),bd=$('bd').value,bp=$('bp').value;let bad=null;
  if(!nm){er('e-nm','이름을 적어 주세요.');bad=bad||'nm'}
  if(!/^\d{4}-\d{2}-\d{2}$/.test(bd)){er('e-bd','생년월일을 넣어 주세요.');bad=bad||'bd'}
+ else if(bd<'1930-01-01'||bd>'2012-12-31'){er('e-bd','1930년~2012년 사이 생년월일을 넣어 주세요.');bad=bad||'bd'}
  const abroad=bp==='x',lonV=(!bp||abroad)?'126.98':bp;
  if(bad){$(bad).focus();return null}
  const unk=$('bu').checked||abroad,t=unk?'12:00':($('bt').value||'12:00');const [y,m,d]=bd.split('-').map(Number),[hh,mi]=t.split(':').map(Number);

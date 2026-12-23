@@ -73,4 +73,15 @@ footer{padding:30px 18px 50px;text-align:center;font:16px/1.8 'Noto Sans JP',san
 <footer>DELO（デロ）· 韓国四柱推命 Red Thread<br><a href="/ja/guide/">サジュの読みもの</a> · <a href="/ja/tokushoho/">特定商取引法に基づく表記</a> · <a href="/policy.html">プライバシー</a> · <a href="/">English</a></footer>
 <script>/* ja-ab: order.html과 같은 배정(기기에 저장) */(()=>{let v='';try{v=(new URLSearchParams(location.search).get('p')||'').toLowerCase();if(v!=='a'&&v!=='b')v=localStorage.getItem('nb08jaab')||'';if(v!=='a'&&v!=='b')v=Math.random()<.5?'a':'b';localStorage.setItem('nb08jaab',v)}catch(e){v='a'}document.querySelectorAll('[data-ab=year]').forEach(e=>e.textContent=v==='b'?'¥1,480':'¥1,980')})();</script>
 <script src="https://sajudelo.com/v.js" defer></script>
+<script src="/x/5-ja.js"></script>
+<script>/* jh1 */(function(){var X=window.X5JA;if(!X||X.year!==false)return;
+var T='準備中',d=document;
+['year','lovecompat'].forEach(function(id){var a=d.querySelector('a.shp-card[data-id="'+id+'"]');if(!a)return;
+a.style.opacity='.6';a.setAttribute('aria-label',(a.querySelector('.shp-name')||a).textContent+' — '+T);
+var m=a.querySelector('.shp-meta');if(m){var t=d.createElement('span');t.className='shp-tag';t.textContent=T;t.style.fontWeight='700';m.appendChild(t);}});
+var ps=[].slice.call(d.querySelectorAll('main .p'));var sp=null;
+ps.forEach(function(p){var b=p.querySelector('a.btn');if(!b)return;var h=b.getAttribute('href')||'';
+if(/\/ja\/spouse\//.test(h))sp=p;
+if(/order\.html[^#]*#(year|love-compat)$/.test(h)){b.textContent=T+'（まもなく受付開始）';b.classList.add('ghost');p.style.opacity='.75';}});
+if(sp&&ps[0]&&sp!==ps[0])ps[0].parentNode.insertBefore(sp,ps[0]);})();</script>
 </body></html>

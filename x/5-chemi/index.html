@@ -83,6 +83,7 @@ html,body{overflow-x:clip}
 <div id="out" hidden style="margin-top:22px"></div>
 <footer><a href="/ko/compat/?ref=x5_chemi">궁합 리포트 (유료)</a> · <a href="/ko/love/?ref=x5_chemi">연애운</a> · <a href="/ko/today/?ref=x5_chemi">무료 오늘의 운세</a> · <a href="/ko/info/">사업자 정보·환불 규정·개인정보 처리</a><br>재미로 보는 사주 테스트예요. 관계의 결과를 보장하거나 판단을 대신하지 않아요.<br>상호 DELO(델로) · 대표 이원우 · 사업자등록번호 814-17-02064</footer>
 </div>
+<script src="/x/5-rt.js" defer></script>
 <script src="/today/t-engine.js"></script><script src="https://sajudelo.com/v.js" defer></script>
 <script>
 const $=id=>document.getElementById(id);
@@ -176,4 +177,10 @@ function show(A,B,na,nb){const R=chemi(A,B);
  $('again').addEventListener('click',()=>{$('out').hidden=true;window.scrollTo({top:0,behavior:'smooth'});$('b1').focus()});
  $('img').addEventListener('click',()=>{beacon('/share/x5-chemi-img');x5chemiShare({head:'사주로 본 우리 둘 케미 점수',sc:R.sc,unit:'케미 점수',title:R.t,na,nb,line:R.r2[1]+' — '+R.r2[2],cjk:false,cta:'생일만 넣으면 무료',url:'sajudelo.com/x/5-chemi',file:'saju-chemi.png',txt:'사주로 본 우리 둘 케미 점수 '+R.sc+'점 💞 '+sendLink(A,na==='나'?'':na),saved:'이미지를 저장했어요. 스토리나 카톡으로 보내 보세요.'},$('tt'))});
  $('sh').addEventListener('click',()=>share(sendLink(A,na==='나'?'':na),'사주로 본 우리 둘 케미 점수 '+R.sc+'점 💞 너도 생일 넣고 확인해 봐 →','tt'));}
-</script></body></html>
+</script><script>/*x5back: 결제·상품 링크를 눌렀다가 뒤로 오면 결과를 다시 띄움(같은 탭 sessionStorage만, 서버로 안 보냄). 다시 띄울 때 비콘은 안 셈*/(function(){var K='x5back:'+location.pathname;
+function vals(){var o={};document.querySelectorAll('input[id]').forEach(function(i){o[i.id]=i.type==='checkbox'?i.checked:i.value});return o}
+document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';if(!/order\.html|^\/ko\/(year|love|compat)\/|gumroad\.com/.test(h))return;var o=document.getElementById('out');if(!o||o.hidden)return;try{sessionStorage.setItem(K,JSON.stringify(vals()))}catch(_){}},true);
+function rs(){var v;try{v=JSON.parse(sessionStorage.getItem(K)||'null');sessionStorage.removeItem(K)}catch(_){return}if(!v)return;var o=document.getElementById('out'),g=document.getElementById('go');if(!g||(o&&!o.hidden&&o.innerText.trim().length>20))return;
+for(var k in v){var i=document.getElementById(k);if(!i||i.type==='hidden')continue;if(i.type==='checkbox')i.checked=!!v[k];else if(typeof v[k]==='string')i.value=v[k]}
+document.querySelectorAll('input[type=date]').forEach(function(i){i.dataset.t='1'});var b0=window.beacon;if(typeof b0==='function')window.beacon=function(){};try{g.click()}catch(_){}setTimeout(function(){if(typeof b0==='function')window.beacon=b0},2500)}
+addEventListener('pageshow',function(){setTimeout(rs,80)})})();</script></body></html>

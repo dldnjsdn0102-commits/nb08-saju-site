@@ -65,7 +65,7 @@ footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;font-si
 a{color:#ffb8ad}
 html,body{overflow-x:clip}
 </style></head><body><div class="in">
-<p class="kick" id="kick">Red Thread · free Valentine's test</p><script>/* 시즌 문구(KST): ~2/14 밸런타인, ~3/14 (영어권은 화이트데이 없음 → 밸런타인 뒤 커플 테스트), 이후 상시 */(()=>{try{const d=new Date(Date.now()+9*36e5).toISOString().slice(0,10),k=document.getElementById("kick");k.textContent="Red Thread · "+(d<="2027-02-14"?"free Valentine's test":"free couple test")}catch(e){}})();</script>
+<p class="kick" id="kick">Red Thread · free Valentine's test</p><script>/* 시즌 문구(KST): ~2/14 밸런타인, ~3/14 (영어권은 화이트데이 없음 → 밸런타인 뒤 커플 테스트), 이후 상시 */(()=>{try{const d=new Date(Date.now()+9*36e5).toISOString().slice(0,10),k=document.getElementById("kick");k.textContent="Red Thread · "+(d<="2026-12-25"?"free Christmas couple test":d<="2027-01-07"?"free New Year couple test":d<="2027-02-14"?"free Valentine's test":"free couple test")}catch(e){}})();</script>
 <h1>Our Saju<br>Chemistry Score</h1>
 <p class="lead">Enter two birthdays. In Korean Saju, your day pillar — the two characters of the day you were born — stands for you. We show how your two day pillars meet, as a chemistry score. Partner, date or crush: it's free.</p>
 <div class="inv" id="inv"></div>
@@ -83,6 +83,7 @@ html,body{overflow-x:clip}
 <div id="out" hidden style="margin-top:22px"></div>
 <footer><a href="/order.html?ref=x5_val#compat">Compatibility Reading (paid)</a> · <a href="/order.html?ref=x5_val#love">Love Reading</a> · <a href="/today/?ref=x5_val">Free daily reading</a> · <a href="/policy.html">Refunds &amp; privacy</a><br>A Saju test for fun and reflection. It does not predict or guarantee how a relationship will go.<br>DELO · Korean Saju Reading · <a href="mailto:deloshopdelo@gmail.com">deloshopdelo@gmail.com</a></footer>
 </div>
+<script src="/x/5-rt.js" defer></script>
 <script src="/today/t-engine.js"></script><script src="https://sajudelo.com/v.js" defer></script>
 <script>
 const $=id=>document.getElementById(id);
@@ -176,4 +177,10 @@ function show(A,B,na,nb){const R=chemi(A,B);
  $('again').addEventListener('click',()=>{$('out').hidden=true;window.scrollTo({top:0,behavior:'smooth'});$('b1').focus()});
  $('img').addEventListener('click',()=>{beacon('/share/x5-valentine-img');x5chemiShare({head:'Our Korean Saju chemistry',sc:R.sc,unit:'chemistry',title:R.t,na,nb,line:R.r2[1]+' — '+R.r2[2],cjk:false,cta:'Two birthdays · free',url:'sajudelo.com/x/5-valentine',file:'saju-chemistry.png',txt:'Our Korean Saju chemistry score: '+R.sc+' 💞 '+sendLink(A,na==='You'?'':na),saved:'Image saved — post it to your Story or send it to them.'},$('tt'))});
  $('sh').addEventListener('click',()=>share(sendLink(A,na==='You'?'':na),'Our Korean Saju chemistry score: '+R.sc+' 💞 Add your birthday and check ours →','tt'));}
-</script></body></html>
+</script><script>/*x5back: 결제·상품 링크를 눌렀다가 뒤로 오면 결과를 다시 띄움(같은 탭 sessionStorage만, 서버로 안 보냄). 다시 띄울 때 비콘은 안 셈*/(function(){var K='x5back:'+location.pathname;
+function vals(){var o={};document.querySelectorAll('input[id]').forEach(function(i){o[i.id]=i.type==='checkbox'?i.checked:i.value});return o}
+document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';if(!/order\.html|^\/ko\/(year|love|compat)\/|gumroad\.com/.test(h))return;var o=document.getElementById('out');if(!o||o.hidden)return;try{sessionStorage.setItem(K,JSON.stringify(vals()))}catch(_){}},true);
+function rs(){var v;try{v=JSON.parse(sessionStorage.getItem(K)||'null');sessionStorage.removeItem(K)}catch(_){return}if(!v)return;var o=document.getElementById('out'),g=document.getElementById('go');if(!g||(o&&!o.hidden&&o.innerText.trim().length>20))return;
+for(var k in v){var i=document.getElementById(k);if(!i||i.type==='hidden')continue;if(i.type==='checkbox')i.checked=!!v[k];else if(typeof v[k]==='string')i.value=v[k]}
+document.querySelectorAll('input[type=date]').forEach(function(i){i.dataset.t='1'});var b0=window.beacon;if(typeof b0==='function')window.beacon=function(){};try{g.click()}catch(_){}setTimeout(function(){if(typeof b0==='function')window.beacon=b0},2500)}
+addEventListener('pageshow',function(){setTimeout(rs,80)})})();</script></body></html>

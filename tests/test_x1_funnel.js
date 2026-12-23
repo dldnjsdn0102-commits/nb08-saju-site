@@ -2,7 +2,8 @@
 // 견본 날짜 알림 · 생일 이어 쓰기(rt_today) · 받은 사람 카드 · 결제 버튼 ref 이어 주기 · 앱 안 브라우저 이미지 대체 · 390px 넘침/pageerror
 const {chromium}=require('playwright');const http=require('http'),fs=require('fs'),path=require('path');
 const root=path.resolve(process.argv[2]||'.');
-const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]);if(p.endsWith('/'))p+='index.html';const f=path.join(root,p);
+// 12/23 20:5x: 일본어 年運 판매 스위치(x/5-ja.js)는 이 시험에서 year:true로 고정(기본 길 검사). 準備中 길은 tests/test_x1_ja_soon.js.
+const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]);if(p==='/x/5-ja.js'){r.writeHead(200,{'content-type':'text/javascript'});return r.end('window.X5JA={year:true};')}if(p.endsWith('/'))p+='index.html';const f=path.join(root,p);
  if(!fs.existsSync(f)||fs.statSync(f).isDirectory()){r.writeHead(200,{'content-type':'text/html'});return r.end('<html>stub</html>')}
  r.writeHead(200,{'content-type':f.endsWith('.js')?'text/javascript':'text/html; charset=utf-8'});fs.createReadStream(f).pipe(r)});
 let fail=0;const ok=(c,m)=>{if(!c){fail++;console.log('FAIL',m)}};

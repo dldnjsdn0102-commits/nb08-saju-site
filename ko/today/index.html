@@ -174,7 +174,7 @@ body,button,select,input{font-family:'Noto Sans KR','Apple SD Gothic Neo',sans-s
 </section>
  <section>
   <h2>점수는 이렇게 나와요</h2>
-  <details><summary>점수는 무엇으로 정해지나요?</summary><p>날마다 그날의 기둥(천간·지지, 일진)이 있어요. 그걸 내 사주와 맞춰 보고, 그날이 나에게 연애·재물·일·도움을 뜻하는 오행을 가졌는지, 지지가 내 일지와 합인지 충인지, 도화나 천을귀인 날인지를 보고 점수를 더하거나 빼요.</p></details>
+  <details><summary>점수는 무엇으로 정해지나요?</summary><p>날마다 그날의 기둥(천간·지지, 일진)이 있어요. 그걸 내 사주와 맞춰 보고, 그날이 나에게 연애·재물·일·도움을 뜻하는 오행을 가졌는지, 지지가 내 일지와 합인지 충인지(원진·형·공망처럼 조심할 관계도 함께), 도화나 천을귀인 날인지를 보고 점수를 더하거나 빼요.</p></details>
   <details><summary>왜 성별을 묻나요?</summary><p>전통 사주에서는 배우자를 뜻하는 오행이 여성과 남성이 달라요. 재물·일·귀인은 똑같이 봐요.</p></details>
   <details><summary>새로고침하면 바뀌나요?</summary><p>안 바뀌어요. 같은 생년월일, 같은 날이면 늘 같은 점수예요. 무작위 요소가 없어요.</p></details>
   <details><summary>좋은 시간대는 뭔가요?</summary><p>사주에서는 하루를 2시간씩 12개로 나눠요. 그 주제에서 나와 맞는 시간을 아침 7시~밤 9시 사이에서 골라요.</p></details>
@@ -217,6 +217,10 @@ var REL={wonjin:function(t){return "오늘의 지지가 "+(t==='love'?'내 일�
 // 12/23 한국어점검: 원진·형·자형·공망 이유가 네 칸에 같은 문장으로 되풀이되던 것 → 처음 나온 칸만 전체 문장, 다음 칸부터 '오늘은 ○○ 날이라 '+그 칸에 맞는 한마디(점수·판정 무변경)
 var RELN={wonjin:'원진',punish:'형(刑)',self:'자형(自刑)',gm:'공망'},RELS={wonjin:{love:'하고 싶은 말은 분명하게 하세요',money:'돈 이야기는 말보다 메시지나 기록으로 남기세요',work:'보고나 메일은 말투를 한 번 더 살피고 보내세요',helper:'부탁은 짧고 분명하게 하고, 받은 도움엔 바로 고맙다고 말하세요'},punish:{love:'약속은 한 번 더 확인하세요',money:'결제와 계약 내용은 한 번 더 확인하세요',work:'일정과 서류를 한 번 더 확인하세요',helper:'만날 시간과 장소를 한 번 더 확인하세요'},self:{love:'생각이 많아지면 짧게라도 먼저 연락해 보세요',money:'혼자 고민하던 지출은 하루 미뤄 보세요',work:'혼자 붙잡지 말고 한 사람에게 의견을 물어보세요',helper:'혼자 끙끙대지 말고 먼저 말을 걸어 보세요'},gm:{love:'기대는 가볍게 두세요',money:'큰 지출보다 정리와 비교에 쓰세요',work:'큰 결정보다 준비와 정리에 쓰세요',helper:'새 부탁보다 이미 받은 도움을 챙겨 보세요'}};
 function relOnce(seen,k,t,full){if(!seen[k]){seen[k]=1;return full}return '오늘은 '+RELN[k]+' 날이라 '+RELS[k][t]}
+// 12/23 한국어점검(셋째): 이유가 둘 이상일 때 '오늘의 지지가 … 오늘의 지지가 …'·'오늘은 ○ 날이라 … 오늘은 ○ 날이라 …' 같은 머리 되풀이 → '또', 좋은 이유 뒤 조심할 이유는 '다만', 조심할 이유 뒤 좋은 이유는 '그래도'(점수·판정·이유 개수 무변경)
+function smoothWhy(a){var out=[],pn=null,seen={};a.forEach(function(s){var neg=/충이라|원진|형\(刑\)|자형|공망/.test(s),sub=s.indexOf('오늘의 지지가 ')===0?'j':(s.indexOf('오늘은 ')===0&&s.indexOf(' 날이라 ')>0?'d':''),lead='';
+ if(out.length){if(neg!==pn)lead=neg?'다만 ':'그래도 ';else if(sub&&seen[sub])lead='또 '}
+ if(lead&&sub&&seen[sub])s=s.replace(/^오늘의 지지가 |^오늘은 /,'');if(sub)seen[sub]=1;out.push(lead+s);pn=neg});return out}
 var GM=function(t){return "오늘의 지지가 내 일주의 공망(空亡)이라 "+(t==='love'?'약속이나 연락이 흐지부지되기 쉬워요. 기대는 가볍게 두세요':'애쓴 만큼 채워지지 않기 쉬워요. 큰 결정보다 준비와 정리에 좋은 날이에요')};
 var LW={love:['무난하지만 아래 조심할 점이 하나 있어요. 말은 짧고 다정하게.','따뜻한 기운이 있지만 아래 조심할 점이 하나 있어요. 연락은 하되 약속은 가볍게.'],
  money:['무난하지만 아래 조심할 점이 하나 있어요. 계획대로 쓰고 숫자는 한 번 더 확인하세요.','돈 정리에 좋은 기운이지만 아래 조심할 점이 하나 있어요. 요청은 하되 세부 사항을 확인하세요.'],
@@ -270,7 +274,7 @@ function show(p,scroll){me=p;var inp=input(p);setSeat(inp);var day=new Date(now.
   var ks=r.why.filter(function(k){return k!=='month'}),ks0=ks.slice(),why=[];if(ks.indexOf('stem')>=0&&ks.indexOf('branch')>=0){why.push("오늘의 천간과 지지가 모두 "+ELN[r.el]+" 기운으로, 내 "+NAME[t]+" 오행이에요");ks=ks.filter(function(k){return k!=='stem'&&k!=='branch'})}why=why.concat(ks.map(function(k){return WHY[k](t,ELN[r.el])})).slice(0,(r.rel||r.gm)?1:2);if(r.rel)why.push(relOnce(seen,r.rel,t,REL[r.rel](t)));if(r.gm)why.push(relOnce(seen,'gm',t,GM(t)));
   if(!why.length)why=[r.why.indexOf('month')>=0?'오늘 자체는 내 '+NAME[t]+' 오행('+ELN[r.el]+')과 직접 겹치지 않지만, 이번 달 기운이 '+ELN[r.el]+JS(ELN[r.el])+' 가지고 있어 조금 받쳐 줘요':'오늘은 '+ELJ[SE[r.gz[0]]]+' 기운의 날로, 내 '+NAME[t]+' 오행('+ELN[r.el]+')과 직접 겹치지 않는 조용한 날이에요'];
   if(!best||r.s>best.s)best={t:t,s:r.s};
-  html+='<article class="tile">'+ring(r.s,BCOL[b])+'<div><h3>'+NAME[t]+'</h3><span class="tag '+BC[b]+'">'+BT[b]+'</span><p>'+lineFor(t,b,ks0,r)+'</p><p class="rs">이유: '+why.join('. ')+'.</p><p class="hr">좋은 시간: '+hours(r.hour)+'</p></div></article>'});
+  html+='<article class="tile">'+ring(r.s,BCOL[b])+'<div><h3>'+NAME[t]+'</h3><span class="tag '+BC[b]+'">'+BT[b]+'</span><p>'+lineFor(t,b,ks0,r)+'</p><p class="rs">이유: '+smoothWhy(why).join('. ')+'.</p><p class="hr">좋은 시간: '+hours(r.hour)+'</p></div></article>'});
  $('tiles').innerHTML=html;
  var pg=window.TIMING.pillars(inp).day;var A=function(w){return /^[AEIOU]/.test(w)?'an ':'a '};$('pTx').textContent=(off?'내일':'오늘')+'은 '+gzJ(last.love.gz)+' 날이에요. 나는 '+gzJ(pg)+' 일주예요.';$('pGz').textContent=last.love.gz+'  ×  '+pg;
  $('out').hidden=false;if(scroll)$('out').scrollIntoView({behavior:RM?'auto':'smooth'});
