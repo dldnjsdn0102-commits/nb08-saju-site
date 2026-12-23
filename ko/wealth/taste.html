@@ -990,7 +990,8 @@ const wdYears=(b,from=2027,n=2)=>{const o=[];for(let y=from;o.length<n&&y<from+4
 const wdPl=(n,w)=>({character:'글자',pillar:'기둥'})[w]||w;
 WD.hidden=X=>{const R=X.R,dm=R.dm,out=[];let hw=0;
  R.P.forEach((p,i)=>{if(!p)return;WD_HID[p.b].slice(1).forEach(s=>{const r=rel(dm,s);if(r===2)hw++;if(r!==2&&r!==1)return;
-  out.push(`${POS[i]} 지지(${B[p.b]}, ${BA[p.b]}) 속에는 ${WD_GODN[WD_K(dm,s)]}에 해당하는 ${S[s]} ${ELN[sEl(s)]} 기운이 숨어 있어요. ${WD_HIDM[r===2?0:1][i]}`)})});
+  const same=out.length&&out._i===i;out._i=i; // 12/23 한국어점검: 같은 지지 두 번째 줄은 '같은 지지 속에는 … 기운도' (자리 이름 되풀이 줄임)
+  out.push(`${same?'같은 지지 속에는':`${POS[i]} 지지(${B[p.b]}, ${BA[p.b]}) 속에는`} ${WD_GODN[WD_K(dm,s)]}에 해당하는 ${S[s]} ${ELN[sEl(s)]} 기운${same?'도':'이'} 숨어 있어요. ${WD_HIDM[r===2?0:1][i]}`)})});
  if(!out.length)out.push('어느 지지에도 겉으로 드러난 글자 아래에 재성이나 식신의 기운이 따로 숨어 있지 않아요. 눈에 보이는 글자를 그대로 활용하면 되니, 재물 계획을 한눈에 명확하게 세우기 좋아요.');
  const n=X.W.n;out.push(hw?(n?`이 숨은 기운까지 합하면 사주에 재성 글자가 모두 ${n+hw}개예요. 겉으로 드러난 것이 ${n}개, 속에 숨은 것이 ${hw}개예요.`:`이 숨은 기운까지 합하면 사주에 재성 글자가 모두 ${hw}개예요. 겉으로 드러난 것은 없고 모두 속에 숨어 있어요.`):n?`속에 따로 숨은 재성 글자는 없어서, 겉으로 드러난 재성 글자 ${n}개가 재물운의 전부를 보여 줘요.`:`겉에도 속에도 재성 글자가 없어요. 재물은 재성이 들어오는 해와 달에 맞춰 의식적으로 불러들이는 편이에요.`);return out};
 // 고도화 12/22: 겉 식상 0인데 지장간(여기·중기)에 식상이 숨은 사람 — 1장 숨은 식상 문장과 2장 '식상이 보이지 않네요'가 어긋나지 않게(겉/속 구분)
