@@ -333,6 +333,7 @@ $('p-unk').addEventListener('change',()=>{const u=$('p-unk').checked;$('p-tm').d
 $('form').addEventListener('submit',e=>{let ok=true,first=null;
  if(!PROD){ok=false;err('e-prod','Choose a reading above first — then we check your details.');first=first||'e-prod'}
  if(PROD==='pick3'&&picks().length!==3){ok=false;err('e-p3','Tick exactly 3 readings.');first=first||'p3box'}
+ /* sp3-early */if(PROD==='spouse'){const m='Please choose this for your portrait.';if(!err('e-sp-g',$('sp-g').value?'':m)){ok=false;first=first||'sp-g'}if(!err('e-sp-a',$('sp-a').value?'':m)){ok=false;first=first||'sp-a'}}
  if(needTwo()){const y=+$('p-yy').value,mo=+$('p-mo').value,d=+$('p-dd').value,now=new Date().getFullYear(),dim=new Date(y,mo,0).getDate();
   const c=(v,id,msg,f)=>{if(!err(id,v?'':msg)){ok=false;first=first||f}};
   c($('p-nm').value.trim(),'e-p-nm','Type their first name or a nickname.','p-nm');
