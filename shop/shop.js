@@ -14,5 +14,5 @@
 /* 12/20 행 491: 한국어 상점 무료 단계 버튼 클릭 집계 (/out/ko-shop-try-<상품>) */
 document.addEventListener('click', function (e) {
   var a = e.target.closest && e.target.closest('.sk-try'); if (!a) return;
-  try { var u = 'https://delo-reading.deloshopdelo.workers.dev/v?h=' + encodeURIComponent(location.hostname) + '&p=' + encodeURIComponent('/out/ko-shop-try-' + (a.getAttribute('data-try') || 'x')) + '&r=' + encodeURIComponent(document.referrer || '') + '&u=' + encodeURIComponent(window.DREF || ''); navigator.sendBeacon ? navigator.sendBeacon(u) : (new Image().src = u); } catch (x) {}
+  try { var u = 'https://delo-reading.deloshopdelo.workers.dev/v?'+(navigator.webdriver?'w=1&':'')+'h=' + encodeURIComponent(location.hostname) + '&p=' + encodeURIComponent('/out/ko-shop-try-' + (a.getAttribute('data-try') || 'x')) + '&r=' + encodeURIComponent(document.referrer || '') + '&u=' + encodeURIComponent(window.DREF || ''); navigator.sendBeacon ? navigator.sendBeacon(u) : (new Image().src = u); } catch (x) {}
 }, true);

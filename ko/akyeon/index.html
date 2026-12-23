@@ -73,7 +73,7 @@ $('f').setAttribute('data-abroad3','1');(()=>{const s=$('bp');let h=null,was=fal
  h.textContent=ab?'해외 출생은 태어난 시각 없이 세 기둥(년·월·일)으로 읽어 드려요. 생년월일은 태어난 나라 날짜로 넣어 주세요.':'';h.hidden=!ab;
  if(ab){was=$('bu').checked;$('bu').checked=true;$('bu').disabled=true;$('bt').disabled=true}else if($('bu').disabled){$('bu').disabled=false;$('bu').checked=was;$('bt').disabled=was}})})();
 const er=(id,m)=>{const e=$(id);e.textContent=m||'';e.hidden=!m};
-const beacon=p=>{try{const q=new URLSearchParams(location.search),ref=q.get('ref')||q.get('utm_source')||'';const V='https://delo-reading.deloshopdelo.workers.dev/v?h='+encodeURIComponent(location.hostname)+'&p='+encodeURIComponent(p)+'&r='+encodeURIComponent(document.referrer||'')+'&u='+encodeURIComponent(ref);navigator.sendBeacon?navigator.sendBeacon(V):(new Image().src=V)}catch(e){}};
+const beacon=p=>{try{const q=new URLSearchParams(location.search),ref=q.get('ref')||q.get('utm_source')||'';const V='https://delo-reading.deloshopdelo.workers.dev/v?'+(navigator.webdriver?'w=1&':'')+'h='+encodeURIComponent(location.hostname)+'&p='+encodeURIComponent(p)+'&r='+encodeURIComponent(document.referrer||'')+'&u='+encodeURIComponent(ref);navigator.sendBeacon?navigator.sendBeacon(V):(new Image().src=V)}catch(e){}};
 function readIn(){['e-nm','e-bd','e-bp'].forEach(i=>er(i));const nm=$('nm').value.trim().replace(/[|~^]/g,''),bd=$('bd').value;let bp=$('bp').value;let bad=null;
  if(!nm){er('e-nm','이름을 적어 주세요.');bad=bad||'nm'}
  if(!/^\d{4}-\d{2}-\d{2}$/.test(bd)){er('e-bd','생년월일을 넣어 주세요.');bad=bad||'bd'}else if((bd<'1930-01-01'||bd>'2012-12-31')){er('e-bd','1930년~2012년 사이 생년월일을 넣어 주세요.');bad=bad||'bd'}
@@ -117,7 +117,7 @@ e=G('ag');if(e&&!e.checked)return false;
 v=['m1','m2','m3','m4'].map(function(k){var x=G(k);return x?x.value:''}).filter(Boolean).length;if(v&&v<4)return false;
 return true}
 function show(lines){if(!box){box=document.createElement('div');box.id='kd1msg';box.setAttribute('role','alert');box.style.cssText='margin:14px 0;padding:14px 16px;border:2px solid #e0a040;border-radius:12px;background:rgba(224,160,64,.12);color:inherit;font-size:16px;line-height:1.6';var g=G('go');(g&&g.parentNode?g.parentNode:f).insertBefore(box,g&&g.parentNode?g:null)}
-box.innerHTML='<b>결제 전에 확인해 주세요</b><br>'+lines.join('<br>')+'<br>맞으면 <b>버튼을 한 번 더</b> 눌러 주세요.';box.hidden=false;try{box.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}}
+box.innerHTML='<b>결제 전에 확인해 주세요</b><br>'+lines.join('<br>')+'<br>맞으면 <b>버튼을 한 번 더</b> 눌러 주세요.';[].forEach.call(f.querySelectorAll('.err'),function(e){e.hidden=true});box.hidden=false;try{box.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}}
 document.addEventListener('submit',function(ev){if(ev.target!==f||asked)return;if(!ready())return;
 var two=G('bd2'),L=[];
 [['bd','bt','bu',''],['bd2','bt2','bu2','상대 ']].forEach(function(p){var d=G(p[0]);if(!d||!d.value)return;

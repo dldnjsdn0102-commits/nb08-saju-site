@@ -31,7 +31,7 @@ module.exports = {
       { id: 'akyeon', name: '흑선의 인연 장부', q: '나를 돕는 사람, 피해야 할 사람은?', price: '7,900원', free: '첫 장 무료', who: 'heukseon', tags: ['love', 'two'], href: '/ko/akyeon/', try: ['첫 장 무료로 보기', '/ko/akyeon/'] }
     ],
     bundles: [
-      { name: '전체 운세 묶음 (연애·궁합·재물·직업·사업·2027 신년)', was: '따로 사면 62,400원', price: '한 번에 29,900원', note: '상대 생일을 넣으면 궁합 장까지 들어가요. 묶음에만 있는 교차 풀이도 함께예요.', href: '/ko/everything/', id: 'everything', tags: 'love year money work', covers: ['love', 'wealth'], tq: '여섯 가지를 한 번에, 따로 사는 값의 절반 이하' },
+      { name: '전체 운세 묶음 (연애·궁합·재물·직업·사업·2027 신년)', was: '따로 사면 62,400원', price: '한 번에 29,900원', note: '상대 생일을 넣으면 궁합 장까지 들어가요. 묶음에만 있는 교차 풀이도 함께예요.', href: '/ko/everything/', id: 'everything', tags: 'love year money work', covers: ['love', 'wealth'], tq: '여섯 가지를 한 번에(궁합은 상대 생일을 넣으면), 따로 사는 값의 절반 이하' },
       { name: '미래 배우자 + 2027 신년운세', was: '따로 사면 19,800원', price: '함께 14,900원', note: '미래 배우자 주문 화면에서 ‘2027 신년운세도 같이 받기’를 고르면 돼요.', href: '/ko/' }
     ],
     // 12/19 상점 개편(사장): 표지 그림·받는 내용·추천 묶음 — tools/shop/build.js sectionKo가 씀

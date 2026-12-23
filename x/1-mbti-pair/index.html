@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<title>친구랑 사주 MBTI 맞대기 · 붉은실</title><meta name="robots" content="noindex">
+<title>친구랑 사주 MBTI 맞대기 · 붉은실</title><link rel="canonical" href="https://sajudelo.com/x/1-mbti-pair/"><script>/* x1 검색 노출(12/24): 주소에 ref 말고 다른 값(받은 링크 fs·fm·생일 등)이나 #이 붙은 쪽은 색인하지 않음 */(()=>{try{const q=new URLSearchParams(location.search);q.delete("ref");if([...q.keys()].length||location.hash.length>1){const m=document.createElement("meta");m.name="robots";m.content="noindex";document.head.appendChild(m)}}catch(e){}})();</script>
 <meta name="description" content="생일만 넣으면 사주가 말하는 내 MBTI가 무료로 나와요. 친구에게 보내면 둘이 어떤 조합인지 바로 비교돼요.">
 <meta property="og:title" content="내 사주 MBTI 맞혀 볼래? 우리 조합도 나와 · 붉은실"><meta property="og:description" content="생년월일만 넣으면 무료. 친구 유형과 맞대 보는 사주 MBTI.">
 <meta property="og:image" content="https://sajudelo.com/x/1-mbti-pair/og.jpg">
@@ -70,7 +70,7 @@ const Q=new URLSearchParams(location.search);
 const FT=(Q.get('f')||'').toUpperCase(),FROM=/^[EI][SN][TF][JP]$/.test(FT)?FT:'';
 const FN=FROM?(Q.get('n')||'친구').replace(/[<>&"'|~^\u0000-\u001f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g,'').slice(0,12)||'친구':'';
 const REF=(Q.get('ref')||Q.get('utm_source')||(FROM?'x1_mbtipair_r':'x1_mbtipair')).toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,40);
-var beacon=p=>{try{const V='https://delo-reading.deloshopdelo.workers.dev/v?h='+encodeURIComponent(location.hostname)+'&p='+encodeURIComponent(p)+'&r='+encodeURIComponent(document.referrer||'')+'&u='+encodeURIComponent(REF);navigator.sendBeacon?navigator.sendBeacon(V):(new Image().src=V)}catch(e){}};
+var beacon=p=>{try{const V='https://delo-reading.deloshopdelo.workers.dev/v?'+(navigator.webdriver?'w=1&':'')+'h='+encodeURIComponent(location.hostname)+'&p='+encodeURIComponent(p)+'&r='+encodeURIComponent(document.referrer||'')+'&u='+encodeURIComponent(REF);navigator.sendBeacon?navigator.sendBeacon(V):(new Image().src=V)}catch(e){}};
 const toast=m=>{const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2200)};
 if(FROM){$('inv').hidden=false;$('inN').textContent=FN;$('inT').textContent=FROM;$('h1').innerHTML=esc(FN)+'님과 맞대 보기';$('h1').style.fontSize='24px';$('lead').hidden=true;document.querySelector('#bt').closest('.f').querySelector('.hint').textContent='모르면 체크만 하세요. 결과는 바로 나와요.';beacon('/x/1-mbti-pair/recv')}
 $('bu').addEventListener('change',e=>{$('bt').disabled=e.target.checked});try{const sv=JSON.parse(localStorage.getItem('rt_today')||'null');if(sv&&sv.y>=1930&&sv.y<=2012&&sv.m&&sv.d){$('bd').value=sv.y+'-'+String(sv.m).padStart(2,'0')+'-'+String(sv.d).padStart(2,'0');if(sv.g==='M'||sv.g==='F')$('sx').value=sv.g}}catch(_){}

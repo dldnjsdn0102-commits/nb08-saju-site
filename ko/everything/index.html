@@ -3,7 +3,7 @@
 <link rel="canonical" href="https://sajudelo.com/ko/everything/">
 <style>
 :root{color-scheme:dark;--bg:#0b0a0d;--ink:#f4ead8;--mut:#cfc3b0;--red:#e0574a;--btn:#c0322b;--line:rgba(244,234,216,.16);--card:#17151a;--err:#ff9b8f}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(110% 45% at 15% 0,#3a1416 0,#0b0a0d 62%) no-repeat,#0b0a0d;color:var(--ink);font:18px/1.7 'Apple SD Gothic Neo','Pretendard','Noto Sans KR',system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(110% 45% at 15% 0,#3a1416 0,#0b0a0d 62%) no-repeat,#0b0a0d;color:var(--ink);font:18px/1.7 'Apple SD Gothic Neo','Pretendard','Noto Sans KR',system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
 .in{max-width:560px;margin:0 auto;padding:24px max(5vw,18px) 60px}
 .kick{color:var(--red);font-weight:800;letter-spacing:.06em;font-size:16px;margin:8px 0}
 h1{font-size:clamp(30px,8vw,40px);line-height:1.25;margin:0 0 12px;font-weight:800}
@@ -21,7 +21,7 @@ input:focus,select:focus{outline:3px solid var(--red);outline-offset:1px}
 .buy[disabled]{opacity:.6}
 .price{font-size:24px;font-weight:800;margin:0 0 6px}
 .fine{font-size:16px;color:#bdb19e;margin:12px 0 0}
-footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;font-size:14px;color:#a99f8f;line-height:1.7}footer a{display:inline-flex;align-items:center;min-height:44px}
+footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;font-size:16px;color:#a99f8f;line-height:1.7}footer a{display:inline-flex;align-items:center;min-height:44px}
 a{color:#ffb8ad}
 </style></head><body><a class="ko-shopbar" href="/ko/shop/?ref=ko_topbar" style="display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;background:#17181c;border-bottom:1px solid rgba(242,232,213,.14);color:#f2e8d5;font:700 16px/1.2 'Noto Sans KR','Apple SD Gothic Neo',sans-serif;text-decoration:none">전체 상품 보기 <span aria-hidden="true" style="color:#e0473b">→</span></a><div class="in">
 <p class="kick">붉은실 · 전체 운세 묶음</p>
@@ -73,7 +73,7 @@ $('f').addEventListener('submit',async ev=>{ev.preventDefault();['e-nm','e-bd','
  const t2=$('bu2').checked?'unknown':($('bt2').value||'12:00');
  const code=bd+'|'+t+'|Asia/Seoul|'+bp+'|'+$('sx').value+'|'+nm+(two?'||'+bd2+'|'+t2+'|Asia/Seoul|'+bp2+'|'+$('sx2').value+'|'+nm2:'');
  const q=new URLSearchParams(location.search),ref=q.get('ref')||q.get('utm_source')||'';
- try{const V='https://delo-reading.deloshopdelo.workers.dev/v?h='+encodeURIComponent(location.hostname)+'&p='+encodeURIComponent('/out/ko-everything')+'&r='+encodeURIComponent(document.referrer||'')+'&u='+encodeURIComponent(ref);navigator.sendBeacon?navigator.sendBeacon(V):(new Image().src=V)}catch(e){}
+ try{const V='https://delo-reading.deloshopdelo.workers.dev/v?'+(navigator.webdriver?'w=1&':'')+'h='+encodeURIComponent(location.hostname)+'&p='+encodeURIComponent('/out/ko-everything')+'&r='+encodeURIComponent(document.referrer||'')+'&u='+encodeURIComponent(ref);navigator.sendBeacon?navigator.sendBeacon(V):(new Image().src=V)}catch(e){}
  $('go').disabled=true;$('msg').textContent='결제창을 여는 중…';
  try{const r=await fetch(W+'/pay/start',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({plan:'everything_ko',phone:ph,email:em,code})});const j=await r.json();
   if(j.ok&&j.payurl){try{localStorage.setItem('ke_ko_o',j.order)}catch(e){}location.href=j.payurl;return}
@@ -96,7 +96,7 @@ e=G('ag');if(e&&!e.checked)return false;
 v=['m1','m2','m3','m4'].map(function(k){var x=G(k);return x?x.value:''}).filter(Boolean).length;if(v&&v<4)return false;
 return true}
 function show(lines){if(!box){box=document.createElement('div');box.id='kd1msg';box.setAttribute('role','alert');box.style.cssText='margin:14px 0;padding:14px 16px;border:2px solid #e0a040;border-radius:12px;background:rgba(224,160,64,.12);color:inherit;font-size:16px;line-height:1.6';var g=G('go');(g&&g.parentNode?g.parentNode:f).insertBefore(box,g&&g.parentNode?g:null)}
-box.innerHTML='<b>결제 전에 확인해 주세요</b><br>'+lines.join('<br>')+'<br>맞으면 <b>버튼을 한 번 더</b> 눌러 주세요.';box.hidden=false;try{box.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}}
+box.innerHTML='<b>결제 전에 확인해 주세요</b><br>'+lines.join('<br>')+'<br>맞으면 <b>버튼을 한 번 더</b> 눌러 주세요.';[].forEach.call(f.querySelectorAll('.err'),function(e){e.hidden=true});box.hidden=false;try{box.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}}
 document.addEventListener('submit',function(ev){if(ev.target!==f||asked)return;if(!ready())return;
 var two=G('bd2'),L=[];
 [['bd','bt','bu',''],['bd2','bt2','bu2','상대 ']].forEach(function(p){var d=G(p[0]);if(!d||!d.value)return;

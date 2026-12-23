@@ -66,6 +66,9 @@ footer{text-align:center;font:15px/1.6 Manrope,sans-serif;color:#9a9184;padding:
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="https://sajudelo.com/free/day-animal/">
+<link rel="alternate" hreflang="ja" href="https://sajudelo.com/ja/free/day-animal/">
+<link rel="alternate" hreflang="x-default" href="https://sajudelo.com/free/day-animal/">
 </head><body>
 <header class="hero"><div class="wrap">
 <a class="brand" href="https://sajudelo.com/">Korean Saju</a>
@@ -220,7 +223,7 @@ cd.onpointerleave=()=>{cd.style.transform='';};
 <script id="sh1js">/* sh1-share: share bar + beacons (NB08 A 97회차) */
 var SH1_SLUG='day-animal';
 function sh1u(ch){return 'https://sajudelo.com/free/'+SH1_SLUG+'/?ref=share-'+ch;}
-function sh1b(ch){try{var u='https://delo-reading.deloshopdelo.workers.dev/v?h='+encodeURIComponent(location.hostname)+'&p='+encodeURIComponent('/share/'+SH1_SLUG+'/'+ch)+'&r=&u=share-'+ch;if(navigator.sendBeacon)navigator.sendBeacon(u);else{var i=new Image();i.src=u;}}catch(e){}}
+function sh1b(ch){try{var u='https://delo-reading.deloshopdelo.workers.dev/v?'+(navigator.webdriver?'w=1&':'')+'h='+encodeURIComponent(location.hostname)+'&p='+encodeURIComponent('/share/'+SH1_SLUG+'/'+ch)+'&r=&u=share-'+ch;if(navigator.sendBeacon)navigator.sendBeacon(u);else{var i=new Image();i.src=u;}}catch(e){}}
 function sh1t(){return (typeof R!=='undefined'&&R&&R.share)?R.share:'My Korean saju card. What\'s yours?';}
 function sh1set(){var t=sh1t();
  document.getElementById('sh-wa').href='https://wa.me/?text='+encodeURIComponent(t+' '+sh1u('wa'));
