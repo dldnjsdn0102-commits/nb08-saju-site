@@ -51,6 +51,8 @@
   bar.className = 'bk-bar';
   bar.innerHTML = (price ? '<span class="p">' + price + '</span>' : '') + '<a href="#f">내 결과 받기</a>';
   document.body.appendChild(bar);
+  // 12/24 한국어점검: 첫 화면 '2027 신년운세도 같이 받기 +5,000원'을 고르면 본문 가격은 14,900원으로 바뀌는데 하단 바는 9,900원 그대로였던 것 → 본문 가격을 따라감
+  if (priceEl && window.MutationObserver) new MutationObserver(function () { var p = bar.querySelector('.p'); if (p) p.textContent = priceEl.textContent.trim(); }).observe(priceEl, { childList: true, characterData: true, subtree: true });
   bar.querySelector('a').addEventListener('click', function (e) {
     e.preventDefault();
     var tgt = form.hidden ? (document.getElementById('nm') || h1).closest('.f') || h1 : form;
