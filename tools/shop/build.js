@@ -6,6 +6,8 @@ const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '../..');
 const D = require('./products.js');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+// 실험 링크(f.ref === false): 주소에 ref가 이미 들어 있어 그대로 쓴다. f.id·f.mark(주석)도 그대로 — 12/23 실험1·5 링크를 빌드에 옮김
+const fHref = (f, ref) => f.ref === false ? esc(f.href) : withRef(f.href, ref);
 const withRef = (href, ref) => { const [p, h] = href.split('#'); return p + (p.includes('?') ? '&' : '?') + 'ref=' + ref + (h ? '#' + h : ''); };
 
 function section(lang, opt) {
@@ -13,7 +15,7 @@ function section(lang, opt) {
   const used = new Set(L.items.flatMap(i => i.tags));
   const chips = L.filters.filter(([k]) => k === 'all' || used.has(k))
     .map(([k, v], i) => `<button type="button" class="shp-chip" data-f="${k}" aria-pressed="${i ? 'false' : 'true'}">${esc(v)}</button>`).join('');
-  const free = L.free.map(f => `<a class="shp-free" href="${withRef(f.href, L.ref)}"><b>${esc(f.title)}</b><span>${esc(f.sub)}</span><i aria-hidden="true">→</i></a>`).join('');
+  const free = L.free.map(f => `${f.mark ? `<!-- ${f.mark} -->` : ''}<a class="shp-free"${f.id ? ` id="${f.id}"` : ''} href="${fHref(f, L.ref)}"><b>${esc(f.title)}</b><span>${esc(f.sub)}</span><i aria-hidden="true">→</i></a>`).join('');
   const card = it => {
     const w = L.who[it.who];
     const price = it.ab ? `<span data-ab="${it.ab}">${esc(it.price)}</span>` : esc(it.price);
@@ -32,7 +34,7 @@ function section(lang, opt) {
   return `<!-- shop:start (tools/shop/build.js로 만든 구역 — 직접 고치지 말 것) -->
 <section class="shp" id="${opt.id}" data-lang="${lang}"><div class="shp-in">
 <div class="shp-top"><p class="shp-kick">${esc(t.kicker)}</p><nav class="shp-langs shp-langs-top" aria-label="${esc(t.langH)}">${langs}</nav></div><${H} class="shp-h1">${t.h1}</${H}><p class="shp-lead">${esc(t.lead)}</p>
-<h3 class="shp-h">${esc(t.freeH)}</h3><div class="shp-frees">${free}</div>
+<h3 class="shp-h">${esc(t.freeH)}</h3><div class="shp-frees">${free}</div>${L.freeAfter || ''}
 <h3 class="shp-h">${esc(t.findH)}</h3><div class="shp-chips" role="group" aria-label="${esc(t.findH)}">${chips}</div>
 <h3 class="shp-h shp-sr">${esc(t.shelfH)}</h3><div class="shp-grid">
 ${items}
@@ -74,7 +76,7 @@ function sectionKo() {
   const bundleTile = L.bundles.map(b => `<a class="sk-tile sk-bundle shp-card" data-tags="${esc(b.tags || 'love year')}" data-id="${esc(b.id || 'bundle')}" href="${withRef(b.href, R)}"><span class="sk-cov sk-cov2">${(b.covers || ['spouse', 'year']).map(c => `<img src="/shop/cover/${c}.webp" alt="" width="640" height="640" loading="lazy">`).join('')}</span>
 <span class="sk-tn">${esc(b.name)}</span><span class="sk-tq">${esc(b.tq || '두 개 같이 받으면 4,900원 아껴요')}</span><span class="sk-row"><span class="sk-price">${esc(b.price.replace(/^(함께|한 번에) /, ''))}</span><span class="sk-was">${esc(b.was.replace('따로 사면 ', ''))}</span><span class="sk-badge is-deal">묶음 할인</span></span></a>`).join('');
   const tiles = all.filter(i => !i.soon).map(tile).join('\n') + '\n' + bundleTile + '\n' + all.filter(i => i.soon).map(tile).join('\n');
-  const free = L.free.map(f => `<a class="sk-free" href="${withRef(f.href, R)}"><b>${esc(f.title)}</b><span>${esc(f.sub)}</span><i aria-hidden="true">→</i></a>`).join('');
+  const free = L.free.map(f => `${f.mark ? `<!-- ${f.mark} -->` : ''}<a class="sk-free"${f.id ? ` id="${f.id}"` : ''} href="${fHref(f, R)}"><b>${esc(f.title)}</b><span>${esc(f.sub)}</span><i aria-hidden="true">→</i></a>`).join('');
   const crew = ['yeon', 'seon', 'kkebi'].map(k => { const w = L.who[k]; const role = { yeon: '연애·궁합·배우자', seon: '신년운세·직업·성격', kkebi: '재물·사업' }[k];
     return `<li><img src="${w.img}" alt="" width="128" height="128" loading="lazy"><b>${esc(w.name)}</b><span>${role}</span></li>`; }).join('');
   const langs = D.langs.map(([k, name, href]) => k === 'ko' ? `<span class="shp-lang is-on" lang="ko" aria-current="page">${name}</span>` : `<a class="shp-lang" lang="${k}" href="${href}">${name}</a>`).join('');

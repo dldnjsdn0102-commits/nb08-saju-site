@@ -15,7 +15,8 @@ module.exports = {
     filters: [['all', '전체'], ['love', '연애'], ['money', '돈'], ['work', '일'], ['year', '올해'], ['two', '두 사람']],
     free: [
       { title: '오늘의 운세', sub: '연애·재물·일·귀인 점수, 매일 무료', href: '/ko/today/' },
-      { title: '사주 MBTI 유형', sub: '내 사주의 네 글자, 유형까지 무료', href: '/ko/mbti/' }
+      { title: '사주 MBTI 유형', sub: '내 사주의 네 글자, 유형까지 무료', href: '/ko/mbti/' },
+      { title: '친구랑 사주MBTI 맞대기', sub: '친구에게 보내면 둘의 조합을 바로 비교, 무료', href: 'https://sajudelo.com/x/1-mbti-pair/?ref=x1_mbtipair', ref: false, mark: 'x1-link' }
     ],
     items: [
       { id: 'spouse', name: '미래 배우자', q: '내가 결혼할 사람, 얼굴까지 볼 수 있을까?', price: '9,900원', free: '무료 미리 보기', who: 'yeon', tags: ['love'], href: '/ko/', try: ['무료 미리 보기', '/ko/#f'] },
@@ -99,8 +100,13 @@ module.exports = {
     free: [
       { title: '今日の運勢', sub: '恋愛・お金・仕事・助け人。毎日無料', href: '/ja/today/' },
       { title: '日柱タイプ診断', sub: '登録不要・1分で無料', href: '/ja/free/day-animal/' },
-      { title: '2027年のわたし', sub: '丁未の一年を1枚のカードで。無料', href: '/ja/free/2027/' }
+      { title: '2027年のわたし', sub: '丁未の一年を1枚のカードで。無料', href: '/ja/free/2027/' },
+      // 실험5(행 637): 1/8(KST)부터 아래 freeAfter 스크립트가 ふたりの相性スコア로 바꿈
+      { title: '2027年 サジュおみくじ（無料）', sub: '生年月日で引く、あなたの2027年', href: 'https://sajudelo.com/x/5-omikuji/?ref=x5_omikuji_jahome', ref: false, id: 'x5ja' }
     ],
+    // 무료 칸 바로 아래 원문 그대로: 실험5 날짜 분기(행 637) + 실험1 일본어판 링크 2줄(행 640)
+    freeAfter: '<script>/* x5: 1/8~ ふたりの相性スコアへ(KST) */(()=>{try{const d=new Date(Date.now()+9*36e5).toISOString().slice(0,10);if(d>="2027-01-08"){const a=document.getElementById("x5ja");a.href="https://sajudelo.com/x/5-valentine/ja/?ref=x5_val_ja_jahome";a.querySelector("b").textContent="ふたりの相性スコア（無料）";a.querySelector("span").textContent="ふたりの生年月日で見る相性"}}catch(e){}})();</script>'
+      + '<!-- x1-link --><p class="shp-x1"><a href="https://sajudelo.com/x/1-year12/ja/?ref=x1_year12_ja_home">2027年、あなたが輝く月は？ <span style="white-space:nowrap">無料の月ハイライト&nbsp;→</span></a><a href="https://sajudelo.com/x/1-year-ko/ja/?ref=x1_yearko_ja_home">2027年、あなたの通変星は？ <span style="white-space:nowrap">無料&nbsp;→</span></a></p>',
     items: [
       { id: 'spouse', name: '未来のパートナー診断', q: '結婚する人は、どんな顔でいつ出会う？', price: '¥1,980', free: '無料プレビュー', who: 'yeon', tags: ['love'], href: '/ja/spouse/' },
       { id: 'year', name: '2027年の年運', q: '丁未の2027年、わたしにはどんな一年？', price: '¥1,980', ab: 'year', who: 'seon', tags: ['year'], href: '/ja/order.html#year' },
