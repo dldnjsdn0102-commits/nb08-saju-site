@@ -125,8 +125,11 @@ function draw(){const to=$('to').value.trim(),fr=$('fr').value.trim(),oc=$('oc')
  cx.fillStyle='rgba(240,194,122,.8)';cx.font='28px Inter,system-ui,sans-serif';cx.fillText('Red Thread · sajudelo.com',W/2,1280);}
 ['to','fr','oc','ms'].forEach(i=>$(i).addEventListener('input',()=>{$('cnt').textContent=$('ms').value.length+' / 60';draw()}));
 let made=false;function mark(){if(!made){made=true;beacon('/x/5-gift/ja/card')}}
+function x5show(c,h,x){const d=document.createElement('div');d.setAttribute('role','dialog');d.style.cssText='position:fixed;inset:0;z-index:99;background:rgba(10,6,7,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:18px';
+ const i=new Image();i.src=c.toDataURL('image/png');i.alt='';i.style.cssText='max-width:100%;max-height:70vh;border-radius:14px;box-shadow:0 20px 40px rgba(0,0,0,.6)';const p=document.createElement('p');p.textContent=h;p.style.cssText='color:#f6ecdc;font-size:16px;text-align:center;margin:0;line-height:1.6';
+ const b=document.createElement('button');b.type='button';b.textContent=x;b.style.cssText='min-height:48px;padding:0 28px;border-radius:999px;border:1px solid rgba(246,236,220,.4);background:transparent;color:#f6ecdc;font-size:16px;font-weight:700';b.onclick=()=>d.remove();d.append(i,p,b);document.body.appendChild(d);b.focus()}
 function blob(){return new Promise(r=>cv.toBlob(r,'image/png'))}
-$('dl').addEventListener('click',async()=>{mark();const b=await blob();const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='gift-card-ja.png';document.body.appendChild(a);a.click();a.remove();$('tt').textContent='保存しました。鑑定と一緒に送ってください。'});
+$('dl').addEventListener('click',async()=>{mark();if(/Instagram|FBAN|FBAV|KAKAOTALK|Line\/|NAVER|Threads|; wv\)/i.test(navigator.userAgent)){x5show(cv,'カードを長押しして保存し、鑑定と一緒に送ってください。','閉じる');return}const b=await blob();const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='gift-card-ja.png';document.body.appendChild(a);a.click();a.remove();$('tt').textContent='保存しました。鑑定と一緒に送ってください。'});
 $('sh').addEventListener('click',async()=>{mark();beacon('/x/5-gift/ja/share');const url='https://sajudelo.com/x/5-gift/ja/?ref=x5_gift_ja_s';try{const b=await blob();const f=new File([b],'gift-card.png',{type:'image/png'});
  if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'あなたへの贈りもの',text:'あなたの誕生日から書いた、韓国四柱推命の鑑定です。 '+url});return}
  if(navigator.share){await navigator.share({title:'韓国四柱推命の鑑定をギフトに',url});return}
