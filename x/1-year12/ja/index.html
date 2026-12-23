@@ -109,7 +109,7 @@ $('go').addEventListener('click',()=>{const v=$('bd').value,e=$('e-bd');e.hidden
  '<a class="btn" id="buy" href="/ja/order.html?ref=x1_year12_ja#year">12か月すべてを見る · '+PR+'</a></div>'+
  '<div class="share"><div class="row2"><button class="btn gh" id="sh" type="button">友だちに送る</button><button class="btn gh" id="again" type="button">別の生年月日で</button></div><button class="btn gh" id="shi" type="button" style="margin-top:10px">📸 画像にしてストーリーへ</button><p class="toast" id="tt" aria-live="polite"></p></div>';
  $('out').hidden=false;$('out').scrollIntoView({behavior:'smooth',block:'start'});beacon('/x/1-year12/ja/preview');
- $('buy').addEventListener('click',()=>beacon('/x/1-year12/ja/cta'));
+ $('buy').addEventListener('click',function(){try{var r=(new URLSearchParams(location.search).get('ref')||'').toLowerCase();if(/^x1_year12_ja_[a-z0-9_]{1,30}$/.test(r))this.href=this.getAttribute('href').replace(/ref=x1_year12_ja(?=[#&]|$)/,'ref='+r)}catch(e){}beacon('/x/1-year12/ja/cta')});
  $('sh').addEventListener('click',async()=>{const url=location.origin+'/x/1-year12/ja/?ref=x1_year12_ja_r&fm='+top[0]+'-'+top[1],txt='2027年のわたしの明るい月は'+MN[top[0]]+'と'+MN[top[1]]+'（韓国式四柱推命）。あなたは？ 生年月日だけで無料：';beacon('/share/x1-year12-ja');
   try{if(navigator.share){await navigator.share({title:'2027年、あなたが輝く月は？',text:txt,url});return}}catch(e){return}
   try{await navigator.clipboard.writeText(txt+' '+url);$('tt').textContent='リンクをコピーしました。友だちに貼りつけてね。'}catch(e){$('tt').textContent=url}});
