@@ -146,12 +146,13 @@ function show(A,nm){const R=duk(A),who=nm||T.me,P=PRICE;const it=T.items;
  '<p class="fine">'+T.fine+'</p>'+
  '<div class="offer"><h2>'+T.offer_h+'</h2><p>'+T.offer_p+'</p><ul>'+T.offer_ul.map(x=>'<li>'+fm(x,{P})+'</li>').join('')+'</ul>'+
  '<a class="btn" id="buy" href="'+L.buy+ref()+L.buyhash+'">'+fm(T.buy,{P})+'</a></div>'+
+ (T.fp?'<a id="fp" style="display:block;margin:14px 0 0;padding:14px 16px;border-radius:16px;border:1px solid rgba(224,87,74,.55);background:linear-gradient(180deg,rgba(224,87,74,.20),rgba(224,87,74,.07));box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 8px 20px rgba(0,0,0,.25);color:#f4ead8;text-decoration:none;min-height:48px" href="'+T.fp.h+'"><span style="display:block;font-size:16px;color:#f0a49a">'+T.fp.a+'</span><b style="display:block;font-size:18px;margin:4px 0">'+T.fp.b+'</b><span style="display:block;font-size:16px;color:#cfc3b0">'+T.fp.c+'</span><span style="display:block;font-size:16px;font-weight:700;color:#f0c27a;margin-top:6px">'+T.fp.d+'</span></a>':'')+
  '<div class="pp send"><p class="lb">'+T.send_h+'</p><div class="f"><label for="to">'+T.to+'</label><input id="to" maxlength="'+T.nameMax+'" autocomplete="off" placeholder="'+T.toph+'"></div></div>'+
  '<div class="row2"><button class="btn gh" id="sh" type="button">'+T.sh+'</button><button class="btn gh" id="again" type="button">'+T.again+'</button></div>'+
  (T.line?'<a class="btn" id="line" href="#" target="_blank" rel="noopener" style="margin-top:10px;width:100%;background:linear-gradient(180deg,#2ad66e,#06a94a);box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 10px 24px rgba(6,169,74,.35)">'+T.line+'</a>':'')+
  '<button class="btn gh" id="img" type="button" style="margin-top:10px;width:100%">'+T.img+'</button><p class="toast" id="tt"></p>';
  $('out').hidden=false;$('out').scrollIntoView({behavior:'smooth',block:'start'});beacon('/'+L.dir+'/preview');
- $('buy').addEventListener('click',()=>beacon('/'+L.dir+'/cta'));
+ $('buy').addEventListener('click',()=>beacon('/'+L.dir+'/cta'));if(T.fp&&$('fp'))$('fp').addEventListener('click',()=>beacon('/'+L.dir+'/cta-fp'));
  $('again').addEventListener('click',()=>{$('out').hidden=true;window.scrollTo({top:0,behavior:'smooth'});$('b1').focus()});
  const txt=()=>{const to=esc($('to').value);return fm(T.shareTxt,{to:to?fm(T.toPre,{t:to}):''})};
  if(T.line){const Lk=$('line');const upd=()=>{Lk.href='https://social-plugins.line.me/lineit/share?url='+encodeURIComponent(sendLink(nm,esc($('to').value)))+'&text='+encodeURIComponent(txt())};upd();$('to').addEventListener('input',upd);Lk.addEventListener('click',()=>{upd();beacon('/share/'+L.ref.replace(/_/g,'-')+'-line')})}
