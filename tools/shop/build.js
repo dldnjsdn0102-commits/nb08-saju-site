@@ -96,7 +96,7 @@ function sectionKo() {
 <div class="sk-grid">
 ${tiles}
 </div>
-<h2 class="sk-h">무료로 바로 해 보기</h2><div class="sk-frees">${free}</div>
+<h2 class="sk-h">무료로 바로 해 보기</h2><div class="sk-frees">${free}</div>${L.freeAfter || ''}
 <nav class="shp-langs" aria-label="다른 언어">${langs}</nav>
 </div></section>
 <!-- shop:end -->`;

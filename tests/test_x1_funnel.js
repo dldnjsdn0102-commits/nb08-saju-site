@@ -48,7 +48,7 @@ const P=[
  // 7 일본어 年運 결제 불가 동안: JA 결과 아래 未来のパートナー診断(¥1,980, 공개 중) 연결 — ref·#spouse·44px 이상·버튼보다 아래
  for(const x of P.filter(q=>q.u.includes('/ja/'))){const [c,p]=await mk();await p.goto(B+x.u);await p.fill('#bd','1992-03-15');await p.click('#go');await p.waitForTimeout(200);
   const r=await p.evaluate(()=>{const a=document.getElementById('fp'),b=document.getElementById('buy');if(!a)return null;const ra=a.getBoundingClientRect(),rb=b.getBoundingClientRect();return {h:a.getAttribute('href'),ht:ra.height,below:ra.top>rb.bottom,fs:Math.min(...[...a.querySelectorAll('span,b')].map(e=>parseFloat(getComputedStyle(e).fontSize)))}});
-  ok(r&&r.h==='/ja/order.html?ref='+x.base+'_fp#spouse',x.u+' fp href '+(r&&r.h));ok(r&&r.ht>=44&&r.below&&r.fs>=16,x.u+' fp size/pos '+JSON.stringify(r));
+  ok(r&&r.h==='/ja/order.html?ref='+x.base+'_fp#spouse',x.u+' fp href '+(r&&r.h));{const yr=await p.evaluate(()=>!window.X5JA||window.X5JA.year!==false);/* 12/23 23:4x 年運 열림이면 #fp 숨김(x1fpoff) */if(yr)ok(r&&r.ht===0,x.u+' fp 숨김(年運 열림) '+JSON.stringify(r));else ok(r&&r.ht>=44&&r.below&&r.fs>=16,x.u+' fp size/pos '+JSON.stringify(r))}
   ok(await p.evaluate(()=>document.documentElement.scrollWidth<=390),x.u+' fp overflow');ok(!p.errs.length,x.u+' fp pageerror '+p.errs);await c.close()}
  // 8 Enter로 보기: 생일 칸에서 Enter → 결과(견본 날짜면 알림 먼저)
  for(const x of P){const [c,p]=await mk();await p.goto(B+x.u);await fill(p,x);await p.focus('#bd');await p.keyboard.press('Enter');await p.waitForTimeout(150);

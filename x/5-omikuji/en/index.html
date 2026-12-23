@@ -102,7 +102,7 @@ const GOD={
 '食神':[2,'Eating God','A year what you love starts bearing fruit','What you keep doing for the joy of it takes real shape.'],
 '傷官':[0,'Hurting Officer','A year you break out of your shell','One change in how you say things wins people over. Turn sharpness into talent.'],
 '偏財':[1,'Indirect Wealth','A year people and chances move fast','The wider you reach, the more doors open — just watch what goes out.'],
-'正財':[2,'Direct Wealth','A year steady effort keeps adding up','Keep your small promises to yourself and it surely comes true.'],
+'正財':[2,'Direct Wealth','A year steady effort keeps adding up','Keep your small promises to yourself and it draws closer to coming true.'],
 '偏官':[0,'Seven Killings','A year tests turn into strength','What feels like a burden becomes skill — and gets you there.'],
 '正官':[2,'Direct Officer','A year your role and trust settle in','What you take on under your own name gets recognized.'],
 '偏印':[1,'Indirect Resource','A year you go deep on your own','Narrow it to one thing and dig — an unexpected path opens.'],
@@ -116,6 +116,10 @@ function rel(b){const c=BR[b];
  if(c==='未')return[1,'Same Goat','The more yourself you are, the more you attract. Don\'t bend to fit.'];
  if(c==='丑')return[-1,'Clash','Crossed wires untangle when you talk. Don\'t rush to a verdict.'];
  if(c==='子'||c==='戌')return[-1,c==='子'?'Harm':'Punishment','Take in their words once before you answer — it gets much better.'];
+ if(c==='寅')return[0,'Neutral','Someone who shares your plans catches your eye. Talk about what\'s next together.'];
+ if(c==='辰')return[0,'Neutral','A quiet start that warms up later. Let a friendship take its time.'];
+ if(c==='巳')return[0,'Neutral','Small, steady kindness reaches further than a grand gesture this year.'];
+ if(c==='申')return[0,'Neutral','A light, playful meeting can turn into something real. Keep the conversation going.'];
  return[0,'Neutral','A slow-growing bond. Give it a season and see.'];}
 const GR=[[3,'大吉','Great Fortune'],[2,'吉','Good Fortune'],[1,'中吉','Middle Fortune'],[0,'小吉','Small Fortune'],[-9,'末吉','Late-Blooming Fortune']];
 function calc(v,late){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v);if(!m||+m[1]<1930||+m[1]>2012)return null;

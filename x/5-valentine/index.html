@@ -106,6 +106,7 @@ function brRel(x,y){
  if(has(SH,x,y))return[11,'Triple harmony','You face the same direction — plans you make together tend to grow.'];
  if((x-y+12)%12===6)return[0,'Opposites','Opposite signs — a strong pull with the odd clash, and plenty of sparks.'];
  if(has(WJ,x,y))return[2,'Quiet friction','Small hurts can pile up the closer you get — saying them out loud clears them fast.'];
+ const dd=Math.min((x-y+12)%12,(y-x+12)%12);if(dd===1)return[6,'Next-door signs','You grow close over small, everyday talk.'];if(dd===2)return[6,'A step apart','You give each other room, and it gets easier the more you respect each other\'s time.'];
  return[6,'Slow warmth','A slow-burn pairing that gets more comfortable with time.'];}
 function yRel(x,y){if(has(LH,x,y)||has(SH,x,y))return 4;if((x-y+12)%12===6)return 0;return 2}
 const TT=[[92,'Tied by the red thread'],[86,'Two sparks that keep each other warm'],[80,'Easy, best-friend chemistry'],[74,'The more you know each other, the deeper it gets'],[0,'A pair that makes each other stronger']];
