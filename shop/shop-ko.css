@@ -60,6 +60,7 @@
 .sk-tile .sk-row{padding:0 12px;margin-top:auto;padding-top:6px}
 .sk-tile .sk-price{font-size:18px}
 .sk-bundle{border-color:rgba(226,184,102,.5)!important;background:linear-gradient(160deg,#2a2116,#17140f 70%)!important}
+.sk-bundle .sk-tq{-webkit-line-clamp:5}
 .sk .shp-card.is-soon{opacity:.7;filter:saturate(.6)}
 .sk .shp-card.is-soon .sk-price{text-decoration:none;color:var(--moon2)}
 /* 무료 */
