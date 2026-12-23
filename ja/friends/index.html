@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>友だち相性チェック｜無料の韓国四柱推命 · Red Thread Archive</title>
-<meta name="claude:search" content="Japanese version. Free Korean saju friend chemistry check, English and Japanese: make an invite link with your birth date, your friend adds theirs, and both see a chemistry score with a type, three reasons from your day pillars, and the best day this week to meet, plus a 9:16 share card.">
-<meta name="description" content="リンクを送って友だちが生年月日を入れるだけ。韓国四柱推命(サジュ)で、ふたりの相性スコア・タイプ・理由・今週会うのにいい日がわかります。無料・登録不要。">
+<meta name="claude:search" content="Japanese version. Free Korean saju friend chemistry check, English and Japanese: make an invite link with your birth date, your friend adds theirs, and both see a chemistry score with a type, three reasons from your day pillars, and the best day to meet in the next 7 days, plus a 9:16 share card.">
+<meta name="description" content="リンクを送って友だちが生年月日を入れるだけ。韓国四柱推命(サジュ)で、ふたりの相性スコア・タイプ・理由・これから7日間で会うのにいい日がわかります。無料・登録不要。">
 <!--jf2--><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://sajudelo.com/ja/friends/">
@@ -130,7 +130,7 @@ footer{padding:30px 0 50px;font-size:16px;line-height:1.6;color:var(--mute)}foot
 var JA=/^\/ja\//.test(location.pathname);document.documentElement.lang=JA?'ja':'en';
 var $=function(i){return document.getElementById(i)};
 var T=JA?{
- title:'友だち相性チェック｜無料の韓国四柱推命',h1:'私たち、相性いい？',lead:'リンクを送って、友だちが生年月日を入れるだけ。ふたりの日柱から、相性スコアとタイプ、今週会うのにいい日がわかります。無料・登録不要。',
+ title:'友だち相性チェック｜無料の韓国四柱推命',h1:'私たち、相性いい？',lead:'リンクを送って、友だちが生年月日を入れるだけ。ふたりの日柱から、相性スコアとタイプ、これから7日間で会うのにいい日がわかります。無料・登録不要。',
  invTx:function(n){return (n||'友だち')+'さんが、あなたとの相性を知りたがっています'},h1inv:function(n){return (n||'友だち')+'さんとの相性'},leadinv:'あなたの生年月日を入れると、ふたりの相性がすぐにわかります。',
  nmL:'あなたの名前（任意）',nmN:'友だちの画面に表示されます。ニックネームでもOK。',bL:'あなたの生年月日',b2L:'友だちの生年月日',lateL:'23時ごろ〜0時の間に生まれた（四柱推命では翌日として数えます。変わり目は出生地で前後し、東京は22時42分・大阪は22時58分・福岡は23時19分ごろから）',
  go:'招待リンクを作る',goInv:'相性を見る',goBoth:'相性を見る',both:'友だちの生年月日がわかる → ここでふたり分入れる',bothBack:'← 招待リンクを作るに戻る',
@@ -143,7 +143,7 @@ var T=JA?{
  r:{same:function(e){return ['同じ「'+e+'」の二人','価値観が似ていて、説明しなくても伝わります。']},gen:function(a,b,e1,e2){return ['「'+e1+'」が「'+e2+'」を育てる',a+'が'+b+'を自然に後押しする関係です。']},ctrl:function(a,b,e1,e2){return ['「'+e1+'」が「'+e2+'」を整える',a+'が'+b+'に刺激とけじめをくれる関係。ぶつかる日もありますが、成長も早い二人です。']},
   liuhe:['日支が六合','ふたりの日支は、十二支の中でも特に仲のいい組み合わせ「六合」です。'],sanhe:['日支が三合のなかま','同じチームに入る支どうし。目標が同じだと強いです。'],clash:['日支が冲','向きが正反対の支。だからこそ、自分にない視点をくれます。'],samez:['日支が同じ','生活のリズムが似ていて、一緒にいて楽な二人。'],plain:['日支はおだやか','特別な引っぱり合いはなく、自然体でいられる関係です。'],
   yh:['生まれ年も相性よし','年の支も合っていて、家族ぐるみでもうまくいきやすいです。'],yc:['生まれ年はぶつかりやすい','年の支は冲。最初の印象と、仲良くなってからの印象が変わるタイプ。']},
- meetH:'今週ふたりで会うなら',meetS:function(h){return 'ふたりのスコアが一番そろう日・いい時間帯 '+h},
+ meetH:'この7日間で会うなら',meetS:function(h){return 'ふたりのスコアが一番そろう日・いい時間帯 '+h},
  card:'相性カードを保存・シェア',again:'別の友だちとも見る',rnote:'四柱推命の流れのスコアで、確率ではありません。',
  cardT:'私たちの相性',cardSub:function(a,b){return a+' × '+b},cardCta:'無料で見る → sajudelo.com/ja/friends',cardFoot:'韓国四柱推命・ふたりの日柱から',
  moreH:'こちらもどうぞ',shelf:[['/ja/today/','今日の運勢・無料','恋愛・金運・仕事・助けてくれる人','無料'],['/ja/today/#pick','今週・30日のいい日','購入後すぐ開けます','¥480〜']],
@@ -152,7 +152,7 @@ var T=JA?{
  day:function(d){return (d.getMonth()+1)+'月'+d.getDate()+'日（'+'日月火水木金土'[d.getDay()]+'）'},hr:function(h){var a=h.split('~').map(Number);return a[0]+'時〜'+a[1]+'時'},
  el:{Wood:'木',Fire:'火',Earth:'土',Metal:'金',Water:'水'},nameDef:'あなた'
 }:{
- title:'Friend chemistry — free Korean saju match · Red Thread Archive',h1:'Are we a match?',lead:'Send a link, your friend adds their birthday, and you both see your chemistry score, your duo type and the best day this week to meet — read from your Korean saju day pillars. Free, no sign-up.',
+ title:'Friend chemistry — free Korean saju match · Red Thread Archive',h1:'Are we a match?',lead:'Send a link, your friend adds their birthday, and you both see your chemistry score, your duo type and the best day to meet in the next 7 days — read from your Korean saju day pillars. Free, no sign-up.',
  invTx:function(n){return (n||'Your friend')+' wants to check your chemistry'},h1inv:function(n){return 'You × '+(n||'your friend')},leadinv:'Add your birth date and see your chemistry right away.',
  nmL:'Your name (optional)',nmN:'Shown to your friend. A nickname is fine.',bL:'Your birth date',b2L:"Your friend's birth date",lateL:'I was born between 11 pm and midnight',
  go:'Make my invite link',goInv:'See our chemistry',goBoth:'See our chemistry',both:"I know my friend's birthday → enter both here",bothBack:'← Back to making an invite link',
@@ -165,7 +165,7 @@ var T=JA?{
  r:{same:function(e){return ['Both '+e,'You share an element, so your values line up without explaining.']},gen:function(a,b,e1,e2){return [e1+' feeds '+e2,a+' naturally lifts '+(b==='You'?'you':b)+' up.']},ctrl:function(a,b,e1,e2){return [e1+' shapes '+e2,a+' pushes '+(b==='You'?'you':b)+' to grow. Some days you clash, but you grow fast together.']},
   liuhe:['Your day branches are a six-harmony pair','Of the twelve branches, yours are one of the six best-matched pairs.'],sanhe:['Your day branches are on the same team','They belong to one three-harmony group — strong when you share a goal.'],clash:['Your day branches clash','Opposite directions — which is why you show each other what you miss.'],samez:['Same day branch','Similar daily rhythm; easy to be around each other.'],plain:['Calm day branches','No strong pull either way — you can just be yourselves.'],
   yh:['Your birth years get along too','Your year branches pair up, so families and friend groups tend to mix well.'],yc:['Your birth years clash','First impressions may differ from how close you become.']},
- meetH:'BEST DAY TO MEET THIS WEEK',meetS:function(h){return 'When both your scores line up best · best hours '+h},
+ meetH:'BEST DAY IN THE NEXT 7 DAYS',meetS:function(h){return 'When both your scores line up best · best hours '+h},
  card:'Save & share our card',again:'Check with another friend',rnote:'A saju flow score, not a probability.',
  cardT:'Our chemistry',cardSub:function(a,b){return a+' × '+b},cardCta:'Free: sajudelo.com/friends',cardFoot:'Read from two Korean saju day pillars',
  moreH:'More for you',shelf:[['/today/','Your luck today, free','Love, money, work, helpful people','Free'],['/today/#pick','Your best days: week or 30 days','Opens right after checkout','from $2.99']],
@@ -233,7 +233,7 @@ function chem(A,B,na,nb){var pa=pillar(A),pb=pillar(B),da=pa.day,db=pb.day,ea=GA
  var ya=pa.year[1],yb=pb.year[1];if(LIUHE[ya]===yb||(ya!==yb&&SANHE.some(function(g){return g.indexOf(ya)>=0&&g.indexOf(yb)>=0}))){s+=6;why.push(T.r.yh)}else if(CLASH[ya]===yb){s-=4;why.push(T.r.yc)}
  s+=((da.charCodeAt(0)+db.charCodeAt(0)+da.charCodeAt(1)+db.charCodeAt(1))%7)-3; // 같은 쌍은 늘 같은 값, 점수 뭉침 방지
  s=Math.max(38,Math.min(97,s));var t=s>=88?4:s>=78?3:s>=68?2:s>=56?1:0;
- // best day this week: 두 사람 helper 점수 합이 가장 높은 날
+ // best day in the next 7 days (오늘부터 7일): 두 사람 helper 점수 합이 가장 높은 날
  var now=new Date(),D=[now.getFullYear(),now.getMonth()+1,now.getDate()],wa=window.TIMING.week(inp(A),'helper',D).days,wb=window.TIMING.week(inp(B),'helper',D).days,bi=0,bs=-1;
  for(var i=0;i<7;i++){var v=wa[i].s+wb[i].s;if(v>bs){bs=v;bi=i}}
  return {s:s,t:t,why:why.slice(0,3),meet:wa[bi].date,hour:wa[bi].hour,da:da,db:db}}
