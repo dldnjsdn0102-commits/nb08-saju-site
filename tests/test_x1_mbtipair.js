@@ -15,7 +15,7 @@ let fail=0;const ok=(c,m)=>{if(!c){fail++;console.log('FAIL',m)}};
  await pg.waitForSelector('#shb');const ty=(await pg.textContent('#pv .ty')).trim();ok(/^[EI][SN][TF][JP]$/.test(ty),'type '+ty);
  await pg.click('#shb');await pg.waitForTimeout(200);const clip=await pg.evaluate(()=>window.__clip);ok(clip.includes('/x/1-mbti-pair/?f='+ty)&&clip.includes('ref=x1_mbtipair_r'),'share link '+clip);
  ok(!/1996|02-13/.test(clip),'no birthdate in link');
- {const sm=await pg.evaluate(()=>{const d=document.querySelector('#pv .smp'),b=document.getElementById('buy');return d&&b&&(d.compareDocumentPosition(b)&4)?{t:d.innerText,open:d.open}:null});ok(sm&&!sm.open&&/가상 생년월일/.test(sm.t)&&/ESTP/.test(sm.t),'sample before buy '+JSON.stringify(sm))}
+ {const sm=await pg.evaluate(()=>{const d=document.querySelector('#pv .smp'),b=document.getElementById('buy');return d&&b&&(d.compareDocumentPosition(b)&4)?{t:d.textContent,open:d.open}:null});ok(sm&&!sm.open&&/가상 생년월일/.test(sm.t)&&/ESTP/.test(sm.t),'sample before buy '+JSON.stringify(sm))}
  if(shots)await pg.screenshot({path:shots+'/x1-send-'+w+'.png',fullPage:true});
  const chk=async tag=>{const m=await pg.evaluate(()=>{const o={over:document.documentElement.scrollWidth>innerWidth,small:[],btn:[]};
   document.querySelectorAll('p,li,label,.ax,.sm,.hint,.btn,input,select').forEach(e=>{if(e.offsetParent&&parseFloat(getComputedStyle(e).fontSize)<16)o.small.push(e.className||e.tagName)});
