@@ -42,4 +42,9 @@ const P=[
   const hasShi=!!(await p.$('#shi'));ok(hasShi,x.u+' image button');if(hasShi)await p.click('#shi');const ov=hasShi&&await p.waitForSelector('div[role=dialog] img',{timeout:8000}).then(()=>true).catch(()=>false);ok(ov,x.u+' inapp overlay');
   if(ov){await p.click('div[role=dialog] button');ok(await p.evaluate(()=>!document.querySelector('div[role=dialog]')),x.u+' overlay close')}await c.close();
  }
+ // 7 일본어 年運 결제 불가 동안: JA 결과 아래 未来のパートナー診断(¥1,980, 공개 중) 연결 — ref·#spouse·44px 이상·버튼보다 아래
+ for(const x of P.filter(q=>q.u.includes('/ja/'))){const [c,p]=await mk();await p.goto(B+x.u);await p.fill('#bd','1992-03-15');await p.click('#go');await p.waitForTimeout(200);
+  const r=await p.evaluate(()=>{const a=document.getElementById('fp'),b=document.getElementById('buy');if(!a)return null;const ra=a.getBoundingClientRect(),rb=b.getBoundingClientRect();return {h:a.getAttribute('href'),ht:ra.height,below:ra.top>rb.bottom,fs:Math.min(...[...a.querySelectorAll('span,b')].map(e=>parseFloat(getComputedStyle(e).fontSize)))}});
+  ok(r&&r.h==='/ja/order.html?ref='+x.base+'_fp#spouse',x.u+' fp href '+(r&&r.h));ok(r&&r.ht>=44&&r.below&&r.fs>=16,x.u+' fp size/pos '+JSON.stringify(r));
+  ok(await p.evaluate(()=>document.documentElement.scrollWidth<=390),x.u+' fp overflow');ok(!p.errs.length,x.u+' fp pageerror '+p.errs);await c.close()}
  await br.close();srv.close();console.log(fail?'FAIL '+fail:'ALL PASS');process.exit(fail?1:0)})();
