@@ -25,7 +25,7 @@
   // 2) 믿을 이유 + 입력 시작 안내: 폼 바로 위
   var trust = document.createElement('ul');
   trust.className = 'bk-trust';
-  trust.innerHTML = '<li><b>결제하면 바로</b><span>메일로 결과 도착</span></li><li><b>잘못 넣었다면</b><span>무료로 다시 만들어 드려요</span></li><li><b>시각 몰라도</b><span>아는 만큼 읽어 드려요</span></li>';
+  trust.innerHTML = '<li><b>보통 몇 분</b><span>메일로 결과 도착</span></li><li><b>잘못 넣었다면</b><span>무료로 다시 만들어 드려요</span></li><li><b>시각 몰라도</b><span>아는 만큼 읽어 드려요</span></li>';
   var start = document.createElement('div');
   start.innerHTML = '<p class="bk-start">1분이면 끝나요</p><p class="bk-start-sub">생년월일과 받을 이메일만 넣으면 돼요.</p>';
   form.parentNode.insertBefore(trust, form);
