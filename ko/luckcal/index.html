@@ -94,8 +94,11 @@ $('pvb').addEventListener('click',()=>{const I=readIn();if(!I)return;let P;try{P
  h+='<div class="pk">행운 기운 <em>'+esc(P.intro.ysKo)+'</em> · 이달의 색 <em>'+esc(J.luck.color)+'</em> · 숫자 <em>'+esc(J.luck.num)+'</em></div>';
  ['heart','money','work','start'].forEach(k=>{const a=J.picks[k];if(!a.length)return;h+='<div class="pk">'+P.PICON[k]+' <b>'+esc(P.PNAME[k])+'</b> — <em>'+a.map(x=>esc(x.date)).join(', ')+'</em><br>'+esc(a[0].why.join(' · '))+'</div>'});
  if(J.slow.length)h+='<div class="pk">~ <b>천천히 갈 날</b> — '+J.slow.map(x=>esc(x.date)).join(', ')+'</div>';
- h+='<ul class="lock">'+P.next.slice(0,3).map(m=>'<li>'+m.m+'월 — '+esc(m.theme.split(' — ')[0])+' · 좋은 날 '+m.n+'일</li>').join('')+'<li>5월~12월 달력 · 최고의 날 TOP 7</li><li>휴대폰 캘린더 파일 · 인쇄용 달력</li></ul></div>';
- $('pv').innerHTML=h;$('pv').hidden=false;$('f').hidden=false;beacon('/ko/luckcal/preview');$('pv').scrollIntoView({behavior:'smooth',block:'start'})});
+ h+='<ul class="lock">'+P.next.slice(0,3).map(m=>'<li>'+m.m+'월 — '+esc(m.theme.split(' — ')[0])+' · 좋은 날 '+m.n+'일</li>').join('')+'<li>5월~12월 달력 · 최고의 날 TOP 7</li><li>휴대폰 캘린더 파일 · 인쇄용 달력</li></ul><button class="ghost" id="shb" type="button" style="margin-top:12px">친구에게도 알려 주기</button><p class="hint" id="shm" hidden></p></div>';
+ $('pv').innerHTML=h;$('pv').hidden=false;$('f').hidden=false;beacon('/ko/luckcal/preview');
+ $('shb').addEventListener('click',async()=>{const u='https://sajudelo.com/ko/luckcal/?ref=lc_share',t='내 사주로 고른 2027년 좋은 날, 1월은 무료로 볼 수 있어요';beacon('/ko/luckcal/share');
+  try{if(navigator.share){await navigator.share({title:'2027 나만의 행운 달력',text:t,url:u});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(t+' '+u);$('shm').textContent='링크를 복사했어요. 친구에게 붙여 넣어 보내 주세요.'}catch(e){$('shm').textContent=t+' '+u}$('shm').hidden=false});$('pv').scrollIntoView({behavior:'smooth',block:'start'})});
 $('f').addEventListener('submit',async ev=>{ev.preventDefault();const I=readIn();if(!I)return;['e-em','e-ph','e-ag'].forEach(i=>er(i));
  const em=$('em').value.trim(),ph=$('ph').value.replace(/\D/g,'');let bad=null;
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){er('e-em','결과 받을 이메일을 확인해 주세요.');bad=bad||'em'}
