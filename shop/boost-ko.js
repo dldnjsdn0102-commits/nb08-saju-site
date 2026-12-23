@@ -27,7 +27,9 @@
   // 2) 믿을 이유 + 입력 시작 안내: 폼 바로 위
   var trust = document.createElement('ul');
   trust.className = 'bk-trust';
-  trust.innerHTML = '<li><b>보통 몇 분</b><span>메일로 결과 도착</span></li><li><b>잘못 넣었다면</b><span>무료로 다시 만들어 드려요</span></li><li><b>시각 몰라도</b><span>아는 만큼 읽어 드려요</span></li>';
+  /* 12/24 한국어점검: 미래 배우자·신년운세는 주문서 안내(#msg)·안내 페이지에 '얼굴 그림은 늦어도 당일'이 있는데 믿음 칸만 '보통 몇 분'이라 얼굴도 몇 분 안에 오는 줄 알 수 있었음 → 같은 약속을 칸에도 */
+  var faceDay = id === 'spouse' || id === 'year';
+  trust.innerHTML = '<li><b>보통 몇 분</b><span>메일로 결과 도착</span>' + (faceDay ? '<span>얼굴 그림은 당일</span>' : '') + '</li><li><b>잘못 넣었다면</b><span>무료로 다시 만들어 드려요</span></li><li><b>시각 몰라도</b><span>아는 만큼 읽어 드려요</span></li>';
   var start = document.createElement('div');
   start.innerHTML = '<p class="bk-start">1분이면 끝나요</p><p class="bk-start-sub">생년월일·이메일·휴대폰 번호를 넣으면 돼요.</p>';
   /* 12/24 한국어점검: 사주 MBTI처럼 무료 결과를 본 뒤에야 주문 폼이 열리는 페이지(form hidden)는
