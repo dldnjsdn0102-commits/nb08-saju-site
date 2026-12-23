@@ -133,5 +133,6 @@ $('sh').addEventListener('click',async()=>{mark();beacon('/x/5-gift/share');cons
  if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'A gift for you',text:'A Korean Saju reading, written from your birthday. '+url});return}
  if(navigator.share){await navigator.share({title:'Gift a Korean Saju reading',url});return}
  await navigator.clipboard.writeText(url);$('tt').textContent='Link copied.'}catch(e){if(e&&e.name!=='AbortError')$('tt').textContent='Could not share here — use Save the card.'}});
+/* 날짜(KST)에 맞춰 '어떤 날' 기본값 */(function(){try{const d=new Date(Date.now()+9*36e5),md=(d.getUTCMonth()+1)*100+d.getUTCDate(),v=(md>=120&&md<=214)?"Happy Valentine's Day":md<=206?'Happy Lunar New Year':'Happy Birthday',s=$('oc');if([...s.options].some(o=>o.value===v))s.value=v}catch(e){}})();
 draw();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
 </script></body></html>
