@@ -42,6 +42,8 @@ h2{font-weight:600;font-size:26px;line-height:1.25;margin:0 0 6px}
 .who{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 14px;font:700 16px Manrope,sans-serif;color:var(--moon2)}
 .tiles{display:grid;grid-template-columns:1fr;gap:12px}
 @media(min-width:620px){.tiles{grid-template-columns:1fr 1fr}}
+.fr{margin:0 0 16px;padding:14px 16px;border-radius:16px;background:linear-gradient(160deg,#22232a,#17181c);border:1px solid rgba(226,184,102,.45);box-shadow:0 10px 24px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06);font-size:16px;line-height:1.5}.fr b{color:var(--gold)}.fr ul{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px}.fr li{font-size:16px}
+.cmp{margin:18px 0 4px;padding:16px;border-radius:16px;background:linear-gradient(160deg,#22232a,#17181c);border:1px solid rgba(226,184,102,.45);box-shadow:0 10px 24px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06)}.cmp h3{margin:0 0 10px;font-size:18px}.cmp table{width:100%;border-collapse:collapse;font-size:16px}.cmp td,.cmp th{padding:8px 4px;border-top:1px solid var(--line);text-align:left}.cmp th{color:var(--mute);font-weight:600}.cmp .n{text-align:right;font-variant-numeric:tabular-nums}.cmp p{margin:10px 0 0;font-size:16px;color:var(--moon)}
 .tile{padding:16px;border-radius:16px;background:var(--card);border:1px solid var(--line);display:grid;grid-template-columns:84px 1fr;gap:14px;align-items:start}
 .ring{position:relative;width:84px;height:84px}
 .ring svg{width:84px;height:84px;transform:rotate(-90deg)}
@@ -125,6 +127,7 @@ body,button,select,input{font-family:'Noto Sans KR','Apple SD Gothic Neo',sans-s
   <div class="pillar"><span id="pTx"></span><b id="pGz"></b></div>
   <p class="sub">점수는 12~96. 대부분의 날은 40~50점대이고, 62점 이상은 "밝은 날"이에요.</p>
   <div class="tiles" id="tiles"></div>
+  <div class="cmp" id="cmp" hidden></div>
   <div class="share"><button class="ghost" type="button" id="shr">오늘 결과 공유</button><button class="ghost" type="button" id="tmr">내일 보기</button></div>
   <p class="note">이건 "사주 흐름 점수"예요. 오늘의 일진이 내 사주의 맞는 자리와 얼마나 어울리는지를 나타내요. 확률이 아니에요. 낮은 날은 그냥 쉬어 가는 날이에요.</p>
  </section>
@@ -279,7 +282,7 @@ function show(p,scroll){me=p;var inp=input(p);setSeat(inp);var day=new Date(now.
   if(!why.length)why=[r.why.indexOf('month')>=0?'오늘 자체는 내 '+NAME[t]+' 오행('+ELN[r.el]+')과 직접 겹치지 않지만, 이번 달에 '+ELN[r.el]+' 기운이 흘러 조금 받쳐 줘요':(seen.q?'내 '+NAME[t]+' 오행('+ELN[r.el]+')과도 직접 겹치지 않아요':(seen.q=1,'오늘은 '+ELJ[SE[r.gz[0]]]+' 기운의 날로, 내 '+NAME[t]+' 오행('+ELN[r.el]+')과 직접 겹치지 않는 조용한 날이에요'))];
   if(!best||r.s>best.s)best={t:t,s:r.s};
   html+='<article class="tile">'+ring(r.s,BCOL[b])+'<div><h3>'+NAME[t]+'</h3><span class="tag '+BC[b]+'">'+BT[b]+'</span><p>'+dw(lineFor(t,b,ks0,r))+'</p><p class="rs">이유: '+dw(smoothWhy(why).join('. '))+'.</p><p class="hr">좋은 시간: '+hours(r.hour)+'</p></div></article>'});
- $('tiles').innerHTML=html;
+ $('tiles').innerHTML=html;cmpDraw(D);
  var pg=window.TIMING.pillars(inp).day;var A=function(w){return /^[AEIOU]/.test(w)?'an ':'a '};$('pTx').textContent=(off?'내일':'오늘')+'은 '+gzJ(last.love.gz)+' 날이에요. 나는 '+gzJ(pg)+' 일주예요.';$('pGz').textContent=last.love.gz+'  ×  '+pg;
  $('out').hidden=false;if(scroll)$('out').scrollIntoView({behavior:RM?'auto':'smooth'});
  document.querySelectorAll('.tile').forEach(function(el,i){setTimeout(function(){el.classList.add('on');var c=el.querySelector('[data-to]');if(c)c.setAttribute('stroke-dasharray',c.dataset.to)},RM?0:120+i*140)})}
@@ -288,9 +291,26 @@ $('shr').onclick=function(){var t=Object.keys(last).map(function(k){return NAME[
  var txt=(off?'내일':'오늘')+'의 사주 점수: '+t+'. 무료로 볼 수 있어요 → sajudelo.com/ko/today';
  var btn=$('shr');btn.textContent=CARD.wait;var day=new Date(now.getFullYear(),now.getMonth(),now.getDate()+off);
  window.RTCard.make({lang:CARD.lang,date:CARD.date(ymd(day)),title:CARD.title(off),sub:CARD.sub(last.love.gz),rows:window.TIMING.TOPICS.map(function(k){var b=band(last[k].s);return {label:NAME[k],score:last[k].s,color:BCOL[b],hint:BT[b]+' · '+hours(last[k].hour)}}),cta:CARD.cta,foot:CARD.foot})
- .then(function(blob){btn.textContent=(off?'내일':'오늘')+' 결과 공유';window.RTCard.share(blob,'my-luck-today.png',txt,CARD.url,btn,CARD.done);try{var _q=new URLSearchParams(location.search);navigator.sendBeacon('https://delo-reading.deloshopdelo.workers.dev/v?'+(navigator.webdriver?'w=1&':'')+'h='+encodeURIComponent(location.hostname)+'&p=/share/ko/today&r=&u='+encodeURIComponent(_q.get('utm_source')||_q.get('ref')||''))}catch(e){}}).catch(function(){btn.textContent=(off?'내일':'오늘')+' 결과 공유'})};
+ .then(function(blob){btn.textContent=(off?'내일':'오늘')+' 결과 공유';window.RTCard.share(blob,'my-luck-today.png',txt,cmpUrl(day),btn,CARD.done);try{var _q=new URLSearchParams(location.search);navigator.sendBeacon('https://delo-reading.deloshopdelo.workers.dev/v?'+(navigator.webdriver?'w=1&':'')+'h='+encodeURIComponent(location.hostname)+'&p=/share/ko/today&r=&u='+encodeURIComponent(_q.get('utm_source')||_q.get('ref')||''))}catch(e){}}).catch(function(){btn.textContent=(off?'내일':'오늘')+' 결과 공유'})};
 $('dt').textContent=(now.getMonth()+1)+'월 '+now.getDate()+'일';
 try{var s=JSON.parse(localStorage.getItem('rt_today')||'null');if(s&&s.y){y.value=s.y;mm.value=s.m;m.value=s.d;$('late').checked=!!s.late;g=s.g;document.querySelectorAll('[data-g]').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.g===g)});show(s,false)}}catch(_){}
+// x1-todaycmp (세일즈 실험 1): 공유한 카드 링크에 그날 점수 4개와 날짜만 실음(생일 없음) → 받은 사람 첫 화면에 친구 점수, 자기 점수를 내면 나란히 비교
+var XB='https://delo-reading.deloshopdelo.workers.dev/v?';function xb(path){try{navigator.sendBeacon(XB+(navigator.webdriver?'w=1&':'')+'h='+encodeURIComponent(location.hostname)+'&p='+encodeURIComponent(path)+'&r=&u=')}catch(e){}}
+function cmpUrl(day){var D=ymd(day),k=D[0]+String(D[1]).padStart(2,'0')+String(D[2]).padStart(2,'0');try{return 'https://sajudelo.com/ko/today/?ref=x1_todaycmp_ko&f='+k+'-'+window.TIMING.TOPICS.map(function(t){return last[t].s}).join('-')}catch(e){return CARD.url}}
+var FR=null;(function(){var f=new URLSearchParams(location.search).get('f')||'',mt=/^(\d{4})(\d{2})(\d{2})-(\d{1,2})-(\d{1,2})-(\d{1,2})-(\d{1,2})$/.exec(f);if(!mt)return;
+ var sc=mt.slice(4).map(Number);if(sc.some(function(v){return v<0||v>100}))return;var fd=[+mt[1],+mt[2],+mt[3]];if(fd[1]<1||fd[1]>12||fd[2]<1||fd[2]>31)return;
+ FR={d:fd,s:{}};window.TIMING.TOPICS.forEach(function(t,i){FR.s[t]=sc[i]});
+ var td=ymd(now),same=fd[0]===td[0]&&fd[1]===td[1]&&fd[2]===td[2],when=same?'today':'on '+MO[fd[1]-1]+' '+fd[2];
+ var box=document.createElement('div');box.className='fr';box.id='fr';
+ box.innerHTML='<b>'+(same?'친구가 오늘의 운세를 보냈어요':'친구의 운세 ('+(fd[1])+'월 '+fd[2]+'일'+')')+'</b><ul>'+window.TIMING.TOPICS.map(function(t){return '<li>'+NAME[t]+' <b>'+FR.s[t]+'</b></li>'}).join('')+'</ul><div style="margin-top:8px">'+(same?'아래에 생년월일을 넣으면 내 점수와 나란히 볼 수 있어요 — 무료·가입 없음.':'아래에 생년월일을 넣으면 오늘 내 점수가 나와요 — 무료·가입 없음.')+'</div>';
+ var fm=$('f');fm.parentNode.insertBefore(box,fm);try{if(!sessionStorage.getItem('x1tcko')){sessionStorage.setItem('x1tcko','1');xb('/x/1-todaycmp/recv-ko')}}catch(e){}
+ if(me){cmpDraw(ymd(new Date(now.getFullYear(),now.getMonth(),now.getDate()+off)))}})();
+function cmpDraw(D){var c=$('cmp');if(!FR){c.hidden=true;return}var same=FR.d[0]===D[0]&&FR.d[1]===D[1]&&FR.d[2]===D[2];if(!same){c.hidden=true;return}
+ var rows='',you=0,fr=0,bestT=null,gap=-1;window.TIMING.TOPICS.forEach(function(t){var a=last[t].s,b=FR.s[t];you+=a;fr+=b;if(b-a>gap){gap=b-a;bestT=t}rows+='<tr><td>'+NAME[t]+'</td><td class="n">'+a+'</td><td class="n">'+b+'</td></tr>'});
+ var tip=gap>0?'오늘은 '+NAME[bestT]+' 점수가 친구 쪽이 높아요 — 이 부분은 친구에게 기대 보세요.':'오늘은 모든 항목에서 내 점수가 같거나 높아요 — 내가 먼저 연락해 보기 좋은 날이에요.';
+ c.innerHTML='<h3>나와 친구 · '+D[1]+'월 '+D[2]+'일'+'</h3><table><tr><th>항목</th><th class="n">나</th><th class="n">친구</th></tr>'+rows+'</table><p>'+tip+'</p><p style="color:var(--mute)">점수는 각자의 일주와 오늘 일진이 만나는 방식이라, 누가 더 운이 좋은지가 아니에요.</p><p><a class="ghost" href="#" id="cmpShare">내 결과도 보내기</a></p>';
+ c.hidden=false;$('cmpShare').onclick=function(e){e.preventDefault();$('shr').click()};
+ try{if(!sessionStorage.getItem('x1tccko')){sessionStorage.setItem('x1tccko','1');xb('/x/1-todaycmp/cmp-ko')}}catch(e){}}
 // 자정 넘김: 탭을 열어 둔 채 날짜가 바뀌면(휴대폰에서 다음 날 다시 볼 때) '오늘'을 새 날짜로
 function rollDay(){var t=new Date();if(t.getFullYear()===now.getFullYear()&&t.getMonth()===now.getMonth()&&t.getDate()===now.getDate())return;now=t;$('dt').textContent=(now.getMonth()+1)+'월 '+now.getDate()+'일';if(!me)return;if(off)$('tmr').click();else show(me,false)}
 document.addEventListener('visibilitychange',function(){if(!document.hidden)rollDay()});window.addEventListener('pageshow',rollDay);window.addEventListener('focus',rollDay);

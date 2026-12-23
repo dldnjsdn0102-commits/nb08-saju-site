@@ -42,6 +42,8 @@ h2{font-weight:600;font-size:26px;line-height:1.25;margin:0 0 6px}
 .who{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 14px;font:700 16px Manrope,sans-serif;color:var(--moon2)}
 .tiles{display:grid;grid-template-columns:1fr;gap:12px}
 @media(min-width:620px){.tiles{grid-template-columns:1fr 1fr}}
+.fr{margin:0 0 16px;padding:14px 16px;border-radius:16px;background:linear-gradient(160deg,#22232a,#17181c);border:1px solid rgba(226,184,102,.45);box-shadow:0 10px 24px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06);font-size:16px;line-height:1.5}.fr b{color:var(--gold)}.fr ul{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px}.fr li{font-size:16px}
+.cmp{margin:18px 0 4px;padding:16px;border-radius:16px;background:linear-gradient(160deg,#22232a,#17181c);border:1px solid rgba(226,184,102,.45);box-shadow:0 10px 24px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06)}.cmp h3{margin:0 0 10px;font-size:18px}.cmp table{width:100%;border-collapse:collapse;font-size:16px}.cmp td,.cmp th{padding:8px 4px;border-top:1px solid var(--line);text-align:left}.cmp th{color:var(--mute);font-weight:600}.cmp .n{text-align:right;font-variant-numeric:tabular-nums}.cmp p{margin:10px 0 0;font-size:16px;color:var(--moon)}
 .tile{padding:16px;border-radius:16px;background:var(--card);border:1px solid var(--line);display:grid;grid-template-columns:84px 1fr;gap:14px;align-items:start}
 .ring{position:relative;width:84px;height:84px}
 .ring svg{width:84px;height:84px;transform:rotate(-90deg)}
@@ -129,6 +131,7 @@ body,button,select,input{font-family:'Hiragino Sans','Hiragino Kaku Gothic ProN'
   <div class="pillar"><span id="pTx"></span><b id="pGz"></b></div>
   <p class="sub">スコアは12〜96。たいていの日は40〜50台で、62以上は「明るい日」です。</p>
   <div class="tiles" id="tiles"></div>
+  <div class="cmp" id="cmp" hidden></div>
   <div class="share"><button class="ghost" type="button" id="shr">今日の結果をシェア</button><button class="ghost" type="button" id="tmr">明日を見る</button></div>
   <p class="note">これは「四柱推命の流れのスコア」です。今日の日柱が、あなたの命式の対応する場所とどれだけ合うかを表します。確率ではありません。低い日は、ひと息つく日というだけです。</p>
  </section>
@@ -272,7 +275,7 @@ function show(p,scroll){me=p;var inp=input(p);setSeat(inp);var day=new Date(now.
   if(!why.length)why=[r.why.indexOf('month')>=0?'今日そのものはあなたの'+NAME[t]+'の五行「'+ELN[r.el]+'」と直接重なりませんが、今月の気が「'+ELN[r.el]+'」を持っていて少し後押ししています':'今日は「'+ELJ[SE[r.gz[0]]]+'」の日で、あなたの'+NAME[t]+'の五行「'+ELN[r.el]+'」と直接重ならない、静かな日です'];
   if(!best||r.s>best.s)best={t:t,s:r.s};
   html+='<article class="tile">'+ring(r.s,BCOL[b])+'<div><h3>'+NAME[t]+'</h3><span class="tag '+BC[b]+'">'+BT[b]+'</span><p>'+lineFor(t,b,ks0,r)+'</p><p class="rs">理由：'+why.join('。')+'。</p><p class="hr">いい時間帯：'+hours(r.hour)+'</p><a class="ghost more" href="#pick" data-go="'+t+'">今週の'+NAME[t]+' ›</a></div></article>'});
- $('tiles').innerHTML=html;
+ $('tiles').innerHTML=html;cmpDraw(D);
  document.querySelectorAll('[data-go]').forEach(function(a){a.onclick=function(){setP('w');sel=[a.dataset.go];draw()}});
  // week teaser for top topic
  var t=best.t,wk=window.TIMING.week(inp,t,ymd(now));
@@ -288,7 +291,7 @@ $('shr').onclick=function(){var t=Object.keys(last).map(function(k){return NAME[
  var txt='今日の四柱推命スコア：'+t+'。無料で見られる→ sajudelo.com/ja/today';
  var btn=$('shr');btn.textContent=CARD.wait;var day=new Date(now.getFullYear(),now.getMonth(),now.getDate()+off);
  window.RTCard.make({lang:CARD.lang,date:CARD.date(ymd(day)),title:CARD.title(off),sub:CARD.sub(last.love.gz),rows:window.TIMING.TOPICS.map(function(k){var b=band(last[k].s);return {label:NAME[k],score:last[k].s,color:BCOL[b],hint:BT[b]+' · '+hours(last[k].hour)}}),cta:CARD.cta,foot:CARD.foot})
- .then(function(blob){btn.textContent=CARD.btn;window.RTCard.share(blob,'my-luck-today.png',txt,CARD.url,btn,CARD.done);try{var _q=new URLSearchParams(location.search);navigator.sendBeacon('https://delo-reading.deloshopdelo.workers.dev/v?'+(navigator.webdriver?'w=1&':'')+'h='+encodeURIComponent(location.hostname)+'&p=/share/ja/today&r=&u='+encodeURIComponent(_q.get('utm_source')||_q.get('ref')||''))}catch(e){}}).catch(function(){btn.textContent=CARD.btn})};
+ .then(function(blob){btn.textContent=CARD.btn;window.RTCard.share(blob,'my-luck-today.png',txt,cmpUrl(day),btn,CARD.done);try{var _q=new URLSearchParams(location.search);navigator.sendBeacon('https://delo-reading.deloshopdelo.workers.dev/v?'+(navigator.webdriver?'w=1&':'')+'h='+encodeURIComponent(location.hostname)+'&p=/share/ja/today&r=&u='+encodeURIComponent(_q.get('utm_source')||_q.get('ref')||''))}catch(e){}}).catch(function(){btn.textContent=CARD.btn})};
 // picker
 var nm=MO[(now.getMonth()+1)%12];$('pM').textContent='これから30日';
 var P={m:{tiers:[[1,780],[2,1280],[3,1480],[4,1780]],get:['これから30日、毎日のスコアといい時間帯','一番いい3日とその理由','軽めに過ごしたい「ひと息の日」2日','購入後すぐに開き、いつでも見返せるページ']},
@@ -309,6 +312,23 @@ document.querySelectorAll('#picks button').forEach(function(b){b.onclick=functio
 draw();
 $('dt').textContent=(now.getMonth()+1)+'月'+now.getDate()+'日';
 try{var s=JSON.parse(localStorage.getItem('rt_today')||'null');if(s&&s.y){y.value=s.y;mm.value=s.m;m.value=s.d;$('late').checked=!!s.late;g=s.g;document.querySelectorAll('[data-g]').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.g===g)});show(s,false)}}catch(_){}
+// x1-todaycmp (세일즈 실험 1): 공유한 카드 링크에 그날 점수 4개와 날짜만 실음(생일 없음) → 받은 사람 첫 화면에 친구 점수, 자기 점수를 내면 나란히 비교
+var XB='https://delo-reading.deloshopdelo.workers.dev/v?';function xb(path){try{navigator.sendBeacon(XB+(navigator.webdriver?'w=1&':'')+'h='+encodeURIComponent(location.hostname)+'&p='+encodeURIComponent(path)+'&r=&u=')}catch(e){}}
+function cmpUrl(day){var D=ymd(day),k=D[0]+String(D[1]).padStart(2,'0')+String(D[2]).padStart(2,'0');try{return 'https://sajudelo.com/ja/today/?ref=x1_todaycmp_ja&f='+k+'-'+window.TIMING.TOPICS.map(function(t){return last[t].s}).join('-')}catch(e){return CARD.url}}
+var FR=null;(function(){var f=new URLSearchParams(location.search).get('f')||'',mt=/^(\d{4})(\d{2})(\d{2})-(\d{1,2})-(\d{1,2})-(\d{1,2})-(\d{1,2})$/.exec(f);if(!mt)return;
+ var sc=mt.slice(4).map(Number);if(sc.some(function(v){return v<0||v>100}))return;var fd=[+mt[1],+mt[2],+mt[3]];if(fd[1]<1||fd[1]>12||fd[2]<1||fd[2]>31)return;
+ FR={d:fd,s:{}};window.TIMING.TOPICS.forEach(function(t,i){FR.s[t]=sc[i]});
+ var td=ymd(now),same=fd[0]===td[0]&&fd[1]===td[1]&&fd[2]===td[2],when=same?'today':'on '+MO[fd[1]-1]+' '+fd[2];
+ var box=document.createElement('div');box.className='fr';box.id='fr';
+ box.innerHTML='<b>'+(same?'友だちが今日の運勢をシェアしました':'友だちの運勢（'+(fd[1])+'月'+fd[2]+'日'+'）')+'</b><ul>'+window.TIMING.TOPICS.map(function(t){return '<li>'+NAME[t]+' <b>'+FR.s[t]+'</b></li>'}).join('')+'</ul><div style="margin-top:8px">'+(same?'下に生年月日を入れると、あなたの点数と並べて見られます — 無料・登録なし。':'下に生年月日を入れると、今日のあなたの点数が出ます — 無料・登録なし。')+'</div>';
+ var fm=$('f');fm.parentNode.insertBefore(box,fm);try{if(!sessionStorage.getItem('x1tcja')){sessionStorage.setItem('x1tcja','1');xb('/x/1-todaycmp/recv-ja')}}catch(e){}
+ if(me){cmpDraw(ymd(new Date(now.getFullYear(),now.getMonth(),now.getDate()+off)))}})();
+function cmpDraw(D){var c=$('cmp');if(!FR){c.hidden=true;return}var same=FR.d[0]===D[0]&&FR.d[1]===D[1]&&FR.d[2]===D[2];if(!same){c.hidden=true;return}
+ var rows='',you=0,fr=0,bestT=null,gap=-1;window.TIMING.TOPICS.forEach(function(t){var a=last[t].s,b=FR.s[t];you+=a;fr+=b;if(b-a>gap){gap=b-a;bestT=t}rows+='<tr><td>'+NAME[t]+'</td><td class="n">'+a+'</td><td class="n">'+b+'</td></tr>'});
+ var tip=gap>0?'今日は'+NAME[bestT]+'の点数が友だちのほうが高め — このテーマは友だちを頼ってみて。':'今日はどの項目もあなたの点数が同じか高め — あなたから連絡してみるのにいい日です。';
+ c.innerHTML='<h3>あなたと友だち · '+D[1]+'月'+D[2]+'日'+'</h3><table><tr><th>項目</th><th class="n">あなた</th><th class="n">友だち</th></tr>'+rows+'</table><p>'+tip+'</p><p style="color:var(--mute)">点数はそれぞれの日柱と命式の組み合わせで、どちらの運が上かではありません。</p><p><a class="ghost" href="#" id="cmpShare">あなたの結果も送る</a></p>';
+ c.hidden=false;$('cmpShare').onclick=function(e){e.preventDefault();$('shr').click()};
+ try{if(!sessionStorage.getItem('x1tccja')){sessionStorage.setItem('x1tccja','1');xb('/x/1-todaycmp/cmp-ja')}}catch(e){}}
 // 자정 넘김: 탭을 열어 둔 채 날짜가 바뀌면(휴대폰에서 다음 날 다시 볼 때) '오늘'을 새 날짜로
 function rollDay(){var t=new Date();if(t.getFullYear()===now.getFullYear()&&t.getMonth()===now.getMonth()&&t.getDate()===now.getDate())return;now=t;$('dt').textContent=(now.getMonth()+1)+'月'+now.getDate()+'日';if(!me)return;if(off)$('tmr').click();else show(me,false)}
 document.addEventListener('visibilitychange',function(){if(!document.hidden)rollDay()});window.addEventListener('pageshow',rollDay);window.addEventListener('focus',rollDay);
