@@ -19,4 +19,9 @@ for(const [day,want] of [['2026-12-25','메리 크리스마스'],['2027-01-02','
  await p.route(/sajudelo\.com\/v\.js|workers\.dev/,r=>r.fulfill({status:200,body:''}));await p.addInitScript(t=>{const n0=Date.now.bind(Date);const off=t-n0();Date.now=()=>n0()+off},Date.parse(day+'T03:00:00Z'));
  await p.goto(B+'/x/5-chemi/?ref=x5_test');await p.fill('#b1','1992-03-04');await p.fill('#b2','1994-08-21');for(let i=0;i<3&&!(await p.$('#thr'));i++){await p.click('#go');await p.waitForTimeout(700)}
  const t=new URL(await p.getAttribute('#thr','href')).searchParams.get('text');ok(want?t.startsWith(want):t.startsWith('사주로'),'chemi 앞머리 '+day+' '+t);ok(errs.length===0,'chemi '+day+' pageerror');await p.close()}
+
+for(const [u,day,want] of [['/x/5-valentine/','2026-12-25','Merry Christmas'],['/x/5-valentine/ja/','2027-01-02','あけましておめでとう'],['/x/5-valentine/','2027-01-10','Our Korean'],['/x/5-valentine/ja/','2027-01-10','ふたりの']]){const p=await b.newPage({viewport:{width:390,height:844}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
+ await p.route(/sajudelo\.com\/v\.js|workers\.dev/,r=>r.fulfill({status:200,body:''}));await p.addInitScript(t=>{const n0=Date.now.bind(Date);const off=t-n0();Date.now=()=>n0()+off},Date.parse(day+'T03:00:00Z'));
+ await p.goto(B+u+'?ref=x5_test');await p.fill('#b1','1992-03-04');await p.fill('#b2','1994-08-21');for(let i=0;i<3&&!(await p.$('#thr'));i++){await p.click('#go');await p.waitForTimeout(700)}
+ const t=new URL(await p.getAttribute('#thr','href')).searchParams.get('text'),x=new URL(await p.getAttribute('#xpost','href')).searchParams.get('text');ok(t.startsWith(want)&&x.startsWith(want),u+' 앞머리 '+day+' '+t);ok(errs.length===0,u+day+' pageerror');await p.close()}
 await b.close();console.log(fail?'FAIL '+fail:'ALL PASS');process.exit(fail?1:0)})();
