@@ -265,7 +265,7 @@ function show(p,scroll){me=p;var inp=input(p);setSeat(inp);var day=new Date(now.
  var best=null,html='';
  window.TIMING.TOPICS.forEach(function(t){var r=window.TIMING.today(inp,t,D);last[t]=r;var b=band(r.s);
   var ks=r.why.filter(function(k){return k!=='month'}),ks0=ks.slice(),why=[];if(ks.indexOf('stem')>=0&&ks.indexOf('branch')>=0){why.push("今日の天干も地支も「"+ELN[r.el]+"」で、あなたの"+NAME[t]+"の五行です");ks=ks.filter(function(k){return k!=='stem'&&k!=='branch'})}why=why.concat(ks.map(function(k){return WHY[k](t,ELN[r.el])})).slice(0,(r.rel||r.gm)?1:2);if(r.rel)why.push(REL[r.rel](t));if(r.gm)why.push(GM(t));
-  if(!why.length)why=[r.why.indexOf('month')>=0?'今日そのものはあなたの'+NAME[t]+'の五行「'+ELN[r.el]+'」を強めも弱めもしませんが、今月の気が「'+ELN[r.el]+'」を持っていて少し後押ししています':'今日は「'+ELJ[SE[r.gz[0]]]+'」の日で、あなたの'+NAME[t]+'の五行「'+ELN[r.el]+'」を強めも弱めもしない、静かな日です'];
+  if(!why.length)why=[r.why.indexOf('month')>=0?'今日そのものはあなたの'+NAME[t]+'の五行「'+ELN[r.el]+'」と直接重なりませんが、今月の気が「'+ELN[r.el]+'」を持っていて少し後押ししています':'今日は「'+ELJ[SE[r.gz[0]]]+'」の日で、あなたの'+NAME[t]+'の五行「'+ELN[r.el]+'」と直接重ならない、静かな日です'];
   if(!best||r.s>best.s)best={t:t,s:r.s};
   html+='<article class="tile">'+ring(r.s,BCOL[b])+'<div><h3>'+NAME[t]+'</h3><span class="tag '+BC[b]+'">'+BT[b]+'</span><p>'+lineFor(t,b,ks0,r)+'</p><p class="rs">理由：'+why.join('。')+'。</p><p class="hr">いい時間帯：'+hours(r.hour)+'</p><a class="ghost more" href="#pick" data-go="'+t+'">今週の'+NAME[t]+' ›</a></div></article>'});
  $('tiles').innerHTML=html;
