@@ -128,8 +128,12 @@ function x5dukCard(o){const W=1080,H=1350,c=document.createElement('canvas');c.w
  g.font='500 34px '+sans;g.fillStyle='#3a1a14';for(const l of x5wrap(g,o.t,680).slice(0,2)){g.fillText(l,540,y);y+=50}
  const nm=x5dec(o.from);if(nm){g.font='600 34px '+sans;g.fillStyle='#8c1a14';g.fillText('— '+nm+' 드림',540,sy+sh-60)}
  g.fillStyle='#fff3dc';g.font='800 42px '+sans;g.fillText('생일만 넣으면 내 덕담도 무료',540,1180);g.fillStyle='#f0c27a';g.font='600 36px '+sans;g.fillText('sajudelo.com/x/5-seollal',540,1250);return c}
+function x5show(c,h,x){const d=document.createElement('div');d.setAttribute('role','dialog');d.style.cssText='position:fixed;inset:0;z-index:99;background:rgba(10,6,7,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:18px';
+ const i=new Image();i.src=c.toDataURL('image/png');i.alt='';i.style.cssText='max-width:100%;max-height:70vh;border-radius:14px;box-shadow:0 20px 40px rgba(0,0,0,.6)';const p=document.createElement('p');p.textContent=h;p.style.cssText='color:#f6ecdc;font-size:16px;text-align:center;margin:0;line-height:1.6';
+ const b=document.createElement('button');b.type='button';b.textContent=x;b.style.cssText='min-height:48px;padding:0 28px;border-radius:999px;border:1px solid rgba(246,236,220,.4);background:transparent;color:#f6ecdc;font-size:16px;font-weight:700';b.onclick=()=>d.remove();d.append(i,p,b);document.body.appendChild(d);b.focus()}
 async function x5dukShare(o,tt){const c=x5dukCard(o);c.toBlob(async bl=>{if(!bl)return;const f=new File([bl],'seollal-card-2027.png',{type:'image/png'});
  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:o.txt});return}}catch(e){return}
+ if(/Instagram|FBAN|FBAV|KAKAOTALK|Line\/|NAVER|Threads|; wv\)/i.test(navigator.userAgent)){x5show(c,'이미지를 길게 눌러 저장한 뒤 스토리·카톡에 올려 주세요.','닫기');return}
  const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='seollal-card-2027.png';document.body.appendChild(a);a.click();a.remove();tt.textContent='카드 이미지를 저장했어요. 가족 단톡방에 사진으로 보내 주세요.'},'image/png')}
 window.SL={pil,duk,tenGod};
 function ref(){const q=new URLSearchParams(location.search);return (window.DREF||q.get('ref')||'x5_seollal').replace(/[^a-z0-9_-]/gi,'').slice(0,40)}
