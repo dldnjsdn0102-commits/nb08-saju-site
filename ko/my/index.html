@@ -34,7 +34,7 @@ a{color:#ffb8ad}
 <script>(()=>{const W='https://maeumscore-pay.deloshopdelo.workers.dev/pay/find',$=i=>document.getElementById(i);
 const N={spouse_ko:'미래 배우자 사주',year_ko:'2027 신년운세',bundle_ko:'미래 배우자 + 2027 신년운세',love_ko:'연애운',mbti_ko:'사주 MBTI',compat_ko:'궁합',wealth_ko:'재물운',career_ko:'직업운',business_ko:'사업운',akyeon_ko:'흑선의 인연 장부',everything_ko:'전체 운세 묶음',luckcal_ko:'2027 나만의 행운 달력',pastlife_ko:'전생 장부'};
 // 12/18 카드 412 ②: 이 기기에서 결제한 주문 번호가 있으면 미리 채움(이메일은 저장 안 함)
-const q=new URLSearchParams(location.search);let saved=null;try{saved=q.get('o')||localStorage.getItem('rt_ko_o')}catch(e){}if(saved&&/^[A-Za-z0-9_-]{3,40}$/.test(saved))$('no').value=saved;
+const q=new URLSearchParams(location.search);let saved=null;try{saved=q.get('o')||['rt_ko_o','sp_ko_o','yr_ko_o','lv_ko_o','kc_ko_o','we_ko_o','ca_ko_o','bu_ko_o','ke_ko_o','mb_ko_o','ak_ko_o','lc_ko_o','pl_ko_o'].map(k=>localStorage.getItem(k)).find(v=>v)||null}catch(e){}if(saved&&/^[A-Za-z0-9_-]{3,40}$/.test(saved))$('no').value=saved;
 const err=m=>{$('er').textContent=m;$('er').hidden=!m};
 const day=t=>{if(!t)return '';const d=new Date(t);return d.getFullYear()+'. '+(d.getMonth()+1)+'. '+d.getDate()+'.'};
 const show=items=>{const o=$('out');o.textContent='';const h=document.createElement('h2');h.textContent=items.length?'리포트 '+items.length+'개':'아직 완성된 리포트가 없어요';o.appendChild(h);
