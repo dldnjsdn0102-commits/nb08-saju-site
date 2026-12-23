@@ -1,8 +1,10 @@
 /* 세일즈 실험 5 공용 — 무료 테스트 생일 이어 쓰기(rt_today, 오늘의 운세·실험1 페이지와 같은 저장값, 보드 613 주문서 미리 채우기와 같은 형식 {y,m,d,g,late}).
    - 들어올 때: 내 생일 칸(#bd 또는 #b1)이 견본값 그대로일 때만 저장된 생일로 바꿈(초대 링크 등으로 이미 바뀐 칸은 건드리지 않음).
    - 결과 볼 때(#go·#solo): 저장값이 없고, 견본값이 아니고, 1930~2012 범위일 때만 한 번 저장. 상대 생일(#b2)은 저장하지 않음.
+   - <script ... data-nosave>: 채우기만 하고 저장하지 않음(설날 카드처럼 가족 생일을 넣을 수 있는 쪽).
    - 서버로 보내는 것 없음. 이 브라우저 안에만 남음. */
 (function(){
+  var cs=document.currentScript,NOSAVE=!!(cs&&cs.hasAttribute('data-nosave'));
   function pad(n){return String(n).padStart(2,'0')}
   function el(){return document.getElementById('bd')||document.getElementById('b1')}
   function ok(s){return !!s&&s.y>=1930&&s.y<=2012&&s.m>=1&&s.m<=12&&s.d>=1&&s.d<=31&&!(s.y===1995&&s.m===1&&s.d===1)}
@@ -13,7 +15,7 @@
     var l=document.getElementById('late');if(s.late&&l&&l.type==='checkbox')l.checked=true;
   }catch(_){}}
   function save(){try{
-    if(localStorage.getItem('rt_today'))return;
+    if(NOSAVE||localStorage.getItem('rt_today'))return;
     var i=el();if(!i||i.value===i.defaultValue)return;
     var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(i.value);if(!m)return;
     var s={y:+m[1],m:+m[2],d:+m[3]};if(!ok(s))return;
