@@ -83,7 +83,7 @@ a{color:var(--gold)}
 <div class="f"><label for="to">받는 분</label><input id="to" maxlength="12" placeholder="예: 엄마, 민지" autocomplete="off"></div>
 <div class="f"><label for="fr">보내는 분</label><input id="fr" maxlength="12" placeholder="예: 큰딸 지은" autocomplete="off"></div>
 <div class="f"><label for="oc">어떤 날</label><select id="oc"><option>새해 복 많이 받으세요</option><option>생일 축하해요</option><option>해피 밸런타인</option><option>화이트데이</option><option>기념일 축하해요</option><option>늘 고마워요</option></select></div>
-<div class="f"><label for="ms">한마디 <span style="font-weight:400;color:var(--mut)">(선택)</span></label><textarea id="ms" maxlength="60" placeholder="예: 당신이 태어난 날의 별로 읽은 2027년이에요."></textarea><p class="hint" id="cnt">0 / 60</p></div>
+<div class="f"><label for="ms">한마디 <span style="font-weight:400;color:var(--mut)">(선택)</span></label><textarea id="ms" maxlength="60" placeholder="예: 생일로 읽은 2027년이에요. 올해도 건강하세요."></textarea><p class="hint" id="cnt">0 / 60</p></div>
 <canvas id="cv" width="1080" height="1350" aria-label="선물 카드 미리보기"></canvas>
 <div class="row2"><button class="btn" id="dl" type="button">카드 저장</button><button class="btn gh" id="sh" type="button">카드 보내기</button></div>
 <p class="toast" id="tt" role="status"></p>
@@ -121,7 +121,7 @@ function draw(){const to=$('to').value.trim(),fr=$('fr').value.trim(),oc=$('oc')
  cx.fillStyle='#ef5a4c';cx.beginPath();cx.arc(bx,by-50,20,0,Math.PI*2);cx.fill();
  cx.textAlign='center';cx.fillStyle='#f0c27a';cx.font='700 34px Georgia,"Times New Roman",serif';cx.fillText('A GIFT FOR YOU · 선물',W/2,140);
  cx.fillStyle='#f4ead8';cx.font='700 72px '+JF;wrap(oc,W/2,660,W-200,86,2);if(to){cx.font='700 56px '+JF;cx.fillText(to+'에게',W/2,760)}
- cx.fillStyle='#e8dcc8';cx.font='36px '+JF;wrap('당신이 태어난 날로 쓴 사주 풀이',W/2,860,W-220,54,2);
+ cx.fillStyle='#e8dcc8';cx.font='36px '+JF;wrap('태어난 날로 쓴 사주 풀이',W/2,860,W-220,54,2);
  if(ms){cx.fillStyle='#f0c27a';cx.font='38px '+JF;wrap('“'+ms+'”',W/2,1060,W-220,52,3)}
  if(fr){cx.fillStyle='#f4ead8';cx.font='700 40px '+JF;cx.fillText(fr+' 드림',W/2,1225)}
  cx.fillStyle='rgba(240,194,122,.8)';cx.font='28px Inter,system-ui,sans-serif';cx.fillText('붉은실 · sajudelo.com',W/2,1280);}
@@ -133,7 +133,7 @@ function x5show(c,h,x){const d=document.createElement('div');d.setAttribute('rol
 function blob(){return new Promise(r=>cv.toBlob(r,'image/png'))}
 $('dl').addEventListener('click',async()=>{mark();if(/Instagram|FBAN|FBAV|KAKAOTALK|Line\/|NAVER|Threads|; wv\)/i.test(navigator.userAgent)){x5show(cv,'카드를 길게 눌러 저장한 뒤, 결과와 함께 보내 주세요.','닫기');return}const b=await blob();const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='gift-card-ko.png';document.body.appendChild(a);a.click();a.remove();$('tt').textContent='저장했어요. 결과와 함께 보내 주세요.'});
 $('sh').addEventListener('click',async()=>{mark();beacon('/x/5-gift/ko/share');const url='https://sajudelo.com/x/5-gift/ko/?ref=x5_gift_ko_s';try{const b=await blob();const f=new File([b],'gift-card.png',{type:'image/png'});
- if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'당신에게 주는 선물',text:'당신이 태어난 날로 쓴 사주 풀이를 준비했어요. '+url});return}
+ if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'마음을 담은 선물',text:'태어난 날로 쓴 사주 풀이를 준비했어요. '+url});return}
  if(navigator.share){await navigator.share({title:'사주 풀이 선물하기',url});return}
  await navigator.clipboard.writeText(url);$('tt').textContent='링크를 복사했어요.'}catch(e){if(e&&e.name!=='AbortError')$('tt').textContent='여기서는 보낼 수 없어요. ‘카드 저장’을 눌러 주세요.'}});
 /* 날짜(KST)에 맞춰 '어떤 날' 기본값 */(function(){try{const d=new Date(Date.now()+9*36e5),md=(d.getUTCMonth()+1)*100+d.getUTCDate(),v=md<=207?'새해 복 많이 받으세요':md<=214?'해피 밸런타인':md<=314?'화이트데이':'생일 축하해요',s=$('oc');if([...s.options].some(o=>o.value===v))s.value=v}catch(e){}})();
