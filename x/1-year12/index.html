@@ -73,6 +73,23 @@ const TL={love:'love',money:'money',work:'work',helper:'helpful people'};
 function beacon(p){try{const q=new URLSearchParams(location.search);const u='https://delo-reading.deloshopdelo.workers.dev/v?h='+encodeURIComponent(location.hostname)+'&p='+encodeURIComponent(p)+'&r='+encodeURIComponent(document.referrer||'')+'&u='+encodeURIComponent(window.DREF||q.get('ref')||'x1_year12');navigator.sendBeacon?navigator.sendBeacon(u):(new Image().src=u)}catch(e){}}
 function months(inp){const T=window.TIMING,res={};for(const t of T.TOPICS){const r=T.days(inp,t,[2027,1,1],365),a=Array.from({length:12},()=>[0,0]);for(const x of r){const i=+x.date.slice(5,7)-1;a[i][0]+=x.s;a[i][1]++}res[t]=a.map(v=>v[0]/v[1])}
  const all=Array.from({length:12},(_,i)=>T.TOPICS.reduce((p,t)=>p+res[t][i],0)/T.TOPICS.length);return{res,all}}
+
+function x1card(L,top,lv){const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+ const bg=g.createRadialGradient(W*.85,0,40,W*.6,H*.3,H);bg.addColorStop(0,'#5a1c1e');bg.addColorStop(.6,'#160f12');bg.addColorStop(1,'#0b0a0d');g.fillStyle=bg;g.fillRect(0,0,W,H);
+ const F=L.font;g.textAlign='center';g.fillStyle='#f0c27a';g.font='600 36px '+F;g.fillText(L.yr,W/2,150);
+ g.fillStyle='#f4ead8';g.font='700 84px '+F;g.fillText(L.title,W/2,255);
+ const rr=(x,y,w,h,r)=>{g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()};
+ const cw=270,ch=150,gap=24,x0=(W-(cw*3+gap*2))/2,y0=320;
+ for(let i=0;i<12;i++){const x=x0+(i%3)*(cw+gap),y=y0+Math.floor(i/3)*(ch+gap),hot=top.includes(i);
+  if(hot){g.save();g.shadowColor='rgba(240,194,122,.5)';g.shadowBlur=40;const gg=g.createLinearGradient(0,y,0,y+ch);gg.addColorStop(0,'#f6d08e');gg.addColorStop(1,'#c9963f');g.fillStyle=gg;rr(x,y,cw,ch,26);g.fill();g.restore();
+   g.fillStyle='#2a1709';g.font='800 52px '+F;g.fillText(L.mn[i],x+cw/2,y+72);g.font='700 32px '+F;g.fillStyle='#3d230d';g.fillText(L.bright,x+cw/2,y+120)}
+  else{g.fillStyle='rgba(255,255,255,.06)';rr(x,y,cw,ch,26);g.fill();g.strokeStyle='rgba(255,255,255,.10)';g.lineWidth=2;g.stroke();g.fillStyle='rgba(244,234,216,.55)';g.font='600 46px '+F;g.fillText(L.mn[i],x+cw/2,y+90)}}
+ g.fillStyle='#f4ead8';g.font='700 46px '+F;g.fillText(L.l1(top),W/2,1080);g.fillStyle='#ffb8ad';g.font='600 40px '+F;g.fillText(L.l2(lv),W/2,1145);
+ g.fillStyle='#cfc3b0';g.font='500 34px '+F;g.fillText(L.foot,W/2,1270);return c}
+async function x1shareImg(L,top,lv,btn,tt){const c=x1card(L,top,lv);c.toBlob(async bl=>{if(!bl)return;const f=new File([bl],L.file,{type:'image/png'});
+ try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:L.txt(top)});return}}catch(e){return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=L.file;document.body.appendChild(a);a.click();a.remove();tt.textContent=L.saved},'image/png')}
+const XL={font:"Georgia,'Noto Serif',serif",yr:'丁未 · FIRE GOAT · KOREAN SAJU',title:'My 2027',mn:MN,bright:'bright',l1:t=>'Brightest: '+MF[t[0]]+' & '+MF[t[1]],l2:v=>'Best for love: '+MF[v],foot:'Which are yours? Free at sajudelo.com/x/1-year12',file:'my-2027-months.png',saved:'Image saved. Post it to your story or send it to a friend.',txt:t=>'My brightest months of 2027: '+MF[t[0]]+' & '+MF[t[1]]+'. Yours? '+location.origin+'/x/1-year12/?ref=x1_year12_r'};
 function rank(a){return a.map((v,i)=>[v,i]).sort((x,y)=>y[0]-x[0]||x[1]-y[1]).map(v=>v[1])}
 try{const sv=JSON.parse(localStorage.getItem('rt_today')||'null');if(sv&&sv.y>=1930&&sv.y<=2012&&sv.m&&sv.d){$('bd').value=sv.y+'-'+String(sv.m).padStart(2,'0')+'-'+String(sv.d).padStart(2,'0');if(sv.g==='M'||sv.g==='F')document.querySelector('input[name=g][value='+sv.g+']').checked=true;$('late').checked=!!sv.late}}catch(_){}
 $('go').addEventListener('click',()=>{const v=$('bd').value,e=$('e-bd');e.hidden=true;
@@ -89,12 +106,13 @@ $('go').addEventListener('click',()=>{const v=$('bd').value,e=$('e-bd');e.hidden
  '<p class="fine">These free highlights come from the same day-by-day saju flow score as <a href="/today/?ref=x1_year12">Your luck today</a>, averaged over each month. The Year Ahead reading goes further: it reads all eight characters of your chart, so it adds the why behind each month.</p>'+
  '<div class="offer"><div class="pr"><span>2027 Year Ahead</span><span>$14</span></div><p>All twelve months of the Fire Goat year, written for your own chart.</p><ul><li>Love, money and work for every month</li><li>A twelve-month planner you can keep</li><li>Arrives by email, usually within about an hour · 7-day refund</li></ul>'+
  '<a class="btn" id="buy" href="/order.html?ref=x1_year12#year">Open all 12 months · $14</a></div>'+
- '<div class="share"><div class="row2"><button class="btn gh" id="sh" type="button">Send to a friend</button><button class="btn gh" id="again" type="button">Try another birthday</button></div><p class="toast" id="tt" aria-live="polite"></p></div>';
+ '<div class="share"><div class="row2"><button class="btn gh" id="sh" type="button">Send to a friend</button><button class="btn gh" id="again" type="button">Try another birthday</button></div><button class="btn gh" id="shi" type="button" style="margin-top:10px">📸 Save as image for your story</button><p class="toast" id="tt" aria-live="polite"></p></div>';
  $('out').hidden=false;$('out').scrollIntoView({behavior:'smooth',block:'start'});beacon('/x/1-year12/preview');
  $('buy').addEventListener('click',()=>beacon('/x/1-year12/cta'));
  $('sh').addEventListener('click',async()=>{const url=location.origin+'/x/1-year12/?ref=x1_year12_r',txt='My brightest months of 2027 are '+MF[top[0]]+' and '+MF[top[1]]+' (Korean saju). Which are yours? Free, just your birthday:';beacon('/share/x1-year12');
   try{if(navigator.share){await navigator.share({title:'Your 2027, month by month',text:txt,url});return}}catch(e){return}
   try{await navigator.clipboard.writeText(txt+' '+url);$('tt').textContent='Link copied. Paste it to a friend.'}catch(e){$('tt').textContent=url}});
+ $('shi').addEventListener('click',()=>{beacon('/share/x1-year12-img');x1shareImg(XL,top,lv,$('shi'),$('tt'))});
  $('again').addEventListener('click',()=>{$('out').hidden=true;window.scrollTo({top:0,behavior:'smooth'});$('bd').focus()});
 });
 </script></body></html>
