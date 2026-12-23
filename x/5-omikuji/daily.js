@@ -38,14 +38,18 @@
     var more=JA?'明日になると一言がかわります。おみくじの運勢（2027年）はそのままです。':'Tomorrow brings a new line. Your 2027 slip stays the same.';
     var stk=n>=2?(JA?'🔥 '+n+'日続けて来てくれました':'🔥 '+n+' days in a row'):'';
     var href=JA?'/ja/today/?ref=x5_omikuji_daily':'/today/?ref=x5_omikuji_en_daily';
+    var su=location.origin+(JA?'/x/5-omikuji/?ref=x5_omikuji_dl':'/x/5-omikuji/en/?ref=x5_omikuji_en_dl'),stx=JA?('今日の一言（サジュおみくじ）：'+TX[g][0]+' あなたの今日の一言は？'):('Today’s Saju line for me: '+TX[g][1]+' What’s yours?');
+    var sh=JA?('https://social-plugins.line.me/lineit/share?url='+encodeURIComponent(su)+'&text='+encodeURIComponent(stx)):('https://www.threads.net/intent/post?text='+encodeURIComponent(stx)+'&url='+encodeURIComponent(su));
     var link=JA?'今日の運勢をくわしく見る（無料）→':'See today’s full fortune (free) →';
     box.innerHTML='<h2 id="x5d-h" style="margin:0 0 6px;font-family:\'Noto Serif JP\',serif;font-size:20px;line-height:1.4">'+head+'</h2>'+
       '<p style="margin:0 0 8px;font-size:16px;color:#d3c6b2">'+date+'</p>'+
       '<p style="margin:0 0 10px;font-size:17px;line-height:1.75;padding:12px 14px;border-radius:12px;background:linear-gradient(180deg,#fbf5e8,#efe3c8);color:#2a1a12;box-shadow:0 6px 14px rgba(0,0,0,.35)">'+TX[g][JA?0:1]+'</p>'+
       '<p style="margin:0 0 6px;font-size:16px;color:#d3c6b2">'+more+(stk?'<br><b style="color:#ffd9a0">'+stk+'</b>':'')+'</p>'+
-      '<a id="x5d-a" href="'+href+'" style="display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:8px;border-radius:14px;border:1px solid rgba(240,194,122,.55);color:#f6ecdc;text-decoration:none;font-weight:700;font-size:16px;background:rgba(240,194,122,.08)">'+link+'</a>';
+      '<a id="x5d-a" href="'+href+'" style="display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:8px;border-radius:14px;border:1px solid rgba(240,194,122,.55);color:#f6ecdc;text-decoration:none;font-weight:700;font-size:16px;background:rgba(240,194,122,.08)">'+link+'</a>'+
+      '<a id="x5d-s" href="'+sh+'" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:8px;border-radius:14px;color:#fff;text-decoration:none;font-weight:700;font-size:16px;background:'+(JA?'linear-gradient(180deg,#2ad66e,#06a94a)':'linear-gradient(180deg,#2b2b2b,#0b0b0b);border:1px solid rgba(246,236,220,.35)')+'">'+(JA?'今日の一言をLINEで送る':'Share today’s line on Threads')+'</a>';
     st.parentNode.insertBefore(box,st.nextSibling);
     document.getElementById('x5d-a').addEventListener('click',function(){bc('daily-link')});
+    document.getElementById('x5d-s').addEventListener('click',function(){bc('daily-share')});
     if(!window.__x5dB){window.__x5dB=1;bc(n>=2?'daily-repeat':'daily')}}  // 비콘은 페이지당 한 번(다른 날짜로 다시 뽑아도 안 셈)
   function start(){var out=document.getElementById('out');if(!out)return;new MutationObserver(build).observe(out,{childList:true,attributes:true,attributeFilter:['hidden']});build()}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();

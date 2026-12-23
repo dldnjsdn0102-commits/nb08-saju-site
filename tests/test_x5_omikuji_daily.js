@@ -11,6 +11,8 @@ for(const [path,lang] of [['/x/5-omikuji/','ja'],['/x/5-omikuji/en/','en']]){
  const c=await p.evaluate(()=>{const x=document.getElementById('x5d');const st=document.querySelector('.stage');const a=document.getElementById('x5d-a');
   const small=[...x.querySelectorAll('h2,p,a,b,small')].filter(e=>e.textContent.trim()&&parseFloat(getComputedStyle(e).fontSize)<16).length;
   return{after:st.nextElementSibling===x,small,ah:a.getBoundingClientRect().height,href:a.getAttribute('href'),sw:document.documentElement.scrollWidth,txt:x.innerText,n:document.querySelectorAll('#x5d').length}});
+ const sh=await p.evaluate(()=>{const a=document.getElementById('x5d-s');const r=a.getBoundingClientRect();return{h:a.href,ht:r.height}});const su=new URL(sh.h);
+ ok(sh.ht>=44&&(lang==='ja'?/line\.me/.test(su.host):su.host==='www.threads.net'),lang+' 한마디 공유 '+sh.h);ok(new URL(su.searchParams.get('url')).searchParams.get('ref')===(lang==='ja'?'x5_omikuji_dl':'x5_omikuji_en_dl'),lang+' 한마디 공유 ref');
  ok(c.after,lang+' 위치');ok(c.small===0,lang+' 16px 미만 '+c.small);ok(c.ah>=44,lang+' 링크 높이 '+c.ah);ok(c.sw<=390,lang+' 가로 '+c.sw);ok(c.n===1,lang+' 상자 수');
  ok(/(2日続けて|2 days in a row)/.test(c.txt),lang+' 연속 2일');ok(c.href===(lang==='ja'?'/ja/today/?ref=x5_omikuji_daily':'/today/?ref=x5_omikuji_en_daily'),lang+' href');
  // 다시 뽑기 → 다른 날짜로 다시 결과: 상자 1개, 내용 갱신
