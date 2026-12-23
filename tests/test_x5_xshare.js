@@ -1,0 +1,18 @@
+// 세일즈 실험 5 — 일본어 omikuji·valentine 결과에 X(旧Twitter) 포스트 버튼: 주소·ref·해시태그, 공개 글에 이름·초대값(p,n) 없음, 44px, 390px, pageerror 0
+const {chromium}=require('playwright');const B=process.env.BASE||'http://localhost:8767';
+(async()=>{const b=await chromium.launch();let fail=0;const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)fail++};const errs=[];
+for(const [u,ref,tag,fill] of [['/x/5-omikuji/?ref=t','x5_omikuji_x','サジュおみくじ',async p=>{for(let i=0;i<3&&!(await p.isVisible('#xpost'));i++){await p.click('#go');await p.waitForTimeout(600)}}],
+ ['/x/5-valentine/ja/?ref=t','x5_val_ja_x','相性診断',async p=>{await p.fill('#n1','さくら');await p.fill('#b1','1993-03-08');await p.fill('#n2','はると');await p.fill('#b2','1992-11-20');for(let i=0;i<3&&!(await p.isVisible('#xpost'));i++){await p.click('#go');await p.waitForTimeout(600)}}]]){
+ const p=await b.newPage({viewport:{width:390,height:844},locale:'ja-JP'});p.on('pageerror',e=>errs.push(u+' '+e.message));
+ await p.route(/sajudelo\.com\/v\.js|workers\.dev/,r=>r.fulfill({status:200,body:''}));
+ await p.goto(B+u);await fill(p);await p.waitForTimeout(500);
+ const r=await p.evaluate(()=>{const x=document.getElementById('xpost');if(!x)return null;const bb=x.getBoundingClientRect();return{h:x.href,ht:bb.height,vis:!!x.offsetParent,fs:parseFloat(getComputedStyle(x).fontSize),sw:document.documentElement.scrollWidth,t:x.textContent}});
+ ok(r&&r.vis,u+' 버튼 보임 '+(r&&r.t));if(!r){await p.close();continue}
+ const U=new URL(r.h),text=U.searchParams.get('text'),url=new URL(U.searchParams.get('url'));
+ ok(U.hostname==='x.com'&&U.pathname==='/intent/post',u+' x.com/intent/post');
+ ok(url.searchParams.get('ref')===ref&&!url.searchParams.has('p')&&!url.searchParams.has('n'),u+' url ref='+ref+' 초대값 없음 '+url.search);
+ ok(U.searchParams.get('hashtags').split(',').includes(tag),u+' 해시태그 '+U.searchParams.get('hashtags'));
+ ok(!/さくら|はると/.test(text),u+' 글에 이름 없음: '+text);
+ ok(r.ht>=44&&r.fs>=16&&r.sw<=390,u+` 높이 ${r.ht} 글자 ${r.fs} 폭 ${r.sw}`);
+ await p.screenshot({path:'/tmp/claude-0/w/xshare'+(u.includes('omikuji')?'-omi':'-val')+'.png',fullPage:true});await p.close()}
+ok(!errs.length,'pageerror 0 '+(errs[0]||''));await b.close();console.log(fail?'FAILED':'ALL PASS');process.exit(fail?1:0)})();
