@@ -74,10 +74,12 @@ a{color:#ffb8ad}
 <button class="btn gh" id="solo" type="button" style="margin-top:12px">お相手の生年月日がわからない — 診断を送る</button>
 <p class="toast" id="t0"></p>
 <div id="out" hidden style="margin-top:22px"></div>
-<footer><a href="/ja/order.html?ref=x5_val_ja#year">2027年の年運（有料）</a> · <a href="/ja/order.html?ref=x5_val_ja#spouse">未来のパートナー</a> · <a href="/ja/today/?ref=x5_val_ja">今日の運勢（無料）</a> · <a href="/ja/tokushoho/">特定商取引法に基づく表記</a> · <a href="/policy.html">プライバシー</a><br>楽しみとふり返りのための四柱推命の診断です。おふたりの関係のゆくえを予言・保証するものではありません。<br>DELO（デロ）· 韓国四柱推命 Red Thread · <a href="mailto:help@deloshop.co.kr">help@deloshop.co.kr</a></footer>
+<footer><a href="/ja/order.html?ref=x5_val_ja#year">2027年の年運（有料）</a> · <a href="/ja/order.html?ref=x5_val_ja#spouse">未来のパートナー</a> · <a href="/ja/today/?ref=x5_val_ja">今日の運勢（無料）</a> · <a href="/ja/tokushoho/">特定商取引法に基づく表記</a> · <a href="/policy.html">プライバシー</a><br>楽しみとふり返りのための四柱推命の診断です。おふたりの関係のゆくえを予言・保証するものではありません。<br>DELO（デロ）· 韓国四柱推命 Red Thread · <a href="mailto:deloshopdelo@gmail.com">deloshopdelo@gmail.com</a></footer>
 </div>
 <script src="/today/t-engine.js"></script><script src="https://sajudelo.com/v.js" defer></script>
 <script>
+// 일본어 주문서(ja/order.html)와 같은 가격 그룹(nb08jaab)으로 年運 가격 표시
+const JAP=(()=>{let v='';try{v=(new URLSearchParams(location.search).get('p')||'').toLowerCase();if(v!=='a'&&v!=='b')v=localStorage.getItem('nb08jaab')||'';if(v!=='a'&&v!=='b')v=Math.random()<.5?'a':'b';localStorage.setItem('nb08jaab',v)}catch(e){v=v==='b'?'b':'a'}return v==='b'?'¥1,480':'¥1,980'})();
 const $=id=>document.getElementById(id);
 const ST='甲乙丙丁戊己庚辛壬癸',BR='子丑寅卯辰巳午未申酉戌亥',SK=['甲（木）','乙（木）','丙（火）','丁（火）','戊（土）','己（土）','庚（金）','辛（金）','壬（水）','癸（水）'],BK=['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
 const EL=['木','火','土','金','水'],EM=['🌳','🔥','⛰️','⚔️','🌊'];
@@ -137,8 +139,8 @@ function show(A,B,na,nb){const R=chemi(A,B);
  '<li class="lk"><b>話し方</b><span>お相手が安心する言い方と、避けたい言い方</span></li>'+
  '<li class="lk"><b>2027年</b><span>恋が動きやすい月と、ゆっくり進みたい月</span></li></ul></div>'+
  '<p class="fine">この無料スコアは、ふたりの日柱（生まれた日の干支）と生まれ年の支だけで出しています。有料の鑑定は生まれた時刻と場所も使い、八字すべてと2027年の月ごとの流れまで読みます。</p>'+
- '<div class="offer"><h2>2027年、あなたの恋が動く月</h2><p>バレンタインのあとも続く一年を、あなたの命式から月ごとに。恋愛・仕事・お金の流れと、動くといい月・休むといい月がわかります。</p><ul><li>あなたの八字と五行のバランス</li><li>2027年（丁未）の12か月の流れ</li><li>メールでお届け · 価格は次の画面に表示（¥1,980以下）</li></ul>'+
- '<a class="btn" id="buy" href="/ja/order.html?ref='+ref()+'#year">2027年の年運を見る</a>'+
+ '<div class="offer"><h2>2027年、あなたの恋が動く月</h2><p>バレンタインのあとも続く一年を、あなたの命式から月ごとに。恋愛・仕事・お金の流れと、動くといい月・休むといい月がわかります。</p><ul><li>あなたの八字と五行のバランス</li><li>2027年（丁未）の12か月の流れ</li><li>メールでお届け · '+JAP+'</li></ul>'+
+ '<a class="btn" id="buy" href="/ja/order.html?ref='+ref()+'#year">2027年の年運を見る · '+JAP+'</a>'+
  '<p style="margin:12px 0 0;font-size:16px">まだ出会う前の人を知りたいなら → <a id="buy2" href="/ja/order.html?ref='+ref()+'#spouse">未来のパートナー（¥1,980）</a></p></div>'+
  '<div class="row2"><button class="btn gh" id="sh" type="button">'+(INV?'結果をシェアする':'お相手に送る')+'</button><button class="btn gh" id="again" type="button">ほかの人とも試す</button></div><p class="toast" id="tt"></p>';
  $('out').hidden=false;$('out').scrollIntoView({behavior:'smooth',block:'start'});beacon('/x/5-valentine/ja/preview');

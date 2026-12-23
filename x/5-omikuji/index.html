@@ -68,6 +68,8 @@ a{color:#ffb8ad}
 </div>
 <script src="/today/t-engine.js"></script><script src="https://sajudelo.com/v.js" defer></script>
 <script>
+// 일본어 주문서(ja/order.html)와 같은 가격 그룹(nb08jaab)으로 年運 가격 표시
+const JAP=(()=>{let v='';try{v=(new URLSearchParams(location.search).get('p')||'').toLowerCase();if(v!=='a'&&v!=='b')v=localStorage.getItem('nb08jaab')||'';if(v!=='a'&&v!=='b')v=Math.random()<.5?'a':'b';localStorage.setItem('nb08jaab',v)}catch(e){v=v==='b'?'b':'a'}return v==='b'?'¥1,480':'¥1,980'})();
 const $=id=>document.getElementById(id);
 const ST='甲乙丙丁戊己庚辛壬癸',BR='子丑寅卯辰巳午未申酉戌亥',ELJ=['木','木','火','火','土','土','金','金','水','水'];
 const RD=['きのえ','きのと','ひのえ','ひのと','つちのえ','つちのと','かのえ','かのと','みずのえ','みずのと'];
@@ -114,8 +116,8 @@ function show(R){const G=GOD[R.g],me=ST[R.ds]+'（'+RD[R.ds]+'・'+ELJ[R.ds]+'�
  '<li class="lk"><b>金運</b><span>入る月と出ていく月の差が大きいので、春までに準備を</span></li>'+
  '<li class="lk"><b>月ごと</b><span>一月から十二月まで、強い月と慎重にしたい月</span></li></ul></div></div>'+
  '<p class="fine">無料のおみくじは、生まれた日の干支（日柱）と2027年の干支だけで引いたものです。有料の年運鑑定では、年・月・日（・時）の命式全体と、月ごとの巡りまで読みます。</p>'+
- '<div class="offer"><h2>2027年の年運（有料鑑定）</h2><p>このおみくじが十二か月でどう広がるか、あなたの命式に合わせて書きます。</p><ul><li>月ごとの流れ、動きやすい月・慎重にしたい月</li><li>仕事・お金・恋愛の巡り</li><li>ふつう1時間ほどでメールに届きます（価格はご注文ページに表示）</li></ul>'+
- '<a class="btn" id="buy" href="/ja/order.html?ref='+ref()+'#year">十二か月の流れを読む</a></div>'+
+ '<div class="offer"><h2>2027年の年運（有料鑑定）</h2><p>このおみくじが十二か月でどう広がるか、あなたの命式に合わせて書きます。</p><ul><li>月ごとの流れ、動きやすい月・慎重にしたい月</li><li>仕事・お金・恋愛の巡り</li><li>ふつう1時間ほどでメールに届きます · '+JAP+'</li></ul>'+
+ '<a class="btn" id="buy" href="/ja/order.html?ref='+ref()+'#year">十二か月の流れを読む · '+JAP+'</a></div>'+
  '<div class="row2"><button class="btn gh" id="sh" type="button">友だちにも送る</button><button class="btn gh" id="again" type="button">別の日付で引く</button></div><p class="toast" id="tt"></p>';
  $('out').hidden=false;$('out').scrollIntoView({behavior:'smooth',block:'start'});beacon('/x/5-omikuji/preview');
  $('buy').addEventListener('click',()=>beacon('/x/5-omikuji/cta'));
