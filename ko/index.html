@@ -123,7 +123,7 @@ e=G('ag');if(e&&!e.checked)return false;
 v=['m1','m2','m3','m4'].map(function(k){var x=G(k);return x?x.value:''}).filter(Boolean).length;if(v&&v<4)return false;
 return true}
 function show(lines){if(!box){box=document.createElement('div');box.id='kd1msg';box.setAttribute('role','alert');box.style.cssText='margin:14px 0;padding:14px 16px;border:2px solid #e0a040;border-radius:12px;background:rgba(224,160,64,.12);color:inherit;font-size:16px;line-height:1.6';var g=G('go');(g&&g.parentNode?g.parentNode:f).insertBefore(box,g&&g.parentNode?g:null)}
-box.innerHTML='<b>결제 전에 확인해 주세요</b><br>'+lines.join('<br>')+'<br>맞으면 <b>버튼을 한 번 더</b> 눌러 주세요.';box.hidden=false;try{box.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}}
+box.innerHTML='<b>결제 전에 확인해 주세요</b><br>'+lines.join('<br>')+'<br>맞으면 <b>버튼을 한 번 더</b> 눌러 주세요.';[].forEach.call(f.querySelectorAll('.err'),function(e){e.hidden=true});box.hidden=false;try{box.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}}
 document.addEventListener('submit',function(ev){if(ev.target!==f||asked)return;if(!ready())return;
 var two=G('bd2'),L=[];
 [['bd','bt','bu',''],['bd2','bt2','bu2','상대 ']].forEach(function(p){var d=G(p[0]);if(!d||!d.value)return;
