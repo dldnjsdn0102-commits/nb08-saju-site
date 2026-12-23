@@ -58,6 +58,7 @@ a{color:#ffb8ad}
 <p class="kick">붉은실 · 2027 정미년</p>
 <h1>2027년,<br>내 사주의 한 글자는?</h1>
 <p class="lead">정미년(丁未年)의 기운이 내 사주에 어떤 주제로 닿는지, 생일만 넣으면 여기서 바로 무료로 보여 드려요.</p>
+<script>window.FSN=['비견','겁재','식신','상관','편재','정재','편관','정관','편인','정인'];window.FS=null;try{const q=new URLSearchParams(location.search),f=q.get('fs');if(/^\d$/.test(f||''))window.FS=+f;if(q.get('ref')==='x1_yearko_r'&&FS!=null)document.write('<p class="hint" style="color:var(--gold);margin:-6px 0 16px">'+'친구의 2027 한 글자는 「'+FSN[FS]+'」. 생일을 넣고 내 글자와 맞대 보세요.'+'</p>')}catch(e){}</script>
 <div class="f"><label for="bd">생년월일 (양력)</label><input id="bd" type="date" min="1930-01-01" max="2012-12-31" value="1995-01-01"><div class="err" id="e-bd" hidden></div></div>
 <div class="f"><label for="bt">태어난 시각 (몰라도 돼요)</label><input id="bt" type="time" value=""><p class="hint">비워 두면 낮 12시로 봐요. 밤 11시~자정 사이에 태어났다면 꼭 넣어 주세요.</p></div>
 <div class="f"><span class="lb">성별</span><div class="seg"><label><input type="radio" name="g" value="F" checked> 여성</label><label><input type="radio" name="g" value="M"> 남성</label></div></div>
@@ -105,7 +106,7 @@ $('go').addEventListener('click',()=>{const e=$('e-bd');e.hidden=true;let R=null
  $('out').innerHTML='<div class="stage"><div class="card3"><p class="yr">丁未 · 2027 정미년</p><div class="big"><span class="hz">'+G[0]+'</span></div>'+
  '<p class="kw">'+G[1]+'</p><p class="sg">올해의 십성 · '+R.g+'</p><p class="dsc">'+G[2]+'</p>'+
  '<ul class="hl"><li>내 일간 <b>'+me+'</b> '+EL[R.ds]+' — 정미년의 천간 <b>정(丁) 화</b>가 나에게 <b>'+R.g+'</b>로 닿아요.</li>'+
- '<li class="lk">🔒 1월~12월 흐름 · 움직이기 좋은 달과 쉬어 갈 달</li><li class="lk">🔒 연애·재물·일 — 올해 각각 언제 열리는지</li><li class="lk">🔒 지금 대운 속에서 2027년이 놓인 자리</li></ul></div></div>'+
+ (FS==null?'':'<li>🤝 '+(FS==null?'':(FSN[FS]===R.g?'친구와 같은 <b>'+R.g+'</b> — 올해 같은 숙제를 받은 사이예요.':'친구는 <b>'+FSN[FS]+'</b>, 나는 <b>'+R.g+'</b> — 서로 다른 힘으로 한 해를 채우는 조합이에요.'))+'</li>')+'<li class="lk">🔒 1월~12월 흐름 · 움직이기 좋은 달과 쉬어 갈 달</li><li class="lk">🔒 연애·재물·일 — 올해 각각 언제 열리는지</li><li class="lk">🔒 지금 대운 속에서 2027년이 놓인 자리</li></ul></div></div>'+
  '<p class="fine">무료 한 글자는 태어난 날의 천간(일간)과 2027년 천간만 본 거예요. 신년운세는 태어난 시각·곳까지 여덟 글자 전체와 정미년의 미(未)·월운을 함께 읽어요.</p>'+
  '<div class="offer"><div class="pr"><span>2027 신년운세</span><span>9,900원</span></div><p>이 한 글자가 열두 달 동안 어떻게 펼쳐지는지, 내 사주에 맞춰 써 드려요.</p><ul><li>월별 흐름과 움직이기 좋은 달·조심할 달</li><li>연애·재물·일 흐름, 대운 속 올해의 자리</li><li>결제 후 1시간 안에 이메일로 도착</li></ul>'+
  '<a class="btn" id="buy" href="/ko/year/?ref=x1_yearko">열두 달 전부 열기 · 9,900원</a></div>'+
@@ -116,7 +117,7 @@ $('go').addEventListener('click',()=>{const e=$('e-bd');e.hidden=true;let R=null
   try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:'2027년 내 사주의 한 글자는 「'+G[1]+'」래. 너는? '+location.origin+'/x/1-year-ko/?ref=x1_yearko_r'});return}}catch(e){return}
   const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='my-2027-hanja.png';document.body.appendChild(a);a.click();a.remove();$('tt').textContent='이미지를 저장했어요. 스토리나 단톡방에 올려 보세요.'},'image/png')});
  $('again').addEventListener('click',()=>{$('out').hidden=true;window.scrollTo({top:0,behavior:'smooth'});$('bd').focus()});
- $('sh').addEventListener('click',async()=>{const url=location.origin+'/x/1-year-ko/?ref=x1_yearko_r',txt='2027년 내 사주의 한 글자는 \u300c'+G[1]+'\u300d래. 너는? 생일만 넣으면 무료 →';beacon('/share/x1-year-ko');
+ $('sh').addEventListener('click',async()=>{const url=location.origin+'/x/1-year-ko/?ref=x1_yearko_r'+'&fs='+FSN.indexOf(R.g),txt='2027년 내 사주의 한 글자는 \u300c'+G[1]+'\u300d래. 너는? 생일만 넣으면 무료 →';beacon('/share/x1-year-ko');
   try{if(navigator.share){await navigator.share({title:'2027 내 사주의 한 글자',text:txt,url});return}}catch(e){return}
   try{await navigator.clipboard.writeText(txt+' '+url);$('tt').textContent='링크를 복사했어요. 친구에게 붙여 넣어 보내 주세요.'}catch(e){$('tt').textContent=url}});
 });
