@@ -45,6 +45,7 @@ input:focus,select:focus{outline:3px solid var(--red);outline-offset:1px}
 .fine{font-size:16px;color:#bdb19e;margin:12px 0 0}
 footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;font-size:14px;color:#a99f8f;line-height:1.7}
 a{color:#ffb8ad}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.r2 .f{min-width:0}.r2 select{width:100%}
 </style></head><body><div class="in">
 <p class="kick">붉은실 · 사주 MBTI 맞대기</p>
 <div id="inv" hidden class="invite"><div class="card3"><div class="sm"><b id="inN"></b>님이 보낸 사주 MBTI</div><div class="ty" id="inT"></div><div class="nk" id="inK">너는 무슨 유형일까?</div><p class="sm" style="margin:10px 0 0">생일만 넣으면 무료로 나와요. 둘이 어떤 조합인지도 바로 보여 드려요.</p></div></div>
@@ -53,8 +54,8 @@ a{color:#ffb8ad}
 <div class="f"><label for="nm">이름(닉네임도 돼요)</label><input id="nm" maxlength="12" autocomplete="nickname" placeholder="예: 지민"><div class="err" id="e-nm" hidden></div></div>
 <div class="f"><label for="bd">생년월일 (양력)</label><input id="bd" type="date" min="1930-01-01" max="2012-12-31" value="1995-01-01"><div class="err" id="e-bd" hidden></div></div>
 <div class="f"><label for="bt">태어난 시각</label><input id="bt" type="time" value="12:00"><label class="chk"><input type="checkbox" id="bu"> 시각을 몰라요</label><p class="hint">몰라도 괜찮아요. 세 기둥으로 읽어 드려요.</p></div>
-<div class="f"><label for="bp">태어난 곳</label><select id="bp"><option value="">골라 주세요</option><option value="126.98">서울</option><option value="129.08">부산</option><option value="128.6">대구</option><option value="126.71">인천</option><option value="126.85">광주</option><option value="127.38">대전</option><option value="129.31">울산</option><option value="127.29">세종</option><option value="127.01">경기</option><option value="127.73">강원</option><option value="127.49">충북</option><option value="126.8">충남</option><option value="127.15">전북</option><option value="126.46">전남</option><option value="128.73">경북</option><option value="128.69">경남</option><option value="126.53">제주</option><option value="x">해외</option></select><div class="err" id="e-bp" hidden></div></div>
-<div class="f"><label for="sx">성별</label><select id="sx"><option value="F">여성</option><option value="M">남성</option></select></div>
+<div class="r2"><div class="f"><label for="bp">태어난 곳</label><select id="bp"><option value="">골라 주세요</option><option value="126.98">서울</option><option value="129.08">부산</option><option value="128.6">대구</option><option value="126.71">인천</option><option value="126.85">광주</option><option value="127.38">대전</option><option value="129.31">울산</option><option value="127.29">세종</option><option value="127.01">경기</option><option value="127.73">강원</option><option value="127.49">충북</option><option value="126.8">충남</option><option value="127.15">전북</option><option value="126.46">전남</option><option value="128.73">경북</option><option value="128.69">경남</option><option value="126.53">제주</option><option value="x">해외</option></select><div class="err" id="e-bp" hidden></div></div>
+<div class="f"><label for="sx">성별</label><select id="sx"><option value="F">여성</option><option value="M">남성</option></select></div></div>
 <button class="btn" id="pvb" type="button">무료로 내 사주 MBTI 보기</button>
 <p class="hint">입력한 생일은 이 화면에서만 계산하고 어디에도 보내지 않아요. 친구에게 가는 링크에는 이름과 유형 네 글자만 담겨요.</p>
 <div id="pv" hidden style="margin-top:22px"></div>
@@ -70,7 +71,7 @@ const FN=FROM?(Q.get('n')||'친구').replace(/[<>&"'|~^]/g,'').slice(0,12)||'친
 const REF=(Q.get('ref')||Q.get('utm_source')||(FROM?'x1_mbtipair_r':'x1_mbtipair')).toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,40);
 const beacon=p=>{try{const V='https://delo-reading.deloshopdelo.workers.dev/v?h='+encodeURIComponent(location.hostname)+'&p='+encodeURIComponent(p)+'&r='+encodeURIComponent(document.referrer||'')+'&u='+encodeURIComponent(REF);navigator.sendBeacon?navigator.sendBeacon(V):(new Image().src=V)}catch(e){}};
 const toast=m=>{const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2200)};
-if(FROM){$('inv').hidden=false;$('inN').textContent=FN;$('inT').textContent=FROM;$('h1').innerHTML='너의 사주 MBTI는?<br>'+esc(FN)+'님과 맞대 보기';$('lead').textContent='생년월일을 넣으면 사주가 말하는 네 유형이 무료로 나오고, '+FN+'님('+FROM+')과 어떤 조합인지 바로 보여 드려요.';beacon('/x/1-mbti-pair/recv')}
+if(FROM){$('inv').hidden=false;$('inN').textContent=FN;$('inT').textContent=FROM;$('h1').innerHTML=esc(FN)+'님과 맞대 보기';$('h1').style.fontSize='24px';$('lead').hidden=true;document.querySelector('#bt').closest('.f').querySelector('.hint').textContent='모르면 체크만 하세요. 결과는 바로 나와요.';beacon('/x/1-mbti-pair/recv')}
 $('bu').addEventListener('change',e=>{$('bt').disabled=e.target.checked});
 const er=(id,m)=>{const e=$(id);e.textContent=m||'';e.hidden=!m};
 function readIn(){['e-nm','e-bd','e-bp'].forEach(i=>er(i));const nm=$('nm').value.trim().replace(/[<>&"'|~^]/g,''),bd=$('bd').value,bp=$('bp').value;let bad=null;
@@ -102,4 +103,4 @@ $('pvb').addEventListener('click',()=>{const I=readIn();if(!I)return;let R;try{R
  h+='<ul class="lock"><li>나머지 세 축(S/N·T/F·J/P)의 사주 근거</li><li>강점 3가지·조심할 점 2가지, 일·돈·사랑 습관</li><li>잘 맞는 유형·부딪히는 유형이 왜 그런지</li><li>2027년 내 유형이 자라는 방향</li></ul><p class="fine">전체 결과 페이지에서 생일을 한 번 더 넣으면 결제 후 이메일로 받아요.</p>';
  $('pv').innerHTML=h;$('pv').hidden=false;$('shb').addEventListener('click',share);$('buy').addEventListener('click',()=>beacon('/out/ko-mbti-x1'));
  beacon(FROM?'/x/1-mbti-pair/recv-preview':'/x/1-mbti-pair/preview');$('pv').scrollIntoView({behavior:'smooth',block:'start'})});
-</script></body></html>
+</script><script>/*x1sample*/(function(){var b=document.getElementById('bd'),t=0,w=0;if(!b)return;var D=b.value;b.addEventListener('input',function(){t=1});b.addEventListener('change',function(){t=1});document.addEventListener('click',function(ev){var g=ev.target.closest&&ev.target.closest('#go,#pvb');if(!g||t||w||b.value!==D)return;w=1;ev.stopImmediatePropagation();ev.preventDefault();var e=document.getElementById('e-bd');if(e){e.textContent='견본 날짜(1995년 1월 1일) 그대로예요. 내 생일로 바꿔 주세요. 정말 이 날이면 한 번 더 눌러 주세요.';e.hidden=false}try{b.focus();b.scrollIntoView({block:'center'})}catch(x){}},true)})();</script></body></html>
