@@ -9,7 +9,7 @@ const res=await p.evaluate(()=>{const out=[];for(let i=0;i<200;i++){const y=1960
  const v=y+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0');const R=OM.calc(v,i%9===0);out.push(R?[R.gr,R.g,R.r[1]]:null)}return out});
 res.forEach(r=>{if(!r){bad++;return}dist[r[0]]=(dist[r[0]]||0)+1;gods[r[1]]=(gods[r[1]]||0)+1;rels[r[2]]=(rels[r[2]]||0)+1});
 console.log('grade',JSON.stringify(dist),'god',JSON.stringify(gods),'rel',JSON.stringify(rels),'bad',bad);
-await p.click('#go');await p.waitForTimeout(1500);
+for(let i=0;i<3&&!(await p.$('#buy'));i++){await p.click('#go');await p.waitForTimeout(500)} await p.waitForTimeout(1500); // 견본 날짜 알림 뒤 다시 누르기
 const chk=await p.evaluate(()=>{const small=[...document.querySelectorAll('p,li,span,a,button,label,small')].filter(e=>e.offsetParent&&e.textContent.trim()&&parseFloat(getComputedStyle(e).fontSize)<16).map(e=>e.className+':'+e.textContent.slice(0,15));
  const btn=[...document.querySelectorAll('.btn')].filter(e=>e.offsetParent&&e.getBoundingClientRect().height<44).length;
  return{small,btn,sw:document.documentElement.scrollWidth,buy:document.getElementById('buy').getAttribute('href'),gr:document.querySelector('.gr').textContent}});
