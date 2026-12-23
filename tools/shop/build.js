@@ -110,13 +110,23 @@ function replaceBlock(html, block, fallback) {
   return out;
 }
 const HEAD = '<link rel="stylesheet" href="/shop/shop.css"><script src="/shop/shop.js" defer></script>';
+
+// 12/24 보드 853: 세 언어 홈이 서로 가리키게(en·ja·ko·x-default) — 빌드를 다시 돌려도 유지, 이미 있으면 그대로
+const ALT = { en: 'https://sajudelo.com/', ja: 'https://sajudelo.com/ja/', ko: 'https://sajudelo.com/ko/shop/', 'x-default': 'https://sajudelo.com/' };
+function ensureAlt(h) {
+  const miss = Object.keys(ALT).filter(l => !new RegExp('hreflang="' + l + '"').test(h));
+  if (!miss.length) return h;
+  const tags = miss.map(l => `<link rel="alternate" hreflang="${l}" href="${ALT[l]}">`).join('');
+  const m = h.match(/<link rel="alternate" hreflang="[^"]+" href="[^"]*">(?![\s\S]*<link rel="alternate" hreflang)/);
+  return m ? h.replace(m[0], m[0] + tags) : h.replace(/(<link rel="canonical"[^>]*>)/, '$1' + tags);
+}
 const addHead = h => h.includes('/shop/shop.css') ? h : h.replace('</head>', HEAD + '</head>');
 
 // 1) 한국어 /ko/shop/
 const ko = `<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>붉은실 사주 상점 — 연애·궁합·신년운세·미래 배우자 한눈에</title>
 <meta name="description" content="붉은실의 사주 풀이를 한곳에서. 미래 배우자·연애운·궁합·2027 신년운세·사주 MBTI. 오늘의 운세와 사주 MBTI 유형은 무료로 바로 해 볼 수 있어요.">
-<link rel="canonical" href="https://sajudelo.com/ko/shop/"><link rel="alternate" hreflang="ko" href="https://sajudelo.com/ko/shop/"><link rel="alternate" hreflang="en" href="https://sajudelo.com/"><link rel="alternate" hreflang="ja" href="https://sajudelo.com/ja/">
+<link rel="canonical" href="https://sajudelo.com/ko/shop/"><link rel="alternate" hreflang="ko" href="https://sajudelo.com/ko/shop/"><link rel="alternate" hreflang="en" href="https://sajudelo.com/"><link rel="alternate" hreflang="ja" href="https://sajudelo.com/ja/"><link rel="alternate" hreflang="x-default" href="https://sajudelo.com/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website"><meta property="og:url" content="https://sajudelo.com/ko/shop/"><meta property="og:title" content="붉은실 사주 상점 — 궁금한 것 하나만 고르세요"><meta property="og:description" content="미래 배우자·연애운·궁합·2027 신년운세·사주 MBTI. 오늘의 운세는 무료."><meta property="og:image" content="https://sajudelo.com/shop/og-ko.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700;800&family=Noto+Serif+KR:wght@600&family=Manrope:wght@600;700;800&display=swap">
@@ -135,11 +145,13 @@ fs.writeFileSync(path.join(ROOT, 'ko/shop/index.html'), ko);
 const enP = path.join(ROOT, 'index.html');
 let en = fs.readFileSync(enP, 'utf8');
 en = replaceBlock(en, section('en', { id: 'readings' }), h => h.replace(/<section class="band" id="readings">[\s\S]*?<\/section>/, () => section('en', { id: 'readings' })));
-fs.writeFileSync(enP, addHead(en));
+fs.writeFileSync(enP, ensureAlt(addHead(en)));
 
 // 3) 일본어 /ja/: 머리 바로 아래에 매대, 기존 내용은 그 아래
 const jaP = path.join(ROOT, 'ja/index.html');
 let ja = fs.readFileSync(jaP, 'utf8');
 ja = replaceBlock(ja, section('ja', { id: 'shop' }), h => h.replace('</header>\n<main class="wrap">', () => '</header>\n' + section('ja', { id: 'shop' }) + '\n<main class="wrap">'));
-fs.writeFileSync(jaP, addHead(ja));
+// 12/24 보드 853 ④: /ja/에서는 Noto Serif KR(언어 버튼 '한국어' 한 단어에 아이폰 491KB)을 받지 않음 — 일본어 제목은 Noto Serif JP로
+ja = ja.replace('&family=Noto+Serif+KR:wght@600', '');
+fs.writeFileSync(jaP, ensureAlt(addHead(ja)));
 console.log('ok: ko/shop/index.html, index.html#readings, ja/index.html#shop');
