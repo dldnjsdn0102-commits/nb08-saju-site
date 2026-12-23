@@ -31,7 +31,7 @@ a{color:#ffb8ad}
 <script>(async()=>{const q=new URLSearchParams(location.search);const W='https://maeumscore-pay.deloshopdelo.workers.dev/pay/status?o=';
 const o=q.get('o')||(()=>{try{return localStorage.getItem('rt_ko_o')||localStorage.getItem('sp_ko_o')}catch(e){return null}})();
 try{if(q.get('o'))localStorage.setItem('rt_ko_o',q.get('o'))}catch(e){}
-const N={spouse_ko:'미래 배우자 사주',year_ko:'2027 신년운세',bundle_ko:'미래 배우자 + 2027 신년운세',love_ko:'연애운',mbti_ko:'사주 MBTI',compat_ko:'궁합',wealth_ko:'재물운',career_ko:'직업운',business_ko:'사업운'};
+const N={spouse_ko:'미래 배우자 사주',year_ko:'2027 신년운세',bundle_ko:'미래 배우자 + 2027 신년운세',love_ko:'연애운',mbti_ko:'사주 MBTI',compat_ko:'궁합',wealth_ko:'재물운',career_ko:'직업운',business_ko:'사업운',akyeon_ko:'흑선의 인연 장부',everything_ko:'전체 운세 묶음'};
 const $=i=>document.getElementById(i),st=async()=>{try{return await (await fetch(W+encodeURIComponent(o),{cache:'no-store'})).json()}catch(e){return null}},nap=t=>new Promise(r=>setTimeout(r,t));
 // 12/18 카드 412 ①: 결제 확인 → '만드는 중' → 완성 링크가 오면 '바로 열기'(메일은 그대로 감)
 const done=l=>{$('h').textContent='리포트가 완성됐어요!';$('p').textContent='아래 버튼으로 바로 열어 보세요. 같은 링크를 이메일로도 보냈어요.';$('w').hidden=true;$('ga').href=l;$('go').hidden=false};
