@@ -141,7 +141,7 @@ async function x5chemiShare(o,tt){const c=x5chemiCard(o);c.toBlob(async bl=>{if(
  const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=o.file;document.body.appendChild(a);a.click();a.remove();tt.textContent=o.saved},'image/png')}
 window.CH={pil,chemi,stemRel,brRel};
 function ref(){const q=new URLSearchParams(location.search);return (window.DREF||q.get('ref')||'x5_chemi').replace(/[^a-z0-9_-]/gi,'').slice(0,40)}
-function beacon(p){try{const q=new URLSearchParams(location.search);const u='https://delo-reading.deloshopdelo.workers.dev/v?h='+encodeURIComponent(location.hostname)+'&p='+encodeURIComponent(p)+'&r='+encodeURIComponent(document.referrer||'')+'&u='+encodeURIComponent(window.DREF||q.get('ref')||'x5_chemi');navigator.sendBeacon?navigator.sendBeacon(u):(new Image().src=u)}catch(e){}}
+function beacon(p){try{const q=new URLSearchParams(location.search);const u='https://delo-reading.deloshopdelo.workers.dev/v?'+(navigator.webdriver?'w=1&':'')+'h='+encodeURIComponent(location.hostname)+'&p='+encodeURIComponent(p)+'&r='+encodeURIComponent(document.referrer||'')+'&u='+encodeURIComponent(window.DREF||q.get('ref')||'x5_chemi');navigator.sendBeacon?navigator.sendBeacon(u):(new Image().src=u)}catch(e){}}
 /* 초대 링크로 들어온 경우: 보낸 사람의 일주·띠만(생년월일 아님) */
 let INV=null;(function(){const q=new URLSearchParams(location.search);const p=parseInt(q.get('p'),10),y=parseInt(q.get('y'),10);
  if(p>=0&&p<120&&y>=0&&y<12){const s=Math.floor(p/12),b=p%12;if(s%2===b%2){INV={s,b,yb:y,n:esc(q.get('n'))||'친구'};

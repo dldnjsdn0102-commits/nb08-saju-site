@@ -144,7 +144,7 @@ async function x5chemiShare(o,tt){const c=x5chemiCard(o);c.toBlob(async bl=>{if(
  const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=o.file;document.body.appendChild(a);a.click();a.remove();tt.textContent=o.saved},'image/png')}
 window.CH={pil,chemi,stemRel,brRel};
 function ref(){const q=new URLSearchParams(location.search);return (window.DREF||q.get('ref')||'x5_val_ja').replace(/[^a-z0-9_-]/gi,'').slice(0,40)}
-function beacon(p){try{const q=new URLSearchParams(location.search);const u='https://delo-reading.deloshopdelo.workers.dev/v?h='+encodeURIComponent(location.hostname)+'&p='+encodeURIComponent(p)+'&r='+encodeURIComponent(document.referrer||'')+'&u='+encodeURIComponent(window.DREF||q.get('ref')||'x5_val_ja');navigator.sendBeacon?navigator.sendBeacon(u):(new Image().src=u)}catch(e){}}
+function beacon(p){try{const q=new URLSearchParams(location.search);const u='https://delo-reading.deloshopdelo.workers.dev/v?'+(navigator.webdriver?'w=1&':'')+'h='+encodeURIComponent(location.hostname)+'&p='+encodeURIComponent(p)+'&r='+encodeURIComponent(document.referrer||'')+'&u='+encodeURIComponent(window.DREF||q.get('ref')||'x5_val_ja');navigator.sendBeacon?navigator.sendBeacon(u):(new Image().src=u)}catch(e){}}
 /* X 포스트로 들어온 경우(p 없음): 올린 사람의 점수만 한 줄 */
 (function(){const q=new URLSearchParams(location.search);const v=q.get('s');if(q.has('p')||!/^\d{1,3}$/.test(v||''))return;const n=+v;if(n<1||n>100)return;const iv=$('inv');iv.style.display='block';iv.textContent='ポストした人のふたりは '+n+' 点でした。あなたたちは？ ふたりの生年月日を入れてみて。'})();
 /* 초대 링크로 들어온 경우: 보낸 사람의 일주·띠만(생년월일 아님) */

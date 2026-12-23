@@ -198,7 +198,7 @@ $('pv').addEventListener('submit',async e=>{e.preventDefault();const er=$('per')
  <a class="buy" href="/ja/order.html?ref=ja-spouse#spouse">14項目すべて＋ポートレート — ¥1,980</a>
  <p class="fine">${known?'':'時刻不明のため、残り3つの柱で読んでいます。'}占い・エンターテインメントとしてお楽しみください。</p>`;
  out.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
- try{const q=new URLSearchParams(location.search);navigator.sendBeacon&&navigator.sendBeacon('https://delo-reading.deloshopdelo.workers.dev/v?h='+encodeURIComponent(location.hostname)+'&p=%2Fja%2Fspouse%2Fpreview&r=&u='+encodeURIComponent(q.get('utm_source')||q.get('ref')||''))}catch(x){}
+ try{const q=new URLSearchParams(location.search);navigator.sendBeacon&&navigator.sendBeacon('https://delo-reading.deloshopdelo.workers.dev/v?'+(navigator.webdriver?'w=1&':'')+'h='+encodeURIComponent(location.hostname)+'&p=%2Fja%2Fspouse%2Fpreview&r=&u='+encodeURIComponent(q.get('utm_source')||q.get('ref')||''))}catch(x){}
 });
 }</script>
 

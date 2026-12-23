@@ -212,7 +212,7 @@ cd.onpointerleave=()=>{cd.style.transform='';};
 <script id="sh1js">/* sh1-share: share bar + beacons (NB08 A 97회차) */
 var SH1_SLUG='day-animal';var SH1_BASE='https://sajudelo.com/ja/free/';
 function sh1u(ch){return SH1_BASE+SH1_SLUG+'/?ref=share-'+ch+'-ja';}
-function sh1b(ch){try{var u='https://delo-reading.deloshopdelo.workers.dev/v?h='+encodeURIComponent(location.hostname)+'&p='+encodeURIComponent('/share/ja/'+SH1_SLUG+'/'+ch)+'&r=&u=share-'+ch+'-ja';if(navigator.sendBeacon)navigator.sendBeacon(u);else{var i=new Image();i.src=u;}}catch(e){}}
+function sh1b(ch){try{var u='https://delo-reading.deloshopdelo.workers.dev/v?'+(navigator.webdriver?'w=1&':'')+'h='+encodeURIComponent(location.hostname)+'&p='+encodeURIComponent('/share/ja/'+SH1_SLUG+'/'+ch)+'&r=&u=share-'+ch+'-ja';if(navigator.sendBeacon)navigator.sendBeacon(u);else{var i=new Image();i.src=u;}}catch(e){}}
 function sh1t(){return (typeof R!=='undefined'&&R&&R.share)?R.share:'韓国四柱推命の日柱カード。あなたは？';}
 function sh1set(){var t=sh1t();
  document.getElementById('sh-wa').href='https://wa.me/?text='+encodeURIComponent(t+' '+sh1u('wa'));

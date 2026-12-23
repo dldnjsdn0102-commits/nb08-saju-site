@@ -206,7 +206,7 @@ $('pv').addEventListener('submit',async e=>{e.preventDefault();const er=$('per')
  <a class="buy" href="/order.html#spouse">Unlock all 14 + the portrait — $14</a>
  <p class="fine">${known?'':'No birth time: we read the other three pillars. '}For reflection and fun — not a prediction.</p>`;
  out.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
- try{const q=new URLSearchParams(location.search);navigator.sendBeacon&&navigator.sendBeacon('https://delo-reading.deloshopdelo.workers.dev/v?h='+encodeURIComponent(location.hostname)+'&p=%2Fspouse%2Fpreview&r=&u='+encodeURIComponent(q.get('utm_source')||q.get('ref')||''))}catch(x){}
+ try{const q=new URLSearchParams(location.search);navigator.sendBeacon&&navigator.sendBeacon('https://delo-reading.deloshopdelo.workers.dev/v?'+(navigator.webdriver?'w=1&':'')+'h='+encodeURIComponent(location.hostname)+'&p=%2Fspouse%2Fpreview&r=&u='+encodeURIComponent(q.get('utm_source')||q.get('ref')||''))}catch(x){}
 });
 }</script>
 
