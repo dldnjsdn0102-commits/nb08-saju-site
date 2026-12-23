@@ -101,7 +101,7 @@ function brRel(x,y){
  if(has(WJ,x,y))return[2,'Quiet friction','Small hurts can pile up the closer you get — saying them out loud clears them fast.'];
  return[6,'Slow warmth','A slow-burn pairing that gets more comfortable with time.'];}
 function yRel(x,y){if(has(LH,x,y)||has(SH,x,y))return 4;if((x-y+12)%12===6)return 0;return 2}
-const TT=[[92,'Tied by the red thread'],[86,'Two sparks that keep each other warm'],[80,'Easy, best-friend chemistry'],[74,'The more you know each other, the deeper it gets'],[0,'A pair that grows each other stronger']];
+const TT=[[92,'Tied by the red thread'],[86,'Two sparks that keep each other warm'],[80,'Easy, best-friend chemistry'],[74,'The more you know each other, the deeper it gets'],[0,'A pair that makes each other stronger']];
 function pil(v){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v);if(!m||+m[1]<1930||+m[1]>2012)return null;
  const P=window.TIMING.pillars({y:+m[1],m:+m[2],d:+m[3],h:12,mi:0,tz:'UTC',lon:0,hourUnknown:true});
  const s=ST.indexOf(P.day[0]),b=BR.indexOf(P.day[1]),yb=BR.indexOf(P.year[1]);if(s<0||b<0||yb<0)return null;return{s,b,yb}}
