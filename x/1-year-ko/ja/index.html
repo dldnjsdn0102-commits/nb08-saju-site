@@ -114,7 +114,7 @@ $('go').addEventListener('click',()=>{const e=$('e-bd');e.hidden=true;const v=$(
  const url=location.origin+'/x/1-year-ko/ja/?ref=x1_yearko_ja_r'+'&fs='+FSN.indexOf(R.g),txt='2027年のわたしの通変星は「'+R.g+'」— '+G[1]+'だって。あなたは？ 生年月日だけで無料：';
  $('sh').addEventListener('click',async()=>{beacon('/share/x1-year-ko-ja');
   try{if(navigator.share){await navigator.share({title:'2027年、あなたの通変星は？',text:txt,url});return}}catch(e){return}
-  try{await navigator.clipboard.writeText(txt+' '+url);$('tt').textContent='リンクをコピーしました。友だちに貼りつけてね。'}catch(e){$('tt').textContent=url}});
+  try{await navigator.clipboard.writeText(txt+' '+url);$('tt').textContent='リンクをコピーしました。友だちに貼りつけてね。'}catch(e){const t=$('tt');t.textContent='';const a=document.createElement('span');a.textContent='長押しでコピーして、友だちに送ってね： ';const b=document.createElement('span');b.textContent=url;b.style.cssText='display:block;word-break:break-all;user-select:all;-webkit-user-select:all;color:#f4ead8;margin-top:4px';t.appendChild(a);t.appendChild(b)}});
  $('shi').addEventListener('click',()=>{beacon('/share/x1-year-ko-ja-img');jcard(G,R.g).toBlob(async bl=>{if(!bl)return;const f=new File([bl],'my-2027-star.png',{type:'image/png'});
   try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:txt+' '+url});return}}catch(e){return}
   if(window.x1Show&&x1Show(bl))return;const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='my-2027-star.png';document.body.appendChild(a);a.click();a.remove();$('tt').textContent='画像を保存しました — ストーリーに投稿してね'},'image/png')});

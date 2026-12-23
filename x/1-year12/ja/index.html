@@ -112,7 +112,7 @@ $('go').addEventListener('click',()=>{const v=$('bd').value,e=$('e-bd');e.hidden
  $('buy').addEventListener('click',function(){try{var r=(new URLSearchParams(location.search).get('ref')||'').toLowerCase();if(/^x1_year12_ja_[a-z0-9_-]{1,40}$/.test(r))this.href=this.getAttribute('href').replace(/ref=x1_year12_ja(?=[#&]|$)/,'ref='+r)}catch(e){}beacon('/x/1-year12/ja/cta')});
  $('sh').addEventListener('click',async()=>{const url=location.origin+'/x/1-year12/ja/?ref=x1_year12_ja_r&fm='+top[0]+'-'+top[1],txt='2027年のわたしの明るい月は'+MN[top[0]]+'と'+MN[top[1]]+'（韓国式四柱推命）。あなたは？ 生年月日だけで無料：';beacon('/share/x1-year12-ja');
   try{if(navigator.share){await navigator.share({title:'2027年、あなたが輝く月は？',text:txt,url});return}}catch(e){return}
-  try{await navigator.clipboard.writeText(txt+' '+url);$('tt').textContent='リンクをコピーしました。友だちに貼りつけてね。'}catch(e){$('tt').textContent=url}});
+  try{await navigator.clipboard.writeText(txt+' '+url);$('tt').textContent='リンクをコピーしました。友だちに貼りつけてね。'}catch(e){const t=$('tt');t.textContent='';const a=document.createElement('span');a.textContent='長押しでコピーして、友だちに送ってね： ';const b=document.createElement('span');b.textContent=url;b.style.cssText='display:block;word-break:break-all;user-select:all;-webkit-user-select:all;color:#f4ead8;margin-top:4px';t.appendChild(a);t.appendChild(b)}});
  $('shi').addEventListener('click',()=>{beacon('/share/x1-year12-ja-img');x1shareImg(XL,top,lv,$('shi'),$('tt'))});
  $('again').addEventListener('click',()=>{$('out').hidden=true;window.scrollTo({top:0,behavior:'smooth'});$('bd').focus()});
 });
