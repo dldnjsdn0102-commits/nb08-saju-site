@@ -86,7 +86,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;margin-right:14p
 .stage.on{opacity:1;pointer-events:auto}
 .stage .in{text-align:center;padding:24px}
 .gz{display:flex;justify-content:center;gap:18px;margin:0 0 18px}
-.gz div{width:132px;padding:14px 0 10px;border-radius:16px;background:rgba(242,232,213,.05);border:1px solid rgba(226,184,102,.35);opacity:0;transform:translateY(14px) scale(.96);transition:all .6s cubic-bezier(.2,.7,.2,1)}
+.gz div{width:min(132px,38vw);padding:14px 0 10px;border-radius:16px;background:rgba(242,232,213,.05);border:1px solid rgba(226,184,102,.35);opacity:0;transform:translateY(14px) scale(.96);transition:all .6s cubic-bezier(.2,.7,.2,1)}
 .gz div.on{opacity:1;transform:none}
 .gz b{display:block;white-space:nowrap;font:600 48px/1.1 'Noto Serif KR','Noto Serif',serif;color:var(--gold)}
 .gz small{display:block;font:700 16px Manrope,sans-serif;color:var(--moon2);margin-top:4px}
@@ -137,7 +137,7 @@ body,button,select,input{font-family:'Noto Sans KR','Apple SD Gothic Neo',sans-s
 .spx .tx{padding:16px 18px 18px}.spx b{display:block;font-size:22px;line-height:1.3}.spx p{margin:6px 0 12px;color:#d9cfbf;font-size:17px;line-height:1.5}
 .spx i{display:flex;justify-content:center;align-items:center;min-height:52px;border-radius:14px;background:var(--cin);color:#fff;font-style:normal;font-weight:800;font-size:18px}
 .spx .seat{display:inline-block;margin:0 0 10px;padding:8px 14px;border-radius:999px;background:rgba(200,50,40,.18);border:1px solid var(--cin);font-size:17px;font-weight:700;color:#ffd9d2}
-.spx small{display:block;margin-top:8px;color:var(--mute);font-size:14px;text-align:center}
+.spx small{display:block;margin-top:8px;color:var(--mute);font-size:16px;text-align:center}
 </style><section id="spx">
   <a class="spx" href="/ko/?ref=today_card">
     <div class="im" style="background-image:url(/img/sp-sample-ea.jpg)"><span>눌러서 얼굴 보기</span></div>
@@ -253,7 +253,7 @@ $('f').onsubmit=function(e){e.preventDefault();
  $('err').textContent='';try{localStorage.setItem('rt_today',JSON.stringify(p))}catch(_){}
  reveal(p)};
 $('edit').onclick=function(){$('out').hidden=true;window.scrollTo({top:0,behavior:'smooth'})};
-$('tmr').onclick=function(){off=off?0:1;show(me,false);$('tmr').textContent=off?'오늘로 돌아가기':'내일 보기'};
+$('tmr').onclick=function(){off=off?0:1;show(me,false);$('tmr').textContent=off?'오늘로 돌아가기':'내일 보기';$('shr').textContent=(off?'내일':'오늘')+' 결과 공유'};
 var AN={子:'Rat',丑:'Ox',寅:'Tiger',卯:'Rabbit',辰:'Dragon',巳:'Snake',午:'Horse',未:'Goat',申:'Monkey',酉:'Rooster',戌:'Dog',亥:'Pig'};
 var SE={甲:'Wood',乙:'Wood',丙:'Fire',丁:'Fire',戊:'Earth',己:'Earth',庚:'Metal',辛:'Metal',壬:'Water',癸:'Water'};
 function gzName(gz){return SE[gz[0]]+' '+AN[gz[1]]}
@@ -269,6 +269,7 @@ function reveal(p){var inp=input(p),D=ymd(now);var tg=window.TIMING.today(inp,'l
 function ring(s,c){var r=36,C=2*Math.PI*r;return '<div class="ring" aria-hidden="true"><svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="'+r+'" fill="none" stroke="rgba(242,232,213,.1)" stroke-width="8"/><circle cx="42" cy="42" r="'+r+'" fill="none" stroke="'+c+'" stroke-width="8" stroke-linecap="round" stroke-dasharray="0 '+C.toFixed(1)+'" data-to="'+(C*s/100).toFixed(1)+' '+C.toFixed(1)+'"/></svg><b>'+s+'</b></div>'}
 var last={};
 function setSeat(inp){try{var b=window.TIMING.pillars(inp).day[1],J={子:'쥐·물',丑:'소·흙',寅:'호랑이·나무',卯:'토끼·나무',辰:'용·흙',巳:'뱀·불',午:'말·불',未:'양·흙',申:'원숭이·쇠',酉:'닭·쇠',戌:'개·흙',亥:'돼지·물'},x=$('seat');x.textContent='내 배우자 자리: '+BRR[b]+'('+b+', '+J[b]+')';x.hidden=false}catch(e){}}
+/* 12/24 한국어점검: '내일 보기'에서도 이유 문장이 '오늘의 지지가…'로 나오던 것 → 내일로 */function dw(x){return off?String(x).replace(/오늘/g,'내일'):x}
 function show(p,scroll){me=p;var inp=input(p);setSeat(inp);var day=new Date(now.getFullYear(),now.getMonth(),now.getDate()+off);var D=ymd(day);
  $('whoTxt').textContent=p.y+'년 '+p.m+'월 '+p.d+'일생';
  $('h2day').textContent=(off?'내일':'오늘')+', '+D[1]+'월 '+D[2]+'일';
@@ -277,17 +278,17 @@ function show(p,scroll){me=p;var inp=input(p);setSeat(inp);var day=new Date(now.
   var ks=r.why.filter(function(k){return k!=='month'}),ks0=ks.slice(),why=[];if(ks.indexOf('stem')>=0&&ks.indexOf('branch')>=0){why.push(seen.sb?"천간과 지지가 같은 "+ELN[r.el]+" 기운이라 "+NAME[t]+"에도 힘이 실려요":"오늘의 천간과 지지가 모두 "+ELN[r.el]+" 기운으로, 내 "+NAME[t]+" 오행이에요");seen.sb=1;ks=ks.filter(function(k){return k!=='stem'&&k!=='branch'})}why=why.concat(ks.slice(0,Math.max(0,((r.rel||r.gm)?1:2)-why.length)).map(function(k){if(k==='harmony'){if(!seen.hm){seen.hm=1;return "오늘의 지지가 내 일지와 육합(잘 맞는 짝)이라 "+WHY.harmonyT[t]}return "육합 날이라 "+WHY.harmonyT[t]}if(k==='stem'){if(seen.st)return "같은 "+ELN[r.el]+" 기운이 내 사주에서는 "+NAME[t]+"도 뜻해요";seen.st=1}return WHY[k](t,ELN[r.el])})).slice(0,(r.rel||r.gm)?1:2);if(r.rel)why.push(relOnce(seen,r.rel,t,REL[r.rel](t)));if(r.gm)why.push(relOnce(seen,'gm',t,GM(t)));
   if(!why.length)why=[r.why.indexOf('month')>=0?'오늘 자체는 내 '+NAME[t]+' 오행('+ELN[r.el]+')과 직접 겹치지 않지만, 이번 달에 '+ELN[r.el]+' 기운이 흘러 조금 받쳐 줘요':(seen.q?'내 '+NAME[t]+' 오행('+ELN[r.el]+')과도 직접 겹치지 않아요':(seen.q=1,'오늘은 '+ELJ[SE[r.gz[0]]]+' 기운의 날로, 내 '+NAME[t]+' 오행('+ELN[r.el]+')과 직접 겹치지 않는 조용한 날이에요'))];
   if(!best||r.s>best.s)best={t:t,s:r.s};
-  html+='<article class="tile">'+ring(r.s,BCOL[b])+'<div><h3>'+NAME[t]+'</h3><span class="tag '+BC[b]+'">'+BT[b]+'</span><p>'+lineFor(t,b,ks0,r)+'</p><p class="rs">이유: '+smoothWhy(why).join('. ')+'.</p><p class="hr">좋은 시간: '+hours(r.hour)+'</p></div></article>'});
+  html+='<article class="tile">'+ring(r.s,BCOL[b])+'<div><h3>'+NAME[t]+'</h3><span class="tag '+BC[b]+'">'+BT[b]+'</span><p>'+dw(lineFor(t,b,ks0,r))+'</p><p class="rs">이유: '+dw(smoothWhy(why).join('. '))+'.</p><p class="hr">좋은 시간: '+hours(r.hour)+'</p></div></article>'});
  $('tiles').innerHTML=html;
  var pg=window.TIMING.pillars(inp).day;var A=function(w){return /^[AEIOU]/.test(w)?'an ':'a '};$('pTx').textContent=(off?'내일':'오늘')+'은 '+gzJ(last.love.gz)+' 날이에요. 나는 '+gzJ(pg)+' 일주예요.';$('pGz').textContent=last.love.gz+'  ×  '+pg;
  $('out').hidden=false;if(scroll)$('out').scrollIntoView({behavior:RM?'auto':'smooth'});
  document.querySelectorAll('.tile').forEach(function(el,i){setTimeout(function(){el.classList.add('on');var c=el.querySelector('[data-to]');if(c)c.setAttribute('stroke-dasharray',c.dataset.to)},RM?0:120+i*140)})}
 var CARD={lang:'ko',wait:'카드 만드는 중…',btn:'오늘 결과 공유',done:'저장했어요 ✓ 링크도 복사됨',title:function(o){return o?'내일 나의 운세':'오늘 나의 운세'},sub:function(gz){return gzJ(gz)+' 날 · 사주로 읽기'},cta:'무료로 보기 → sajudelo.com/ko/today',foot:'사주 흐름 점수 (확률이 아니에요)',date:function(D){return D[1]+'월 '+D[2]+'일'},url:'https://sajudelo.com/ko/today/?ref=card'};
 $('shr').onclick=function(){var t=Object.keys(last).map(function(k){return NAME[k]+' '+last[k].s}).join(' · ');
- var txt='오늘의 사주 점수: '+t+'. 무료로 볼 수 있어요 → sajudelo.com/ko/today';
+ var txt=(off?'내일':'오늘')+'의 사주 점수: '+t+'. 무료로 볼 수 있어요 → sajudelo.com/ko/today';
  var btn=$('shr');btn.textContent=CARD.wait;var day=new Date(now.getFullYear(),now.getMonth(),now.getDate()+off);
  window.RTCard.make({lang:CARD.lang,date:CARD.date(ymd(day)),title:CARD.title(off),sub:CARD.sub(last.love.gz),rows:window.TIMING.TOPICS.map(function(k){var b=band(last[k].s);return {label:NAME[k],score:last[k].s,color:BCOL[b],hint:BT[b]+' · '+hours(last[k].hour)}}),cta:CARD.cta,foot:CARD.foot})
- .then(function(blob){btn.textContent=CARD.btn;window.RTCard.share(blob,'my-luck-today.png',txt,CARD.url,btn,CARD.done);try{var _q=new URLSearchParams(location.search);navigator.sendBeacon('https://delo-reading.deloshopdelo.workers.dev/v?h='+encodeURIComponent(location.hostname)+'&p=/share/ko/today&r=&u='+encodeURIComponent(_q.get('utm_source')||_q.get('ref')||''))}catch(e){}}).catch(function(){btn.textContent=CARD.btn})};
+ .then(function(blob){btn.textContent=(off?'내일':'오늘')+' 결과 공유';window.RTCard.share(blob,'my-luck-today.png',txt,CARD.url,btn,CARD.done);try{var _q=new URLSearchParams(location.search);navigator.sendBeacon('https://delo-reading.deloshopdelo.workers.dev/v?'+(navigator.webdriver?'w=1&':'')+'h='+encodeURIComponent(location.hostname)+'&p=/share/ko/today&r=&u='+encodeURIComponent(_q.get('utm_source')||_q.get('ref')||''))}catch(e){}}).catch(function(){btn.textContent=(off?'내일':'오늘')+' 결과 공유'})};
 $('dt').textContent=(now.getMonth()+1)+'월 '+now.getDate()+'일';
 try{var s=JSON.parse(localStorage.getItem('rt_today')||'null');if(s&&s.y){y.value=s.y;mm.value=s.m;m.value=s.d;$('late').checked=!!s.late;g=s.g;document.querySelectorAll('[data-g]').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.g===g)});show(s,false)}}catch(_){}
 // 자정 넘김: 탭을 열어 둔 채 날짜가 바뀌면(휴대폰에서 다음 날 다시 볼 때) '오늘'을 새 날짜로

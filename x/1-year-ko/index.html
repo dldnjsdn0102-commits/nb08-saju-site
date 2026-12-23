@@ -94,7 +94,7 @@ function x1kcard(G,sg){const W=1080,H=1350,c=document.createElement('canvas');c.
  g.fillStyle='#cfc3b0';g.font='500 36px '+F;g.fillText('너의 한 글자는? 생일만 넣으면 무료',W/2,1200);g.fillText('sajudelo.com/x/1-year-ko',W/2,1255);return c}
 function god(d,o){const ed=Math.floor(d/2),eo=Math.floor(o/2),same=(d%2)===(o%2);const k=(eo-ed+5)%5;
  return [['비견','겁재'],['식신','상관'],['편재','정재'],['편관','정관'],['편인','정인']][k][same?0:1]}
-function beacon(p){try{const q=new URLSearchParams(location.search);const u='https://delo-reading.deloshopdelo.workers.dev/v?h='+encodeURIComponent(location.hostname)+'&p='+encodeURIComponent(p)+'&r='+encodeURIComponent(document.referrer||'')+'&u='+encodeURIComponent(window.DREF||q.get('ref')||'x1_yearko');navigator.sendBeacon?navigator.sendBeacon(u):(new Image().src=u)}catch(e){}}
+function beacon(p){try{const q=new URLSearchParams(location.search);const u='https://delo-reading.deloshopdelo.workers.dev/v?'+(navigator.webdriver?'w=1&':'')+'h='+encodeURIComponent(location.hostname)+'&p='+encodeURIComponent(p)+'&r='+encodeURIComponent(document.referrer||'')+'&u='+encodeURIComponent(window.DREF||q.get('ref')||'x1_yearko');navigator.sendBeacon?navigator.sendBeacon(u):(new Image().src=u)}catch(e){}}
 function calc(v,t,g){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v);if(!m||+m[1]<1930||+m[1]>2012)return null;
  const tm=/^(\d{2}):(\d{2})$/.exec(t||'');const inp={y:+m[1],m:+m[2],d:+m[3],h:tm?+tm[1]:12,mi:tm?+tm[2]:0,tz:'Asia/Seoul',lon:126.98,gender:g};
  const P=window.TIMING.pillars(inp);const ds=ST.indexOf(P.day[0]);if(ds<0)return null;return{ds,g:god(ds,3)}}

@@ -41,7 +41,7 @@
     e.preventDefault();
     form.scrollIntoView({ behavior: 'smooth', block: 'start' });
     var first = form.querySelector('input,select'); if (first) setTimeout(function () { try { first.focus({ preventScroll: true }); } catch (x) {} }, 500);
-    try { var u = 'https://delo-reading.deloshopdelo.workers.dev/v?h=' + encodeURIComponent(location.hostname) + '&p=' + encodeURIComponent('/out/ko-bar-' + id) + '&r=' + encodeURIComponent(document.referrer || '') + '&u=' + encodeURIComponent(window.DREF || ''); navigator.sendBeacon ? navigator.sendBeacon(u) : (new Image().src = u); } catch (x) {}
+    try { var u = 'https://delo-reading.deloshopdelo.workers.dev/v?'+(navigator.webdriver?'w=1&':'')+'h=' + encodeURIComponent(location.hostname) + '&p=' + encodeURIComponent('/out/ko-bar-' + id) + '&r=' + encodeURIComponent(document.referrer || '') + '&u=' + encodeURIComponent(window.DREF || ''); navigator.sendBeacon ? navigator.sendBeacon(u) : (new Image().src = u); } catch (x) {}
   });
   var goSeen = false;
   function upd() { bar.classList.toggle('on', window.scrollY > 240 && !goSeen); }
