@@ -1,6 +1,6 @@
 // 실험5 — 궁합 검색 페이지 6쪽 밸런타인 케미 링크(x5c): 390px·44px·16px·pageerror 0·2/16 숨김
 const {chromium}=require('playwright');const B=process.env.BASE||'http://localhost:8765';
-const P=require('child_process').execSync('git -c core.quotepath=off grep -l "<!-- x5c -->" -- guide ja free ko/guide',{encoding:'utf8'}).trim().split('\n').map(f=>'/'+f.replace(/index\.html$/,''));const SEASON=/day-animal|korean-zodiac-2027|lucky-color|money-2027|career-move|moving-2027|exam-luck|business-startup|born-in|tai-sui|2027-(丁未|引越|起業|転職|金運)/;
+const P=require('child_process').execSync('git -c core.quotepath=off grep -l "<!-- x5c -->" -- guide ja free ko/guide',{encoding:'utf8'}).trim().split('\n').map(f=>'/'+f.replace(/index\.html$/,''));const SEASON=/day-animal|korean-zodiac-2027|lucky-color|money-2027|career-move|moving-2027|exam-luck|business-startup|born-in|tai-sui|2027-(丁未|引越|起業|転職|金運|いつから|人間関係|年男)/;
 (async()=>{const b=await chromium.launch();let fail=0;
 for(const day of ['2026-12-24','2027-01-10','2027-02-16'])for(const u of P){const p=await b.newPage({viewport:{width:390,height:844}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
  const t=new Date(day+'T03:00:00Z').getTime();
