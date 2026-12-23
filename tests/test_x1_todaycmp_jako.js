@@ -14,7 +14,7 @@ await q.goto(ru);await q.waitForTimeout(400);const ft=await q.innerText('#fr');c
 await q.selectOption('#m','3');await q.selectOption('#d','2');await q.selectOption('#y','1994');await q.click('[data-g=M]');await q.click('.btn[type=submit]');await q.waitForTimeout(3300);
 ok(!(await q.$eval('#cmp',e=>e.hidden)),lg+' 비교 보임');console.log(await q.innerText('#cmp'));
 await q.$eval('#cmp',e=>e.scrollIntoView());await q.screenshot({path:'/tmp/x1tc-'+lg+'.png'});
-const rcH=await q.$eval('#cmp',e=>{const a=e.querySelector('#cmpRc');return a?a.getAttribute('href'):null});ok(lg==='ko'?rcH==='/ko/compat/?ref=x1_todaycmp_ko_rc':rcH===null,lg+' 궁합 링크 '+rcH);ok(bc2.filter(x=>x.includes('recv-'+lg)).length===1&&bc2.filter(x=>x.includes('cmp-'+lg)).length===1,lg+' 비컨 1·1');
+const rcH=await q.$eval('#cmp',e=>{const a=e.querySelector('#cmpRc');return a?a.getAttribute('href'):null});ok(lg==='ko'?rcH==='/ko/compat/?ref=x1_todaycmp_ko_rc':rcH==='/ja/order.html?ref=x1_todaycmp_ja_rc#year',lg+' 다음 상품 링크 '+rcH);ok(bc2.filter(x=>x.includes('recv-'+lg)).length===1&&bc2.filter(x=>x.includes('cmp-'+lg)).length===1,lg+' 비컨 1·1');
 for(const w of [320,390]){await q.setViewportSize({width:w,height:800});ok(!(await q.evaluate(()=>document.documentElement.scrollWidth>innerWidth)),lg+' '+w+'px 넘침 없음')}
 const fs=await q.$$eval('#cmp td,#cmp p,#fr li',es=>Math.min(...es.map(e=>parseFloat(getComputedStyle(e).fontSize))));ok(fs>=16,lg+' 글씨 '+fs);
 ok(er.length===0,lg+' pageerror 0 '+er.join(';'));}

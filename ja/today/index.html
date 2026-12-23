@@ -326,8 +326,8 @@ var FR=null;(function(){var f=new URLSearchParams(location.search).get('f')||'',
 function cmpDraw(D){var c=$('cmp');if(!FR){c.hidden=true;return}var same=FR.d[0]===D[0]&&FR.d[1]===D[1]&&FR.d[2]===D[2];if(!same){c.hidden=true;return}
  var rows='',you=0,fr=0,bestT=null,gap=-1;window.TIMING.TOPICS.forEach(function(t){var a=last[t].s,b=FR.s[t];you+=a;fr+=b;if(b-a>gap){gap=b-a;bestT=t}rows+='<tr><td>'+NAME[t]+'</td><td class="n">'+a+'</td><td class="n">'+b+'</td></tr>'});
  var tip=gap>0?'今日は'+NAME[bestT]+'の点数が友だちのほうが高め — このテーマは友だちを頼ってみて。':'今日はどの項目もあなたの点数が同じか高め — あなたから連絡してみるのにいい日です。';
- c.innerHTML='<h3>あなたと友だち · '+D[1]+'月'+D[2]+'日'+'</h3><table><tr><th>項目</th><th class="n">あなた</th><th class="n">友だち</th></tr>'+rows+'</table><p>'+tip+'</p><p style="color:var(--mute)">点数はそれぞれの日柱と命式の組み合わせで、どちらの運が上かではありません。</p><p><a class="ghost" href="#" id="cmpShare">あなたの結果も送る</a></p>';
- c.hidden=false;$('cmpShare').onclick=function(e){e.preventDefault();$('shr').click()};
+ c.innerHTML='<h3>あなたと友だち · '+D[1]+'月'+D[2]+'日'+'</h3><table><tr><th>項目</th><th class="n">あなた</th><th class="n">友だち</th></tr>'+rows+'</table><p>'+tip+'</p><p style="color:var(--mute)">点数はそれぞれの日柱と命式の組み合わせで、どちらの運が上かではありません。</p><p><a class="ghost" href="#" id="cmpShare">あなたの結果も送る</a></p><p><a class="more" id="cmpRc" href="/ja/order.html?ref=x1_todaycmp_ja_rc#year" style="display:inline-flex;align-items:center;min-height:44px;color:var(--gold)">あなたの2027年を月ごとに · 2027年の年運 →</a></p>';
+ c.hidden=false;$('cmpShare').onclick=function(e){e.preventDefault();$('shr').click()};var rc=$('cmpRc');if(rc)rc.onclick=function(){xb('/x/1-todaycmp/rc-ja')};
  try{if(!sessionStorage.getItem('x1tccja')){sessionStorage.setItem('x1tccja','1');xb('/x/1-todaycmp/cmp-ja')}}catch(e){}}
 // 자정 넘김: 탭을 열어 둔 채 날짜가 바뀌면(휴대폰에서 다음 날 다시 볼 때) '오늘'을 새 날짜로
 function rollDay(){var t=new Date();if(t.getFullYear()===now.getFullYear()&&t.getMonth()===now.getMonth()&&t.getDate()===now.getDate())return;now=t;$('dt').textContent=(now.getMonth()+1)+'月'+now.getDate()+'日';if(!me)return;if(off)$('tmr').click();else show(me,false)}
