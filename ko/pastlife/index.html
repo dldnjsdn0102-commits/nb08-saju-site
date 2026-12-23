@@ -73,10 +73,10 @@ footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;font-si
 <p style="margin:0 0 10px;font-size:16px"><b style="color:var(--gold2)">남긴 물건 — 인주가 말라붙은 도장</b><br>서류나 일정을 꼼꼼히 정리해야 마음이 놓이거나, 약속 시간에 늘 일찍 도착한다면 그 도장의 흔적이에요.</p>
 <p style="margin:0 0 10px;font-size:16px"><b style="color:var(--gold2)">2027년 깨어나는 달</b><br>1월 — 전생의 재능이 깨어나는 달. 책임을 맡으면 끝까지 해내는 신뢰가 유난히 잘 살아나요. 미뤄 둔 일을 시작하기 좋아요.</p>
 <p style="margin:0;font-size:17px;text-align:center;font-weight:800">"공평함은 차가운 것이 아니라 따뜻한 것이다."</p></div>
-<div class="f"><label for="nm">이름(닉네임도 돼요)</label><input id="nm" maxlength="24" autocomplete="nickname" placeholder="예: 지민"><div class="err" id="e-nm" hidden></div></div>
-<div class="f"><label for="bd">생년월일 (양력)</label><input id="bd" type="date" min="1930-01-01" max="2012-12-31" required><div class="err" id="e-bd" hidden></div></div>
-<div class="f"><label for="bt">태어난 시각</label><input id="bt" type="time"><div class="err" id="e-bt" hidden></div><label class="chk"><input type="checkbox" id="bu"> 시각을 몰라요</label><p class="hint">몰라도 괜찮아요. 시각을 빼고 남은 세 기둥으로 읽어요(전생이 달라질 수 있어요).</p></div>
-<div class="f"><label for="bp">태어난 곳</label><select id="bp"><option value="">골라 주세요</option><option value="126.98">서울</option><option value="129.08">부산</option><option value="128.6">대구</option><option value="126.71">인천</option><option value="126.85">광주</option><option value="127.38">대전</option><option value="129.31">울산</option><option value="127.29">세종</option><option value="127.01">경기</option><option value="127.73">강원</option><option value="127.49">충북</option><option value="126.8">충남</option><option value="127.15">전북</option><option value="126.46">전남</option><option value="128.73">경북</option><option value="128.69">경남</option><option value="126.53">제주</option><option value="x">해외</option></select><div class="err" id="e-bp" hidden></div></div>
+<div class="f"><label for="nm">이름(닉네임도 돼요)</label><input id="nm" maxlength="24" autocomplete="nickname" placeholder="예: 지민"><div class="err" role="alert" id="e-nm" hidden></div></div>
+<div class="f"><label for="bd">생년월일 (양력)</label><input id="bd" type="date" min="1930-01-01" max="2012-12-31" required><div class="err" role="alert" id="e-bd" hidden></div></div>
+<div class="f"><label for="bt">태어난 시각</label><input id="bt" type="time"><div class="err" role="alert" id="e-bt" hidden></div><label class="chk"><input type="checkbox" id="bu"> 시각을 몰라요</label><p class="hint">몰라도 괜찮아요. 시각을 빼고 남은 세 기둥으로 읽어요(전생이 달라질 수 있어요).</p></div>
+<div class="f"><label for="bp">태어난 곳</label><select id="bp"><option value="">골라 주세요</option><option value="126.98">서울</option><option value="129.08">부산</option><option value="128.6">대구</option><option value="126.71">인천</option><option value="126.85">광주</option><option value="127.38">대전</option><option value="129.31">울산</option><option value="127.29">세종</option><option value="127.01">경기</option><option value="127.73">강원</option><option value="127.49">충북</option><option value="126.8">충남</option><option value="127.15">전북</option><option value="126.46">전남</option><option value="128.73">경북</option><option value="128.69">경남</option><option value="126.53">제주</option><option value="x">해외</option></select><div class="err" role="alert" id="e-bp" hidden></div></div>
 <div class="f"><label for="sx">내 성별</label><select id="sx"><option value="F">여성</option><option value="M">남성</option></select></div>
 <button class="ghost" id="pvb" type="button">무료로 내 전생 직업 카드 보기</button>
 <div id="pv" hidden style="margin-top:18px"></div>
@@ -84,10 +84,10 @@ footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;font-si
 <h2>전생 장부 전체 받기</h2>
 <div class="box"><p class="lb">4,900원 전생 장부에 들어 있는 것</p><ul class="list">
 <li>그 생의 풍경과 네 시절 — 어린 시절·길이 바뀐 날·한창때의 하루·시련·마지막 장면</li><li>다하지 못한 일, 남긴 물건, 남긴 한마디</li><li>전생에서 만난 세 사람 — 스승·벗·마음에 품은 사람</li><li>이번 생에 남은 재능과 습관, 그때와 지금(사랑·돈·쉼)</li><li>2027년 전생 기억이 깨어나는 달 4개</li><li>전생의 인연 띠·잘 맞던 전생·그 전 생</li><li>이번 생의 숙제, 습관 풀기, 4주 작은 실천, 다음 생 예고</li><li>이 이야기를 고른 근거(신살·십신 풀이)</li></ul></div>
-<div class="f"><label for="em">결과 받을 이메일</label><input id="em" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com"><div class="err" id="e-em" hidden></div></div>
-<div class="f"><label for="ph">결제 안내 받을 휴대폰 번호</label><input id="ph" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01012345678"><div class="err" id="e-ph" hidden></div></div>
+<div class="f"><label for="em">결과 받을 이메일</label><input id="em" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com"><div class="err" role="alert" id="e-em" hidden></div></div>
+<div class="f"><label for="ph">결제 안내 받을 휴대폰 번호</label><input id="ph" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01012345678"><div class="err" role="alert" id="e-ph" hidden></div></div>
 <label class="chk"><input type="checkbox" id="ag"><span>결제 후 바로 만들어지는 디지털 콘텐츠라 결과를 보낸 뒤에는 청약철회가 제한돼요. 입력을 잘못했다면 무료로 다시 만들어 드려요. <a href="/ko/info/">환불 규정·개인정보 처리</a>에 동의합니다.</span></label>
-<div class="err" id="e-ag" hidden></div>
+<div class="err" role="alert" id="e-ag" hidden></div>
 <p class="price">4,900원</p>
 <button class="buy" id="go" type="submit">결제하고 전생 장부 받기</button>
 <p class="fine" id="msg">결제 후 1시간 안에 이메일로 결과 링크를 보내 드려요. 사주의 신살·십신 전통 의미로 지은 재미용 이야기예요. 실제 전생이나 특정 인물·역사와는 관계가 없어요.</p>
