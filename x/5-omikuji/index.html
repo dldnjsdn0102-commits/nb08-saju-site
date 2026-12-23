@@ -36,8 +36,8 @@ input:focus{outline:3px solid var(--red);outline-offset:1px}
 @keyframes op{from{transform:rotateX(70deg);opacity:0}to{transform:rotateX(6deg);opacity:1}}
 .slip::after{content:'';position:absolute;inset:0;border-radius:10px;background:linear-gradient(115deg,rgba(255,255,255,.5),transparent 35%);pointer-events:none}
 .sh{background:linear-gradient(180deg,#c9302a,#9d1f19);color:#fff3dc;text-align:center;border-radius:10px 10px 0 0;padding:10px 12px;font-size:16px;letter-spacing:.1em;font-weight:700}
-.top{display:grid;grid-template-columns:96px 1fr;gap:14px;padding:16px 16px 6px;align-items:center}
-.gr{writing-mode:vertical-rl;font-family:'Noto Serif JP','Hiragino Mincho ProN',serif;font-size:52px;font-weight:800;color:#b3241c;letter-spacing:.06em;
+.top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;padding:16px 16px 6px;align-items:center}
+.gr{writing-mode:vertical-rl;font-family:'Noto Serif JP','Hiragino Mincho ProN',serif;font-size:52px;font-weight:800;line-height:1.1;color:#b3241c;letter-spacing:.06em;
  margin:0 auto;padding:12px 10px;border:3px double #b3241c;border-radius:8px;background:#fffaf0;box-shadow:0 6px 14px rgba(179,36,28,.18)}
 .kw{font-family:'Noto Serif JP',serif;font-size:21px;font-weight:700;margin:0 0 6px;line-height:1.5}
 .sg{font-size:16px;color:#7a4a2a;margin:0}
