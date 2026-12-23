@@ -23,7 +23,8 @@ h2{font-size:22px;margin:0 0 8px}
 .spark.s1{left:calc(50% - 100px);top:40px}.spark.s2{left:calc(50% + 92px);top:64px;animation-delay:.8s}.spark.s3{left:calc(50% + 66px);top:14px;animation-delay:1.5s}
 @keyframes sw{0%,100%{transform:rotateZ(-5deg) rotateY(-12deg)}50%{transform:rotateZ(5deg) rotateY(12deg)}}
 @keyframes tw{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}
-@media (prefers-reduced-motion:reduce){.bok,.spark{animation:none}}
+@media (prefers-reduced-motion:reduce){.bok,.spark,.card{animation:none}}
+html,body{overflow-x:clip}
 .pp{background:linear-gradient(180deg,#1e1a17,#141110);border:1px solid var(--line);border-radius:18px;padding:16px 16px 4px;margin:0 0 14px;box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 14px 28px -14px rgba(0,0,0,.8)}
 .f{margin:0 0 14px}label,.lb{display:block;font-weight:700;margin:0 0 6px;font-size:17px}
 input{width:100%;min-height:52px;font-size:18px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:#100e0c;color:var(--ink)}
@@ -129,7 +130,7 @@ function show(A,nm){const R=duk(A),who=nm||'나';
  '<li class="lk"><b>돈·일·사람</b><span>올해 재물·일·관계 흐름 한 줄씩</span></li></ul></div>'+
  '<p class="fine">무료 덕담은 태어난 날 두 글자(일주)와 띠만으로 본 거예요. 유료 신년운세는 태어난 시각·장소까지 넣어 여덟 글자 전체로 2027년 열두 달 흐름을 읽어요.</p>'+
  '<div class="offer"><h2>2027 신년운세 리포트</h2><p>덕담 뒤에 있는 이야기 — 2027년 달마다 흐름, 좋은 달과 조심할 달, 돈·일·사람 운까지.</p><ul><li>내 사주 여덟 글자와 정미년이 만나는 방식</li><li>열두 달 흐름과 달마다 할 일</li><li>결제 후 이메일로 받아요 · 9,900원</li><li>가족 것도 돼요 — 가족의 생년월일로 주문하고 받을 이메일은 내 주소로 넣으면, 설날에 같이 볼 수 있어요</li></ul>'+
- '<a class="btn" id="buy" href="/ko/year/?ref='+ref()+'">내 2027 신년운세 전체 보기 · 9,900원</a></div>'+
+ '<a class="btn" id="buy" href="/ko/year/?ref='+ref()+'">2027 신년운세 전체 보기 · 9,900원</a></div>'+
  '<div class="pp send"><p class="lb">가족에게 덕담 카드 보내기</p><div class="f"><label for="to">받는 분 호칭 (안 써도 돼요)</label><input id="to" maxlength="10" autocomplete="off" placeholder="예: 엄마, 아빠, 할머니"></div></div>'+
  '<div class="row2"><button class="btn gh" id="sh" type="button">덕담 카드 보내기</button><button class="btn gh" id="again" type="button">다른 사람 것 보기</button></div><p class="toast" id="tt"></p>';
  $('out').hidden=false;$('out').scrollIntoView({behavior:'smooth',block:'start'});beacon('/x/5-seollal/preview');
