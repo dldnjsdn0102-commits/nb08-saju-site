@@ -123,10 +123,12 @@ function sendLink(A,nm){const p=A.s*12+A.b;return location.origin+'/x/5-valentin
 async function share(url,txt,el){beacon('/share/x5-val-ja');
  try{if(navigator.share){await navigator.share({title:'ふたりの相性スコア',text:txt,url});return}}catch(e){return}
  try{await navigator.clipboard.writeText(txt+' '+url);$(el).textContent='リンクをコピーしました。LINEやDMに貼ってください。'}catch(e){$(el).textContent=url}}
-$('solo').addEventListener('click',()=>{const e=$('e-b1');e.hidden=true;let A=null;try{A=pil($('b1').value)}catch(x){}
+function chk(i,e,m){const x=$(i);if(x.dataset.t||x.value!==x.defaultValue)return false;x.dataset.t='1';$(e).textContent=m.replace('{d}',x.value);$(e).hidden=false;x.focus();return true}
+const M1='{d} は見本の日付です。あなたの生年月日に変えてください（合っていれば、もう一度タップ）。',M2='{d} は見本の日付です。お相手の生年月日に変えてください（合っていれば、もう一度タップ）。';
+$('solo').addEventListener('click',()=>{const e=$('e-b1');e.hidden=true;if(chk('b1','e-b1',M1))return;let A=null;try{A=pil($('b1').value)}catch(x){}
  if(!A){e.textContent='1930〜2012年の生年月日を入れてください。';e.hidden=false;$('b1').focus();return}
  const nm=esc($('n1').value);share(sendLink(A,nm),(nm?nm+'から、':'')+'韓国四柱推命の相性診断が届いたよ。生年月日を入れて、ふたりのスコアを見てみて💞','t0')});
-$('go').addEventListener('click',()=>{['e-b1','e-b2'].forEach(i=>$(i).hidden=true);let A=null,B=null;
+$('go').addEventListener('click',()=>{['e-b1','e-b2'].forEach(i=>$(i).hidden=true);if(chk('b1','e-b1',M1)||(!INV&&chk('b2','e-b2',M2)))return;let A=null,B=null;
  try{A=pil($('b1').value)}catch(x){}
  if(!A){$('e-b1').textContent='1930〜2012年の生年月日を入れてください。';$('e-b1').hidden=false;$('b1').focus();return}
  if(INV)B=INV;else{try{B=pil($('b2').value)}catch(x){}

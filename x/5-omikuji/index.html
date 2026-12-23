@@ -104,7 +104,7 @@ function calc(v,late){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v);if(!m||+m[1]<1
 function beacon(p){try{const q=new URLSearchParams(location.search);const u='https://delo-reading.deloshopdelo.workers.dev/v?h='+encodeURIComponent(location.hostname)+'&p='+encodeURIComponent(p)+'&r='+encodeURIComponent(document.referrer||'')+'&u='+encodeURIComponent(window.DREF||q.get('ref')||'x5_omikuji');navigator.sendBeacon?navigator.sendBeacon(u):(new Image().src=u)}catch(e){}}
 window.OM={god,rel,calc};
 function ref(){const q=new URLSearchParams(location.search);return (window.DREF||q.get('ref')||'x5_omikuji').replace(/[^a-z0-9_-]/gi,'').slice(0,40)}
-$('go').addEventListener('click',()=>{const e=$('e-bd');e.hidden=true;let R=null;
+$('go').addEventListener('click',()=>{const e=$('e-bd');e.hidden=true;{const x=$('bd');if(!x.dataset.t&&x.value===x.defaultValue){x.dataset.t='1';e.textContent=x.value+' は見本の日付です。あなたの生年月日に変えてください（合っていれば、もう一度タップ）。';e.hidden=false;x.focus();return}}let R=null;
  try{R=calc($('bd').value,$('late').checked)}catch(err){R=null}
  if(!R){e.textContent='1930年〜2012年の生年月日を入れてください。';e.hidden=false;$('bd').focus();return}
  const t=$('tube');t.classList.remove('shake');void t.offsetWidth;t.classList.add('shake');

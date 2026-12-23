@@ -121,10 +121,12 @@ function sendLink(A,nm){const p=A.s*12+A.b;return location.origin+'/x/5-valentin
 async function share(url,txt,el){beacon('/share/x5-val');
  try{if(navigator.share){await navigator.share({title:'Our Saju Chemistry Score',text:txt,url});return}}catch(e){return}
  try{await navigator.clipboard.writeText(txt+' '+url);$(el).textContent='Link copied. Paste it into a DM or text.'}catch(e){$(el).textContent=url}}
-$('solo').addEventListener('click',()=>{const e=$('e-b1');e.hidden=true;let A=null;try{A=pil($('b1').value)}catch(x){}
+function chk(i,e,m){const x=$(i);if(x.dataset.t||x.value!==x.defaultValue)return false;x.dataset.t='1';$(e).textContent=m.replace('{d}',x.value);$(e).hidden=false;x.focus();return true}
+const M1="Is {d} really your birthday? It's a sample date — change it, or tap again if it's right.",M2="Is {d} really their birthday? It's a sample date — change it, or tap again if it's right.";
+$('solo').addEventListener('click',()=>{const e=$('e-b1');e.hidden=true;if(chk('b1','e-b1',M1))return;let A=null;try{A=pil($('b1').value)}catch(x){}
  if(!A){e.textContent='Please enter a birthday between 1930 and 2012.';e.hidden=false;$('b1').focus();return}
  const nm=esc($('n1').value);share(sendLink(A,nm),(nm?nm+' sent you':'Try')+' a Korean Saju chemistry test — add your birthday and see our score 💞','t0')});
-$('go').addEventListener('click',()=>{['e-b1','e-b2'].forEach(i=>$(i).hidden=true);let A=null,B=null;
+$('go').addEventListener('click',()=>{['e-b1','e-b2'].forEach(i=>$(i).hidden=true);if(chk('b1','e-b1',M1)||(!INV&&chk('b2','e-b2',M2)))return;let A=null,B=null;
  try{A=pil($('b1').value)}catch(x){}
  if(!A){$('e-b1').textContent='Please enter a birthday between 1930 and 2012.';$('e-b1').hidden=false;$('b1').focus();return}
  if(INV)B=INV;else{try{B=pil($('b2').value)}catch(x){}
