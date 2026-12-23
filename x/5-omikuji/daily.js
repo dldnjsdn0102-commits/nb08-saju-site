@@ -34,7 +34,9 @@
     var box=document.createElement('section');box.id='x5d';box.setAttribute('aria-labelledby','x5d-h');
     box.style.cssText='margin:0 0 18px;padding:16px 16px 14px;border-radius:18px;background:linear-gradient(160deg,#2a1416,#17131a 65%);border:1px solid rgba(240,194,122,.5);box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 16px 30px -14px rgba(0,0,0,.75);color:#f6ecdc';
     var head=JA?'今日の一言 <small style="font-size:16px;font-weight:700;color:#f0c27a">毎日かわります</small>':'Today’s line <small style="font-size:16px;font-weight:700;color:#f0c27a">changes daily</small>';
-    var date=JA?(k.m+'月'+k.d+'日（'+DJ+'）・'+P.day+'の日 — あなたには「'+g+'」の日'):(DE+', '+ME+' '+k.d+' — for you, a “'+EN[g]+'” day');
+    var md=k.s.slice(5),SPJ={'01-01':'元日','01-02':'三が日','01-03':'三が日','01-07':'七草','01-11':'成人の日','02-03':'節分','02-04':'立春','02-14':'バレンタイン'},SPE={'01-01':'New Year’s Day','02-04':'Ipchun — the Saju year begins','02-14':'Valentine’s Day'};
+    var spj=SPJ[md]?'【'+SPJ[md]+'】':'',spe=SPE[md]?SPE[md]+' · ':'';
+    var date=JA?(spj+k.m+'月'+k.d+'日（'+DJ+'）・'+P.day+'の日 — あなたには「'+g+'」の日'):(spe+DE+', '+ME+' '+k.d+' — for you, a “'+EN[g]+'” day');  // 특별한 날 표시(12/24 추가, 1/11 成人の日=2027년 1월 둘째 월요일)
     var more=JA?'明日になると一言がかわります。おみくじの運勢（2027年）はそのままです。':'Tomorrow brings a new line. Your 2027 slip stays the same.';
     var stk=n>=2?(JA?'🔥 '+n+'日続けて来てくれました':'🔥 '+n+' days in a row'):'';
     var href=JA?'/ja/today/?ref=x5_omikuji_daily':'/today/?ref=x5_omikuji_en_daily';

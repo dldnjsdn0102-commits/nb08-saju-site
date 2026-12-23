@@ -30,4 +30,13 @@ for(const [path,lang] of [['/x/5-omikuji/','ja'],['/x/5-omikuji/en/','en']]){
  ok(errs.length===0,lang+' pageerror '+errs.join('|'));
  if(process.env.SHOT)await p.locator('#x5d').screenshot({path:process.env.SHOT+'-'+lang+'.png'});
  await ctx.close()}
+
+// 특별한 날 표시: 1/1·2/4는 JA·EN, 1/11은 JA만
+for(const [day,ja,en] of [['2027-01-01','【元日】','New Year’s Day'],['2027-02-04','【立春】','Ipchun'],['2027-01-11','【成人の日】',null],['2027-01-20',null,null]]){
+ for(const [path,lang] of [['/x/5-omikuji/','ja'],['/x/5-omikuji/en/','en']]){const p=await b.newPage({viewport:{width:390,height:844}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
+  await p.route(/sajudelo\.com\/v\.js|workers\.dev/,r=>r.fulfill({status:200,body:''}));
+  await p.addInitScript(t=>{const n0=Date.now.bind(Date);const off=t-n0();Date.now=()=>n0()+off},Date.parse(day+'T03:00:00Z'));
+  await p.goto(B+path);await p.fill('#bd','1993-06-15');await p.click('#go');await p.waitForSelector('#x5d',{timeout:5000});
+  const t=await p.textContent('#x5d p');const want=lang==='ja'?ja:en;
+  ok(want?t.includes(want):!(/【|New Year’s Day|Ipchun|Valentine/.test(t)),lang+' '+day+' 특별한 날 '+t);ok(errs.length===0,lang+day+' pageerror');await p.close()}}
 await b.close();console.log(fail?'FAIL '+fail:'ALL PASS');process.exit(fail?1:0)})();
