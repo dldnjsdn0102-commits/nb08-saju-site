@@ -78,6 +78,7 @@ const er=(id,m)=>{const e=$(id);e.textContent=m||'';e.hidden=!m};
 function readIn(){['e-nm','e-bd','e-bp'].forEach(i=>er(i));const nm=$('nm').value.trim().replace(/[<>&"'|~^]/g,''),bd=$('bd').value,bp=$('bp').value;let bad=null;
  if(!nm){er('e-nm','이름을 적어 주세요.');bad=bad||'nm'}
  if(!/^\d{4}-\d{2}-\d{2}$/.test(bd)){er('e-bd','생년월일을 넣어 주세요.');bad=bad||'bd'}
+ else if(bd<'1930-01-01'||bd>'2012-12-31'){er('e-bd','1930년~2012년 사이 생년월일을 넣어 주세요.');bad=bad||'bd'}
  const abroad=bp==='x',lonV=(!bp||abroad)?'126.98':bp;
  if(bad){$(bad).focus();return null}
  const unk=$('bu').checked||abroad,t=unk?'12:00':($('bt').value||'12:00');const [y,m,d]=bd.split('-').map(Number),[hh,mi]=t.split(':').map(Number);
