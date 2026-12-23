@@ -19,18 +19,19 @@ h1{font-size:23px;line-height:1.4;margin:0 0 8px}p{margin:0 0 18px;color:#cfc5b4
 a.b{display:flex;align-items:center;justify-content:center;min-height:52px;margin:10px 0 0;border-radius:14px;text-decoration:none;font-weight:700;font-size:17px}
 a.p{background:linear-gradient(180deg,#e0473b,#b52a20);color:#fff;box-shadow:0 8px 20px rgba(200,50,40,.4),inset 0 1px 0 rgba(255,255,255,.25)}
 a.g{border:1px solid rgba(242,232,213,.22);color:#f2e8d5;background:rgba(255,255,255,.03)}
+a.m{display:flex;align-items:center;justify-content:center;min-height:44px;margin:12px 0 0;color:#e2b866;font-size:16px;text-decoration:underline;text-underline-offset:3px}
 small{display:block;margin-top:18px;color:#a59c8e;font-size:15px}
 </style></head><body>
 <main class="c"><div class="knot">?</div><h1 id="h">찾는 페이지가 없어요</h1><p id="d">주소가 바뀌었거나 한 글자가 다를 수 있어요. 아래에서 바로 이어 가 보세요.</p><div id="l"></div><small id="s">붉은실 · sajudelo.com</small></main>
 <script>(function(){var L=window.__lang||'ko',T={
-ko:['찾는 페이지가 없어요','주소가 바뀌었거나 한 글자가 다를 수 있어요. 아래에서 바로 이어 가 보세요.',[['/x/5-chemi/?ref=x5_chemi_404','무료: 우리 둘 케미 점수','p'],['/ko/today/?ref=404','무료 오늘의 운세','g'],['/ko/shop/?ref=404','붉은실 사주 상점','g']],'붉은실 · sajudelo.com'],
-en:['We couldn\'t find that page','The address may have changed, or one letter is off. Pick up from here.',[['/x/5-omikuji/en/?ref=x5_omikuji_en_404','Free: draw your 2027 Saju fortune slip','p'],['/today/?ref=404','Your luck today — free','g'],['/?ref=404','All readings','g']],'Red Thread · sajudelo.com'],
-ja:['ページが見つかりません','アドレスが変わったか、1文字ちがうかもしれません。ここから続けてどうぞ。',[['/x/5-omikuji/?ref=x5_omikuji_404','無料：2027年 サジュおみくじ','p'],['/ja/?ref=404','韓国四柱推命 Red Thread トップ','g'],['/ja/links/?ref=404','無料診断の一覧','g']],'Red Thread · sajudelo.com']};
+ko:['찾는 페이지가 없어요','주소가 바뀌었거나 한 글자가 다를 수 있어요. 아래에서 바로 이어 가 보세요.',[['/x/5-chemi/?ref=x5_chemi_404','무료: 우리 둘 케미 점수','p'],['/ko/today/?ref=404','무료 오늘의 운세','g'],['/ko/shop/?ref=404','붉은실 사주 상점','g']],'붉은실 · sajudelo.com',['/ko/my/?ref=404','이미 구매했어요 — 내 리포트 찾기']],
+en:['We couldn\'t find that page','The address may have changed, or one letter is off. Pick up from here.',[['/x/5-omikuji/en/?ref=x5_omikuji_en_404','Free: draw your 2027 Saju fortune slip','p'],['/today/?ref=404','Your luck today — free','g'],['/?ref=404','All readings','g']],'Red Thread · sajudelo.com',['/my/?ref=404','Already bought? Find my reading']],
+ja:['ページが見つかりません','アドレスが変わったか、1文字ちがうかもしれません。ここから続けてどうぞ。',[['/x/5-omikuji/?ref=x5_omikuji_404','無料：2027年 サジュおみくじ','p'],['/ja/?ref=404','韓国四柱推命 Red Thread トップ','g'],['/ja/links/?ref=404','無料診断の一覧','g']],'Red Thread · sajudelo.com',['/ja/my/?ref=404','購入済みの方 — レポートを探す']]};
 var t=T[L]||T.en;if(L!=='ko'){document.documentElement.lang=L;document.title=t[0]+' · Red Thread'}
 var d=new Date(Date.now()+9*36e5).toISOString().slice(0,10);
 /* 시즌 첫 버튼: omikuji ~1/7 → valentine 1/8~2/15 → 그 뒤 무료 운세(KO 케미는 ~2/15) */
 if(d>'2027-01-07'){if(L==='en')t[2][0]=['/x/5-valentine/?ref=x5_val_404','Free: our Saju chemistry score','p'];if(L==='ja')t[2][0]=['/x/5-valentine/ja/?ref=x5_val_ja_404','無料：ふたりの相性スコア','p']}
 if(d>'2027-02-15')t[2].shift();
 document.getElementById('h').textContent=t[0];document.getElementById('d').textContent=t[1];document.getElementById('s').textContent=t[3];
-var h='';t[2].forEach(function(x,i){h+='<a class="b '+(i===0&&x[2]==='p'?'p':'g')+'" href="'+x[0]+'">'+x[1]+' →</a>'});document.getElementById('l').innerHTML=h})();</script>
+var h='';t[2].forEach(function(x,i){h+='<a class="b '+(i===0&&x[2]==='p'?'p':'g')+'" href="'+x[0]+'">'+x[1]+' →</a>'});if(t[4])h+='<a class="m" id="my" href="'+t[4][0]+'">'+t[4][1]+'</a>';document.getElementById('l').innerHTML=h})();</script>
 <script src="/v.js" defer></script></body></html>
