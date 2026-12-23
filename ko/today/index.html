@@ -268,7 +268,7 @@ function show(p,scroll){me=p;var inp=input(p);setSeat(inp);var day=new Date(now.
  var best=null,html='',seen={};
  window.TIMING.TOPICS.forEach(function(t){var r=window.TIMING.today(inp,t,D);last[t]=r;var b=band(r.s);
   var ks=r.why.filter(function(k){return k!=='month'}),ks0=ks.slice(),why=[];if(ks.indexOf('stem')>=0&&ks.indexOf('branch')>=0){why.push("오늘의 천간과 지지가 모두 "+ELN[r.el]+" 기운으로, 내 "+NAME[t]+" 오행이에요");ks=ks.filter(function(k){return k!=='stem'&&k!=='branch'})}why=why.concat(ks.map(function(k){return WHY[k](t,ELN[r.el])})).slice(0,(r.rel||r.gm)?1:2);if(r.rel)why.push(relOnce(seen,r.rel,t,REL[r.rel](t)));if(r.gm)why.push(relOnce(seen,'gm',t,GM(t)));
-  if(!why.length)why=[r.why.indexOf('month')>=0?'오늘 자체는 내 '+NAME[t]+' 오행('+ELN[r.el]+')을 세게도 약하게도 하지 않지만, 이번 달 기운이 '+ELN[r.el]+JS(ELN[r.el])+' 가지고 있어 조금 받쳐 줘요':'오늘은 '+ELJ[SE[r.gz[0]]]+' 기운의 날로, 내 '+NAME[t]+' 오행('+ELN[r.el]+')을 세게도 약하게도 하지 않는 조용한 날이에요'];
+  if(!why.length)why=[r.why.indexOf('month')>=0?'오늘 자체는 내 '+NAME[t]+' 오행('+ELN[r.el]+')과 직접 겹치지 않지만, 이번 달 기운이 '+ELN[r.el]+JS(ELN[r.el])+' 가지고 있어 조금 받쳐 줘요':'오늘은 '+ELJ[SE[r.gz[0]]]+' 기운의 날로, 내 '+NAME[t]+' 오행('+ELN[r.el]+')과 직접 겹치지 않는 조용한 날이에요'];
   if(!best||r.s>best.s)best={t:t,s:r.s};
   html+='<article class="tile">'+ring(r.s,BCOL[b])+'<div><h3>'+NAME[t]+'</h3><span class="tag '+BC[b]+'">'+BT[b]+'</span><p>'+lineFor(t,b,ks0,r)+'</p><p class="rs">이유: '+why.join('. ')+'.</p><p class="hr">좋은 시간: '+hours(r.hour)+'</p></div></article>'});
  $('tiles').innerHTML=html;

@@ -193,7 +193,7 @@ var REL={wonjin:function(t){return "その日の地支が"+(t==='love'?'あな�
  punish:function(t){return "その日の地支が"+(t==='love'?'あなたの日支（配偶者の座）':'あなたの日支')+"と刑で、約束や書類はもう一度確認を"},
  self:function(t){return "その日の地支が"+(t==='love'?'あなたの日支（配偶者の座）':'あなたの日支')+"と同じ字の自刑で、考え込みやすい"}};
 var GM=function(t){return "その日の地支が日柱の空亡（くうぼう）にあたり、"+(t==='love'?'約束が立ち消えになりやすい':'頑張りが空回りしやすい')};
-function why(r,t){var ks=r.why.slice(),w=[];if(ks.indexOf('stem')>=0&&ks.indexOf('branch')>=0){w.push("天干も地支も「"+ELJ[r.el]+"」で、あなたの"+NAME[t]+"の五行");ks=ks.filter(function(k){return k!=='stem'&&k!=='branch'})}w=w.concat(ks.map(function(k){return WHY[k](t,r.el)}));if(r.rel)w.push(REL[r.rel](t));if(r.gm)w.push(GM(t));if(w.length===1&&r.why.length===1&&r.why[0]==='month')w=['その日自体はあなたの'+NAME[t]+'の五行「'+ELJ[r.el]+'」を強めも弱めもしませんが、その月の気が「'+ELJ[r.el]+'」で、少し後押ししています'];if(!w.length)w=['その日は「'+ELJ[SE[r.gz[0]]]+'」で、あなたの'+NAME[t]+'の五行「'+ELJ[r.el]+'」を強めも弱めもしない'];return w.join('、')+'。'}
+function why(r,t){var ks=r.why.slice(),w=[];if(ks.indexOf('stem')>=0&&ks.indexOf('branch')>=0){w.push("天干も地支も「"+ELJ[r.el]+"」で、あなたの"+NAME[t]+"の五行");ks=ks.filter(function(k){return k!=='stem'&&k!=='branch'})}w=w.concat(ks.map(function(k){return WHY[k](t,r.el)}));if(r.rel)w.push(REL[r.rel](t));if(r.gm)w.push(GM(t));if(w.length===1&&r.why.length===1&&r.why[0]==='month')w=['その日自体はあなたの'+NAME[t]+'の五行「'+ELJ[r.el]+'」と直接重なりませんが、その月の気が「'+ELJ[r.el]+'」で、少し後押ししています'];if(!w.length)w=['その日は「'+ELJ[SE[r.gz[0]]]+'」で、あなたの'+NAME[t]+'の五行「'+ELJ[r.el]+'」と直接重ならない'];return w.join('、')+'。'}
 function band(s){return s>=62?2:s>=44?1:0}
 function hours(h){return hoursJ(h)}
 function dObj(s){var p=s.split('-').map(Number);return new Date(p[0],p[1]-1,p[2])}
