@@ -55,7 +55,7 @@ a{color:#ffb8ad}
 <p class="kick">赤い糸 · 韓国式四柱推命</p>
 <h1>2027年、あなたが輝く月はいつ？</h1>
 <p class="lead">2027年は丁未（ひのとひつじ）の年。生年月日を入れると、いちばん明るい2か月と、恋愛にいちばんいい月が無料でわかります。</p>
-<script>try{if(new URLSearchParams(location.search).get('ref')==='x1_year12_ja_r')document.write('<p class="hint" style="color:var(--gold);margin:-6px 0 16px">友だちから届いたリンクです。生年月日を入れて、ふたりの月をくらべてみて。</p>')}catch(e){}</script>
+<script>window.FM=null;try{const q=new URLSearchParams(location.search),f=/^(\d{1,2})-(\d{1,2})$/.exec(q.get('fm')||'');if(f&&+f[1]<12&&+f[2]<12&&f[1]!==f[2])window.FM=[+f[1],+f[2]];if(q.get('ref')==='x1_year12_ja_r')document.write('<p class="hint" style="color:var(--gold);margin:-6px 0 16px">'+(FM?'友だちの2027年の明るい月は'+(FM[0]+1)+'月と'+(FM[1]+1)+'月。生年月日を入れて、同じ月があるか見てみて。':'友だちから届いたリンクです。生年月日を入れて、ふたりの月をくらべてみて。')+'</p>')}catch(e){}</script>
 <div class="f"><label for="bd">生年月日</label><input id="bd" type="date" min="1930-01-01" max="2012-12-31" value="1995-01-01"><div class="err" id="e-bd" hidden></div></div>
 <div class="f"><span class="lb">性別</span><div class="seg"><label><input type="radio" name="g" value="F" checked> 女性</label><label><input type="radio" name="g" value="M"> 男性</label></div>
 <p class="hint">四柱推命では、恋愛の星を男女で読み分けます。</p></div>
@@ -90,7 +90,7 @@ function x1card(L,top,lv){const W=1080,H=1350,c=document.createElement('canvas')
 async function x1shareImg(L,top,lv,btn,tt){const c=x1card(L,top,lv);c.toBlob(async bl=>{if(!bl)return;const f=new File([bl],L.file,{type:'image/png'});
  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:L.txt(top)});return}}catch(e){return}
  const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=L.file;document.body.appendChild(a);a.click();a.remove();tt.textContent=L.saved},'image/png')}
-const XL={font:"'Hiragino Sans','Noto Sans JP',sans-serif",yr:'丁未 · ひのとひつじ · 韓国式四柱推命',title:'わたしの2027年',mn:MN,bright:'明るい月',l1:t=>'いちばん明るい月：'+MN[t[0]]+'と'+MN[t[1]],l2:v=>'恋愛にいい月：'+MN[v],foot:'あなたは？ 無料 sajudelo.com/x/1-year12/ja',file:'my-2027-months.png',saved:'画像を保存しました — ストーリーに投稿してね',txt:t=>'2027年のわたしの明るい月は'+MN[t[0]]+'と'+MN[t[1]]+'。あなたは？ '+location.origin+'/x/1-year12/ja/?ref=x1_year12_ja_r'};
+const XL={font:"'Hiragino Sans','Noto Sans JP',sans-serif",yr:'丁未 · ひのとひつじ · 韓国式四柱推命',title:'わたしの2027年',mn:MN,bright:'明るい月',l1:t=>'いちばん明るい月：'+MN[t[0]]+'と'+MN[t[1]],l2:v=>'恋愛にいい月：'+MN[v],foot:'あなたは？ 無料 sajudelo.com/x/1-year12/ja',file:'my-2027-months.png',saved:'画像を保存しました — ストーリーに投稿してね',txt:t=>'2027年のわたしの明るい月は'+MN[t[0]]+'と'+MN[t[1]]+'。あなたは？ '+location.origin+'/x/1-year12/ja/?ref=x1_year12_ja_r&fm='+t[0]+'-'+t[1]};
 function rank(a){return a.map((v,i)=>[v,i]).sort((x,y)=>y[0]-x[0]||x[1]-y[1]).map(v=>v[1])}
 try{const sv=JSON.parse(localStorage.getItem('rt_today')||'null');if(sv&&sv.y>=1930&&sv.y<=2012&&sv.m&&sv.d){$('bd').value=sv.y+'-'+String(sv.m).padStart(2,'0')+'-'+String(sv.d).padStart(2,'0');if(sv.g==='M'||sv.g==='F')document.querySelector('input[name=g][value='+sv.g+']').checked=true;$('late').checked=!!sv.late}}catch(_){}
 $('go').addEventListener('click',()=>{const v=$('bd').value,e=$('e-bd');e.hidden=true;
@@ -100,16 +100,17 @@ $('go').addEventListener('click',()=>{const v=$('bd').value,e=$('e-bd');e.hidden
  try{if(v!=='1995-01-01'&&!localStorage.getItem('rt_today'))localStorage.setItem('rt_today',JSON.stringify({y:inp.y,m:inp.m,d:inp.d,g:g,late:late}))}catch(_){}
  let R;try{R=months(inp)}catch(err){e.textContent='その日付ではうまく計算できませんでした。もう一度確かめてください。';e.hidden=false;return}
  const top=rank(R.all).slice(0,2).sort((x,y)=>x-y),lv=rank(R.res.love)[0];
+ const both=FM?top.filter(i=>FM.includes(i)):[],cmpLi=FM?'<li>🤝 '+(both.length?'友だちと同じ明るい月：<b>'+both.map(i=>MN[i]).join('と')+'</b> — ふたりで予定を入れるならこの月。':'友だちの明るい月（'+MN[FM[0]]+'・'+MN[FM[1]]+'）とは重なりません — おたがいの静かな月を支え合える組み合わせ。')+'</li>':'';
  const cells=MN.map((n,i)=>top.includes(i)?'<div class="m hot"><b>'+n+'</b><span>明るい月</span></div>':'<div class="m lk"><b>'+n+'</b><span>· · ·</span></div>').join('');
  $('out').innerHTML='<div class="stage"><div class="card3"><p class="yr">丁未 · ひのとひつじ</p><p class="yt">あなたの2027年</p><div class="grid">'+cells+'</div>'+
- '<ul class="hl"><li>✨ いちばん明るい月：<b>'+MN[top[0]]+'</b>と<b>'+MN[top[1]]+'</b></li><li>💗 恋愛にいちばんいい月：<b>'+MN[lv]+'</b></li><li class="lk">🔒 お金にいい月・仕事にいい月</li><li class="lk">🔒 ペースを落としたい月・それぞれの月の過ごし方</li></ul></div></div>'+
+ '<ul class="hl"><li>✨ いちばん明るい月：<b>'+MN[top[0]]+'</b>と<b>'+MN[top[1]]+'</b></li><li>💗 恋愛にいちばんいい月：<b>'+MN[lv]+'</b></li>'+cmpLi+'<li class="lk">🔒 お金にいい月・仕事にいい月</li><li class="lk">🔒 ペースを落としたい月・それぞれの月の過ごし方</li></ul></div></div>'+
  '<p class="fine">この無料ハイライトは、<a href="/ja/today/?ref=x1_year12_ja">今日の運勢</a>と同じ日ごとの流れの点数を月ごとに平均したものです。「2027年の年運」は命式の8文字すべてを読むので、それぞれの月の「なぜ」まで書きます。</p>'+
  '<div class="offer"><div class="pr"><span>2027年の年運</span><span>'+PR+'</span></div><p>丁未の年の12か月を、あなたの命式に合わせて。</p><ul><li>月ごとの流れと、動きやすい月・慎重にしたい月</li><li>鑑定のリンクが、ふつう1時間ほどでメールに届きます</li><li>スマホでそのまま読めます（アプリ不要）</li></ul>'+
  '<a class="btn" id="buy" href="/ja/order.html?ref=x1_year12_ja#year">12か月すべてを見る · '+PR+'</a></div>'+
  '<div class="share"><div class="row2"><button class="btn gh" id="sh" type="button">友だちに送る</button><button class="btn gh" id="again" type="button">別の生年月日で</button></div><button class="btn gh" id="shi" type="button" style="margin-top:10px">📸 画像にしてストーリーへ</button><p class="toast" id="tt" aria-live="polite"></p></div>';
  $('out').hidden=false;$('out').scrollIntoView({behavior:'smooth',block:'start'});beacon('/x/1-year12/ja/preview');
  $('buy').addEventListener('click',()=>beacon('/x/1-year12/ja/cta'));
- $('sh').addEventListener('click',async()=>{const url=location.origin+'/x/1-year12/ja/?ref=x1_year12_ja_r',txt='2027年のわたしの明るい月は'+MN[top[0]]+'と'+MN[top[1]]+'（韓国式四柱推命）。あなたは？ 生年月日だけで無料：';beacon('/share/x1-year12-ja');
+ $('sh').addEventListener('click',async()=>{const url=location.origin+'/x/1-year12/ja/?ref=x1_year12_ja_r&fm='+top[0]+'-'+top[1],txt='2027年のわたしの明るい月は'+MN[top[0]]+'と'+MN[top[1]]+'（韓国式四柱推命）。あなたは？ 生年月日だけで無料：';beacon('/share/x1-year12-ja');
   try{if(navigator.share){await navigator.share({title:'2027年、あなたが輝く月は？',text:txt,url});return}}catch(e){return}
   try{await navigator.clipboard.writeText(txt+' '+url);$('tt').textContent='リンクをコピーしました。友だちに貼りつけてね。'}catch(e){$('tt').textContent=url}});
  $('shi').addEventListener('click',()=>{beacon('/share/x1-year12-ja-img');x1shareImg(XL,top,lv,$('shi'),$('tt'))});
