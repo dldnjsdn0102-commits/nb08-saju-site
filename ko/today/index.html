@@ -214,6 +214,9 @@ var WHY={stem:function(t,e){return "오늘의 천간이 "+e+" 기운으로, 내 
 var REL={wonjin:function(t){return "오늘의 지지가 "+(t==='love'?'내 일지(배우자 자리)':'내 일지')+"와 원진이라 작은 말에도 오해가 생기기 쉬워요. 하고 싶은 말은 분명하게 하세요"},
  punish:function(t){return "오늘의 지지가 "+(t==='love'?'내 일지(배우자 자리)':'내 일지')+"와 형(刑)이라 일이 꼬이기 쉬워요. 약속과 서류는 한 번 더 확인하세요"},
  self:function(t){return "오늘의 지지가 "+(t==='love'?'내 일지(배우자 자리)':'내 일지')+"와 같은 글자로 자형(自刑)이라 혼자 생각이 많아지기 쉬워요"}};
+// 12/23 한국어점검: 원진·형·자형·공망 이유가 네 칸에 같은 문장으로 되풀이되던 것 → 처음 나온 칸만 전체 문장, 다음 칸부터 '오늘은 ○○ 날이라 '+그 칸에 맞는 한마디(점수·판정 무변경)
+var RELN={wonjin:'원진',punish:'형(刑)',self:'자형(自刑)',gm:'공망'},RELS={wonjin:{love:'하고 싶은 말은 분명하게 하세요',money:'돈 이야기는 말보다 메시지나 기록으로 남기세요',work:'보고나 메일은 말투를 한 번 더 살피고 보내세요',helper:'부탁은 짧고 분명하게 하고, 받은 도움엔 바로 고맙다고 말하세요'},punish:{love:'약속은 한 번 더 확인하세요',money:'결제와 계약 내용은 한 번 더 확인하세요',work:'일정과 서류를 한 번 더 확인하세요',helper:'만날 시간과 장소를 한 번 더 확인하세요'},self:{love:'생각이 많아지면 짧게라도 먼저 연락해 보세요',money:'혼자 고민하던 지출은 하루 미뤄 보세요',work:'혼자 붙잡지 말고 한 사람에게 의견을 물어보세요',helper:'혼자 끙끙대지 말고 먼저 말을 걸어 보세요'},gm:{love:'기대는 가볍게 두세요',money:'큰 지출보다 정리와 비교에 쓰세요',work:'큰 결정보다 준비와 정리에 쓰세요',helper:'새 부탁보다 이미 받은 도움을 챙겨 보세요'}};
+function relOnce(seen,k,t,full){if(!seen[k]){seen[k]=1;return full}return '오늘은 '+RELN[k]+' 날이라 '+RELS[k][t]}
 var GM=function(t){return "오늘의 지지가 내 일주의 공망(空亡)이라 "+(t==='love'?'약속이나 연락이 흐지부지되기 쉬워요. 기대는 가볍게 두세요':'애쓴 만큼 채워지지 않기 쉬워요. 큰 결정보다 준비와 정리에 좋은 날이에요')};
 var LW={love:['무난하지만 아래 조심할 점이 하나 있어요. 말은 짧고 다정하게.','따뜻한 기운이 있지만 아래 조심할 점이 하나 있어요. 연락은 하되 약속은 가볍게.'],
  money:['무난하지만 아래 조심할 점이 하나 있어요. 계획대로 쓰고 숫자는 한 번 더 확인하세요.','돈 정리에 좋은 기운이지만 아래 조심할 점이 하나 있어요. 요청은 하되 세부 사항을 확인하세요.'],
@@ -262,9 +265,9 @@ function setSeat(inp){try{var b=window.TIMING.pillars(inp).day[1],J={子:'쥐·�
 function show(p,scroll){me=p;var inp=input(p);setSeat(inp);var day=new Date(now.getFullYear(),now.getMonth(),now.getDate()+off);var D=ymd(day);
  $('whoTxt').textContent=p.y+'년 '+p.m+'월 '+p.d+'일생';
  $('h2day').textContent=(off?'내일':'오늘')+', '+D[1]+'월 '+D[2]+'일';
- var best=null,html='';
+ var best=null,html='',seen={};
  window.TIMING.TOPICS.forEach(function(t){var r=window.TIMING.today(inp,t,D);last[t]=r;var b=band(r.s);
-  var ks=r.why.filter(function(k){return k!=='month'}),ks0=ks.slice(),why=[];if(ks.indexOf('stem')>=0&&ks.indexOf('branch')>=0){why.push("오늘의 천간과 지지가 모두 "+ELN[r.el]+" 기운으로, 내 "+NAME[t]+" 오행이에요");ks=ks.filter(function(k){return k!=='stem'&&k!=='branch'})}why=why.concat(ks.map(function(k){return WHY[k](t,ELN[r.el])})).slice(0,(r.rel||r.gm)?1:2);if(r.rel)why.push(REL[r.rel](t));if(r.gm)why.push(GM(t));
+  var ks=r.why.filter(function(k){return k!=='month'}),ks0=ks.slice(),why=[];if(ks.indexOf('stem')>=0&&ks.indexOf('branch')>=0){why.push("오늘의 천간과 지지가 모두 "+ELN[r.el]+" 기운으로, 내 "+NAME[t]+" 오행이에요");ks=ks.filter(function(k){return k!=='stem'&&k!=='branch'})}why=why.concat(ks.map(function(k){return WHY[k](t,ELN[r.el])})).slice(0,(r.rel||r.gm)?1:2);if(r.rel)why.push(relOnce(seen,r.rel,t,REL[r.rel](t)));if(r.gm)why.push(relOnce(seen,'gm',t,GM(t)));
   if(!why.length)why=[r.why.indexOf('month')>=0?'오늘 자체는 내 '+NAME[t]+' 오행('+ELN[r.el]+')을 세게도 약하게도 하지 않지만, 이번 달 기운이 '+ELN[r.el]+JS(ELN[r.el])+' 가지고 있어 조금 받쳐 줘요':'오늘은 '+ELJ[SE[r.gz[0]]]+' 기운의 날로, 내 '+NAME[t]+' 오행('+ELN[r.el]+')을 세게도 약하게도 하지 않는 조용한 날이에요'];
   if(!best||r.s>best.s)best={t:t,s:r.s};
   html+='<article class="tile">'+ring(r.s,BCOL[b])+'<div><h3>'+NAME[t]+'</h3><span class="tag '+BC[b]+'">'+BT[b]+'</span><p>'+lineFor(t,b,ks0,r)+'</p><p class="rs">이유: '+why.join('. ')+'.</p><p class="hr">좋은 시간: '+hours(r.hour)+'</p></div></article>'});
