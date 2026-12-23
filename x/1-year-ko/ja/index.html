@@ -109,7 +109,7 @@ $('go').addEventListener('click',()=>{const e=$('e-bd');e.hidden=true;const v=$(
  '<a class="btn" id="buy" href="/ja/order.html?ref=x1_yearko_ja#year">12か月の流れを見る · '+PR+'</a></div>'+
  '<div class="share"><div class="row2"><button class="btn gh" id="sh" type="button">友だちに送る</button><button class="btn gh" id="again" type="button">別の生年月日で</button></div><button class="btn gh" id="shi" type="button" style="margin-top:10px">📸 画像にしてストーリーへ</button><p class="toast" id="tt" aria-live="polite"></p></div>';
  $('out').hidden=false;$('out').scrollIntoView({behavior:'smooth',block:'start'});beacon('/x/1-year-ko/ja/preview');
- $('buy').addEventListener('click',function(){try{var r=(new URLSearchParams(location.search).get('ref')||'').toLowerCase();if(/^x1_yearko_ja_[a-z0-9_]{1,30}$/.test(r))this.href=this.getAttribute('href').replace(/ref=x1_yearko_ja(?=[#&]|$)/,'ref='+r)}catch(e){}beacon('/x/1-year-ko/ja/cta')});
+ $('buy').addEventListener('click',function(){try{var r=(new URLSearchParams(location.search).get('ref')||'').toLowerCase();if(/^x1_yearko_ja_[a-z0-9_-]{1,40}$/.test(r))this.href=this.getAttribute('href').replace(/ref=x1_yearko_ja(?=[#&]|$)/,'ref='+r)}catch(e){}beacon('/x/1-year-ko/ja/cta')});
  $('again').addEventListener('click',()=>{$('out').hidden=true;window.scrollTo({top:0,behavior:'smooth'});$('bd').focus()});
  const url=location.origin+'/x/1-year-ko/ja/?ref=x1_yearko_ja_r'+'&fs='+FSN.indexOf(R.g),txt='2027年のわたしの通変星は「'+R.g+'」— '+G[1]+'だって。あなたは？ 生年月日だけで無料：';
  $('sh').addEventListener('click',async()=>{beacon('/share/x1-year-ko-ja');

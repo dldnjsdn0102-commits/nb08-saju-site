@@ -8,7 +8,7 @@ const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]
 let fail=0;const ok=(c,m)=>{if(!c){fail++;console.log('FAIL',m)}};
 const IG='Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Instagram 330.0.0.0';
 const P=[
- {u:'/x/1-year12/',base:'x1_year12',recv:'?ref=x1_year12_r&fm=3-8',sub:'x1_year12_today'},
+ {u:'/x/1-year12/',base:'x1_year12',recv:'?ref=x1_year12_r&fm=3-8',sub:'x1_year12_g_career-move-2027'},
  {u:'/x/1-year12/ja/',base:'x1_year12_ja',recv:'?ref=x1_year12_ja_r&fm=1-6',sub:'x1_year12_ja_g_teibi'},
  {u:'/x/1-year-ko/',base:'x1_yearko',recv:'?ref=x1_yearko_r&fs=4',sub:'x1_yearko_g_x'},
  {u:'/x/1-year-ko/ja/',base:'x1_yearko_ja',recv:'?ref=x1_yearko_ja_r&fs=2',sub:'x1_yearko_ja_g_tsuhensei'},
