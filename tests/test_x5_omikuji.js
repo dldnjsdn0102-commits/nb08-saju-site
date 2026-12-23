@@ -12,8 +12,8 @@ console.log('grade',JSON.stringify(dist),'god',JSON.stringify(gods),'rel',JSON.s
 for(let i=0;i<3&&!(await p.$('#buy'));i++){await p.click('#go');await p.waitForTimeout(500)} await p.waitForTimeout(1500); // 견본 날짜 알림 뒤 다시 누르기
 const chk=await p.evaluate(()=>{const small=[...document.querySelectorAll('p,li,span,a,button,label,small')].filter(e=>e.offsetParent&&e.textContent.trim()&&parseFloat(getComputedStyle(e).fontSize)<16).map(e=>e.className+':'+e.textContent.slice(0,15));
  const btn=[...document.querySelectorAll('.btn')].filter(e=>e.offsetParent&&e.getBoundingClientRect().height<44).length;
- return{small,btn,sw:document.documentElement.scrollWidth,buy:document.getElementById('buy').getAttribute('href'),gr:document.querySelector('.gr').textContent}});
+ return{small,btn,sw:document.documentElement.scrollWidth,buy:document.getElementById('buy').getAttribute('href'),fp:(()=>{const a=document.getElementById('fp'),b=document.getElementById('buy');if(!a)return null;const ra=a.getBoundingClientRect(),rb=b.getBoundingClientRect();return{h:a.getAttribute('href'),ht:ra.height,below:ra.top>rb.bottom}})(),gr:document.querySelector('.gr').textContent}});
 console.log(JSON.stringify(chk));
 await p.screenshot({path:process.env.SHOT||'/tmp/x5.png',fullPage:true});
-const ok=bad===0&&errs.length===0&&chk.btn===0&&chk.sw<=390&&chk.small.length===0&&/order\.html\?ref=x5_omikuji#year/.test(chk.buy);
+const ok=bad===0&&errs.length===0&&chk.btn===0&&chk.sw<=390&&chk.small.length===0&&/order\.html\?ref=x5_omikuji#year/.test(chk.buy)&&chk.fp&&chk.fp.h==='/ja/order.html?ref=x5_omikuji_fp#spouse'&&chk.fp.ht>=44&&chk.fp.below;
 console.log('pageerror',errs.length,errs.slice(0,2),ok?'ALL PASS':'FAIL');await b.close();process.exit(ok?0:1)})();
