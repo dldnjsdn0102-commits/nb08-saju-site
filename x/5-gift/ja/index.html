@@ -65,10 +65,10 @@ a{color:var(--gold)}
 
 <h2>贈る鑑定を選ぶ</h2>
 <div class="pk">
-<div class="pr"><h3>2027年の年運</h3><p class="for">誕生日・お年賀に</p><p>丁未（ひのとひつじ）の2027年が、その人の8文字にどう当たるか。月ごとの流れと、動きやすい月・慎重にしたい月。</p><a class="btn cta" data-p="year" href="/ja/order.html?ref=x5_gift_ja#year">2027年の年運を贈る</a></div>
-<div class="pr"><h3>未来のパートナー診断</h3><p class="for">恋人募集中の友だちに</p><p>その人の命式が引き寄せる人の14の特徴、出会う時期と場所、そしてAI肖像（見た目は注文する人が選びます）。</p><a class="btn cta" data-p="spouse" href="/ja/order.html?ref=x5_gift_ja#spouse">未来のパートナー診断を贈る</a></div>
+<div class="pr"><span class="pz" id="pzy">¥1,980</span><h3>2027年の年運</h3><p class="for">誕生日・お年賀に</p><p>丁未（ひのとひつじ）の2027年が、その人の8文字にどう当たるか。月ごとの流れと、動きやすい月・慎重にしたい月。</p><a class="btn cta" data-p="year" href="/ja/order.html?ref=x5_gift_ja#year">2027年の年運を贈る</a></div>
+<div class="pr"><span class="pz">¥1,980</span><h3>未来のパートナー診断</h3><p class="for">恋人募集中の友だちに</p><p>その人の命式が引き寄せる人の14の特徴、出会う時期と場所、そしてAI肖像（見た目は注文する人が選びます）。</p><a class="btn cta" data-p="spouse" href="/ja/order.html?ref=x5_gift_ja#spouse">未来のパートナー診断を贈る</a></div>
 </div>
-<p class="hint" style="margin:-10px 0 22px">金額は、お支払い前に注文ページで確認できます。</p>
+<p class="hint" style="margin:-10px 0 22px">金額は、お支払い前に注文ページでも確認できます。</p>
 
 <h2 id="card">ギフトカードを作る（無料）</h2>
 <div class="mk">
@@ -91,6 +91,7 @@ a{color:var(--gold)}
 <script src="https://sajudelo.com/v.js" defer></script>
 <script>
 const $=id=>document.getElementById(id);
+/* 注文ページと同じ年運 A/B(nb08jaab) */const JAP=(()=>{let v='';try{v=(new URLSearchParams(location.search).get('p')||'').toLowerCase();if(v!=='a'&&v!=='b')v=localStorage.getItem('nb08jaab')||'';if(v!=='a'&&v!=='b')v=Math.random()<.5?'a':'b';localStorage.setItem('nb08jaab',v)}catch(e){v=v==='b'?'b':'a'}return v})();$('pzy').textContent=JAP==='b'?'¥1,480':'¥1,980';
 function ref(){const q=new URLSearchParams(location.search);return (q.get('ref')||'x5_gift_ja').replace(/[^a-z0-9_-]/gi,'').slice(0,40)}
 function beacon(p){try{const u='https://delo-reading.deloshopdelo.workers.dev/v?h='+encodeURIComponent(location.hostname)+'&p='+encodeURIComponent(p)+'&r='+encodeURIComponent(document.referrer||'')+'&u='+encodeURIComponent(ref());navigator.sendBeacon?navigator.sendBeacon(u):(new Image().src=u)}catch(e){}}
 document.querySelectorAll('.cta').forEach(a=>{a.href='/ja/order.html?ref='+ref()+'#'+a.dataset.p;a.addEventListener('click',()=>beacon('/x/5-gift/ja/cta-'+a.dataset.p))});
