@@ -63,7 +63,7 @@ html[lang=en] body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Robot
 <div class="quote">わたしは暦守りの<b>ハル</b>。選べる日なら、あなたの味方の日を一緒に選びましょう。</div>
 <div class="box"><p class="lb">カレンダーの中身をのぞいてみる <span style="font-weight:400;color:var(--mut)">（架空の例）</span></p><p style="margin:0 0 10px;font-size:16px"><b style="color:var(--gold2)">4月 ― ひとりで深まる月</b><br>今月の開運：ターコイズ ・ 数字8 ・ 東 ・ 柑橘系のフルーツ</p><p style="margin:0 0 10px;font-size:16px"><b style="color:var(--gold2)">◆ お金・契約 ― 4月2日（金）</b><br>貯めるお金の星・正財が昇る日 ・ 天乙貴人が入り、手を差し伸べてくれる人がいる日</p><p style="margin:0 0 10px;font-size:16px"><b style="color:var(--gold2)">~ ゆっくり進む日 ― 4月11日（日）</b><br>言葉がとがりやすいので、メッセージは送る前にもう一度読んで。</p><p style="margin:0 0 10px;font-size:16px"><b style="color:var(--gold2)">★ 一年の最高の日 TOP 7 ― 1月6日（水）</b><br>恋愛・ご縁に使うと良い日 ・ 天乙貴人 ＋ 天から来る開運の気「木」</p></div>
 <div class="f"><label for="nm">お名前（ニックネーム可）</label><input id="nm" maxlength="24" autocomplete="nickname" placeholder="例：ゆい"><div class="err" role="alert" id="e-nm" hidden></div></div>
-<div class="f"><span class="lb" id="dl">生年月日</span><div class="row" role="group" aria-labelledby="dl"><select id="pm" aria-label="月"></select><select id="pd" aria-label="日"></select><select id="py" aria-label="年"></select></div><div class="err" role="alert" id="e-bd" hidden></div></div>
+<div class="f"><span class="lb" id="dl">生年月日</span><div class="row" role="group" aria-labelledby="dl"><select id="pm" aria-label="月"></select><select id="pd" aria-label="日"></select><select id="py" aria-label="年"></select></div><p class="hint">生年月日はこのブラウザにだけ残します（次に入力しなくて済むように）。どこにも送りません。</p><div class="err" role="alert" id="e-bd" hidden></div></div>
 <div class="f"><label for="bt">生まれた時刻</label><input id="bt" type="time"><div class="err" role="alert" id="e-bt" hidden></div><label class="chk"><input type="checkbox" id="bu"> 時刻がわからない</label><p class="hint">大丈夫です。日選びは日柱（生まれた日）が中心なので、そのまま使えます。</p></div>
 <div class="f"><label for="pc">生まれた都市</label><input id="pc" list="pcl" autocomplete="off" placeholder="入力して選ぶ（例：Tokyo）"><datalist id="pcl"></datalist><p class="hint">生まれた場所のタイムゾーンに使います。プレビューはこのページの中だけで計算し、どこにも送りません。</p><div class="err" role="alert" id="e-pc" hidden></div></div>
 <div class="f"><span class="lb" id="sl">生まれたときの性別</span><div class="two" role="group" aria-labelledby="sl"><button type="button" data-s="F" aria-pressed="false">女性</button><button type="button" data-s="M" aria-pressed="false">男性</button></div><div class="err" role="alert" id="e-sx" hidden></div></div>
@@ -93,6 +93,7 @@ const fill=()=>{$('pcl').innerHTML=C.map(c=>'<option value="'+esc(key(c))+'">').
 $('pc').addEventListener('focus',()=>{if(more)return;more=true;const sc=document.createElement('script');sc.src='/cities.js';sc.onload=()=>{try{const seen=new Set(C.map(key));(window.NB08_CITIES||[]).forEach(c=>{if(!seen.has(key(c)))C.push(c)});fill()}catch(e){}};document.head.appendChild(sc)});
 $('bu').addEventListener('change',e=>{$('bt').disabled=e.target.checked});
 let sex='';document.querySelectorAll('[data-s]').forEach(b=>b.addEventListener('click',()=>{sex=b.dataset.s;document.querySelectorAll('[data-s]').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
+try{const sv=JSON.parse(localStorage.getItem('rt_today')||'null');if(sv&&sv.y>=1930&&sv.y<=2012&&sv.m&&sv.d){$('py').value=String(sv.y);$('pm').value=String(sv.m);$('pd').value=String(sv.d);if(sv.g==='M'||sv.g==='F'){sex=sv.g;document.querySelectorAll('[data-s]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.s===sex))}}}catch(_){}
 function readIn(){['e-nm','e-bd','e-bt','e-pc','e-sx'].forEach(i=>er(i));const nm=$('nm').value.trim().replace(/[|~^]/g,'');const y=+$('py').value,m=+$('pm').value,d=+$('pd').value;let bad=null;
  if(!nm){er('e-nm',TX.enm);bad=bad||'nm'}
  const ok=y&&m&&d&&new Date(Date.UTC(y,m-1,d)).getUTCDate()===d;if(!ok){er('e-bd',TX.ebd);bad=bad||'pm'}
@@ -102,7 +103,7 @@ function readIn(){['e-nm','e-bd','e-bt','e-pc','e-sx'].forEach(i=>er(i));const n
  if(bad){const el=$(bad);el&&el.focus&&el.focus();return null}
  const [hh,mi]=unk?[12,0]:$('bt').value.split(':').map(Number);
  return {nm,inp:{y,m,d,h:hh,mi,tz:city[2],lon:city[3],gender:sex,hourUnknown:unk}}}
-$('pvb').addEventListener('click',()=>{const I=readIn();if(!I)return;let P;try{P=window.SAJU_LUCKCAL_JA.preview(I.inp)}catch(e){$('pv').hidden=false;$('pv').textContent=TX.fail;return}
+$('pvb').addEventListener('click',()=>{const I=readIn();if(!I)return;try{const N=I.inp;if(!localStorage.getItem('rt_today'))localStorage.setItem('rt_today',JSON.stringify({y:N.y,m:N.m,d:N.d,g:N.gender,late:!N.hourUnknown&&N.h>=23}))}catch(_){}let P;try{P=window.SAJU_LUCKCAL_JA.preview(I.inp)}catch(e){$('pv').hidden=false;$('pv').textContent=TX.fail;return}
  const J=P.jan,good={},slow={};Object.values(J.picks).forEach(a=>a.forEach(x=>good[x.md[1]]=1));J.slow.forEach(x=>slow[x.md[1]]=1);
  let g='<div class="grid">'+WD.map(w=>'<i>'+w+'</i>').join('');const f0=new Date(Date.UTC(2027,0,1)).getUTCDay();for(let i=0;i<f0;i++)g+='<span class="e"></span>';for(let d=1;d<=31;d++)g+='<span class="'+(good[d]?'g':slow[d]?'s':'')+'">'+d+'</span>';g+='</div>';
  const ys=L==='ja'?P.intro.ysJa:P.intro.ysEn;
