@@ -228,7 +228,7 @@ function render(D){
         <div class="key wide"><div class="ring" style="--p:${R.love1}"><b>${R.love1}</b></div><div><div class="k">${T.kLove}</div><p>${T.kLoveP}</p></div></div>
       </div></section>
     <section class="rise"><div class="eyebrow">${T.tEy}</div><h2>${T.tH}</h2>
-      <div class="chart"><div class="bars" id="bars">${R.yearly.map(x=>`<div class="bar ${x.y===fy?'hot':x.y===wy?'wed':''}"><em>${x.s}</em><i data-h="${x.s}"></i><span>${R.yearly.length>7?'’'+String(x.y).slice(2):x.y}</span></div>`).join('')}</div>
+      <div class="chart"><div class="bars" id="bars">${R.yearly.map(x=>`<div class="bar ${x.y===fy&&!R.meetAlready?'hot':x.y===wy?'wed':''}"><em>${x.s}</em><i data-h="${x.s}"></i><span>${R.yearly.length>7?'’'+String(x.y).slice(2):x.y}</span></div>`).join('')}</div>
       <div class="legend">${!R.meetAlready&&R.yearly.some(x=>x.y===fy)?`<span><b style="background:#e2534f"></b>${T.lgMeet}</span>`:''}<span><b style="background:#f0c27a"></b>${T.lgWed}</span></div></div>
       <p class="note">${T.tNote}</p></section>
     <section class="rise"><div class="eyebrow">${T.wEy}</div><h2>${T.wH}</h2><div class="traits">${traits}</div></section>
