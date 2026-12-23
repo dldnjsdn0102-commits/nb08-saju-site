@@ -152,7 +152,7 @@ function show(A,nm){const R=duk(A),who=nm||T.me,P=PRICE;const it=T.items;
  (T.line?'<a class="btn" id="line" href="#" target="_blank" rel="noopener" style="margin-top:10px;width:100%;background:linear-gradient(180deg,#2ad66e,#06a94a);box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 10px 24px rgba(6,169,74,.35)">'+T.line+'</a>':'')+
  '<button class="btn gh" id="img" type="button" style="margin-top:10px;width:100%">'+T.img+'</button><p class="toast" id="tt"></p>';
  $('out').hidden=false;$('out').scrollIntoView({behavior:'smooth',block:'start'});beacon('/'+L.dir+'/preview');
- $('buy').addEventListener('click',()=>beacon('/'+L.dir+'/cta'));if(T.fp&&$('fp'))$('fp').addEventListener('click',()=>beacon('/'+L.dir+'/cta-fp'));
+ $('buy').addEventListener('click',()=>beacon('/'+L.dir+'/cta'));if(T.fp&&$('fp'))$('fp').addEventListener('click',()=>beacon('/'+L.dir+'/cta-fp'));if(T.fp&&window.X5JA&&window.X5JA.year===false){document.querySelectorAll('#out .offer,#out .fine,#out li.lk').forEach(x=>x.style.display='none')}
  $('again').addEventListener('click',()=>{$('out').hidden=true;window.scrollTo({top:0,behavior:'smooth'});$('b1').focus()});
  const txt=()=>{const to=esc($('to').value);return fm(T.shareTxt,{to:to?fm(T.toPre,{t:to}):''})};
  if(T.line){const Lk=$('line');const upd=()=>{Lk.href='https://social-plugins.line.me/lineit/share?url='+encodeURIComponent(sendLink(nm,esc($('to').value)))+'&text='+encodeURIComponent(txt())};upd();$('to').addEventListener('input',upd);Lk.addEventListener('click',()=>{upd();beacon('/share/'+L.ref.replace(/_/g,'-')+'-line')})}
