@@ -101,7 +101,7 @@ function brRel(x,y){
  if(has(WJ,x,y))return[2,'Quiet friction','Small hurts can pile up the closer you get — saying them out loud clears them fast.'];
  return[6,'Slow warmth','A slow-burn pairing that gets more comfortable with time.'];}
 function yRel(x,y){if(has(LH,x,y)||has(SH,x,y))return 4;if((x-y+12)%12===6)return 0;return 2}
-const TT=[[92,'Tied by the red thread'],[86,'Two sparks that keep each other warm'],[80,'Easy, best-friend chemistry'],[74,'Deeper the more you know each other'],[0,'A pair that grows each other stronger']];
+const TT=[[92,'Tied by the red thread'],[86,'Two sparks that keep each other warm'],[80,'Easy, best-friend chemistry'],[74,'The more you know each other, the deeper it gets'],[0,'A pair that grows each other stronger']];
 function pil(v){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v);if(!m||+m[1]<1930||+m[1]>2012)return null;
  const P=window.TIMING.pillars({y:+m[1],m:+m[2],d:+m[3],h:12,mi:0,tz:'UTC',lon:0,hourUnknown:true});
  const s=ST.indexOf(P.day[0]),b=BR.indexOf(P.day[1]),yb=BR.indexOf(P.year[1]);if(s<0||b<0||yb<0)return null;return{s,b,yb}}
@@ -114,7 +114,7 @@ function beacon(p){try{const q=new URLSearchParams(location.search);const u='htt
 /* 초대 링크로 들어온 경우: 보낸 사람의 일주·띠만(생년월일 아님) */
 let INV=null;(function(){const q=new URLSearchParams(location.search);const p=parseInt(q.get('p'),10),y=parseInt(q.get('y'),10);
  if(p>=0&&p<120&&y>=0&&y<12){const s=Math.floor(p/12),b=p%12;if(s%2===b%2){INV={s,b,yb:y,n:esc(q.get('n'))||'A friend'};
-  const iv=$('inv');iv.style.display='block';iv.innerHTML='<b>'+INV.n+'</b> sent you a Saju chemistry test. Add your birthday and your score together appears right away.';
+  const iv=$('inv');iv.style.display='block';iv.innerHTML='<b>'+INV.n+'</b> sent you a Saju chemistry test. Add your birthday to see your score together right away.';
   $('n2').value=INV.n;$('b2').closest('.pp').style.display='none';$('solo').style.display='none';
   document.querySelector('#pa .lb').textContent='You'}}})();
 function sendLink(A,nm){const p=A.s*12+A.b;return location.origin+'/x/5-valentine/?ref=x5_val_r&p='+p+'&y='+A.yb+(nm?'&n='+encodeURIComponent(nm):'')}
