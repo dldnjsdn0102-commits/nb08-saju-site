@@ -91,7 +91,7 @@ const $=id=>document.getElementById(id);const T={"DK": [["Hurting Officer", "A y
 const ST='甲乙丙丁戊己庚辛壬癸',BR='子丑寅卯辰巳午未申酉戌亥';
 const esc=s=>String(s||'').replace(/[<>&"'`]/g,'').trim().slice(0,T.nameMax);
 const fm=(s,o)=>s.replace(/\{(\w+)\}/g,(m,k)=>o[k]!=null?o[k]:'');
-/* 일본어 호칭: お母さん·おばあちゃん·ママ처럼 이미 호칭이면 さん을 또 붙이지 않음(お母さんさん X) */const NOSAN=/(さん|さま|様|ちゃん|くん|君|先生)$|^(母|父|ママ|パパ|じいじ|ばあば|兄|姉|弟|妹|家族|お友だち)$/;const san=(s,n)=>NOSAN.test(n)?s.replace('}さん','}').replace('</b>さん','</b>'):s;
+/* 일본어 호칭: お母さん·おばあちゃん·ママ처럼 이미 호칭이면 さん을 또 붙이지 않음(お母さんさん X) */const NOSAN=/(さん|さま|様|ちゃん|くん|君|先生)$|^(母|父|ママ|パパ|じいじ|ばあば|兄|姉|弟|妹|家族|ご家族|お友だち)$/;const san=(s,n)=>NOSAN.test(n)?s.replace('}さん','}').replace('</b>さん','</b>'):s;
 const PRICE='$14';
 /* 2027 丁未: 丁(index 3, 불·음)이 내 일간에게 어떤 십신인지 — 한국어판과 같은 계산 */
 function tenGod(ds){const me=Math.floor(ds/2),he=1,same=(ds%2)===1;
