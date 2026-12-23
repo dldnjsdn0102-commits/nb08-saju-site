@@ -39,7 +39,7 @@ select option{color:#111}
 .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:8px 0}
 .grid i{font-style:normal;text-align:center;font-size:16px;color:var(--mut)}
 .grid span{aspect-ratio:1/1;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--mut);background:rgba(255,255,255,.05)}
-.grid span.e{background:none}.grid span.g{color:#2b2340;font-weight:800;background:linear-gradient(160deg,#ffe9b5,#f1c873)}.grid span.s{color:var(--ink);background:rgba(156,195,255,.2);border:1px dashed rgba(156,195,255,.6)}
+.grid span.e{background:none}.grid span.g{color:#2b2340;font-weight:800;background:linear-gradient(160deg,#ffe9b5,#f1c873)}.grid span.h,.grid i.h{color:#ff9a9a}.grid span.g.h{color:#b3261e}.grid span.s{color:var(--ink);background:rgba(156,195,255,.2);border:1px dashed rgba(156,195,255,.6)}
 .pk{border-top:1px solid var(--line);padding:10px 0;font-size:16px;color:var(--mut)}.pk b{color:var(--ink);font-size:17px}.pk em{font-style:normal;color:var(--gold2);font-weight:700}
 .lock{list-style:none;padding:0;margin:12px 0 0}.lock li{padding:11px 14px 11px 40px;margin:0 0 8px;border-radius:12px;background:rgba(0,0,0,.25);color:var(--mut);font-size:16px;position:relative}.lock li:before{content:"🔒";position:absolute;left:12px;top:10px}
 h2{font-size:23px;margin:6px 0 12px}
@@ -127,7 +127,7 @@ function readIn(){['e-nm','e-bd','e-bt','e-pc','e-sx'].forEach(i=>er(i));const n
  return {nm,inp:{y,m,d,h:hh,mi,tz:city[2],lon:city[3],gender:sex,hourUnknown:unk}}}
 $('pvb').addEventListener('click',()=>{const I=readIn();if(!I)return;try{const N=I.inp;if(!localStorage.getItem('rt_today'))localStorage.setItem('rt_today',JSON.stringify({y:N.y,m:N.m,d:N.d,g:N.gender,late:!N.hourUnknown&&N.h>=23}))}catch(_){}let P;try{P=window.SAJU_LUCKCAL_JA.preview(I.inp)}catch(e){$('pv').hidden=false;$('pv').textContent=TX.fail;return}
  const J=P.jan,good={},slow={};Object.values(J.picks).forEach(a=>a.forEach(x=>good[x.md[1]]=1));J.slow.forEach(x=>slow[x.md[1]]=1);
- let g='<div class="grid">'+WD.map(w=>'<i>'+w+'</i>').join('');const f0=new Date(Date.UTC(2027,0,1)).getUTCDay();for(let i=0;i<f0;i++)g+='<span class="e"></span>';for(let d=1;d<=31;d++)g+='<span class="'+(good[d]?'g':slow[d]?'s':'')+'">'+d+'</span>';g+='</div>';
+ let g='<div class="grid">'+WD.map((w,wi)=>'<i'+(wi?'':' class="h"')+'>'+w+'</i>').join('');const f0=new Date(Date.UTC(2027,0,1)).getUTCDay();for(let i=0;i<f0;i++)g+='<span class="e"></span>';for(let d=1;d<=31;d++)g+='<span class="'+(good[d]?'g':slow[d]?'s':'')+(((f0+d-1)%7===0||[1,11].indexOf(d)>=0)?' h':'')+'">'+d+'</span>';g+='</div>';
  const ys=L==='ja'?P.intro.ysJa:P.intro.ysEn;
  let h='<div class="pv"><h3>'+esc(I.nm)+'さんの2027年1月'+'</h3><p class="th">'+esc(J.theme)+'</p>'+g;
  h+='<div class="pk">'+TX.luckL[0]+' <em>'+esc(ys)+'</em> · '+TX.luckL[1]+' <em>'+esc(J.luck.color)+'</em>'+(J.luck.el!==P.intro.ys?(L==='ja'?'（開運の気を育てる'+esc(J.luck.elJa)+'の色）':' (a '+esc(J.luck.elEn)+' shade that feeds it)'):'')+' · '+TX.luckL[2]+' <em>'+esc(J.luck.num)+'</em>'+(J.luck.thing?' · ラッキーアイテム <em>'+esc(J.luck.thing)+'</em>':'')+'</div>';
