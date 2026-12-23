@@ -21,7 +21,7 @@ await q.screenshot({path:'/tmp/'+Date.now()+'.png'});
 await q.selectOption('#m','3');await q.selectOption('#d','2');await q.selectOption('#y','1994');await q.click('text=A man');await q.click('text=Show my day');await q.waitForTimeout(3200);
 ok(!(await q.$eval('#cmp',e=>e.hidden)),'받은 사람: 비교 칸 보임');const ct=await q.innerText('#cmp');console.log(ct);
 await q.$eval('#cmp',e=>e.scrollIntoView());await q.screenshot({path:'/tmp/'+Date.now()+'.png'});
-ok(bc2.filter(u=>u.includes('todaycmp%2Frecv')).length===1,'recv 비컨 1');ok(bc2.filter(u=>u.includes('todaycmp%2Fcmp')).length===1,'cmp 비컨 1');
+ok(bc2.filter(u=>u.includes('todaycmp%2Frecv')).length===1,'recv 비컨 1');ok((await q.getAttribute('#cmpRc','href'))==='/order.html?ref=x1_todaycmp_rc#compat','궁합 링크(EN $14)');ok(bc2.filter(u=>u.includes('todaycmp%2Fcmp')).length===1,'cmp 비컨 1');
 await q.click('#tmr');await q.waitForTimeout(500);ok(await q.$eval('#cmp',e=>e.hidden),'내일 보기: 비교 숨김(날짜 다름)');await q.click('#tmr');await q.waitForTimeout(500);ok(!(await q.$eval('#cmp',e=>e.hidden)),'오늘로 돌아오면 다시 보임');
 // reload: stored birthday auto + FR
 await q.reload();await q.waitForTimeout(3500);console.log('reload cmp hidden',await q.$eval('#cmp',e=>e.hidden), 'out hidden',await q.$eval('#out',e=>e.hidden));

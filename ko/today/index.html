@@ -308,8 +308,8 @@ var FR=null;(function(){var f=new URLSearchParams(location.search).get('f')||'',
 function cmpDraw(D){var c=$('cmp');if(!FR){c.hidden=true;return}var same=FR.d[0]===D[0]&&FR.d[1]===D[1]&&FR.d[2]===D[2];if(!same){c.hidden=true;return}
  var rows='',you=0,fr=0,bestT=null,gap=-1;window.TIMING.TOPICS.forEach(function(t){var a=last[t].s,b=FR.s[t];you+=a;fr+=b;if(b-a>gap){gap=b-a;bestT=t}rows+='<tr><td>'+NAME[t]+'</td><td class="n">'+a+'</td><td class="n">'+b+'</td></tr>'});
  var tip=gap>0?'오늘은 '+NAME[bestT]+' 점수가 친구 쪽이 높아요 — 이 부분은 친구에게 기대 보세요.':'오늘은 모든 항목에서 내 점수가 같거나 높아요 — 내가 먼저 연락해 보기 좋은 날이에요.';
- c.innerHTML='<h3>나와 친구 · '+D[1]+'월 '+D[2]+'일'+'</h3><table><tr><th>항목</th><th class="n">나</th><th class="n">친구</th></tr>'+rows+'</table><p>'+tip+'</p><p style="color:var(--mute)">점수는 각자의 일주와 오늘 일진이 만나는 방식이라, 누가 더 운이 좋은지가 아니에요.</p><p><a class="ghost" href="#" id="cmpShare">내 결과도 보내기</a></p>';
- c.hidden=false;$('cmpShare').onclick=function(e){e.preventDefault();$('shr').click()};
+ c.innerHTML='<h3>나와 친구 · '+D[1]+'월 '+D[2]+'일'+'</h3><table><tr><th>항목</th><th class="n">나</th><th class="n">친구</th></tr>'+rows+'</table><p>'+tip+'</p><p style="color:var(--mute)">점수는 각자의 일주와 오늘 일진이 만나는 방식이라, 누가 더 운이 좋은지가 아니에요.</p><p><a class="ghost" href="#" id="cmpShare">내 결과도 보내기</a></p><p><a class="more" id="cmpRc" href="/ko/compat/?ref=x1_todaycmp_ko_rc" style="display:inline-flex;align-items:center;min-height:44px;color:var(--gold)">둘이 함께 보는 궁합 · 12,900원 →</a></p>';
+ c.hidden=false;$('cmpShare').onclick=function(e){e.preventDefault();$('shr').click()};var rc=$('cmpRc');if(rc)rc.onclick=function(){xb('/x/1-todaycmp/rc-ko')};
  try{if(!sessionStorage.getItem('x1tccko')){sessionStorage.setItem('x1tccko','1');xb('/x/1-todaycmp/cmp-ko')}}catch(e){}}
 // 자정 넘김: 탭을 열어 둔 채 날짜가 바뀌면(휴대폰에서 다음 날 다시 볼 때) '오늘'을 새 날짜로
 function rollDay(){var t=new Date();if(t.getFullYear()===now.getFullYear()&&t.getMonth()===now.getMonth()&&t.getDate()===now.getDate())return;now=t;$('dt').textContent=(now.getMonth()+1)+'월 '+now.getDate()+'일';if(!me)return;if(off)$('tmr').click();else show(me,false)}
