@@ -2825,7 +2825,10 @@ const JA_DMY=[
  '비의 기운을 지닌 당신에게, 2027년은 공기가 건조해지는 해예요. 그 해의 불은 재물로, 흙은 부담감으로 다가와요. 한 번의 폭풍우보다는, 작은 비를 차근차근 더해가는 편이 결실을 맺어요.'];
 YD.months=X=>{const Y=X.Y;if(Y._yd)return;Y._yd=1;const R=X.R,dm=R.dm;
  const fst={};Y.months.forEach(o=>{const q=o.q,f0=fst[q.s];if(!f0)fst[q.s]=o.m;let t=(f0?`${S[q.s]}은(는) ${f0}월과 같은 천간이고, 당신에게는 ${JA_GOD[WD_K(dm,q.s)]}예요. 이번 달 한마디: ${KQ_MTIP2[WD_K(dm,q.s)]}.`:`${S[q.s]}은(는) 당신의 ${JA_GOD[WD_K(dm,q.s)]}예요. 이달의 한마디: ${JA_MTIP[WD_K(dm,q.s)].replace(/\.$/,'')}.`)/* 12/20 품질: 11·12월 천간 문장이 1·2월과 같아 지워지던 것 */+` 지지 ${JA_BA[q.b]}\u2060에는 ${JA_GOD[WD_K(dm,bMain[q.b])]}의 기운이 들어 있어요.`;
-  R.P.forEach((p,i)=>{if(!p)return;if((p.b+6)%12===q.b)t+=`당신의 ${JA_POS[i]} 지지와 충을 이뤄 ${JA_AREA[i]}에 움직임이 있을 것 같아요.`;else if(HARM[p.b]===q.b)t+=`당신의 ${JA_POS[i]} 지지와 지합을 이뤄 ${JA_AREA[i]}에 도움이 닿아요.`});
+  /* 12/24 한국어점검: 같은 달에 두 기둥 이상이 같은 관계면 '당신의 ○주 지지와 지합을 이뤄…'가 연달아 되풀이되던 것 → 한 문장으로 묶음, 충·지합이 함께면 둘째 문장은 '한편 ○주 지지와는' */
+  const KC=[],KH=[];R.P.forEach((p,i)=>{if(!p)return;if((p.b+6)%12===q.b)KC.push(i);else if(HARM[p.b]===q.b)KH.push(i)});
+  const KP=a=>a.map(i=>JA_POS[i]).join('·'),KA=a=>a.map(i=>JA_AREA[i]).join(', '),KM=a=>a.length>1?'모두 ':'';let k1=0;
+  [[KC,'충을 이뤄','움직임이 있을 것 같아요'],[KH,'지합을 이뤄','도움이 닿아요']].forEach(([a,r,e])=>{if(!a.length)return;t+=k1++?`한편 ${KP(a)} 지지와는 ${KM(a)}${r} ${KA(a)}에 ${e}.`:`당신의 ${KP(a)} 지지와 ${KM(a)}${r} ${KA(a)}에 ${e}.`});
   o.text=(o.text||'')+t})};
 YD.dm=X=>[JA_DMY[X.R.dm]];
 YD.threads=X=>{const R=X.R,dm=R.dm,ms=X.Y.months;
