@@ -96,3 +96,5 @@
 .sk-pick-b{gap:4px;padding:14px 16px 14px}
 }
 @media(min-width:720px){.sk-ctas{display:flex;flex-wrap:wrap;align-items:center}}
+/* 12/24 한국어점검: .sk-tile{display:flex}가 [hidden]{display:none}을 덮어 고민 필터(연애·돈·일…)를 눌러도 상품이 하나도 안 숨던 것 */
+.sk-tile[hidden]{display:none}
