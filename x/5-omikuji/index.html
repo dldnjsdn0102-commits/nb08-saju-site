@@ -110,6 +110,23 @@ function calc(v,late){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v);if(!m||+m[1]<1
  const ds=ST.indexOf(P.day[0]),db=BR.indexOf(P.day[1]);if(ds<0||db<0)return null;
  const g=god(ds,3),r=rel(db),sc=GOD[g][0]+r[0];const gr=GR.find(x=>sc>=x[0])[1];return{ds,db,g,r,sc,gr}}
 function beacon(p){try{const q=new URLSearchParams(location.search);const u='https://delo-reading.deloshopdelo.workers.dev/v?h='+encodeURIComponent(location.hostname)+'&p='+encodeURIComponent(p)+'&r='+encodeURIComponent(document.referrer||'')+'&u='+encodeURIComponent(window.DREF||q.get('ref')||'x5_omikuji');navigator.sendBeacon?navigator.sendBeacon(u):(new Image().src=u)}catch(e){}}
+function x5wrap(g,t,w,cjk){if(cjk&&t.includes('。')&&!t._s){const o=[];for(const seg of t.split(/(?<=。)/)){const q=new String(seg);q._s=1;o.push(...x5wrap(g,q,w,cjk))}return o}t=String(t);const out=[];let line='';const parts=cjk?[...t]:t.split(' ');for(const p of parts){const s=line?(cjk?line+p:line+' '+p):p;if(g.measureText(s).width>w&&line){out.push(line);line=p}else line=s}if(line)out.push(line);return out}
+function x5omiCard(o){const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+ const bg=g.createRadialGradient(540,520,60,540,600,900);bg.addColorStop(0,'#6a1717');bg.addColorStop(.6,'#2a0b0d');bg.addColorStop(1,'#120708');g.fillStyle=bg;g.fillRect(0,0,W,H);
+ const sx=130,sy=130,sw=820,sh=930;g.save();g.shadowColor='rgba(0,0,0,.6)';g.shadowBlur=60;g.shadowOffsetY=30;
+ const pg=g.createLinearGradient(sx,sy,sx+sw,sy+sh);pg.addColorStop(0,'#fffaf0');pg.addColorStop(1,'#f1e2c4');g.fillStyle=pg;g.beginPath();g.roundRect(sx,sy,sw,sh,22);g.fill();g.restore();
+ g.strokeStyle='#b3241c';g.lineWidth=5;g.beginPath();g.roundRect(sx+22,sy+22,sw-44,sh-44,14);g.stroke();g.lineWidth=2;g.beginPath();g.roundRect(sx+34,sy+34,sw-68,sh-68,10);g.stroke();
+ const serif="'Noto Serif CJK JP','Noto Serif JP',serif",sans="'Inter','Noto Sans CJK JP',sans-serif";g.textAlign='center';g.fillStyle='#8c1a14';
+ g.font='600 34px '+sans;g.fillText(o.head,540,sy+100);
+ g.font='900 230px '+serif;g.fillStyle='#b3241c';g.fillText(o.gr,540,sy+360);
+ let y=sy+440;if(o.sub){g.font='700 46px '+sans;g.fillStyle='#8c1a14';g.fillText(o.sub,540,y);y+=70}else y+=10;
+ g.fillStyle='#3a1a14';g.font='800 44px '+sans;for(const l of x5wrap(g,o.kw,660,o.cjk).slice(0,2)){g.fillText(l,540,y);y+=62}
+ y+=24;g.strokeStyle='rgba(179,36,28,.35)';g.lineWidth=2;g.beginPath();g.moveTo(260,y);g.lineTo(820,y);g.stroke();y+=62;
+ g.font='700 34px '+sans;g.fillStyle='#b3241c';g.fillText(o.wl,540,y);y+=56;g.font='500 36px '+sans;g.fillStyle='#3a1a14';for(const l of x5wrap(g,o.wish,640,o.cjk).slice(0,3)){g.fillText(l,540,y);y+=58}
+ g.fillStyle='#fff3dc';g.font='800 44px '+sans;g.fillText(o.cta,540,1210);g.fillStyle='#f0c27a';g.font='600 36px '+sans;g.fillText(o.url,540,1270);return c}
+async function x5omiShare(o,tt){const c=x5omiCard(o);c.toBlob(async bl=>{if(!bl)return;const f=new File([bl],o.file,{type:'image/png'});
+ try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:o.txt});return}}catch(e){return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=o.file;document.body.appendChild(a);a.click();a.remove();tt.textContent=o.saved},'image/png')}
 window.OM={god,rel,calc};
 function ref(){const q=new URLSearchParams(location.search);return (window.DREF||q.get('ref')||'x5_omikuji').replace(/[^a-z0-9_-]/gi,'').slice(0,40)}
 $('go').addEventListener('click',()=>{const e=$('e-bd');e.hidden=true;{const x=$('bd');if(!x.dataset.t&&x.value===x.defaultValue){x.dataset.t='1';e.textContent=x.value+' は見本の日付です。あなたの生年月日に変えてください（合っていれば、もう一度タップ）。';e.hidden=false;x.focus();return}}let R=null;
@@ -127,10 +144,11 @@ function show(R){const G=GOD[R.g],me=ST[R.ds]+'（'+RD[R.ds]+'・'+ELJ[R.ds]+'�
  '<p class="fine">無料のおみくじは、生まれた日の干支（日柱）と2027年の干支だけで引いたものです。有料の年運鑑定では、年・月・日（・時）の命式全体と、月ごとの巡りまで読みます。</p>'+
  '<div class="offer"><h2>2027年の年運（有料鑑定）</h2><p>このおみくじが十二か月でどう広がるか、あなたの命式に合わせて書きます。</p><ul><li>月ごとの流れ、動きやすい月・慎重にしたい月</li><li>仕事・お金・恋愛の巡り</li><li>ふつう1時間ほどでメールに届きます · '+JAP+'</li></ul>'+
  '<a class="btn" id="buy" href="/ja/order.html?ref='+ref()+'#year">十二か月の流れを読む · '+JAP+'</a></div>'+
- '<div class="row2"><button class="btn gh" id="sh" type="button">友だちにも送る</button><button class="btn gh" id="again" type="button">別の日付で引く</button></div><p class="toast" id="tt"></p>';
+ '<div class="row2"><button class="btn gh" id="sh" type="button">友だちにも送る</button><button class="btn gh" id="again" type="button">別の日付で引く</button></div><button class="btn gh" id="img" type="button" style="margin-top:10px;width:100%">画像で保存・シェア（ストーリー用）</button><p class="toast" id="tt"></p>';
  $('out').hidden=false;$('out').scrollIntoView({behavior:'smooth',block:'start'});beacon('/x/5-omikuji/preview');
  $('buy').addEventListener('click',()=>beacon('/x/5-omikuji/cta'));
  $('again').addEventListener('click',()=>{$('out').hidden=true;window.scrollTo({top:0,behavior:'smooth'});$('bd').focus()});
+ $('img').addEventListener('click',()=>{beacon('/share/x5-omikuji-img');x5omiShare({head:'二〇二七　丁未　サジュおみくじ',gr:R.gr,sub:'',kw:GOD[R.g][1],wl:'願望',wish:GOD[R.g][2].replace(/^願望　/,''),cjk:true,cta:'あなたも無料で引けます',url:'sajudelo.com/x/5-omikuji',file:'saju-omikuji-2027.png',txt:'2027年のサジュおみくじ、わたしは「'+R.gr+'」でした → '+location.origin+'/x/5-omikuji/?ref=x5_omikuji_r&g='+encodeURIComponent(R.gr),saved:'画像を保存しました。ストーリーやLINEで送ってください。'},$('tt'))});
  $('sh').addEventListener('click',async()=>{const url=location.origin+'/x/5-omikuji/?ref=x5_omikuji_r&g='+encodeURIComponent(R.gr),txt='2027年のサジュおみくじ、わたしは「'+R.gr+'」でした。生年月日だけで無料で引けます →';beacon('/share/x5-omikuji');
   try{if(navigator.share){await navigator.share({title:'2027年 サジュおみくじ',text:txt,url});return}}catch(e){return}
   try{await navigator.clipboard.writeText(txt+' '+url);$('tt').textContent='リンクをコピーしました。友だちに貼りつけて送ってください。'}catch(e){$('tt').textContent=url}});}
