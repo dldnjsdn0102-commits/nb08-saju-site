@@ -1,0 +1,16 @@
+// 세일즈 실험 5 chemi(KO)·valentine(EN) '스레드에 올리기/Post on Threads': href·ref·높이 44px+·16px·390px·pageerror 0·비콘
+const {chromium}=require('playwright');
+(async()=>{const B=process.env.BASE||'http://localhost:8765';const b=await chromium.launch();let fail=0;const ok=(c,m)=>{if(!c){fail++;console.log('FAIL',m)}};
+for(const [path,b1,b2,ref,bp] of [['/x/5-chemi/','#b1','#b2','x5_chemi_th','/share/x5-chemi-threads'],['/x/5-valentine/','#b1','#b2','x5_val_th','/share/x5-val-threads']]){
+ const p=await b.newPage({viewport:{width:390,height:844}});const errs=[],bea=[];p.on('pageerror',e=>errs.push(e.message));
+ await p.route(/sajudelo\.com\/v\.js/,r=>r.fulfill({status:200,body:''}));await p.route(/workers\.dev/,r=>{bea.push(decodeURIComponent((r.request().url().match(/[?&]p=([^&]*)/)||[])[1]||''));r.fulfill({status:200,body:''})});
+ await p.route(/threads\.net/,r=>r.fulfill({status:200,body:'ok'}));
+ await p.goto(B+path+'?ref=x5_test');await p.fill(b1,'1992-03-04');await p.fill(b2,'1994-08-21');
+ for(let i=0;i<3&&!(await p.$('#thr'));i++){await p.click('#go');await p.waitForTimeout(700)}await p.waitForTimeout(800);
+ const c=await p.evaluate(()=>{const a=document.getElementById('thr');if(!a)return null;const r=a.getBoundingClientRect();return{h:a.href,ht:r.height,fs:parseFloat(getComputedStyle(a).fontSize),sw:document.documentElement.scrollWidth,sc:(document.querySelector('.sc,#sc,.score')||{}).textContent}});
+ ok(c,path+' 버튼 없음');if(!c)continue;const u=new URL(c.h);
+ ok(u.host==='www.threads.net'&&u.pathname==='/intent/post',path+' host '+c.h);ok(new URL(u.searchParams.get('url')).searchParams.get('ref')===ref,path+' ref');ok(/\d/.test(u.searchParams.get('text')),path+' 점수 글');
+ ok(c.ht>=44&&c.fs>=16&&c.sw<=390,path+' 크기 '+JSON.stringify(c));
+ const [pp]=await Promise.all([p.context().waitForEvent('page'),p.click('#thr')]);await p.waitForTimeout(400);await pp.close();
+ ok(bea.includes(bp),path+' 비콘 '+bea.join(','));ok(errs.length===0,path+' pageerror '+errs.join('|'));console.log(path,u.searchParams.get('text'),u.searchParams.get('url'));await p.close()}
+await b.close();console.log(fail?'FAIL '+fail:'ALL PASS');process.exit(fail?1:0)})();
