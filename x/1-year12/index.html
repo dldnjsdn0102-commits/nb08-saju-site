@@ -67,10 +67,12 @@ function beacon(p){try{const q=new URLSearchParams(location.search);const u='htt
 function months(inp){const T=window.TIMING,res={};for(const t of T.TOPICS){const r=T.days(inp,t,[2027,1,1],365),a=Array.from({length:12},()=>[0,0]);for(const x of r){const i=+x.date.slice(5,7)-1;a[i][0]+=x.s;a[i][1]++}res[t]=a.map(v=>v[0]/v[1])}
  const all=Array.from({length:12},(_,i)=>T.TOPICS.reduce((p,t)=>p+res[t][i],0)/T.TOPICS.length);return{res,all}}
 function rank(a){return a.map((v,i)=>[v,i]).sort((x,y)=>y[0]-x[0]||x[1]-y[1]).map(v=>v[1])}
+try{const sv=JSON.parse(localStorage.getItem('rt_today')||'null');if(sv&&sv.y>=1930&&sv.y<=2012&&sv.m&&sv.d){$('bd').value=sv.y+'-'+String(sv.m).padStart(2,'0')+'-'+String(sv.d).padStart(2,'0');if(sv.g==='M'||sv.g==='F')document.querySelector('input[name=g][value='+sv.g+']').checked=true;$('late').checked=!!sv.late}}catch(_){}
 $('go').addEventListener('click',()=>{const v=$('bd').value,e=$('e-bd');e.hidden=true;
  const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v);if(!m||+m[1]<1930||+m[1]>2012){e.textContent='Please enter a birthday between 1930 and 2012.';e.hidden=false;$('bd').focus();return}
  const late=$('late').checked,g=document.querySelector('input[name=g]:checked').value;
  const inp={y:+m[1],m:+m[2],d:+m[3],h:late?23:12,mi:late?30:0,tz:'UTC',lon:0,gender:g,hourUnknown:!late};
+ try{if(v!=='1995-01-01'&&!localStorage.getItem('rt_today'))localStorage.setItem('rt_today',JSON.stringify({y:inp.y,m:inp.m,d:inp.d,g:g,late:late}))}catch(_){}
  let R;try{R=months(inp)}catch(err){e.textContent='Something went wrong with that date. Please check it and try again.';e.hidden=false;return}
  const top=rank(R.all).slice(0,2).sort((x,y)=>x-y),lv=rank(R.res.love)[0];
  const bestTopic=i=>{let b='love',bv=-1;for(const t in R.res)if(R.res[t][i]>bv){bv=R.res[t][i];b=t}return TL[b]};
