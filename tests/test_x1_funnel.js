@@ -13,6 +13,8 @@ const P=[
  {u:'/x/1-year-ko/',base:'x1_yearko',recv:'?ref=x1_yearko_r&fs=4',sub:'x1_yearko_g_x'},
  {u:'/x/1-year-ko/ja/',base:'x1_yearko_ja',recv:'?ref=x1_yearko_ja_r&fs=2',sub:'x1_yearko_ja_g_tsuhensei'},
  {u:'/x/1-year-ko/en/',base:'x1_yearko_en',recv:'?ref=x1_yearko_en_r&fs=6',sub:'x1_yearko_en_g_eating-god'},
+ {u:'/x/1-money27/',base:'x1_money27',recv:'?ref=x1_money27_r&fs=2',sub:'x1_money27_g_wealth-star'},
+ {u:'/x/1-money27/ko/',base:'x1_money27_ko',recv:'?ref=x1_money27_ko_r&fs=2',sub:'x1_money27_ko_g_x'},
  {u:'/x/1-mbti-pair/',base:'x1_mbtipair',recv:'?f=INFP&n=a&ref=x1_mbtipair_r',sub:'x1_mbtipair_shop',mb:1}];
 (async()=>{await new Promise(r=>srv.listen(0,r));const B='http://127.0.0.1:'+srv.address().port;const br=await chromium.launch();
  const mk=async(o={})=>{const c=await br.newContext({viewport:{width:390,height:844},acceptDownloads:true,...o});const p=await c.newPage();p.errs=[];p.on('pageerror',e=>p.errs.push(e.message));
