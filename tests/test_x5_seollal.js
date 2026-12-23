@@ -9,7 +9,7 @@ const res=await p.evaluate(()=>{const out=[];for(let i=0;i<200;i++){const y=1970
  const A=SL.pil(y+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0'));if(!A){out.push(null);continue}const R=SL.duk(A);out.push([R.ten,A.yb])}return out});
 let bad=0;const t={};res.forEach(r=>{if(!r){bad++;return}t[r[0]]=(t[r[0]]||0)+1});
 console.log('tenGod',JSON.stringify(tg));console.log('dist',JSON.stringify(t),'bad',bad);
-await p.click('#go');await p.waitForTimeout(1200);
+await p.click('#go');await p.click('#go');await p.waitForTimeout(1200); // 견본 날짜 알림 뒤 한 번 더
 const chk=await p.evaluate(()=>{const small=[...document.querySelectorAll('p,li,span,a,button,label,small,b')].filter(e=>e.offsetParent&&e.textContent.trim()&&parseFloat(getComputedStyle(e).fontSize)<16).map(e=>e.className+':'+e.textContent.slice(0,15));
  const btn=[...document.querySelectorAll('.btn')].filter(e=>e.offsetParent&&e.getBoundingClientRect().height<44).length;
  return{small,btn,sw:document.documentElement.scrollWidth,buy:document.getElementById('buy').getAttribute('href'),ttl:document.querySelector('.ttl').textContent}});
