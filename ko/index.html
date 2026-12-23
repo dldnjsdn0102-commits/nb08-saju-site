@@ -64,7 +64,7 @@ $('f').addEventListener('submit',async ev=>{ev.preventDefault();['e-nm','e-bd','
  const nm=$('nm').value.trim().replace(/[|~^]/g,''),bd=$('bd').value,bp=$('bp').value,g=$('spg').value,a=$('spa').value,em=$('em').value.trim(),ph=$('ph').value.replace(/\D/g,'');let bad=null;
  if(bp==='x'){location.href='/order.html?ref=ko-order#spouse';return}
  if(!nm){er('e-nm','이름을 적어 주세요.');bad=bad||'nm'}
- if(!/^\d{4}-\d{2}-\d{2}$/.test(bd)){er('e-bd','생년월일을 넣어 주세요.');bad=bad||'bd'}
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(bd)){er('e-bd','생년월일을 넣어 주세요.');bad=bad||'bd'}else if((bd<'1930-01-01'||bd>'2012-12-31')){er('e-bd','1930년~2012년 사이 생년월일을 넣어 주세요.');bad=bad||'bd'}
  if(!bp){er('e-bp','태어난 곳을 골라 주세요.');bad=bad||'bp'}
  if(!g||!a){er('e-sp','상대 성별과 외모를 골라 주세요.');bad=bad||(g?'spa':'spg')}
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){er('e-em','결과 받을 이메일을 확인해 주세요.');bad=bad||'em'}
@@ -88,7 +88,7 @@ const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 $('pvb').addEventListener('click',async()=>{['e-bd','e-bp','e-sp'].forEach(i=>er(i));
  const bd=$('bd').value,bp=$('bp').value,g=$('spg').value;
  if(bp==='x'){location.href='/spouse/?ref=ko-preview';return}
- if(!/^\d{4}-\d{2}-\d{2}$/.test(bd)){er('e-bd','생년월일을 넣어 주세요.');$('bd').focus();return}
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(bd)){er('e-bd','생년월일을 넣어 주세요.');$('bd').focus();return}if((bd<'1930-01-01'||bd>'2012-12-31')){er('e-bd','1930년~2012년 사이 생년월일을 넣어 주세요.');$('bd').focus();return}
  if(!bp){er('e-bp','태어난 곳을 골라 주세요.');$('bp').focus();return}
  if(!g){er('e-sp','상대 성별을 골라 주세요.');$('spg').focus();return}
  const unk=$('bu').checked,t=$('bt').value||'12:00',[y,m,d]=bd.split('-').map(Number);

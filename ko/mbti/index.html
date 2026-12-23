@@ -69,7 +69,7 @@ const er=(id,m)=>{const e=$(id);e.textContent=m||'';e.hidden=!m};
 const beacon=p=>{try{const q=new URLSearchParams(location.search),ref=q.get('ref')||q.get('utm_source')||'';const V='https://delo-reading.deloshopdelo.workers.dev/v?h='+encodeURIComponent(location.hostname)+'&p='+encodeURIComponent(p)+'&r='+encodeURIComponent(document.referrer||'')+'&u='+encodeURIComponent(ref);navigator.sendBeacon?navigator.sendBeacon(V):(new Image().src=V)}catch(e){}};
 function readIn(){['e-nm','e-bd','e-bp','e-mb'].forEach(i=>er(i));const nm=$('nm').value.trim().replace(/[|~^]/g,''),bd=$('bd').value;let bp=$('bp').value;let bad=null;
  if(!nm){er('e-nm','이름을 적어 주세요.');bad=bad||'nm'}
- if(!/^\d{4}-\d{2}-\d{2}$/.test(bd)){er('e-bd','생년월일을 넣어 주세요.');bad=bad||'bd'}
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(bd)){er('e-bd','생년월일을 넣어 주세요.');bad=bad||'bd'}else if((bd<'1930-01-01'||bd>'2012-12-31')){er('e-bd','1930년~2012년 사이 생년월일을 넣어 주세요.');bad=bad||'bd'}
  if(!bp){er('e-bp','태어난 곳을 골라 주세요.');bad=bad||'bp'}
  const ms=['m1','m2','m3','m4'].map(i=>$(i).value),mf=ms.filter(Boolean).length;if(mf&&mf<4){er('e-mb','네 글자를 모두 고르거나 모두 비워 주세요.');bad=bad||'m1'}
  if(bad){$(bad).focus();return null}

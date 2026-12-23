@@ -55,7 +55,7 @@ $('f').addEventListener('submit',async ev=>{ev.preventDefault();['e-nm','e-bd','
  const nm=$('nm').value.trim().replace(/[|~^]/g,''),bd=$('bd').value,bp=$('bp').value,em=$('em').value.trim(),ph=$('ph').value.replace(/\D/g,'');let bad=null;
  if(bp==='x'){location.href='/order.html?ref=ko-wealth#wealth';return}
  if(!nm){er('e-nm','이름을 적어 주세요.');bad=bad||'nm'}
- if(!/^\d{4}-\d{2}-\d{2}$/.test(bd)){er('e-bd','생년월일을 넣어 주세요.');bad=bad||'bd'}
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(bd)){er('e-bd','생년월일을 넣어 주세요.');bad=bad||'bd'}else if((bd<'1930-01-01'||bd>'2012-12-31')){er('e-bd','1930년~2012년 사이 생년월일을 넣어 주세요.');bad=bad||'bd'}
  if(!bp){er('e-bp','태어난 곳을 골라 주세요.');bad=bad||'bp'}
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){er('e-em','결과 받을 이메일을 확인해 주세요.');bad=bad||'em'}
  if(!/^01\d{8,9}$/.test(ph)){er('e-ph','휴대폰 번호를 확인해 주세요.');bad=bad||'ph'}
