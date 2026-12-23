@@ -11,8 +11,8 @@
     '.bk-cover{display:block;width:100%!important;height:200px!important;max-width:none;object-fit:cover;border-radius:20px;margin:6px 0 16px;box-shadow:0 14px 30px rgba(0,0,0,.5);border:1px solid rgba(242,232,213,.14)}' +
     '.bk-trust{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;list-style:none;margin:0 0 18px;padding:0}' +
     '.bk-trust li{display:grid;gap:2px;padding:12px 8px;border-radius:14px;background:rgba(242,232,213,.06);border:1px solid rgba(242,232,213,.14);text-align:center}' +
-    '.bk-trust b{font-size:16px;color:#f4ead8}.bk-trust span{font-size:16px;line-height:1.35;color:#b9ad9a}' +
-    '.bk-start{font-size:20px;font-weight:800;color:#f4ead8;margin:22px 0 4px}.bk-start-sub{font-size:16px;color:#b9ad9a;margin:0 0 14px}' +
+    '.bk-trust b{font-size:16px;color:#f4ead8;word-break:keep-all}.bk-trust span{font-size:16px;line-height:1.35;color:#b9ad9a;word-break:keep-all}' +
+    '.bk-start{font-size:20px;font-weight:800;color:#f4ead8;margin:22px 0 4px}.bk-start-sub{font-size:16px;color:#b9ad9a;margin:0 0 14px;word-break:keep-all}' +
     '.bk-bar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;align-items:center;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(12,12,16,.94);backdrop-filter:blur(8px);border-top:1px solid rgba(242,232,213,.16);transform:translateY(110%);transition:transform .25s ease}' +
     '.bk-bar.on{transform:none}.bk-bar .p{font-size:20px;font-weight:800;color:#fff;white-space:nowrap}' +
     '.bk-bar a{flex:1;display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;font-size:18px;font-weight:800;color:#fff;text-decoration:none;background:linear-gradient(180deg,#e0574b,#c63a2f 60%,#a9261e);box-shadow:0 3px 0 #6d1712}' +
@@ -27,7 +27,7 @@
   trust.className = 'bk-trust';
   trust.innerHTML = '<li><b>보통 몇 분</b><span>메일로 결과 도착</span></li><li><b>잘못 넣었다면</b><span>무료로 다시 만들어 드려요</span></li><li><b>시각 몰라도</b><span>아는 만큼 읽어 드려요</span></li>';
   var start = document.createElement('div');
-  start.innerHTML = '<p class="bk-start">1분이면 끝나요</p><p class="bk-start-sub">생년월일과 받을 이메일만 넣으면 돼요.</p>';
+  start.innerHTML = '<p class="bk-start">1분이면 끝나요</p><p class="bk-start-sub">생년월일·이메일·휴대폰 번호를 넣으면 돼요.</p>';
   form.parentNode.insertBefore(trust, form);
   form.parentNode.insertBefore(start, form);
   // 3) 하단 고정 구매 바: 제목을 지나면 보이고, 폼(결제 버튼)이 화면에 보이면 숨김
