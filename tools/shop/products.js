@@ -15,6 +15,7 @@ module.exports = {
     filters: [['all', '전체'], ['love', '연애'], ['money', '돈'], ['work', '일'], ['year', '올해'], ['two', '두 사람']],
     free: [
       { title: '오늘의 운세', sub: '연애·재물·일·귀인 점수, 매일 무료', href: '/ko/today/' },
+      { title: '2027 내 사주의 한 글자', sub: '생일만 넣으면 정미년이 나에게 가져오는 십성, 무료', href: 'https://sajudelo.com/x/1-year-ko/?ref=x1_yearko_shop', ref: false, mark: 'x1-yearko' },
       { title: '사주 MBTI 유형', sub: '내 사주의 네 글자, 유형까지 무료', href: '/ko/mbti/' },
       { title: '친구랑 사주MBTI 맞대기', sub: '친구에게 보내면 둘의 조합을 바로 비교, 무료', href: 'https://sajudelo.com/x/1-mbti-pair/?ref=x1_mbtipair', ref: false, mark: 'x1-link' }
     ],
