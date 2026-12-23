@@ -104,6 +104,22 @@ const janIcs=(J,PN,title,u,fname)=>{const L=['BEGIN:VCALENDAR','VERSION:2.0','PR
  Object.keys(J.picks).forEach(k=>J.picks[k].forEach(x=>{const d='2027'+pad(x.md[0])+pad(x.md[1]),e=new Date(Date.UTC(2027,x.md[0]-1,x.md[1]+1)),d2=e.getUTCFullYear()+pad(e.getUTCMonth()+1)+pad(e.getUTCDate());n++;
   L.push('BEGIN:VEVENT','UID:lcfree-'+d+'-'+k+'@sajudelo.com','DTSTAMP:20261223T000000Z','DTSTART;VALUE=DATE:'+d,'DTEND;VALUE=DATE:'+d2,'SUMMARY:'+ie('★ '+PN[k]+' — '+title),'DESCRIPTION:'+ie((x.why||[]).join(' · ')+'\n'+u),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+ie(PN[k]),'TRIGGER:PT9H','END:VALARM','END:VEVENT')}));
  L.push('END:VCALENDAR');const te=new TextEncoder(),fold=l=>{let o='',c='',b=0;for(const ch of l){const k=te.encode(ch).length;if(b+k>74){o+=c+'\r\n ';c='';b=1}c+=ch;b+=k}return o+c};const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([L.map(fold).join('\r\n')],{type:'text/calendar'}));a.download=fname;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);return n};
+try{if(!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h){this.rect(x,y,w,h)}}catch(e){}
+const lcCard=(nm,J,good,slow)=>{const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d'),F="'Apple SD Gothic Neo','Noto Sans KR',Pretendard,sans-serif";
+ let g=x.createLinearGradient(0,0,0,1350);g.addColorStop(0,'#3a2a63');g.addColorStop(1,'#141127');x.fillStyle=g;x.fillRect(0,0,1080,1350);
+ x.fillStyle='#fffaf0';x.beginPath();x.roundRect(90,150,900,980,48);x.fill();g=x.createLinearGradient(90,0,990,0);g.addColorStop(0,'#e0567a');g.addColorStop(1,'#f39a5b');x.fillStyle=g;x.beginPath();x.roundRect(90,150,900,130,[48,48,0,0]);x.fill();
+ x.textAlign='center';x.fillStyle='#fff';x.font='900 58px '+F;x.fillText(nm+'님의 2027년 1월',540,236);
+ const W=['일','월','화','수','목','금','토'],cw=112,X0=148,Y0=360;x.font='700 34px '+F;W.forEach((w,i)=>{x.fillStyle=i===0?'#d9534f':'#7a6a92';x.fillText(w,X0+cw*i+cw/2-8,Y0)});
+ const f0=new Date(Date.UTC(2027,0,1)).getUTCDay();for(let d=1;d<=31;d++){const k=f0+d-1,cx=X0+cw*(k%7)+cw/2-8,cy=Y0+80+Math.floor(k/7)*114;
+  if(good[d]){x.fillStyle='#f1c873';x.beginPath();x.arc(cx,cy-12,46,0,7);x.fill()}else if(slow[d]){x.strokeStyle='#9cc3ff';x.setLineDash([8,6]);x.lineWidth=4;x.beginPath();x.arc(cx,cy-12,44,0,7);x.stroke();x.setLineDash([])}
+  x.fillStyle=good[d]?'#2b2340':'#5c5070';x.font=(good[d]?'900 ':'500 ')+'40px '+F;x.fillText(String(d),cx,cy)}
+ x.fillStyle='#2b2340';x.font='700 36px '+F;x.fillText(String(J.theme).split(' — ')[0],540,1100);
+ x.fillStyle='#ffe3a3';x.font='700 40px '+F;x.fillText('붉은실 · 2027 나만의 행운 달력',540,1220);x.fillStyle='#c9bedb';x.font='400 34px '+F;x.fillText('너의 좋은 날은? sajudelo.com/ko/luckcal',540,1280);return c};
+const saveCard=async(c,fname,msgEl,hint)=>{const blob=await new Promise(r=>c.toBlob(r,'image/png'));const file=new File([blob],fname,{type:'image/png'});
+ try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});return}}catch(e){if(e&&e.name==='AbortError')return}
+ const inApp=/KAKAOTALK|Instagram|FBAN|FBAV|NAVER|Line\//i.test(navigator.userAgent);const url=URL.createObjectURL(blob);
+ if(inApp){msgEl.innerHTML='<img src="'+url+'" alt="" style="width:100%;border-radius:12px;margin-top:8px"><br>'+hint;msgEl.hidden=false;return}
+ const a=document.createElement('a');a.href=url;a.download=fname;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(url);a.remove()},800)};
 const WD=['일','월','화','수','목','금','토'];
 $('pvb').addEventListener('click',()=>{const I=readIn();if(!I)return;try{const N=I.inp;if(!localStorage.getItem('rt_today'))localStorage.setItem('rt_today',JSON.stringify({y:N.y,m:N.m,d:N.d,g:N.gender,late:!N.hourUnknown&&N.h>=23}))}catch(_){}let P;try{P=window.SAJU_LUCKCAL.preview(I.inp)}catch(e){$('pv').hidden=false;$('pv').textContent='계산하지 못했어요. 생년월일을 확인해 주세요.';return}
  const J=P.jan,good={},slow={};Object.values(J.picks).forEach(a=>a.forEach(x=>good[x.md[1]]=1));J.slow.forEach(x=>slow[x.md[1]]=1);
@@ -112,8 +128,9 @@ $('pvb').addEventListener('click',()=>{const I=readIn();if(!I)return;try{const N
  h+='<div class="pk">행운 기운 <em>'+esc(P.intro.ysKo)+'</em> · 이달의 색 <em>'+esc(J.luck.color)+'</em> · 숫자 <em>'+esc(J.luck.num)+'</em></div>';
  ['heart','money','work','start'].forEach(k=>{const a=J.picks[k];if(!a.length)return;h+='<div class="pk">'+P.PICON[k]+' <b>'+esc(P.PNAME[k])+'</b> — <em>'+a.map(x=>esc(x.date)).join(', ')+'</em><br>'+esc(a[0].why.join(' · '))+'</div>'});
  if(J.slow.length)h+='<div class="pk">~ <b>천천히 갈 날</b> — '+J.slow.map(x=>esc(x.date)).join(', ')+'</div>';
- h+='<ul class="lock">'+P.next.slice(0,3).map(m=>'<li>'+m.m+'월 — '+esc(m.theme.split(' — ')[0])+' · '+(m.top||m.ts?[m.top?'★ 올해 최고의 날 '+(m.top===1?'하루':m.top+'일'):'',m.ts?'천사일(1년에 6번뿐인 날) 포함':''].filter(Boolean).join(' · '):'좋은 날 '+m.n+'일')+'</li>').join('')+'<li>5월~12월 달력 · 최고의 날 TOP 7</li><li>휴대폰 캘린더 파일 · 인쇄용 달력</li></ul><button class="ghost" id="icb" type="button" style="margin-top:12px">1월 좋은 날 휴대폰 캘린더에 넣기 (무료)</button><button class="ghost" id="shb" type="button" style="margin-top:12px">친구에게도 알려 주기</button><p class="hint" id="shm" hidden></p></div>';
+ h+='<ul class="lock">'+P.next.slice(0,3).map(m=>'<li>'+m.m+'월 — '+esc(m.theme.split(' — ')[0])+' · '+(m.top||m.ts?[m.top?'★ 올해 최고의 날 '+(m.top===1?'하루':m.top+'일'):'',m.ts?'천사일(1년에 6번뿐인 날) 포함':''].filter(Boolean).join(' · '):'좋은 날 '+m.n+'일')+'</li>').join('')+'<li>5월~12월 달력 · 최고의 날 TOP 7</li><li>휴대폰 캘린더 파일 · 인쇄용 달력</li></ul><button class="ghost" id="icb" type="button" style="margin-top:12px">1월 좋은 날 휴대폰 캘린더에 넣기 (무료)</button><button class="ghost" id="cdb" type="button" style="margin-top:12px">내 1월 달력 이미지로 저장</button><button class="ghost" id="shb" type="button" style="margin-top:12px">친구에게도 알려 주기</button><p class="hint" id="shm" hidden></p></div>';
  $('pv').innerHTML=h;$('pv').hidden=false;$('f').hidden=false;beacon('/ko/luckcal/preview');
+ $('cdb').addEventListener('click',()=>{beacon('/ko/luckcal/card');saveCard(lcCard(I.nm,J,good,slow),'my-2027-january.png',$('shm'),'이미지를 길게 눌러 저장해 주세요.')});
  $('icb').addEventListener('click',()=>{beacon('/ko/luckcal/ics-free');janIcs(J,P.PNAME,'붉은실 행운 달력','열두 달 전체 달력: https://sajudelo.com/ko/luckcal/?ref=lc_ics','2027-01-good-days.ics');$('icb').textContent='캘린더 파일을 받았어요 — 열어서 추가해 주세요'});
  $('shb').addEventListener('click',async()=>{const u='https://sajudelo.com/ko/luckcal/?ref=lc_share',t='내 사주로 고른 2027년 좋은 날, 1월은 무료로 볼 수 있어요';beacon('/ko/luckcal/share');
   try{if(navigator.share){await navigator.share({title:'2027 나만의 행운 달력',text:t,url:u});return}}catch(e){if(e&&e.name==='AbortError')return}
