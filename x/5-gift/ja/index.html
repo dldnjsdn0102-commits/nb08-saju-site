@@ -82,7 +82,7 @@ a{color:var(--gold)}
 <div class="f"><label for="to">贈る相手</label><input id="to" maxlength="16" placeholder="例：みなさん" autocomplete="off"></div>
 <div class="f"><label for="fr">贈り主</label><input id="fr" maxlength="16" placeholder="例：ゆうき" autocomplete="off"></div>
 <div class="f"><label for="oc">シーン</label><select id="oc"><option>お誕生日おめでとう</option><option>あけましておめでとう</option><option>ハッピーバレンタイン</option><option>ホワイトデー</option><option>記念日おめでとう</option><option>いつもありがとう</option></select></div>
-<div class="f"><label for="ms">ひとこと <span style="font-weight:400;color:var(--mut)">（任意）</span></label><textarea id="ms" maxlength="60" placeholder="例：あなたの生まれた日の星から、2027年を。"></textarea><p class="hint" id="cnt">0 / 60</p></div>
+<div class="f"><label for="ms">ひとこと <span style="font-weight:400;color:var(--mut)">（任意）</span></label><textarea id="ms" maxlength="60" placeholder="例：生まれた日の星から読んだ2027年です。"></textarea><p class="hint" id="cnt">0 / 60</p></div>
 <canvas id="cv" width="1080" height="1350" aria-label="ギフトカードのプレビュー"></canvas>
 <div class="row2"><button class="btn" id="dl" type="button">カードを保存</button><button class="btn gh" id="sh" type="button">カードを送る</button></div>
 <p class="toast" id="tt" role="status"></p>
@@ -120,7 +120,7 @@ function draw(){const to=$('to').value.trim(),fr=$('fr').value.trim(),oc=$('oc')
  cx.fillStyle='#ef5a4c';cx.beginPath();cx.arc(bx,by-50,20,0,Math.PI*2);cx.fill();
  cx.textAlign='center';cx.fillStyle='#f0c27a';cx.font='700 34px Georgia,"Times New Roman",serif';cx.fillText('A GIFT FOR YOU · 贈りもの',W/2,140);
  cx.fillStyle='#f4ead8';cx.font='700 72px '+JF;wrap(oc,W/2,660,W-200,86,2);if(to){cx.font='700 56px '+JF;cx.fillText(to+'へ',W/2,760)}
- cx.fillStyle='#e8dcc8';cx.font='36px '+JF;wrap('あなたの誕生日から書いた、韓国四柱推命の鑑定',W/2,860,W-220,54,2);
+ cx.fillStyle='#e8dcc8';cx.font='36px '+JF;wrap('生まれた日から書いた、韓国四柱推命の鑑定',W/2,860,W-220,54,2);
  if(ms){cx.fillStyle='#f0c27a';cx.font='38px '+JF;wrap('「'+ms+'」',W/2,1060,W-220,52,3)}
  if(fr){cx.fillStyle='#f4ead8';cx.font='700 40px '+JF;cx.fillText(fr+'より',W/2,1225)}
  cx.fillStyle='rgba(240,194,122,.8)';cx.font='28px Inter,system-ui,sans-serif';cx.fillText('Red Thread · sajudelo.com',W/2,1280);}
@@ -132,7 +132,7 @@ function x5show(c,h,x){const d=document.createElement('div');d.setAttribute('rol
 function blob(){return new Promise(r=>cv.toBlob(r,'image/png'))}
 $('dl').addEventListener('click',async()=>{mark();if(/Instagram|FBAN|FBAV|KAKAOTALK|Line\/|NAVER|Threads|; wv\)/i.test(navigator.userAgent)){x5show(cv,'カードを長押しして保存し、鑑定と一緒に送ってください。','閉じる');return}const b=await blob();const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='gift-card-ja.png';document.body.appendChild(a);a.click();a.remove();$('tt').textContent='保存しました。鑑定と一緒に送ってください。'});
 $('sh').addEventListener('click',async()=>{mark();beacon('/x/5-gift/ja/share');const url='https://sajudelo.com/x/5-gift/ja/?ref=x5_gift_ja_s';try{const b=await blob();const f=new File([b],'gift-card.png',{type:'image/png'});
- if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'あなたへの贈りもの',text:'あなたの誕生日から書いた、韓国四柱推命の鑑定です。 '+url});return}
+ if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'心をこめた贈りもの',text:'生まれた日から書いた、韓国四柱推命の鑑定です。 '+url});return}
  if(navigator.share){await navigator.share({title:'韓国四柱推命の鑑定をギフトに',url});return}
  await navigator.clipboard.writeText(url);$('tt').textContent='リンクをコピーしました。'}catch(e){if(e&&e.name!=='AbortError')$('tt').textContent='ここでは送れません。「カードを保存」を使ってください。'}});
 /* 날짜(KST)에 맞춰 '어떤 날' 기본값 */(function(){try{const d=new Date(Date.now()+9*36e5),md=(d.getUTCMonth()+1)*100+d.getUTCDate(),v=md<=107?'あけましておめでとう':md<=214?'ハッピーバレンタイン':md<=314?'ホワイトデー':'お誕生日おめでとう',s=$('oc');if([...s.options].some(o=>o.value===v))s.value=v}catch(e){}})();
