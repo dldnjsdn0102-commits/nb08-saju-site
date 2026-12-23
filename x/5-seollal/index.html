@@ -117,7 +117,7 @@ function sendLink(f,to){return location.origin+'/x/5-seollal/?ref=x5_seollal_r'+
 async function share(url,txt,el){beacon('/share/x5-seollal');
  try{if(navigator.share){await navigator.share({title:'2027 설날 사주 덕담 카드',text:txt,url});return}}catch(e){return}
  try{await navigator.clipboard.writeText(txt+' '+url);$(el).textContent='링크를 복사했어요. 가족 단톡방에 붙여 넣어 보내 주세요.'}catch(e){$(el).textContent=url}}
-$('go').addEventListener('click',()=>{const e=$('e-b1');e.hidden=true;let A=null;try{A=pil($('b1').value)}catch(x){}
+$('go').addEventListener('click',()=>{const e=$('e-b1');e.hidden=true;{const x=$('b1');if(!x.dataset.t&&x.value===x.defaultValue){x.dataset.t='1';e.textContent=x.value+'은 예시 날짜예요. 내 생년월일로 바꿔 주세요(맞으면 한 번 더 누르기).';e.hidden=false;x.focus();return}}let A=null;try{A=pil($('b1').value)}catch(x){}
  if(!A){e.textContent='1930~2012년 사이 생년월일을 넣어 주세요.';e.hidden=false;$('b1').focus();return}
  show(A,esc($('n1').value));});
 function show(A,nm){const R=duk(A),who=nm||'나';
