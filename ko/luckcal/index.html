@@ -60,10 +60,10 @@ footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;font-si
 <div class="three"><div><b>365</b>일 대조</div><div><b>4</b>가지 목적</div><div><b>12</b>달 달력</div><div><b>TOP 7</b>최고의 날</div></div>
 <div class="quote">저는 날짜를 지키는 <b>달력지기 하루</b>예요. 고를 수 있는 날이라면, 기왕이면 당신 편인 날로 골라 드릴게요.</div>
 <div class="box"><p class="lb">전체 달력 미리 엿보기 <span style="font-weight:400;color:var(--mut)">(가상 예시)</span></p><p style="margin:0 0 10px;font-size:16px"><b style="color:var(--gold2)">4월 — 혼자 깊어지는 달</b><br>이달의 행운: 청록 · 숫자 8 · 동쪽 · 새콤한 과일(귤·자몽) · 작은 화분</p><p style="margin:0 0 10px;font-size:16px"><b style="color:var(--gold2)">◆ 돈·계약서 — 4월 2일 (금)</b><br>모으는 돈의 별 정재(正財)가 뜨는 날 · 천을귀인(天乙貴人)이 들어 손 내밀어 줄 사람이 있는 날</p><p style="margin:0 0 10px;font-size:16px"><b style="color:var(--gold2)">~ 천천히 갈 날 — 4월 11일 (일)</b><br>말이 날카로워지기 쉬우니 메시지는 한 번 더 읽고 보내요.</p><p style="margin:0;font-size:16px"><b style="color:var(--gold2)">★ 올해 최고의 날 TOP 7 — 1월 6일 (수)</b><br>마음·인연에 쓰면 좋은 날 · 천을귀인 + 하늘에서 오는 행운 기운 木</p></div>
-<div class="f"><label for="nm">이름(닉네임도 돼요)</label><input id="nm" maxlength="24" autocomplete="nickname" placeholder="예: 지민"><div class="err" id="e-nm" hidden></div></div>
-<div class="f"><label for="bd">생년월일 (양력)</label><input id="bd" type="date" min="1930-01-01" max="2012-12-31" required><div class="err" id="e-bd" hidden></div></div>
-<div class="f"><label for="bt">태어난 시각</label><input id="bt" type="time"><div class="err" id="e-bt" hidden></div><label class="chk"><input type="checkbox" id="bu"> 시각을 몰라요</label><p class="hint">몰라도 괜찮아요. 날짜 고르기는 일주(태어난 날) 중심이라 그대로 쓸 수 있어요.</p></div>
-<div class="f"><label for="bp">태어난 곳</label><select id="bp"><option value="">골라 주세요</option><option value="126.98">서울</option><option value="129.08">부산</option><option value="128.6">대구</option><option value="126.71">인천</option><option value="126.85">광주</option><option value="127.38">대전</option><option value="129.31">울산</option><option value="127.29">세종</option><option value="127.01">경기</option><option value="127.73">강원</option><option value="127.49">충북</option><option value="126.8">충남</option><option value="127.15">전북</option><option value="126.46">전남</option><option value="128.73">경북</option><option value="128.69">경남</option><option value="126.53">제주</option><option value="x">해외</option></select><div class="err" id="e-bp" hidden></div></div>
+<div class="f"><label for="nm">이름(닉네임도 돼요)</label><input id="nm" maxlength="24" autocomplete="nickname" placeholder="예: 지민"><div class="err" role="alert" id="e-nm" hidden></div></div>
+<div class="f"><label for="bd">생년월일 (양력)</label><input id="bd" type="date" min="1930-01-01" max="2012-12-31" required><div class="err" role="alert" id="e-bd" hidden></div></div>
+<div class="f"><label for="bt">태어난 시각</label><input id="bt" type="time"><div class="err" role="alert" id="e-bt" hidden></div><label class="chk"><input type="checkbox" id="bu"> 시각을 몰라요</label><p class="hint">몰라도 괜찮아요. 날짜 고르기는 일주(태어난 날) 중심이라 그대로 쓸 수 있어요.</p></div>
+<div class="f"><label for="bp">태어난 곳</label><select id="bp"><option value="">골라 주세요</option><option value="126.98">서울</option><option value="129.08">부산</option><option value="128.6">대구</option><option value="126.71">인천</option><option value="126.85">광주</option><option value="127.38">대전</option><option value="129.31">울산</option><option value="127.29">세종</option><option value="127.01">경기</option><option value="127.73">강원</option><option value="127.49">충북</option><option value="126.8">충남</option><option value="127.15">전북</option><option value="126.46">전남</option><option value="128.73">경북</option><option value="128.69">경남</option><option value="126.53">제주</option><option value="x">해외</option></select><div class="err" role="alert" id="e-bp" hidden></div></div>
 <div class="f"><label for="sx">내 성별</label><select id="sx"><option value="F">여성</option><option value="M">남성</option></select></div>
 <button class="ghost" id="pvb" type="button">무료로 내 1월 달력 보기</button>
 <div id="pv" hidden style="margin-top:18px"></div>
@@ -71,10 +71,10 @@ footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;font-si
 <h2>열두 달 전체 달력 받기</h2>
 <div class="box"><p class="lb">6,900원 전체 달력에 들어 있는 것</p><ul class="list">
 <li>1~12월 날짜 달력 — 목적별 좋은 날 96일과 그 이유(일진·합·귀인)</li><li>달마다 천천히 갈 날과 그날의 대처 한 줄</li><li>한 해 최고의 날 TOP 7 — 그날 하면 좋은 일</li><li>이달의 행운 색·숫자·방향·음식(부족한 기운 채우기)</li><li>휴대폰 캘린더에 한 번에 넣는 파일(그날 아침 알림)</li><li>인쇄용 한 장 달력 · PDF 저장</li></ul></div>
-<div class="f"><label for="em">결과 받을 이메일</label><input id="em" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com"><div class="err" id="e-em" hidden></div></div>
-<div class="f"><label for="ph">결제 안내 받을 휴대폰 번호</label><input id="ph" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01012345678"><div class="err" id="e-ph" hidden></div></div>
+<div class="f"><label for="em">결과 받을 이메일</label><input id="em" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com"><div class="err" role="alert" id="e-em" hidden></div></div>
+<div class="f"><label for="ph">결제 안내 받을 휴대폰 번호</label><input id="ph" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01012345678"><div class="err" role="alert" id="e-ph" hidden></div></div>
 <label class="chk"><input type="checkbox" id="ag"><span>결제 후 바로 만들어지는 디지털 콘텐츠라 결과를 보낸 뒤에는 청약철회가 제한돼요. 입력을 잘못했다면 무료로 다시 만들어 드려요. <a href="/ko/info/">환불 규정·개인정보 처리</a>에 동의합니다.</span></label>
-<div class="err" id="e-ag" hidden></div>
+<div class="err" role="alert" id="e-ag" hidden></div>
 <p class="price">6,900원</p>
 <button class="buy" id="go" type="submit">결제하고 전체 달력 받기</button>
 <p class="fine" id="msg">결제 후 1시간 안에 이메일로 결과 링크를 보내 드려요. 전통 택일 이론으로 만든 재미와 참고용 달력이에요. 투자·의료·법률 판단을 대신하지 않아요.</p>
