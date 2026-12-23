@@ -91,6 +91,7 @@ const $=id=>document.getElementById(id);const T={"DK": [["Hurting Officer", "A y
 const ST='甲乙丙丁戊己庚辛壬癸',BR='子丑寅卯辰巳午未申酉戌亥';
 const esc=s=>String(s||'').replace(/[<>&"'`]/g,'').trim().slice(0,T.nameMax);
 const fm=(s,o)=>s.replace(/\{(\w+)\}/g,(m,k)=>o[k]!=null?o[k]:'');
+/* 일본어 호칭: お母さん·おばあちゃん·ママ처럼 이미 호칭이면 さん을 또 붙이지 않음(お母さんさん X) */const NOSAN=/(さん|さま|様|ちゃん|くん|君|先生)$|^(母|父|ママ|パパ|じいじ|ばあば|兄|姉|弟|妹|家族|お友だち)$/;const san=(s,n)=>NOSAN.test(n)?s.replace('}さん','}').replace('</b>さん','</b>'):s;
 const PRICE='$14';
 /* 2027 丁未: 丁(index 3, 불·음)이 내 일간에게 어떤 십신인지 — 한국어판과 같은 계산 */
 function tenGod(ds){const me=Math.floor(ds/2),he=1,same=(ds%2)===1;
@@ -129,7 +130,7 @@ function ref(){const q=new URLSearchParams(location.search);return (window.DREF|
 function beacon(p){try{const q=new URLSearchParams(location.search);const u='https://delo-reading.deloshopdelo.workers.dev/v?h='+encodeURIComponent(location.hostname)+'&p='+encodeURIComponent(p)+'&r='+encodeURIComponent(document.referrer||'')+'&u='+encodeURIComponent(window.DREF||q.get('ref')||L.ref);navigator.sendBeacon?navigator.sendBeacon(u):(new Image().src=u)}catch(e){}}
 /* 카드를 받은 경우: 보낸 사람 이름·받는 사람 호칭만(생년월일 없음) */
 (function(){const q=new URLSearchParams(location.search);const f=esc(q.get('f')),to=esc(q.get('to'));
- if(f||to){const iv=$('inv');iv.style.display='block';iv.innerHTML=fm(T.inv,{f:f||T.invf,to:to?fm(T.invto,{t:to}):''})}})();
+ if(f||to){const iv=$('inv');iv.style.display='block';iv.innerHTML=fm(san(T.inv,f||T.invf),{f:f||T.invf,to:to?fm(T.invto,{t:to}):''})}})();
 function sendLink(f,to){return location.origin+'/'+L.dir+'/?ref='+L.ref+'_r'+(f?'&f='+encodeURIComponent(f):'')+(to?'&to='+encodeURIComponent(to):'')}
 async function share(url,txt,el){beacon('/share/'+L.ref.replace(/_/g,'-'));
  try{if(navigator.share){await navigator.share({title:T.shareTitle,text:txt,url});return}}catch(e){return}
@@ -140,7 +141,7 @@ $('go').addEventListener('click',()=>{const e=$('e-b1');e.hidden=true;{const x=$
 function show(A,nm){const R=duk(A),who=nm||T.me,P=PRICE;const it=T.items;
  $('out').innerHTML='<div class="card"><div class="top"><div class="seal"><span><b>'+R.kw+'</b><small>'+T.seal+'</small></span></div>'+
  '<div><p class="ttl">'+R.t+'</p><p class="nm">'+fm(T.pillar,{who,p:A.p,ten:R.ten})+'</p></div></div>'+
- '<p class="dd">'+fm(T.dd,{nm:nm?fm(T.ddnm,{n:nm}):'',msg:R.msg})+'</p>'+
+ '<p class="dd">'+fm(T.dd,{nm:nm?fm(san(T.ddnm,nm),{n:nm}):'',msg:R.msg})+'</p>'+
  '<ul class="items"><li><b>'+it[0][0]+'</b><span>'+R.tti+'</span></li>'+
  it.slice(1).map(x=>'<li class="lk"><b>'+x[0]+'</b><span>'+x[1]+'</span></li>').join('')+'</ul></div>'+
  '<p class="fine">'+T.fine+'</p>'+
