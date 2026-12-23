@@ -165,11 +165,11 @@ body,button,select,input{font-family:'Noto Sans JP','Hiragino Sans',sans-serif}h
 </section>
 <section>
   <h2>もっと深く</h2>
-  <p class="sub">命式全体から書く、本格リーディング（英語）。</p>
+  <p class="sub">命式全体から書く、本格リーディング。</p>
   <div class="shelf">
    <a href="/ja/order/?ref=today_shelf"><span><b>未来のパートナー診断</b><small>14の特徴・出会う時期・AIの似顔絵</small></span><em>¥1,980</em></a>
-   <a href="/order.html#love"><span><b>恋愛リーディング</b><small>あなたの愛し方と必要なもの</small></span><em>$14</em></a>
-   <a href="/order.html"><span><b>すべてのリーディング</b><small>仕事・お金・相性・2027年</small></span><em>›</em></a>
+   <a href="/ja/order.html?ref=today_shelf#year"><span><b>2027年の年運</b><small>丁未の一年を月ごとに・動きやすい月と慎重にしたい月</small></span><em data-ab="year">¥1,980</em></a>
+   <a href="/ja/?ref=today_shelf#shop"><span><b>すべての鑑定</b><small>恋愛・相性・2027年・未来のパートナー</small></span><em>›</em></a>
   </div>
  </section>
 
@@ -308,5 +308,5 @@ try{var s=JSON.parse(localStorage.getItem('rt_today')||'null');if(s&&s.y){y.valu
 function rollDay(){var t=new Date();if(t.getFullYear()===now.getFullYear()&&t.getMonth()===now.getMonth()&&t.getDate()===now.getDate())return;now=t;$('dt').textContent=(now.getMonth()+1)+'月'+now.getDate()+'日';if(!me)return;if(off)$('tmr').click();else show(me,false)}
 document.addEventListener('visibilitychange',function(){if(!document.hidden)rollDay()});window.addEventListener('pageshow',rollDay);window.addEventListener('focus',rollDay);
 })();
-</script><script src="https://sajudelo.com/v.js" defer></script>
+</script><script>/* ja-ab: ja/order.html과 같은 가격 그룹(nb08jaab)으로 年運 가격 표시 — 배정 비율·주문서 코드 그대로 */(()=>{let v='';try{v=(new URLSearchParams(location.search).get('p')||'').toLowerCase();if(v!=='a'&&v!=='b')v=localStorage.getItem('nb08jaab')||'';if(v!=='a'&&v!=='b')v=Math.random()<.5?'a':'b';localStorage.setItem('nb08jaab',v)}catch(e){v=v==='b'?'b':'a'}document.querySelectorAll('[data-ab=year]').forEach(e=>e.textContent=v==='b'?'¥1,480':'¥1,980')})();</script><script src="https://sajudelo.com/v.js" defer></script>
 </body></html>

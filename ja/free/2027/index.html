@@ -86,7 +86,7 @@ footer{text-align:center;font:15px/1.6 Manrope,sans-serif;color:#9a9184;padding:
 <!-- sh1-share --><div class="shb" id="shb"><button class="btn" id="sh-img" type="button">カード画像をシェア</button><div class="shg"><a class="btn ghost" id="sh-wa" target="_blank" rel="noopener">WhatsApp</a><a class="btn ghost" id="sh-x" target="_blank" rel="noopener">X</a><a class="btn ghost" id="sh-line" target="_blank" rel="noopener">LINE</a></div></div><button class="btn ghost" id="cp" type="button">シェア文をコピー</button>
 <h2>あなたの2027年、まるごと</h2>
 <p style="color:var(--moon2)">このカードが読んだのは2文字だけ。命式には8文字あり、どの月が輝くか、恋愛・お金・仕事がどこに着地するかはそこで決まります。</p>
-<div class="up"><p class="upt"><b>2027年の年運</b></p><p>あなたの命式から、2027年（丁未）の流れを月ごとに読みます。入力は1分ほどです。</p><a class="btn" href="https://sajudelo.com/ja/order.html?ref=ja-free-2027#year">2027年の年運を見る</a></div>
+<div class="up"><p class="upt"><b>2027年の年運</b></p><p>あなたの命式から、2027年（丁未）の流れを月ごとに読みます。入力は1分ほどです。</p><a class="btn" href="https://sajudelo.com/ja/order.html?ref=ja-free-2027#year">2027年の年運を見る · <span data-ab="year">¥1,980</span></a></div>
 <p style="color:var(--moon2);margin:14px 0 0">まずは無料で？ <a href="https://sajudelo.com/ja/order.html?ref=ja-free-2027#free" style="color:var(--teal2)">無料の1ページ命式</a>や<a href="https://sajudelo.com/ja/today/?ref=ja-free-2027" style="color:var(--teal2)">今日の運勢（無料）</a>もどうぞ。</p>
 <button class="btn ghost" id="again" type="button">ほかの誕生日で試す</button>
 </div></div></main>
@@ -200,7 +200,7 @@ $('cp').onclick=()=>{sh1b('copy');navigator.clipboard.writeText(R.share+' '+sh1u
 $('again').onclick=()=>{$('res').hidden=true;scrollTo({top:0,behavior:'smooth'});};
 const cd=$('cd');cd.onpointermove=e=>{const r=cd.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;cd.style.transform='rotateY('+((px-.5)*16)+'deg) rotateX('+((.5-py)*16)+'deg)';cd.style.setProperty('--x',px*100+'%');cd.style.setProperty('--y',py*100+'%');};
 cd.onpointerleave=()=>{cd.style.transform='';};
-}</script><script id="fs16js">/* A 52회차: 카드 안 16px 미만 글씨를 16px로(큰 한자는 그대로) */(function(){var c=document.getElementById("cd");if(!c)return;new MutationObserver(function(){c.querySelectorAll("*").forEach(function(e){if(parseFloat(getComputedStyle(e).fontSize)<16)e.style.fontSize="16px"})}).observe(c,{childList:true,subtree:true})})();</script><script src="https://sajudelo.com/v.js" defer></script>
+}</script><script id="fs16js">/* A 52회차: 카드 안 16px 미만 글씨를 16px로(큰 한자는 그대로) */(function(){var c=document.getElementById("cd");if(!c)return;new MutationObserver(function(){c.querySelectorAll("*").forEach(function(e){if(parseFloat(getComputedStyle(e).fontSize)<16)e.style.fontSize="16px"})}).observe(c,{childList:true,subtree:true})})();</script><script>/* ja-ab: ja/order.html과 같은 가격 그룹(nb08jaab)으로 年運 가격 표시 — 배정 비율·주문서 코드 그대로 */(()=>{let v='';try{v=(new URLSearchParams(location.search).get('p')||'').toLowerCase();if(v!=='a'&&v!=='b')v=localStorage.getItem('nb08jaab')||'';if(v!=='a'&&v!=='b')v=Math.random()<.5?'a':'b';localStorage.setItem('nb08jaab',v)}catch(e){v=v==='b'?'b':'a'}document.querySelectorAll('[data-ab=year]').forEach(e=>e.textContent=v==='b'?'¥1,480':'¥1,980')})();</script><script src="https://sajudelo.com/v.js" defer></script>
 <script id="sh1js">/* sh1-share: share bar + beacons (NB08 A 97회차) */
 var SH1_SLUG='2027';var SH1_PRE='/share/ja-';
 function sh1u(ch){return 'https://sajudelo.com/ja/free/'+SH1_SLUG+'/?ref=share-'+ch;}

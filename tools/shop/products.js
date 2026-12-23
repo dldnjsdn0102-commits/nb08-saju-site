@@ -98,11 +98,13 @@ module.exports = {
     filters: [['all', 'すべて'], ['love', '恋愛'], ['year', '2027年']],
     free: [
       { title: '今日の運勢', sub: '恋愛・お金・仕事・助け人。毎日無料', href: '/ja/today/' },
-      { title: '日柱タイプ診断', sub: '登録不要・1分で無料', href: '/ja/free/day-animal/' }
+      { title: '日柱タイプ診断', sub: '登録不要・1分で無料', href: '/ja/free/day-animal/' },
+      { title: '2027年のわたし', sub: '丁未の一年を1枚のカードで。無料', href: '/ja/free/2027/' }
     ],
     items: [
       { id: 'spouse', name: '未来のパートナー診断', q: '結婚する人は、どんな顔でいつ出会う？', price: '¥1,980', free: '無料プレビュー', who: 'yeon', tags: ['love'], href: '/ja/spouse/' },
-      { id: 'year', name: '2027年の年運', q: '丁未の2027年、わたしにはどんな一年？', price: '¥1,980', ab: 'year', who: 'seon', tags: ['year'], href: '/ja/order.html#year' }
+      { id: 'year', name: '2027年の年運', q: '丁未の2027年、わたしにはどんな一年？', price: '¥1,980', ab: 'year', who: 'seon', tags: ['year'], href: '/ja/order.html#year' },
+      { id: 'lovecompat', name: '恋愛＋相性セット', q: 'わたしの恋の型と、あの人との相性は？', price: '¥3,980', free: 'ふたりの鑑定', who: 'yeon', tags: ['love'], href: '/ja/order.html#love-compat' }
     ],
     bundles: [],
     t: {
