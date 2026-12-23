@@ -42,4 +42,17 @@ const P=[
   const hasShi=!!(await p.$('#shi'));ok(hasShi,x.u+' image button');if(hasShi)await p.click('#shi');const ov=hasShi&&await p.waitForSelector('div[role=dialog] img',{timeout:8000}).then(()=>true).catch(()=>false);ok(ov,x.u+' inapp overlay');
   if(ov){await p.click('div[role=dialog] button');ok(await p.evaluate(()=>!document.querySelector('div[role=dialog]')),x.u+' overlay close')}await c.close();
  }
+ // 7 일본어 年運 결제 불가 동안: JA 결과 아래 未来のパートナー診断(¥1,980, 공개 중) 연결 — ref·#spouse·44px 이상·버튼보다 아래
+ for(const x of P.filter(q=>q.u.includes('/ja/'))){const [c,p]=await mk();await p.goto(B+x.u);await p.fill('#bd','1992-03-15');await p.click('#go');await p.waitForTimeout(200);
+  const r=await p.evaluate(()=>{const a=document.getElementById('fp'),b=document.getElementById('buy');if(!a)return null;const ra=a.getBoundingClientRect(),rb=b.getBoundingClientRect();return {h:a.getAttribute('href'),ht:ra.height,below:ra.top>rb.bottom,fs:Math.min(...[...a.querySelectorAll('span,b')].map(e=>parseFloat(getComputedStyle(e).fontSize)))}});
+  ok(r&&r.h==='/ja/order.html?ref='+x.base+'_fp#spouse',x.u+' fp href '+(r&&r.h));ok(r&&r.ht>=44&&r.below&&r.fs>=16,x.u+' fp size/pos '+JSON.stringify(r));
+  ok(await p.evaluate(()=>document.documentElement.scrollWidth<=390),x.u+' fp overflow');ok(!p.errs.length,x.u+' fp pageerror '+p.errs);await c.close()}
+ // 8 Enter로 보기: 생일 칸에서 Enter → 결과(견본 날짜면 알림 먼저)
+ for(const x of P){const [c,p]=await mk();await p.goto(B+x.u);await fill(p,x);await p.focus('#bd');await p.keyboard.press('Enter');await p.waitForTimeout(150);
+  ok(!(await shown(p))&&await p.evaluate(()=>!document.getElementById('e-bd').hidden),x.u+' enter sample warn');
+  await p.fill('#bd','1992-03-15');await p.focus('#bd');await p.keyboard.press('Enter');await p.waitForTimeout(200);ok(await shown(p),x.u+' enter shows');ok(!p.errs.length,x.u+' enter pageerror '+p.errs);await c.close()}
+ // 9 결제 버튼 누르고 뒤로 오면 결과 다시 보임(미리보기 비컨은 다시 안 셈)
+ for(const x of P){const [c,p]=await mk();const bc=[];await p.goto(B+x.u);await fill(p,x,'1992-03-15');await p.click(go(x));await p.waitForTimeout(200);
+  p.on('request',q=>{if(q.url().includes('/v?'))bc.push(new URL(q.url()).searchParams.get('p'))});await p.click('#buy');await p.waitForTimeout(300);await p.goBack();await p.waitForTimeout(500);
+  ok(await shown(p),x.u+' back restore');ok(!bc.some(v=>/preview/.test(v||'')),x.u+' back no preview beacon '+bc);ok(!p.errs.length,x.u+' back pageerror '+p.errs);await c.close()}
  await br.close();srv.close();console.log(fail?'FAIL '+fail:'ALL PASS');process.exit(fail?1:0)})();

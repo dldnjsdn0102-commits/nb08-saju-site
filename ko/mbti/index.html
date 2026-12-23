@@ -62,15 +62,18 @@ a{color:#ffb8ad}
 const $=id=>document.getElementById(id);const W='https://maeumscore-pay.deloshopdelo.workers.dev';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 $('bu').addEventListener('change',e=>{$('bt').disabled=e.target.checked});
+$('f').setAttribute('data-abroad3','1');(()=>{const s=$('bp');let h=null,was=false;s.addEventListener('change',()=>{const ab=s.value==='x';if(!h){h=document.createElement('p');h.id='abroad3';h.className='hint';h.style.cssText='font-size:16px;margin:6px 0 0';s.parentNode.appendChild(h)}
+ h.textContent=ab?'해외 출생은 태어난 시각 없이 세 기둥(년·월·일)으로 읽어 드려요. 생년월일은 태어난 나라 날짜로 넣어 주세요.':'';h.hidden=!ab;
+ if(ab){was=$('bu').checked;$('bu').checked=true;$('bu').disabled=true;$('bt').disabled=true}else if($('bu').disabled){$('bu').disabled=false;$('bu').checked=was;$('bt').disabled=was}})})();
 const er=(id,m)=>{const e=$(id);e.textContent=m||'';e.hidden=!m};
 const beacon=p=>{try{const q=new URLSearchParams(location.search),ref=q.get('ref')||q.get('utm_source')||'';const V='https://delo-reading.deloshopdelo.workers.dev/v?h='+encodeURIComponent(location.hostname)+'&p='+encodeURIComponent(p)+'&r='+encodeURIComponent(document.referrer||'')+'&u='+encodeURIComponent(ref);navigator.sendBeacon?navigator.sendBeacon(V):(new Image().src=V)}catch(e){}};
-function readIn(){['e-nm','e-bd','e-bp','e-mb'].forEach(i=>er(i));const nm=$('nm').value.trim().replace(/[|~^]/g,''),bd=$('bd').value,bp=$('bp').value;let bad=null;
+function readIn(){['e-nm','e-bd','e-bp','e-mb'].forEach(i=>er(i));const nm=$('nm').value.trim().replace(/[|~^]/g,''),bd=$('bd').value;let bp=$('bp').value;let bad=null;
  if(!nm){er('e-nm','이름을 적어 주세요.');bad=bad||'nm'}
  if(!/^\d{4}-\d{2}-\d{2}$/.test(bd)){er('e-bd','생년월일을 넣어 주세요.');bad=bad||'bd'}
- if(!bp){er('e-bp','태어난 곳을 골라 주세요.');bad=bad||'bp'}else if(bp==='x'){er('e-bp','해외 출생은 준비 중이에요. 곧 열어 드릴게요.');bad=bad||'bp'}
+ if(!bp){er('e-bp','태어난 곳을 골라 주세요.');bad=bad||'bp'}
  const ms=['m1','m2','m3','m4'].map(i=>$(i).value),mf=ms.filter(Boolean).length;if(mf&&mf<4){er('e-mb','네 글자를 모두 고르거나 모두 비워 주세요.');bad=bad||'m1'}
  if(bad){$(bad).focus();return null}
- const unk=$('bu').checked,t=unk?'unknown':($('bt').value||'12:00');const [y,m,d]=bd.split('-').map(Number),[hh,mi]=unk?[12,0]:t.split(':').map(Number);
+ const ab=bp==='x';if(ab){bp='126.98'}const unk=ab||$('bu').checked,t=unk?'unknown':($('bt').value||'12:00');const [y,m,d]=bd.split('-').map(Number),[hh,mi]=unk?[12,0]:t.split(':').map(Number);
  return {nm,bd,bp,t,unk,my:mf===4?ms.join(''):'',inp:{y,m,d,h:hh,mi,tz:'Asia/Seoul',lon:Number(bp),gender:$('sx').value,hourUnknown:unk,my:mf===4?ms.join(''):''}}}
 $('pvb').addEventListener('click',()=>{const I=readIn();if(!I)return;let R;try{R=window.SAJU_MBTI.mbtiReport(I.inp)}catch(e){$('pv').hidden=false;$('pv').textContent='계산하지 못했어요. 생년월일을 확인해 주세요.';return}
  const P=R.preview;let h='<div class="pv"><div style="color:var(--mut);font-size:16px">'+esc(I.nm)+'님의 사주가 말하는 유형</div><div class="ty">'+esc(P.type)+'</div><div class="nk">'+esc(P.nick)+'</div><div class="dm">일간 '+esc(P.title.split(' ')[0])+' — '+esc(P.dmImg)+'</div><p style="margin:12px 0 0;color:#e3d8c6">'+esc(P.one)+'</p><div class="ax"><b>에너지 방향 '+esc(P.axis.letter)+'</b> — '+esc(P.axis.why)+'</div>';
@@ -93,18 +96,31 @@ $('f').addEventListener('submit',async ev=>{ev.preventDefault();const I=readIn()
 });
 </script><script src="/shop/boost-ko.js" defer></script>
 <script id="kd1">(function(){var f=document.getElementById('f');if(!f)return;
-var D='1995-01-01',T='12:00',touched={};
-['bd','bt','bd2','bt2'].forEach(function(id){var e=document.getElementById(id);if(!e)return;var o=e.value;['input','change'].forEach(function(t){e.addEventListener(t,function(){if(e.value!==o)touched[id]=1;if(box)box.hidden=true})})});
+var D='1995-01-01',T='12:00',touched={},G=function(i){return document.getElementById(i)};
+['bd','bt','bd2','bt2'].forEach(function(id){var e=G(id);if(!e)return;var o=e.value;['input','change'].forEach(function(t){e.addEventListener(t,function(){if(e.value!==o)touched[id]=1;if(box)box.hidden=true})})});
 var asked=false,box=null;
-function show(lines){if(!box){box=document.createElement('div');box.id='kd1msg';box.setAttribute('role','alert');box.style.cssText='margin:14px 0;padding:14px 16px;border:2px solid #e0a040;border-radius:12px;background:rgba(224,160,64,.12);color:inherit;font-size:16px;line-height:1.6';var g=document.getElementById('go');(g&&g.parentNode?g.parentNode:f).insertBefore(box,g&&g.parentNode?g:null)}
+function ready(){var i,e,v;
+for(i of ['nm','nm2']){e=G(i);if(e&&!e.value.trim())return false}
+for(i of ['bd','bd2']){e=G(i);if(e&&!/^\d{4}-\d{2}-\d{2}$/.test(e.value))return false}
+for(i of ['bp','bp2','spg','spa']){e=G(i);if(e&&(!e.value||(e.value==='x'&&!f.getAttribute('data-abroad3'))))return false}
+e=G('em');if(e&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.value.trim()))return false;
+e=G('ph');if(e&&!/^01\d{8,9}$/.test(e.value.replace(/\D/g,'')))return false;
+e=G('ag');if(e&&!e.checked)return false;
+v=['m1','m2','m3','m4'].map(function(k){var x=G(k);return x?x.value:''}).filter(Boolean).length;if(v&&v<4)return false;
+return true}
+function show(lines){if(!box){box=document.createElement('div');box.id='kd1msg';box.setAttribute('role','alert');box.style.cssText='margin:14px 0;padding:14px 16px;border:2px solid #e0a040;border-radius:12px;background:rgba(224,160,64,.12);color:inherit;font-size:16px;line-height:1.6';var g=G('go');(g&&g.parentNode?g.parentNode:f).insertBefore(box,g&&g.parentNode?g:null)}
 box.innerHTML='<b>결제 전에 확인해 주세요</b><br>'+lines.join('<br>')+'<br>맞으면 <b>버튼을 한 번 더</b> 눌러 주세요.';box.hidden=false;try{box.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}}
-document.addEventListener('submit',function(ev){if(ev.target!==f||asked)return;
-var two=document.getElementById('bd2'),L=[];
-[['bd','bt','bu',''],['bd2','bt2','bu2','두 번째 사람 ']].forEach(function(p){var d=document.getElementById(p[0]);if(!d||!d.value)return;
-if(p[0]==='bd'&&two&&two.value)p[3]='첫 번째 사람 ';
+document.addEventListener('submit',function(ev){if(ev.target!==f||asked)return;if(!ready())return;
+var two=G('bd2'),L=[];
+[['bd','bt','bu',''],['bd2','bt2','bu2','상대 ']].forEach(function(p){var d=G(p[0]);if(!d||!d.value)return;
+if(p[0]==='bd'&&two&&two.value)p[3]='내 ';
 if(d.value===D&&!touched[p[0]])L.push('· '+p[3]+'생년월일이 처음 들어 있던 <b>1995년 1월 1일</b> 그대로예요.');
-var t=document.getElementById(p[1]),u=document.getElementById(p[2]);
+var t=G(p[1]),u=G(p[2]);
 if(t&&!t.disabled&&t.value===T&&!touched[p[1]]&&!(u&&u.checked))L.push('· '+p[3]+'태어난 시각이 <b>12:00</b> 그대로예요. 모르면 \'시각을 몰라요\'에 체크해 주세요.')});
 if(!L.length)return;ev.preventDefault();ev.stopImmediatePropagation();asked=true;show(L)},true);
+['pv','pres'].forEach(function(id){var o=G(id);if(!o||!window.MutationObserver)return;
+new MutationObserver(function(){var d=G('bd');if(o.hidden||!d||d.value!==D||touched.bd||G('kd1pv'))return;if(!o.textContent.trim())return;
+var n=document.createElement('p');n.id='kd1pv';n.setAttribute('role','note');n.style.cssText='margin:0 0 12px;padding:10px 14px;border:2px solid #e0a040;border-radius:12px;background:rgba(224,160,64,.12);font-size:16px;line-height:1.6';
+n.innerHTML='생년월일이 처음 값(<b>1995년 1월 1일</b>) 그대로예요 — 내 생일로 바꾸면 결과가 달라져요.';o.insertBefore(n,o.firstChild)}).observe(o,{childList:true,subtree:false})});
 })();</script>
 </body></html>
