@@ -4,7 +4,7 @@ const P=[['/x/5-omikuji/?ref=t',{bd:'1994-05-02'},'#fp'],['/x/5-omikuji/en/?ref=
 for(const [u,vals,link] of P){const c=await b.newContext({viewport:{width:390,height:844}});const p=await c.newPage();p.setDefaultTimeout(5000);const e=[];p.on('pageerror',x=>e.push(x.message));const bc=[];
 await p.route(/v\.js|workers\.dev/,r=>{bc.push(r.request().url());r.fulfill({status:200,body:''})});
 await p.route(/sajudelo\.com\/x\/5-ja\.js/,r=>r.continue());
-await p.goto('http://localhost:8765'+u);for(const k in vals)await p.fill('#'+k,vals[k]);
+await p.goto((process.env.BASE||'http://localhost:8765')+u);for(const k in vals)await p.fill('#'+k,vals[k]);
 for(let i=0;i<3&&!(await p.$('#buy'));i++){await p.click('#go');await p.waitForTimeout(500)}await p.waitForTimeout(1200);
 const sc1=await p.evaluate(()=>document.getElementById('out').innerText.slice(0,60));
 const nb=bc.length;

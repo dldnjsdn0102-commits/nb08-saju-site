@@ -37,7 +37,7 @@ h2{font-size:23px;margin:6px 0 12px}
 .list{margin:0;padding-left:20px}.list li{font-size:16px;margin:4px 0}
 .price{font-size:30px;font-weight:900;text-align:center;margin:14px 0 10px}.price s{font-size:18px;color:var(--mut);font-weight:400}
 .fine{color:var(--mut);font-size:16px;text-align:center}
-footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;font-size:16px;color:#8f9e9e;line-height:1.7}footer a{color:var(--mut)}
+footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;font-size:16px;color:#8f9e9e;line-height:1.7}footer a{color:var(--mut);display:inline-flex;align-items:center;min-height:44px}
 </style></head><body><a class="ko-shopbar" href="/ko/shop/?ref=ko_topbar" style="display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;background:#0d1417;border-bottom:1px solid rgba(159,224,214,.14);color:#eef2f1;font:700 16px/1.2 'Noto Sans KR','Apple SD Gothic Neo',sans-serif;text-decoration:none">전체 상품 보기 <span aria-hidden="true" style="color:#c8423b">→</span></a><div class="in">
 <div class="hero"><img src="/ko/akyeon/hs-hero.jpg" alt="비 내리는 기와지붕 위의 흑선(AI가 그린 가상 인물)"><div class="v"></div><div class="t"><p class="kick">붉은실 · 흑선의 인연 장부</p><h1>내 곁의 <em>그림자</em>와<br>나를 살리는 <em style="color:var(--teal2)">등불</em></h1></div></div>
 <p class="lead">생년월일시로 나와 부딪히기 쉬운 띠와 나를 돕는 귀인 띠, 조심할 사람의 모양, 2027년 열두 달 관계 흐름을 읽어 드려요. 충·원진·형·해·합·천을귀인, 사주의 전통 이론으로 풀어요.</p>
@@ -86,7 +86,7 @@ $('pvb').addEventListener('click',()=>{const I=readIn();if(!I)return;let P;try{P
  if(P.caution)h+='<div class="pc red"><span>가장 길게 드리운 그림자</span><b>'+esc(P.caution.tti)+'</b><em>'+esc(P.caution.mainName)+'</em><p>'+esc(P.caution.feel)+'</p></div>';
  else h+='<div class="pc red"><span>가장 길게 드리운 그림자</span><b>크게 부딪히는 띠 없음</b><p>드문 사주예요. 대신 조심할 사람의 모양은 전체 장부에 적어 뒀어요.</p></div>';
  h+='<div class="pc teal"><span>등불을 들고 오는 띠</span><b>'+esc(P.guin.tti)+'</b><em>'+esc(P.guin.mainName)+'</em></div>';
- h+='<div class="pc"><span>2027 가장 조심할 달</span><b>'+esc(P.worst.label)+'</b><em>'+esc(P.worst.range)+'</em></div>';
+ h+='<div class="pc"><span>2027 가장 조심할 달</span><b>'+esc(P.worst.label)+'</b><em>'+esc(P.worst.range)+(/^2028/.test(P.worst.label)?' · 정미년 마지막 달':'')+'</em></div>';
  h+='<ul class="lock"><li>부딪히는 띠 '+P.nCaution+'개 전부 — 연인·동료·가족일 때 각각</li><li>돕는 띠 '+P.nGuin+'개 — 만나는 곳·붙잡는 법</li><li>조심할 사람 유형과 거리 두는 한마디</li><li>내가 악연을 만드는 방식(신강약·원국)</li><li>2027 열두 달 관계 달력</li></ul></div>';
  $('pv').innerHTML=h;$('pv').hidden=false;$('f').hidden=false;beacon('/ko/akyeon/preview');$('pv').scrollIntoView({behavior:'smooth',block:'start'})});
 $('f').addEventListener('submit',async ev=>{ev.preventDefault();const I=readIn();if(!I)return;['e-em','e-ph','e-ag'].forEach(i=>er(i));
