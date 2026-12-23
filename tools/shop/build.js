@@ -85,12 +85,12 @@ function sectionKo() {
 <section class="shp sk" id="shop" data-lang="ko"><div class="shp-in">
 <header class="sk-hero"><img class="sk-hero-bg" src="/free/img/bg-market.webp" alt="" width="1200" height="800"><div class="sk-hero-in">
 <p class="sk-kick">붉은실 · 사주 상점</p><h1 class="sk-h1">태어난 날 하나로<br>읽는 <em>${n}가지</em> 이야기</h1>
-<p class="sk-lead">연애·결혼·돈·일·2027년까지. 내 사주로 계산한 풀이를 메일로 바로 보내 드려요.</p>
+<p class="sk-lead">연애·결혼·돈·일·2027년까지. 내 사주로 계산한 풀이를 메일로 보내 드려요(보통 몇 분, 늦어도 1시간 안).</p>
 <div class="sk-ctas"><a class="sk-cta" href="${withRef('/ko/today/', R)}">무료 운세부터 보기 →</a><a class="sk-cta2" href="#picks">상품 먼저 보기 ↓</a></div>
 <ul class="sk-faces">${crew}</ul></div></header>
 <h2 class="sk-h" id="picks">처음이라면 이것부터</h2>
 <div class="sk-picks">${picks}</div>
-<ul class="sk-trust"><li><b>결제하면 바로</b><span>메일로 결과 도착</span></li><li><b>잘못 넣었다면</b><span>무료로 다시 만들어 드려요</span></li><li><b>먼저 무료로</b><span>미리 보기·무료 운세</span></li></ul>
+<ul class="sk-trust"><li><b>결제 후 보통 몇 분</b><span>메일로 결과 도착</span></li><li><b>잘못 넣었다면</b><span>무료로 다시 만들어 드려요</span></li><li><b>먼저 무료로</b><span>미리 보기·무료 운세</span></li></ul>
 <h2 class="sk-h">고민으로 찾기</h2>
 <div class="shp-chips sk-chips" role="group" aria-label="고민으로 찾기">${chips}</div>
 <div class="sk-grid">
