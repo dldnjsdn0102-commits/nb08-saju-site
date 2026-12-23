@@ -203,8 +203,9 @@ var LINES={love:['마음이 쉬어 가는 날. 억지로 움직이지 않아도 
  helper:['쉬어 가는 날. 내 속도대로.','도와준 사람에게 고마움을 전하기 좋은 날이에요.','누군가 손을 내밀어 줄 것 같아요. 먼저 말을 걸어 보세요.']};
 function JS(w){var c=w.charCodeAt(w.length-1)-44032;return c>=0&&c<11172&&c%28?'을':'를'}
 var WHY={stem:function(t,e){return "오늘의 천간이 "+e+" 기운으로, 내 사주에서 "+NAME[t]+JS(NAME[t])+" 뜻하는 오행이에요"},
- branch:function(t,e){return "오늘의 지지가 "+e+" 기운을 가져서 내 "+NAME[t]+" 오행과 같아요"},
+ branch:function(t,e){return "오늘의 지지가 "+e+" 기운이라 내 "+NAME[t]+" 오행과 같아요"},
  harmony:function(){return "오늘의 지지가 내 일지와 육합(잘 맞는 짝)이에요"},
+// 12/24 한국어점검(여섯째): 천간 이유가 두 칸 이상에 같은 문장으로 되풀이되던 것 → 처음 칸만 전체 문장, 다음 칸부터 '같은 ○ 기운이 내 사주에서는 ○○도 뜻해요'(천간·지지 모두도 같은 방식) · '기운을 가져서/가지고 있어' 번역투 → '기운이라/기운이 흘러'(점수·판정 무변경)
 // 12/23 한국어점검(다섯째): 육합 이유가 세 칸에 같은 문장으로 되풀이되던 것 → 처음 칸은 전체 문장+그 칸 한마디, 다음 칸부터 '육합 날이라 '+그 칸 한마디(점수·판정·이유 개수 무변경)
  harmonyT:{love:'마음이 부드럽게 통해요',money:'거래나 부탁이 순하게 풀리기 쉬워요',work:'함께하는 일의 손발이 잘 맞아요',helper:'가까운 사람과 서로 돕기 쉬워요'},
  clash:function(t){return {love:"오늘의 지지가 내 일지(배우자 자리)와 충이라 감정이 쉽게 출렁여요. 서로 떠보는 말은 피하세요",money:"오늘의 지지가 내 일지와 충이라 돈이 빨리 나가기 쉬워요. 충동구매는 미루세요",work:"오늘의 지지가 내 일지와 충이라 계획이 갑자기 바뀌기 쉬워요. 일정에 여유를 두세요",helper:"오늘의 지지가 내 일지와 충이라 사람과의 약속이 바뀌기 쉬워요. 시간과 장소를 한 번 더 확인하세요"}[t]},
@@ -212,7 +213,7 @@ var WHY={stem:function(t,e){return "오늘의 천간이 "+e+" 기운으로, 내 
  noble:function(){return "내 사주의 천을귀인 날이에요"},
  output:function(){return "표현의 기운이 재물을 밀어 줘요"},
  support:function(){return "도움의 기운이 일을 밀어 줘요"},
- month:function(t,e){return "이번 달 기운도 "+e+JS(e)+" 가지고 있어요"}};
+ month:function(t,e){return "이번 달에도 "+e+" 기운이 흘러요"}};
 var REL={wonjin:function(t){return "오늘의 지지가 "+(t==='love'?'내 일지(배우자 자리)':'내 일지')+"와 원진이라 작은 말에도 오해가 생기기 쉬워요. 하고 싶은 말은 분명하게 하세요"},
  punish:function(t){return "오늘의 지지가 "+(t==='love'?'내 일지(배우자 자리)':'내 일지')+"와 형(刑)이라 일이 꼬이기 쉬워요. 약속과 서류는 한 번 더 확인하세요"},
  self:function(t){return "오늘의 지지가 "+(t==='love'?'내 일지(배우자 자리)':'내 일지')+"와 같은 글자로 자형(自刑)이라 혼자 생각이 많아지기 쉬워요"}};
@@ -273,8 +274,8 @@ function show(p,scroll){me=p;var inp=input(p);setSeat(inp);var day=new Date(now.
  $('h2day').textContent=(off?'내일':'오늘')+', '+D[1]+'월 '+D[2]+'일';
  var best=null,html='',seen={};
  window.TIMING.TOPICS.forEach(function(t){var r=window.TIMING.today(inp,t,D);last[t]=r;var b=band(r.s);
-  var ks=r.why.filter(function(k){return k!=='month'}),ks0=ks.slice(),why=[];if(ks.indexOf('stem')>=0&&ks.indexOf('branch')>=0){why.push("오늘의 천간과 지지가 모두 "+ELN[r.el]+" 기운으로, 내 "+NAME[t]+" 오행이에요");ks=ks.filter(function(k){return k!=='stem'&&k!=='branch'})}why=why.concat(ks.map(function(k){if(k==='harmony'){if(!seen.hm){seen.hm=1;return "오늘의 지지가 내 일지와 육합(잘 맞는 짝)이라 "+WHY.harmonyT[t]}return "육합 날이라 "+WHY.harmonyT[t]}return WHY[k](t,ELN[r.el])})).slice(0,(r.rel||r.gm)?1:2);if(r.rel)why.push(relOnce(seen,r.rel,t,REL[r.rel](t)));if(r.gm)why.push(relOnce(seen,'gm',t,GM(t)));
-  if(!why.length)why=[r.why.indexOf('month')>=0?'오늘 자체는 내 '+NAME[t]+' 오행('+ELN[r.el]+')과 직접 겹치지 않지만, 이번 달 기운이 '+ELN[r.el]+JS(ELN[r.el])+' 가지고 있어 조금 받쳐 줘요':'오늘은 '+ELJ[SE[r.gz[0]]]+' 기운의 날로, 내 '+NAME[t]+' 오행('+ELN[r.el]+')과 직접 겹치지 않는 조용한 날이에요'];
+  var ks=r.why.filter(function(k){return k!=='month'}),ks0=ks.slice(),why=[];if(ks.indexOf('stem')>=0&&ks.indexOf('branch')>=0){why.push(seen.sb?"천간과 지지가 같은 "+ELN[r.el]+" 기운이라 "+NAME[t]+"에도 힘이 실려요":"오늘의 천간과 지지가 모두 "+ELN[r.el]+" 기운으로, 내 "+NAME[t]+" 오행이에요");seen.sb=1;ks=ks.filter(function(k){return k!=='stem'&&k!=='branch'})}why=why.concat(ks.slice(0,Math.max(0,((r.rel||r.gm)?1:2)-why.length)).map(function(k){if(k==='harmony'){if(!seen.hm){seen.hm=1;return "오늘의 지지가 내 일지와 육합(잘 맞는 짝)이라 "+WHY.harmonyT[t]}return "육합 날이라 "+WHY.harmonyT[t]}if(k==='stem'){if(seen.st)return "같은 "+ELN[r.el]+" 기운이 내 사주에서는 "+NAME[t]+"도 뜻해요";seen.st=1}return WHY[k](t,ELN[r.el])})).slice(0,(r.rel||r.gm)?1:2);if(r.rel)why.push(relOnce(seen,r.rel,t,REL[r.rel](t)));if(r.gm)why.push(relOnce(seen,'gm',t,GM(t)));
+  if(!why.length)why=[r.why.indexOf('month')>=0?'오늘 자체는 내 '+NAME[t]+' 오행('+ELN[r.el]+')과 직접 겹치지 않지만, 이번 달에 '+ELN[r.el]+' 기운이 흘러 조금 받쳐 줘요':'오늘은 '+ELJ[SE[r.gz[0]]]+' 기운의 날로, 내 '+NAME[t]+' 오행('+ELN[r.el]+')과 직접 겹치지 않는 조용한 날이에요'];
   if(!best||r.s>best.s)best={t:t,s:r.s};
   html+='<article class="tile">'+ring(r.s,BCOL[b])+'<div><h3>'+NAME[t]+'</h3><span class="tag '+BC[b]+'">'+BT[b]+'</span><p>'+lineFor(t,b,ks0,r)+'</p><p class="rs">이유: '+smoothWhy(why).join('. ')+'.</p><p class="hr">좋은 시간: '+hours(r.hour)+'</p></div></article>'});
  $('tiles').innerHTML=html;
