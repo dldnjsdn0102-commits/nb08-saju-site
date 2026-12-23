@@ -72,7 +72,7 @@ const REF=(Q.get('ref')||Q.get('utm_source')||(FROM?'x1_mbtipair_r':'x1_mbtipair
 const beacon=p=>{try{const V='https://delo-reading.deloshopdelo.workers.dev/v?h='+encodeURIComponent(location.hostname)+'&p='+encodeURIComponent(p)+'&r='+encodeURIComponent(document.referrer||'')+'&u='+encodeURIComponent(REF);navigator.sendBeacon?navigator.sendBeacon(V):(new Image().src=V)}catch(e){}};
 const toast=m=>{const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2200)};
 if(FROM){$('inv').hidden=false;$('inN').textContent=FN;$('inT').textContent=FROM;$('h1').innerHTML=esc(FN)+'님과 맞대 보기';$('h1').style.fontSize='24px';$('lead').hidden=true;document.querySelector('#bt').closest('.f').querySelector('.hint').textContent='모르면 체크만 하세요. 결과는 바로 나와요.';beacon('/x/1-mbti-pair/recv')}
-$('bu').addEventListener('change',e=>{$('bt').disabled=e.target.checked});
+$('bu').addEventListener('change',e=>{$('bt').disabled=e.target.checked});try{const sv=JSON.parse(localStorage.getItem('rt_today')||'null');if(sv&&sv.y>=1930&&sv.y<=2012&&sv.m&&sv.d){$('bd').value=sv.y+'-'+String(sv.m).padStart(2,'0')+'-'+String(sv.d).padStart(2,'0');if(sv.g==='M'||sv.g==='F')$('sx').value=sv.g}}catch(_){}
 const er=(id,m)=>{const e=$(id);e.textContent=m||'';e.hidden=!m};
 function readIn(){['e-nm','e-bd','e-bp'].forEach(i=>er(i));const nm=$('nm').value.trim().replace(/[<>&"'|~^]/g,''),bd=$('bd').value,bp=$('bp').value;let bad=null;
  if(!nm){er('e-nm','이름을 적어 주세요.');bad=bad||'nm'}
@@ -106,7 +106,7 @@ function shareImg(){if(!ME)return;beacon('/share/x1-mbti-pair-img');mbcard().toB
 async function share(){if(!ME)return;beacon('/share/x1-mbti-pair');const u=shareUrl(),txt='내 사주 MBTI는 '+ME.type+'('+ME.nick+')래. 너는 뭐 나와? 우리 조합도 나와 👉';
  try{if(navigator.share){await navigator.share({title:'사주 MBTI 맞대기',text:txt,url:u});return}}catch(e){if(e&&e.name==='AbortError')return}
  try{await navigator.clipboard.writeText(txt+' '+u);toast('링크를 복사했어요. 카톡에 붙여 넣어 보내 주세요.')}catch(e){prompt('이 링크를 복사해 보내 주세요',u)}}
-$('pvb').addEventListener('click',()=>{const I=readIn();if(!I)return;let R;try{R=window.SAJU_MBTI.mbtiReport(I.inp)}catch(e){$('pv').hidden=false;$('pv').textContent='계산하지 못했어요. 생년월일을 확인해 주세요.';return}
+$('pvb').addEventListener('click',()=>{const I=readIn();if(!I)return;try{const N=I.inp;if(!(N.y===1995&&N.m===1&&N.d===1)&&!localStorage.getItem('rt_today'))localStorage.setItem('rt_today',JSON.stringify({y:N.y,m:N.m,d:N.d,g:N.gender,late:!N.hourUnknown&&N.h>=23}))}catch(_){}let R;try{R=window.SAJU_MBTI.mbtiReport(I.inp)}catch(e){$('pv').hidden=false;$('pv').textContent='계산하지 못했어요. 생년월일을 확인해 주세요.';return}
  const P=R.preview;ME={type:P.type,nick:P.nick,nm:I.nm,one:P.one};const C=chem(P.type,R);ME.C=C;
  let h='<div class="invite"><div class="card3">';
  if(C){h+='<div class="sm">'+esc(FN)+'님과 '+esc(I.nm)+'님</div><div class="pair"><div><div class="t">'+esc(FROM)+'</div><div class="sm">'+esc(FN)+'</div></div><div class="x">×</div><div><div class="t">'+esc(P.type)+'</div><div class="sm">'+esc(I.nm)+'</div></div></div><div class="chem">'+esc(C.tag)+'</div><p style="margin:10px 0 0;color:#e3d8c6">'+esc(C.line)+'</p><div class="ax"><b>'+esc(I.nm)+'님은 '+esc(P.type)+' · '+esc(P.nick)+'</b><br>'+esc(P.one)+'</div>'}
