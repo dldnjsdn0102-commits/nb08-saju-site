@@ -12,6 +12,8 @@
     '.bk-trust{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;list-style:none;margin:0 0 18px;padding:0}' +
     '.bk-trust li{display:grid;gap:2px;padding:12px 8px;border-radius:14px;background:rgba(242,232,213,.06);border:1px solid rgba(242,232,213,.14);text-align:center}' +
     '.bk-trust b{font-size:16px;color:#f4ead8;word-break:keep-all}.bk-trust span{font-size:16px;line-height:1.35;color:#b9ad9a;word-break:keep-all}' +
+    /* 12/24 한국어점검: 320px 폰에서 세 칸이 88px로 좁아 '무료로/다시/만들어/드려요'처럼 낱말마다 줄이 바뀜 → 좁은 화면은 한 줄씩 */
+    '@media (max-width:374px){.bk-trust{grid-template-columns:1fr;gap:6px}.bk-trust li{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:2px 8px;padding:10px 12px}}' +
     '.bk-start{font-size:20px;font-weight:800;color:#f4ead8;margin:22px 0 4px}.bk-start-sub{font-size:16px;color:#b9ad9a;margin:0 0 14px;word-break:keep-all}' +
     '.bk-bar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;align-items:center;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(12,12,16,.94);backdrop-filter:blur(8px);border-top:1px solid rgba(242,232,213,.16);transform:translateY(110%);transition:transform .25s ease}' +
     '.bk-bar.on{transform:none}.bk-bar .p{font-size:20px;font-weight:800;color:#fff;white-space:nowrap}' +
