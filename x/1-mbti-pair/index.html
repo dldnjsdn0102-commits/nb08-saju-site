@@ -114,7 +114,7 @@ $('pvb').addEventListener('click',()=>{const I=readIn();if(!I)return;let R;try{R
  h+='<div class="ax"><b>에너지 방향 '+esc(P.axis.letter)+'</b> — '+esc(P.axis.why)+'</div>';
  h+='<div class="ax">잘 맞는 유형: <b>'+R.good.map(g=>esc(g.type)).join(' · ')+'</b> — 친구 중에 있나요?</div></div></div>';
  h+='<div class="stack"><button class="btn" id="shb" type="button">'+(C?'나도 다른 친구랑 맞대 보기':'친구에게 보내고 조합 보기')+'</button>';
- h+='<a class="btn gd" id="buy" href="/ko/mbti/?ref='+(C?'x1_mbtipair_r':'x1_mbtipair')+'">전체 결과 보기 · 4,900원</a></div>';h+='<button class="btn gh" id="shi" type="button" style="margin-top:10px">📸 이미지로 저장해 스토리에 올리기</button>';
+ h+='<a class="btn gd" id="buy" href="/ko/mbti/?ref='+(/^x1_mbtipair_[a-z0-9_]{1,30}$/.test(REF)?REF:(C?'x1_mbtipair_r':'x1_mbtipair'))+'">전체 결과 보기 · 4,900원</a></div>';h+='<button class="btn gh" id="shi" type="button" style="margin-top:10px">📸 이미지로 저장해 스토리에 올리기</button>';
  h+='<ul class="lock"><li>나머지 세 축(S/N·T/F·J/P)의 사주 근거</li><li>강점 3가지·조심할 점 2가지, 일·돈·사랑 습관</li><li>잘 맞는 유형·부딪히는 유형이 왜 그런지</li><li>2027년 내 유형이 자라는 방향</li></ul><p class="fine">전체 결과 페이지에서 생일을 한 번 더 넣으면 결제 후 이메일로 받아요.</p>';
  $('pv').innerHTML=h;$('pv').hidden=false;$('shb').addEventListener('click',share);$('shi').addEventListener('click',shareImg);$('buy').addEventListener('click',()=>beacon('/out/ko-mbti-x1'));
  beacon(FROM?'/x/1-mbti-pair/recv-preview':'/x/1-mbti-pair/preview');$('pv').scrollIntoView({behavior:'smooth',block:'start'})});
