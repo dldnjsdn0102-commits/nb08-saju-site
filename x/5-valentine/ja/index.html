@@ -180,4 +180,10 @@ function show(A,B,na,nb){const R=chemi(A,B);
  {const L=$('line');L.href='https://social-plugins.line.me/lineit/share?url='+encodeURIComponent(sendLink(A,na==='あなた'?'':na))+'&text='+encodeURIComponent('ふたりの四柱推命 相性スコアは '+R.sc+' 点💞 あなたの生年月日を入れて確かめてみて');L.addEventListener('click',()=>beacon('/share/x5-val-ja-line'))}
  $('img').addEventListener('click',()=>{beacon('/share/x5-valentine-ja-img');x5chemiShare({head:'ふたりの四柱推命 相性スコア',sc:R.sc,unit:'相性スコア',title:R.t,na,nb,line:R.r2[1]+' — '+R.r2[2],cjk:true,cta:'誕生日だけで無料',url:'sajudelo.com/x/5-valentine/ja',file:'saju-aisho.png',txt:'ふたりの四柱推命 相性スコアは '+R.sc+' 点💞 '+sendLink(A,na==='あなた'?'':na),saved:'画像を保存しました。ストーリーやLINEで送ってください。'},$('tt'))});
  $('sh').addEventListener('click',()=>share(sendLink(A,na==='あなた'?'':na),'ふたりの四柱推命 相性スコアは '+R.sc+' 点💞 あなたの生年月日を入れて確かめてみて →','tt'));}
-</script></body></html>
+</script><script>/*x5back: 결제·상품 링크를 눌렀다가 뒤로 오면 결과를 다시 띄움(같은 탭 sessionStorage만, 서버로 안 보냄). 다시 띄울 때 비콘은 안 셈*/(function(){var K='x5back:'+location.pathname;
+function vals(){var o={};document.querySelectorAll('input[id]').forEach(function(i){o[i.id]=i.type==='checkbox'?i.checked:i.value});return o}
+document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';if(!/order\.html|^\/ko\/(year|love|compat)\/|gumroad\.com/.test(h))return;var o=document.getElementById('out');if(!o||o.hidden)return;try{sessionStorage.setItem(K,JSON.stringify(vals()))}catch(_){}},true);
+function rs(){var v;try{v=JSON.parse(sessionStorage.getItem(K)||'null');sessionStorage.removeItem(K)}catch(_){return}if(!v)return;var o=document.getElementById('out'),g=document.getElementById('go');if(!g||(o&&!o.hidden&&o.innerText.trim().length>20))return;
+for(var k in v){var i=document.getElementById(k);if(!i||i.type==='hidden')continue;if(i.type==='checkbox')i.checked=!!v[k];else if(typeof v[k]==='string')i.value=v[k]}
+document.querySelectorAll('input[type=date]').forEach(function(i){i.dataset.t='1'});var b0=window.beacon;if(typeof b0==='function')window.beacon=function(){};try{g.click()}catch(_){}setTimeout(function(){if(typeof b0==='function')window.beacon=b0},2500)}
+addEventListener('pageshow',function(){setTimeout(rs,80)})})();</script></body></html>
