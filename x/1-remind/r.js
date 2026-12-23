@@ -3,9 +3,9 @@
 (function(){try{
 var S=document.currentScript,REF=(S&&S.getAttribute('data-ref'))||'x1',L=(document.documentElement.lang||'en').slice(0,2);
 var T={
- ko:{b:'📅 입춘(2/4) 알림 달력에 넣기',s:'사주의 2027년은 2월 4일 입춘부터 시작해요. 그날 내 한 해를 다시 볼 수 있게 달력에 넣어 두세요.',g:'구글 캘린더',i:'휴대폰 달력(.ics)',t:'사주의 2027년 시작(입춘) — 내 한 해 다시 보기',d:'사주는 입춘(2027년 2월 4일)부터 새해로 봐요. 내 2027 무료 화면: '},
- ja:{b:'📅 立春(2/4)をカレンダーに入れる',s:'四柱推命の2027年は2月4日の立春から始まります。その日に自分の一年を見直せるよう、カレンダーに入れておきましょう。',g:'Googleカレンダー',i:'スマホのカレンダー(.ics)',t:'四柱推命の2027年スタート(立春)— 自分の一年を見直す',d:'四柱推命では立春(2027年2月4日)から新しい年です。あなたの2027年(無料)：'},
- en:{b:'📅 Add Feb 4 (Ipchun) to my calendar',s:'In saju, 2027 begins at Ipchun on 4 February. Save the date so you can come back and look at your year again.',g:'Google Calendar',i:'Phone calendar (.ics)',t:'Saju 2027 begins (Ipchun) — look at my year again',d:'Saju counts the new year from Ipchun, 4 Feb 2027. Your free 2027 page: '}}[L]||null;
+ ko:{b:'📅 입춘(2/4) 알림 달력에 넣기',s:'사주의 2027년은 2월 4일 입춘부터 시작해요. 그날 내 한 해를 다시 볼 수 있게 달력에 넣어 두세요.',g:'구글 캘린더',i:'휴대폰 달력(.ics)',w:'인스타그램·카카오톡 안에서는 달력 저장이 막힐 수 있어요. 오른쪽 위 메뉴에서 ‘다른 브라우저로 열기’를 누른 뒤 다시 눌러 주세요.',t:'사주의 2027년 시작(입춘) — 내 한 해 다시 보기',d:'사주는 입춘(2027년 2월 4일)부터 새해로 봐요. 내 2027 무료 화면: '},
+ ja:{b:'📅 立春(2/4)をカレンダーに入れる',s:'四柱推命の2027年は2月4日の立春から始まります。その日に自分の一年を見直せるよう、カレンダーに入れておきましょう。',g:'Googleカレンダー',i:'スマホのカレンダー(.ics)',w:'Instagram・LINEの中ではカレンダーに保存できないことがあります。右上のメニューから「ブラウザで開く」を選んで、もう一度押してください。',t:'四柱推命の2027年スタート(立春)— 自分の一年を見直す',d:'四柱推命では立春(2027年2月4日)から新しい年です。あなたの2027年(無料)：'},
+ en:{b:'📅 Add Feb 4 (Ipchun) to my calendar',s:'In saju, 2027 begins at Ipchun on 4 February. Save the date so you can come back and look at your year again.',g:'Google Calendar',i:'Phone calendar (.ics)',w:'Inside Instagram or other in-app browsers, saving to a calendar may be blocked. Open this page in your browser from the top-right menu, then tap again.',t:'Saju 2027 begins (Ipchun) — look at my year again',d:'Saju counts the new year from Ipchun, 4 Feb 2027. Your free 2027 page: '}}[L]||null;
 if(!T)return;
 function bc(p){try{var u='https://delo-reading.deloshopdelo.workers.dev/v?h='+encodeURIComponent(location.hostname)+'&p='+encodeURIComponent(p)+'&r=&u='+encodeURIComponent(REF);navigator.sendBeacon?navigator.sendBeacon(u):(new Image().src=u)}catch(e){}}
 function add(){var o=document.getElementById('out');if(!o||o.hidden)return;var sh=o.querySelector('.share');if(!sh||sh.querySelector('.x1rm'))return;
@@ -22,7 +22,7 @@ function add(){var o=document.getElementById('out');if(!o||o.hidden)return;var s
   var z=function(x){return x.replace(/[\\,;]/g,function(c){return '\\'+c})},ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//sajudelo//x1//KO','BEGIN:VEVENT','UID:x1-ipchun-2027-'+Date.now()+'@sajudelo.com','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART;VALUE=DATE:20270204','DTEND;VALUE=DATE:20270205','SUMMARY:'+z(T.t),'DESCRIPTION:'+z(T.d+url),'URL:'+url,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+z(T.t),'TRIGGER:PT9H','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
   var bl=new Blob([ics],{type:'text/calendar'}),h=URL.createObjectURL(bl),d=document.createElement('a');d.href=h;d.download='saju-2027-ipchun.ics';document.body.appendChild(d);d.click();d.remove();setTimeout(function(){URL.revokeObjectURL(h)},4000)});
  s.addEventListener('click',function(){if(!w.open)bc(location.pathname+'remind-open')});
- bx.appendChild(p);bx.appendChild(a1);bx.appendChild(a2);w.appendChild(s);w.appendChild(bx);sh.appendChild(w)}
+ bx.appendChild(p);if(/Instagram|FBAN|FBAV|KAKAOTALK|NAVER|Line\/|Threads|TikTok|musical_ly|; wv\)/i.test(navigator.userAgent)){var n=document.createElement('p');n.textContent=T.w;n.style.cssText='font-size:16px;color:#f0c27a;margin:0 0 6px;line-height:1.6';bx.appendChild(n)}bx.appendChild(a1);bx.appendChild(a2);w.appendChild(s);w.appendChild(bx);sh.appendChild(w)}
 function start(){var o=document.getElementById('out');if(!o)return;add();new MutationObserver(add).observe(o,{attributes:true,childList:true})}
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',start):start();
 }catch(e){}})();
