@@ -13,4 +13,10 @@ for(const [path,b1,b2,ref,bp] of [['/x/5-chemi/','#b1','#b2','x5_chemi_th','/sha
  ok(c.ht>=44&&c.fs>=16&&c.sw<=390,path+' 크기 '+JSON.stringify(c));
  const [pp]=await Promise.all([p.context().waitForEvent('page'),p.click('#thr')]);await p.waitForTimeout(400);await pp.close();
  ok(bea.includes(bp),path+' 비콘 '+bea.join(','));ok(errs.length===0,path+' pageerror '+errs.join('|'));console.log(path,u.searchParams.get('text'),u.searchParams.get('url'));await p.close()}
+
+// chemi 공유 글 앞머리(12/24~25 크리스마스·1/1~3 새해·그 밖 없음)
+for(const [day,want] of [['2026-12-25','메리 크리스마스'],['2027-01-02','새해 복'],['2027-01-10',null]]){const p=await b.newPage({viewport:{width:390,height:844}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
+ await p.route(/sajudelo\.com\/v\.js|workers\.dev/,r=>r.fulfill({status:200,body:''}));await p.addInitScript(t=>{const n0=Date.now.bind(Date);const off=t-n0();Date.now=()=>n0()+off},Date.parse(day+'T03:00:00Z'));
+ await p.goto(B+'/x/5-chemi/?ref=x5_test');await p.fill('#b1','1992-03-04');await p.fill('#b2','1994-08-21');for(let i=0;i<3&&!(await p.$('#thr'));i++){await p.click('#go');await p.waitForTimeout(700)}
+ const t=new URL(await p.getAttribute('#thr','href')).searchParams.get('text');ok(want?t.startsWith(want):t.startsWith('사주로'),'chemi 앞머리 '+day+' '+t);ok(errs.length===0,'chemi '+day+' pageerror');await p.close()}
 await b.close();console.log(fail?'FAIL '+fail:'ALL PASS');process.exit(fail?1:0)})();

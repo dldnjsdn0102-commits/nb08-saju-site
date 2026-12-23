@@ -163,6 +163,7 @@ $('go').addEventListener('click',()=>{['e-b1','e-b2'].forEach(i=>$(i).hidden=tru
  if(INV)B=INV;else{try{B=pil($('b2').value)}catch(x){}
   if(!B){$('e-b2').textContent='상대 생년월일을 넣어 주세요.';$('e-b2').hidden=false;$('b2').focus();return}}
  show(A,B,esc($('n1').value)||'나',INV?INV.n:(esc($('n2').value)||'상대'));});
+const X5XM=(()=>{try{const d=new Date(Date.now()+9*36e5).toISOString().slice(0,10);return d==='2026-12-24'||d==='2026-12-25'?'메리 크리스마스 🎄 ':d>='2027-01-01'&&d<='2027-01-03'?'새해 복 많이 🎍 ':''}catch(e){return ''}})();/* 공유 글 앞머리: 크리스마스 12/24~25·새해 1/1~3(KST) */
 function show(A,B,na,nb){const R=chemi(A,B);window.X5PAIR={a:A.b,b:B.b};
  $('out').innerHTML='<div class="card"><div class="sc"><div class="ring" style="--v:'+R.sc+'"><div><span><b>'+R.sc+'</b><small>케미 점수</small></span></div></div>'+
  '<div><p class="ttl">'+R.t+'</p><p class="nm">'+na+' '+EM[Math.floor(A.s/2)]+' '+SK[A.s]+BK[A.b]+'일주 × '+nb+' '+EM[Math.floor(B.s/2)]+' '+SK[B.s]+BK[B.b]+'일주</p></div></div>'+
@@ -177,9 +178,9 @@ function show(A,B,na,nb){const R=chemi(A,B);window.X5PAIR={a:A.b,b:B.b};
  $('out').hidden=false;{const n=document.getElementById('gf');if(n)n.addEventListener('click',()=>beacon(location.pathname.replace(/\/?$/,'/')+'to-gift'))}/* 선물하기 페이지가 열려 있을 때만(1/9~) */fetch('/x/5-gift/ko/',{method:'HEAD'}).then(r=>{const a=document.getElementById('gf');const d=new Date(Date.now()+9*36e5),md=(d.getUTCMonth()+1)*100+d.getUTCDate(),t=(md>314?'':md>214?'화이트데이 선물로 사주 풀이를 주려면 →':null);if(t==='')return;if(t&&a)a.textContent=t;if(r.ok&&a)a.style.display='flex'}).catch(()=>{});$('out').scrollIntoView({behavior:'smooth',block:'start'});beacon('/x/5-chemi/preview');
  $('buy').addEventListener('click',()=>beacon('/x/5-chemi/cta'));
  $('again').addEventListener('click',()=>{$('out').hidden=true;window.scrollTo({top:0,behavior:'smooth'});$('b1').focus()});
- $('img').addEventListener('click',()=>{beacon('/share/x5-chemi-img');x5chemiShare({head:'사주로 본 우리 둘 케미 점수',sc:R.sc,unit:'케미 점수',title:R.t,na,nb,line:R.r2[1]+' — '+R.r2[2],cjk:false,cta:'생일만 넣으면 무료',url:'sajudelo.com/x/5-chemi',file:'saju-chemi.png',txt:'사주로 본 우리 둘 케미 점수 '+R.sc+'점 💞 '+sendLink(A,na==='나'?'':na),saved:'이미지를 저장했어요. 스토리나 카톡으로 보내 보세요.'},$('tt'))});
- {const T=$('thr');T.href='https://www.threads.net/intent/post?text='+encodeURIComponent('사주로 본 우리 둘 케미 점수 '+R.sc+'점 💞 생일만 넣으면 무료로 볼 수 있어요')+'&url='+encodeURIComponent(location.origin+'/x/5-chemi/?ref=x5_chemi_th');T.addEventListener('click',()=>beacon('/share/x5-chemi-threads'))}
- $('sh').addEventListener('click',()=>share(sendLink(A,na==='나'?'':na),'사주로 본 우리 둘 케미 점수 '+R.sc+'점 💞 너도 생일 넣고 확인해 봐 →','tt'));}
+ $('img').addEventListener('click',()=>{beacon('/share/x5-chemi-img');x5chemiShare({head:'사주로 본 우리 둘 케미 점수',sc:R.sc,unit:'케미 점수',title:R.t,na,nb,line:R.r2[1]+' — '+R.r2[2],cjk:false,cta:'생일만 넣으면 무료',url:'sajudelo.com/x/5-chemi',file:'saju-chemi.png',txt:X5XM+'사주로 본 우리 둘 케미 점수 '+R.sc+'점 💞 '+sendLink(A,na==='나'?'':na),saved:'이미지를 저장했어요. 스토리나 카톡으로 보내 보세요.'},$('tt'))});
+ {const T=$('thr');T.href='https://www.threads.net/intent/post?text='+encodeURIComponent(X5XM+'사주로 본 우리 둘 케미 점수 '+R.sc+'점 💞 생일만 넣으면 무료로 볼 수 있어요')+'&url='+encodeURIComponent(location.origin+'/x/5-chemi/?ref=x5_chemi_th');T.addEventListener('click',()=>beacon('/share/x5-chemi-threads'))}
+ $('sh').addEventListener('click',()=>share(sendLink(A,na==='나'?'':na),X5XM+'사주로 본 우리 둘 케미 점수 '+R.sc+'점 💞 너도 생일 넣고 확인해 봐 →','tt'));}
 </script><script>/*x5back: 결제·상품 링크를 눌렀다가 뒤로 오면 결과를 다시 띄움(같은 탭 sessionStorage만, 서버로 안 보냄). 다시 띄울 때 비콘은 안 셈*/(function(){var K='x5back:'+location.pathname;
 function vals(){var o={};document.querySelectorAll('input[id]').forEach(function(i){o[i.id]=i.type==='checkbox'?i.checked:i.value});return o}
 document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';if(!/order\.html|^\/ko\/(year|love|compat)\/|gumroad\.com/.test(h))return;var o=document.getElementById('out');if(!o||o.hidden)return;try{sessionStorage.setItem(K,JSON.stringify(vals()))}catch(_){}},true);
