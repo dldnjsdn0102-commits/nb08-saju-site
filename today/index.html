@@ -41,6 +41,8 @@ h2{font-weight:600;font-size:26px;line-height:1.25;margin:0 0 6px}
 .who{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 14px;font:700 16px Manrope,sans-serif;color:var(--moon2)}
 .tiles{display:grid;grid-template-columns:1fr;gap:12px}
 @media(min-width:620px){.tiles{grid-template-columns:1fr 1fr}}
+.fr{margin:0 0 16px;padding:14px 16px;border-radius:16px;background:linear-gradient(160deg,#22232a,#17181c);border:1px solid rgba(226,184,102,.45);box-shadow:0 10px 24px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06);font-size:16px;line-height:1.5}.fr b{color:var(--gold)}.fr ul{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px}.fr li{font-size:16px}
+.cmp{margin:18px 0 4px;padding:16px;border-radius:16px;background:linear-gradient(160deg,#22232a,#17181c);border:1px solid rgba(226,184,102,.45);box-shadow:0 10px 24px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06)}.cmp h3{margin:0 0 10px;font-size:18px}.cmp table{width:100%;border-collapse:collapse;font-size:16px}.cmp td,.cmp th{padding:8px 4px;border-top:1px solid var(--line);text-align:left}.cmp th{color:var(--mute);font-weight:600}.cmp td.n{text-align:right;font-variant-numeric:tabular-nums}.cmp p{margin:10px 0 0;font-size:16px;color:var(--moon)}
 .tile{padding:16px;border-radius:16px;background:var(--card);border:1px solid var(--line);display:grid;grid-template-columns:84px 1fr;gap:14px;align-items:start}
 .ring{position:relative;width:84px;height:84px}
 .ring svg{width:84px;height:84px;transform:rotate(-90deg)}
@@ -134,6 +136,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;margin-right:14p
   <div class="pillar"><span id="pTx"></span><b id="pGz"></b></div>
   <p class="sub">Scores run 12–96. Most days sit in the 40s and 50s; 62+ is a bright day.</p>
   <div class="tiles" id="tiles"></div>
+  <div class="cmp" id="cmp" hidden></div>
   <div class="share"><button class="ghost" type="button" id="shr">Share today's card</button><button class="ghost" type="button" id="tmr">See tomorrow</button></div>
   <p class="note">This is a saju flow score — how today's day pillar meets the matching spot in your chart. It is not a probability, and a low day is simply a day to breathe.</p>
  </section>
@@ -269,7 +272,7 @@ function show(p,scroll){me=p;var inp=input(p);setSeat(inp);var day=new Date(now.
   if(!why.length)why=[r.why.indexOf('month')>=0?'Today itself doesn\'t share your '+NAME[t].toLowerCase()+' element ('+ELN[r.el]+'), but this month\'s energy carries '+ELN[r.el]+', which lifts the day a little':'Today runs on '+SE[r.gz[0]]+', while your '+NAME[t].toLowerCase()+' element is '+ELN[r.el]+', so the two don\'t overlap directly — a quiet day'];
   if(!best||r.s>best.s)best={t:t,s:r.s};
   html+='<article class="tile">'+ring(r.s,BCOL[b])+'<div><h3>'+NAME[t]+'</h3><span class="tag '+BC[b]+'">'+BT[b]+'</span><p>'+lineFor(t,b,ks0,r)+'</p><p class="rs">Why: '+why.join('. ')+'.</p><p class="hr">Best hours: '+hours(r.hour)+'</p><a class="ghost more" href="#pick" data-go="'+t+'">This week for '+NAME[t].toLowerCase()+' ›</a></div></article>'});
- $('tiles').innerHTML=html;
+ $('tiles').innerHTML=html;cmpDraw(D);
  document.querySelectorAll('[data-go]').forEach(function(a){a.onclick=function(){setP('w');sel=[a.dataset.go];draw()}});
  // week teaser for top topic
  var t=best.t,wk=window.TIMING.week(inp,t,ymd(now));
@@ -285,7 +288,7 @@ $('shr').onclick=function(){var t=Object.keys(last).map(function(k){return NAME[
  var txt='My saju day: '+t+'. Free at sajudelo.com/today';
  var btn=$('shr');btn.textContent=CARD.wait;var day=new Date(now.getFullYear(),now.getMonth(),now.getDate()+off);
  window.RTCard.make({lang:CARD.lang,date:CARD.date(ymd(day)),title:CARD.title(off),sub:CARD.sub(last.love.gz),rows:window.TIMING.TOPICS.map(function(k){var b=band(last[k].s);return {label:NAME[k],score:last[k].s,color:BCOL[b],hint:BT[b]+' · '+hours(last[k].hour)}}),cta:CARD.cta,foot:CARD.foot})
- .then(function(blob){btn.textContent=CARD.btn;window.RTCard.share(blob,'my-luck-today.png',txt,CARD.url,btn,CARD.done);try{var _q=new URLSearchParams(location.search);navigator.sendBeacon('https://delo-reading.deloshopdelo.workers.dev/v?'+(navigator.webdriver?'w=1&':'')+'h='+encodeURIComponent(location.hostname)+'&p=/share/today&r=&u='+encodeURIComponent(_q.get('utm_source')||_q.get('ref')||''))}catch(e){}}).catch(function(){btn.textContent=CARD.btn})};
+ .then(function(blob){btn.textContent=CARD.btn;window.RTCard.share(blob,'my-luck-today.png',txt,cmpUrl(day),btn,CARD.done);try{var _q=new URLSearchParams(location.search);navigator.sendBeacon('https://delo-reading.deloshopdelo.workers.dev/v?'+(navigator.webdriver?'w=1&':'')+'h='+encodeURIComponent(location.hostname)+'&p=/share/today&r=&u='+encodeURIComponent(_q.get('utm_source')||_q.get('ref')||''))}catch(e){}}).catch(function(){btn.textContent=CARD.btn})};
 // picker
 var nm=MO[(now.getMonth()+1)%12];$('pM').textContent='Next 30 days';
 var P={m:{tiers:[[1,4.99],[2,7.99],[3,9.99],[4,11.99]],get:['A score for each of the next 30 days, with your best hours','Your 3 best days, each with the reason','2 breather days to keep light','Opens right after checkout, as a page you can keep']},
@@ -306,6 +309,23 @@ document.querySelectorAll('#picks button').forEach(function(b){b.onclick=functio
 draw();
 $('dt').textContent=MO[now.getMonth()]+' '+now.getDate();
 try{var s=JSON.parse(localStorage.getItem('rt_today')||'null');if(s&&s.y){y.value=s.y;mm.value=s.m;m.value=s.d;$('late').checked=!!s.late;g=s.g;document.querySelectorAll('[data-g]').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.g===g)});show(s,false)}}catch(_){}
+// x1-todaycmp (세일즈 실험 1): 공유한 카드 링크에 그날 점수 4개와 날짜만 실음(생일 없음) → 받은 사람 첫 화면에 친구 점수, 자기 점수를 내면 나란히 비교
+var XB='https://delo-reading.deloshopdelo.workers.dev/v?';function xb(path){try{navigator.sendBeacon(XB+(navigator.webdriver?'w=1&':'')+'h='+encodeURIComponent(location.hostname)+'&p='+encodeURIComponent(path)+'&r=&u=')}catch(e){}}
+function cmpUrl(day){var D=ymd(day),k=D[0]+String(D[1]).padStart(2,'0')+String(D[2]).padStart(2,'0');try{return 'https://sajudelo.com/today/?ref=x1_todaycmp&f='+k+'-'+window.TIMING.TOPICS.map(function(t){return last[t].s}).join('-')}catch(e){return CARD.url}}
+var FR=null;(function(){var f=new URLSearchParams(location.search).get('f')||'',mt=/^(\d{4})(\d{2})(\d{2})-(\d{1,2})-(\d{1,2})-(\d{1,2})-(\d{1,2})$/.exec(f);if(!mt)return;
+ var sc=mt.slice(4).map(Number);if(sc.some(function(v){return v<0||v>100}))return;var fd=[+mt[1],+mt[2],+mt[3]];if(fd[1]<1||fd[1]>12||fd[2]<1||fd[2]>31)return;
+ FR={d:fd,s:{}};window.TIMING.TOPICS.forEach(function(t,i){FR.s[t]=sc[i]});
+ var td=ymd(now),same=fd[0]===td[0]&&fd[1]===td[1]&&fd[2]===td[2],when=same?'today':'on '+MO[fd[1]-1]+' '+fd[2];
+ var box=document.createElement('div');box.className='fr';box.id='fr';
+ box.innerHTML='<b>A friend shared their saju day '+(same?'with you':'('+MO[fd[1]-1]+' '+fd[2]+')')+'</b><ul>'+window.TIMING.TOPICS.map(function(t){return '<li>'+NAME[t]+' <b>'+FR.s[t]+'</b></li>'}).join('')+'</ul><div style="margin-top:8px">Enter your birthday below to see your own scores '+(same?'side by side with theirs':'for today')+' — free, no sign-up.</div>';
+ var fm=$('f');fm.parentNode.insertBefore(box,fm);try{if(!sessionStorage.getItem('x1tc')){sessionStorage.setItem('x1tc','1');xb('/x/1-todaycmp/recv')}}catch(e){}
+ if(me){cmpDraw(ymd(new Date(now.getFullYear(),now.getMonth(),now.getDate()+off)))}})();
+function cmpDraw(D){var c=$('cmp');if(!FR){c.hidden=true;return}var same=FR.d[0]===D[0]&&FR.d[1]===D[1]&&FR.d[2]===D[2];if(!same){c.hidden=true;return}
+ var rows='',you=0,fr=0,bestT=null,gap=-1;window.TIMING.TOPICS.forEach(function(t){var a=last[t].s,b=FR.s[t];you+=a;fr+=b;if(b-a>gap){gap=b-a;bestT=t}rows+='<tr><td>'+NAME[t]+'</td><td class="n">'+a+'</td><td class="n">'+b+'</td></tr>'});
+ var tip=gap>0?'Their '+NAME[bestT].toLowerCase()+' score is higher than yours today — a good topic to let them take the lead on.':'Your scores are as high as or higher than theirs on every topic today — a good day to be the one who reaches out.';
+ c.innerHTML='<h3>You and your friend · '+MO[D[1]-1]+' '+D[2]+'</h3><table><tr><th>Topic</th><th class="n">You</th><th class="n">Friend</th></tr>'+rows+'</table><p>'+tip+'</p><p style="color:var(--mute)">Scores show how each day pillar meets each chart — not who is luckier overall.</p><p><a class="ghost" href="#" id="cmpShare">Send yours back</a></p>';
+ c.hidden=false;$('cmpShare').onclick=function(e){e.preventDefault();$('shr').click()};
+ try{if(!sessionStorage.getItem('x1tcc')){sessionStorage.setItem('x1tcc','1');xb('/x/1-todaycmp/cmp')}}catch(e){}}
 // 자정 넘김: 탭을 열어 둔 채 날짜가 바뀌면(휴대폰에서 다음 날 다시 볼 때) '오늘'을 새 날짜로
 function rollDay(){var t=new Date();if(t.getFullYear()===now.getFullYear()&&t.getMonth()===now.getMonth()&&t.getDate()===now.getDate())return;now=t;$('dt').textContent=MO[now.getMonth()]+' '+now.getDate();if(!me)return;if(off)$('tmr').click();else show(me,false)}
 document.addEventListener('visibilitychange',function(){if(!document.hidden)rollDay()});window.addEventListener('pageshow',rollDay);window.addEventListener('focus',rollDay);
