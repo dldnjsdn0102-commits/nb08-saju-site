@@ -16,7 +16,7 @@ const MF=['January','February','March','April','May','June','July','August','Sep
    const [y,m,dd]=d.split('-').map(Number);
    const exp=await pg.evaluate(a=>{const K=K_MONTHS(a);const L=K.months.map(o=>o.L);let lv=0;L.forEach((v,i)=>{if(v>L[lv])lv=i});return {best:K.best.map(x=>x-1).sort((p,q)=>p-q),lv}},{y,m,d:dd,h:late?23:12,mi:late?30:0,tz:'UTC',lon:0,gender:g,hourUnknown:!late});
    ok(JSON.stringify(got)===JSON.stringify(exp.best),lang+' '+d+g+late+' best '+got+' vs '+exp.best);
-   if(lang==='en'){const t=await pg.textContent('.hl');ok(t.includes('Best month for love: '+MF[exp.lv]),lang+' '+d+g+' love '+MF[exp.lv])}
+   {const t=await pg.textContent('.hl');ok(lang==='en'?t.includes('Best month for love: '+MF[exp.lv]):t.includes('恋愛にいちばんいい月：'+(exp.lv+1)+'月'),lang+' '+d+g+' love '+(exp.lv+1))}
   }
   ok(!errs.length,lang+' pageerror '+errs);await ctx.close()}
  await br.close();srv.close();console.log(fail?'FAIL '+fail+'/'+n:'ALL PASS '+n);process.exit(fail?1:0)})();
