@@ -84,7 +84,7 @@ html,body{overflow-x:clip}
 <section class="about" aria-labelledby="ab-h"><h2 id="ab-h">How the chemistry score works</h2><p>In Korean Saju, the two characters of the day you were born — your day pillar — stand for you. The score adds up how your two day pillars meet, in three places.</p><details><summary>What does it look at?</summary><p>1) The top characters (day stems): a stem harmony, one feeding the other, the same element, or two elements that polish each other. 2) The bottom characters (day branches): six harmony, three harmony, clash and other pairings. 3) A little from your zodiac animals. Whoever enters first, the score is the same.</p></details><details><summary>Do I need my birth time?</summary><p>No — birthdays are enough. The paid Compatibility Reading adds birth time and place to read all eight characters and your 2027 month by month.</p></details><details><summary>Does a low score mean we don't match?</summary><p>No. A clash reads as a strong pull between opposites, and "polishing each other" as a pairing that lasts once respect builds. It's a test for fun and reflection; it doesn't judge or predict a relationship.</p></details><details><summary>Where do our birthdays go?</summary><p>They are never sent to us — everything is worked out on this screen. Only your own birthday is remembered in this browser so you don't have to type it again; theirs is kept only inside this tab, briefly, so your result can come back if you visit the checkout and return.</p></details></section>
 <footer><a href="/order.html?ref=x5_val#compat">Compatibility Reading (paid)</a> · <a href="/order.html?ref=x5_val#love">Love Reading</a> · <a href="/today/?ref=x5_val">Free daily reading</a> · <a href="/policy.html">Refunds &amp; privacy</a><br>A Saju test for fun and reflection. It does not predict or guarantee how a relationship will go.<br>DELO · Korean Saju Reading · <a href="mailto:deloshopdelo@gmail.com">deloshopdelo@gmail.com</a></footer>
 </div>
-<script src="/x/5-rt.js" defer></script>
+<script src="/x/5-month.js" defer></script><script src="/x/5-rt.js" defer></script>
 <script src="/today/t-engine.js"></script><script src="https://sajudelo.com/v.js" defer></script>
 <script>
 const $=id=>document.getElementById(id);
@@ -165,7 +165,7 @@ $('go').addEventListener('click',()=>{['e-b1','e-b2'].forEach(i=>$(i).hidden=tru
  if(INV)B=INV;else{try{B=pil($('b2').value)}catch(x){}
   if(!B){$('e-b2').textContent='Please enter their birthday.';$('e-b2').hidden=false;$('b2').focus();return}}
  show(A,B,esc($('n1').value)||'You',INV?INV.n:(esc($('n2').value)||'Them'));});
-function show(A,B,na,nb){const R=chemi(A,B);
+function show(A,B,na,nb){const R=chemi(A,B);window.X5PAIR={a:A.b,b:B.b};
  $('out').innerHTML='<div class="card"><div class="sc"><div class="ring" style="--v:'+R.sc+'"><div><span><b>'+R.sc+'</b><small>chemistry</small></span></div></div>'+
  '<div><p class="ttl">'+R.t+'</p><p class="nm">'+na+' '+EM[Math.floor(A.s/2)]+' '+SK[A.s]+' '+BK[A.b]+' × '+nb+' '+EM[Math.floor(B.s/2)]+' '+SK[B.s]+' '+BK[B.b]+'</p></div></div>'+
  '<ul class="items"><li><b>Energies</b><span>'+R.r1[1]+' — '+R.r1[2]+'</span></li><li><b>Pull</b><span>'+R.r2[1]+' — '+R.r2[2]+'</span></li>'+

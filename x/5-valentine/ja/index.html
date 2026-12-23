@@ -85,7 +85,7 @@ html,body{overflow-x:clip}
 <footer><a href="/ja/order.html?ref=x5_val_ja#year">2027年の年運（有料）</a> · <a href="/ja/order.html?ref=x5_val_ja#spouse">未来のパートナー</a> · <a href="/ja/today/?ref=x5_val_ja">今日の運勢（無料）</a> · <a href="/ja/tokushoho/">特定商取引法に基づく表記</a> · <a href="/policy.html">プライバシー</a><br>楽しみとふり返りのための四柱推命の診断です。おふたりの関係のゆくえを予言・保証するものではありません。<br>DELO（デロ）· 韓国四柱推命 Red Thread · <a href="mailto:deloshopdelo@gmail.com">deloshopdelo@gmail.com</a></footer>
 </div>
 <script src="/x/5-ja.js"></script><script>/*x5ja-static: 年運 결제 불가 동안(x/5-ja.js) 바닥글의 年運 링크 숨김(未来のパートナー는 이미 있음)*/(function(){if(!(window.X5JA&&window.X5JA.year===false))return;
-var f=document.querySelector('footer a[href="/ja/order.html?ref=x5_val_ja#year"]');if(f){var n=f.nextSibling;if(n&&n.nodeType===3&&/·/.test(n.textContent))n.remove();f.remove()}})();</script><script src="/x/5-rt.js" defer></script>
+var f=document.querySelector('footer a[href="/ja/order.html?ref=x5_val_ja#year"]');if(f){var n=f.nextSibling;if(n&&n.nodeType===3&&/·/.test(n.textContent))n.remove();f.remove()}})();</script><script src="/x/5-month.js" defer></script><script src="/x/5-rt.js" defer></script>
 <script src="/today/t-engine.js"></script><script src="https://sajudelo.com/v.js" defer></script>
 <script>
 // 일본어 주문서(ja/order.html)와 같은 가격 그룹(nb08jaab)으로 年運 가격 표시
@@ -168,7 +168,7 @@ $('go').addEventListener('click',()=>{['e-b1','e-b2'].forEach(i=>$(i).hidden=tru
  if(INV)B=INV;else{try{B=pil($('b2').value)}catch(x){}
   if(!B){$('e-b2').textContent='お相手の生年月日を入れてください。';$('e-b2').hidden=false;$('b2').focus();return}}
  show(A,B,esc($('n1').value)||'あなた',INV?INV.n:(esc($('n2').value)||'お相手'));});
-function show(A,B,na,nb){const R=chemi(A,B);
+function show(A,B,na,nb){const R=chemi(A,B);window.X5PAIR={a:A.b,b:B.b};
  $('out').innerHTML='<div class="card"><div class="sc"><div class="ring" style="--v:'+R.sc+'"><div><span><b>'+R.sc+'</b><small>相性</small></span></div></div>'+
  '<div><p class="ttl">'+R.t+'</p><p class="nm">'+na+' '+EM[Math.floor(A.s/2)]+' '+SK[A.s]+' '+BK[A.b]+' × '+nb+' '+EM[Math.floor(B.s/2)]+' '+SK[B.s]+' '+BK[B.b]+'</p></div></div>'+
  '<ul class="items"><li><b>気質</b><span>'+R.r1[1]+' — '+R.r1[2]+'</span></li><li><b>引き合い</b><span>'+R.r2[1]+' — '+R.r2[2]+'</span></li>'+
