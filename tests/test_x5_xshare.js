@@ -15,4 +15,6 @@ for(const [u,ref,tag,fill] of [['/x/5-omikuji/?ref=t','x5_omikuji_x','サジュ�
  ok(!/さくら|はると/.test(text),u+' 글에 이름 없음: '+text);
  ok(r.ht>=44&&r.fs>=16&&r.sw<=390,u+` 높이 ${r.ht} 글자 ${r.fs} 폭 ${r.sw}`);
  await p.screenshot({path:'/tmp/claude-0/w/xshare'+(u.includes('omikuji')?'-omi':'-val')+'.png',fullPage:true});await p.close()}
+for(const [q,want] of [['?ref=x5_val_ja_x&s=84','84 点'],['?ref=x5_val_ja_x&s=999',null],['?ref=x5_val_ja_x&s=<b>',null],['?ref=x5_val_ja_x',null]]){const p=await b.newPage({viewport:{width:390,height:844}});p.on('pageerror',e=>errs.push(q+' '+e.message));await p.route(/sajudelo\.com\/v\.js|workers\.dev/,r=>r.fulfill({status:200,body:''}));
+ await p.goto(B+'/x/5-valentine/ja/'+q);const t=await p.evaluate(()=>{const e=document.getElementById('inv');return e.offsetParent?e.textContent:''});ok(want?t.includes(want):!t,'받는 쪽 '+q+' → '+(t||'(없음)'));await p.close()}
 ok(!errs.length,'pageerror 0 '+(errs[0]||''));await b.close();console.log(fail?'FAILED':'ALL PASS');process.exit(fail?1:0)})();
