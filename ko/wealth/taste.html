@@ -3949,6 +3949,8 @@ const WD_VARY=(arr,alt)=>{const n={};return arr.map(t=>{if(typeof t!=='string')r
 { const _s=WD.stage; WD.stage=function(X){const out=_s.apply(this,arguments);try{const R=X.R,mb=R.P[1]&&R.P[1].b;if(mb==null||out.length<2)return out;const k=ldStage(R.dm,mb);if(k!==ldStage(R.dm,R.db))return out;const nm=WD_STAGE[k].slice(0,WD_STAGE[k].indexOf(':'));
   return [out[0],`나 자신을 나타내는 일지에서도 같은 ${nm} 단계예요. 일터에서 보이는 돈 감각이 집에서 돈을 다루는 방식에도 그대로 이어지니, 위의 조언을 생활비 관리에도 똑같이 적용해 보세요.`].concat(out.slice(2))}catch(e){return out}}; }
 { const _g=WD.goat, T=WG_T; WD.goat=function(X){const out=_g.apply(this,arguments);try{const A={};A[T.same]=['앞의 기둥과 마찬가지로 기운이 겹쳐져, 이 영역의 일도 한층 커지는 해예요.','여기서도 같은 글자가 겹쳐, 이 영역의 움직임이 커져요.'];A[T.clash]=['이곳도 흔들림이 생기는 자리라, 이 영역의 큰 지출은 미리 일정을 잡아 두세요.','여기서도 부딪힘이 생기니, 이 영역의 계약은 한 번 더 확인해 두세요.'];A[T.six]=['이곳도 순하게 맞물려, 도움을 청하기 좋은 한 해예요.','여기서도 합이 들어, 이 영역의 일이 부드럽게 풀려요.'];A[T.half]=['이곳도 나무 기운과 어우러져 키워 가는 힘이 붙어요.','여기서도 나무 기운이 더해져 차근차근 자라나요.'];return WD_VARY(out,A)}catch(e){return out}}; }
+// 12/23 한국어점검(재물 4장): '2027년의 양(未)이 당신의 …' 문단이 둘·셋 이어질 때(30명 중 19명) 머리 되풀이 → 둘째 '또 양(未)은 당신의 …', 셋째부터 '그리고 양(未)은 당신의 …'(문장만)
+{ const _g2=WD.goat, H='2027년의 양(未)이 당신의 '; WD.goat=function(X){const out=_g2.apply(this,arguments);try{let n=0;return out.map(t=>{if(typeof t!=='string'||!t.startsWith(H))return t;n++;return n===1?t:(n===2?'또 양(未)은 당신의 ':'그리고 양(未)은 당신의 ')+t.slice(H.length)})}catch(e){return out}}; }
 // 12/23 품질 ㊺(한국어 직업운 세 바퀴째): 30명 정독에서 찾은 것 — 문장만, 점수·라벨·좋은 달·조심할 달·엔진 무변경.
 // ① 달 카드가 잔잔 문장(CD_VAR.steady)으로 시작하는데 같은 카드에 일지 충('조직 개편이나 이동, 부딪힘')이 붙어 어긋남 → 잔잔 문장 대신 '일 자체의 흐름은 잔잔하지만' 한 문장으로
 // ② 관록궁(월지)과 충인 달을 카드가 말하지 않음(영어 ㊷과 같은 문제) → 잔잔 문장이면 바꾸고, 아니면 한 문장 더함, 일지=월지면 '일지이자 관록궁'
