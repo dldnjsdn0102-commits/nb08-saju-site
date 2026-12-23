@@ -85,7 +85,7 @@ const $=id=>document.getElementById(id);const L="en",MN=["January", "February", 
 const janIcs=(J,PN,title,u,fname)=>{const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//DELO//luckcal-free//EN','CALSCALE:GREGORIAN'],pad=n=>(n<10?'0':'')+n,ie=v=>String(v).replace(/\\/g,'\\\\').replace(/([,;])/g,'\\$1').replace(/\n/g,'\\n');let n=0;
  Object.keys(J.picks).forEach(k=>J.picks[k].forEach(x=>{const d='2027'+pad(x.md[0])+pad(x.md[1]),e=new Date(Date.UTC(2027,x.md[0]-1,x.md[1]+1)),d2=e.getUTCFullYear()+pad(e.getUTCMonth()+1)+pad(e.getUTCDate());n++;
   L.push('BEGIN:VEVENT','UID:lcfree-'+d+'-'+k+'@sajudelo.com','DTSTAMP:20261223T000000Z','DTSTART;VALUE=DATE:'+d,'DTEND;VALUE=DATE:'+d2,'SUMMARY:'+ie('★ '+PN[k]+' — '+title),'DESCRIPTION:'+ie((x.why||[]).join(' · ')+'\n'+u),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+ie(PN[k]),'TRIGGER:PT9H','END:VALARM','END:VEVENT')}));
- L.push('END:VCALENDAR');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([L.join('\r\n')],{type:'text/calendar'}));a.download=fname;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);return n};
+ L.push('END:VCALENDAR');const te=new TextEncoder(),fold=l=>{let o='',c='',b=0;for(const ch of l){const k=te.encode(ch).length;if(b+k>74){o+=c+'\r\n ';c='';b=1}c+=ch;b+=k}return o+c};const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([L.map(fold).join('\r\n')],{type:'text/calendar'}));a.download=fname;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);return n};
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const er=(id,m)=>{const e=$(id);e.textContent=m||'';e.hidden=!m};
