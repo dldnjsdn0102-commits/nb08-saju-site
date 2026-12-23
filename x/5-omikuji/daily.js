@@ -46,7 +46,7 @@
       '<a id="x5d-a" href="'+href+'" style="display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:8px;border-radius:14px;border:1px solid rgba(240,194,122,.55);color:#f6ecdc;text-decoration:none;font-weight:700;font-size:16px;background:rgba(240,194,122,.08)">'+link+'</a>';
     st.parentNode.insertBefore(box,st.nextSibling);
     document.getElementById('x5d-a').addEventListener('click',function(){bc('daily-link')});
-    bc(n>=2?'daily-repeat':'daily')}
+    if(!window.__x5dB){window.__x5dB=1;bc(n>=2?'daily-repeat':'daily')}}  // 비콘은 페이지당 한 번(다른 날짜로 다시 뽑아도 안 셈)
   function start(){var out=document.getElementById('out');if(!out)return;new MutationObserver(build).observe(out,{childList:true,attributes:true,attributeFilter:['hidden']});build()}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
   window.X5D={god:god,TX:TX};
