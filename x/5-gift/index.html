@@ -135,4 +135,7 @@ $('sh').addEventListener('click',async()=>{mark();beacon('/x/5-gift/share');cons
  await navigator.clipboard.writeText(url);$('tt').textContent='Link copied.'}catch(e){if(e&&e.name!=='AbortError')$('tt').textContent='Could not share here — use Save the card.'}});
 /* 날짜(KST)에 맞춰 '어떤 날' 기본값 */(function(){try{const d=new Date(Date.now()+9*36e5),md=(d.getUTCMonth()+1)*100+d.getUTCDate(),v=(md>=120&&md<=214)?"Happy Valentine's Day":md<=206?'Happy Lunar New Year':'Happy Birthday',s=$('oc');if([...s.options].some(o=>o.value===v))s.value=v}catch(e){}})();
 draw();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
-</script></body></html>
+</script><script>/*x5pairgift*/(function(){function run(){try{var q=JSON.parse(sessionStorage.getItem('x5_pair')||'null');if(!q)return;var c=function(v,n){return String(v||'').replace(/[<>&"'`]/g,'').trim().slice(0,n)};
+[['to',q.n2],['fr',q.n1]].forEach(function(x){var e=document.getElementById(x[0]);if(!e||e.value)return;var v=c(x[1],+e.maxLength>0?+e.maxLength:12);if(!v)return;e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))})}catch(_){}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(run,0)});else setTimeout(run,0)})();</script>
+</body></html>
