@@ -42,10 +42,13 @@ input:focus,select:focus{outline:3px solid var(--red);outline-offset:1px}
 .fine{font-size:16px;color:#bdb19e;margin:12px 0 0}
 footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;font-size:16px;color:#a99f8f;line-height:1.7}
 a{color:#ffb8ad}
+.share{margin-top:12px}.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row2 .btn{font-size:17px;min-height:56px}
+.toast{font-size:16px;color:var(--gold);margin:8px 0 0;min-height:1em}
 </style></head><body><div class="in">
 <p class="kick">Red Thread · Korean saju</p>
 <h1>Which months of 2027 shine for you?</h1>
 <p class="lead">2027 is the Fire Goat year. Enter your birthday and see your two brightest months — and your best month for love — free, right here.</p>
+<script>try{if(new URLSearchParams(location.search).get('ref')==='x1_year12_r')document.write('<p class="hint" style="color:var(--gold);margin:-6px 0 16px">A friend sent you this. Enter your birthday to compare your months.</p>')}catch(e){}</script>
 <div class="f"><label for="bd">Your birthday</label><input id="bd" type="date" min="1930-01-01" max="2012-12-31" value="1995-01-01"><div class="err" id="e-bd" hidden></div></div>
 <div class="f"><span class="lb">You are</span><div class="seg"><label><input type="radio" name="g" value="F" checked> A woman</label><label><input type="radio" name="g" value="M"> A man</label></div>
 <p class="hint">Saju reads the love star differently for women and men.</p></div>
@@ -77,9 +80,12 @@ $('go').addEventListener('click',()=>{const v=$('bd').value,e=$('e-bd');e.hidden
  '<p class="fine">These free highlights come from the same day-by-day saju flow score as <a href="/today/?ref=x1_year12">Your luck today</a>, averaged over each month. The Year Ahead reading goes further: it reads all eight characters of your chart, so it adds the why behind each month.</p>'+
  '<div class="offer"><div class="pr"><span>2027 Year Ahead</span><span>$14</span></div><p>All twelve months of the Fire Goat year, written for your own chart.</p><ul><li>Love, money and work for every month</li><li>A twelve-month planner you can keep</li><li>Arrives by email, usually within about an hour · 7-day refund</li></ul>'+
  '<a class="btn" id="buy" href="/order.html?ref=x1_year12#year">Open all 12 months · $14</a></div>'+
- '<div class="stack" style="margin-top:12px"><button class="btn gh" id="again" type="button">Try another birthday</button></div>';
+ '<div class="share"><div class="row2"><button class="btn gh" id="sh" type="button">Send to a friend</button><button class="btn gh" id="again" type="button">Try another birthday</button></div><p class="toast" id="tt" aria-live="polite"></p></div>';
  $('out').hidden=false;$('out').scrollIntoView({behavior:'smooth',block:'start'});beacon('/x/1-year12/preview');
  $('buy').addEventListener('click',()=>beacon('/x/1-year12/cta'));
+ $('sh').addEventListener('click',async()=>{const url=location.origin+'/x/1-year12/?ref=x1_year12_r',txt='My brightest months of 2027 are '+MF[top[0]]+' and '+MF[top[1]]+' (Korean saju). Which are yours? Free, just your birthday:';beacon('/share/x1-year12');
+  try{if(navigator.share){await navigator.share({title:'Your 2027, month by month',text:txt,url});return}}catch(e){return}
+  try{await navigator.clipboard.writeText(txt+' '+url);$('tt').textContent='Link copied. Paste it to a friend.'}catch(e){$('tt').textContent=url}});
  $('again').addEventListener('click',()=>{$('out').hidden=true;window.scrollTo({top:0,behavior:'smooth'});$('bd').focus()});
 });
 </script></body></html>
