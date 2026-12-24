@@ -31,7 +31,7 @@
   var faceDay = id === 'spouse' || id === 'year';
   trust.innerHTML = '<li><b>보통 몇 분</b><span>메일로 결과 도착</span>' + (faceDay ? '<span>얼굴 그림은 당일</span>' : '') + '</li><li><b>잘못 넣었다면</b><span>무료로 다시 만들어 드려요</span></li><li><b>시각 몰라도</b><span>아는 만큼 읽어 드려요</span></li>';
   var start = document.createElement('div');
-  start.innerHTML = '<p class="bk-start">1분이면 끝나요</p><p class="bk-start-sub">생년월일·이메일·휴대폰 번호를 넣으면 돼요.</p>';
+  start.innerHTML = '<p class="bk-start">1분이면 끝나요</p><p class="bk-start-sub">' + (id === 'compat' ? '두 사람의 생년월일과 ' : '생년월일·') + '이메일·휴대폰 번호를 넣으면 돼요.</p>'; // 12/24 한국어점검: 궁합은 상대 생일도 넣으니 '두 사람의 생년월일'
   /* 12/24 한국어점검: 사주 MBTI처럼 무료 결과를 본 뒤에야 주문 폼이 열리는 페이지(form hidden)는
      '이메일·휴대폰 번호를 넣으면 돼요' 안내가 무료 버튼 바로 밑에 떠서 무료인데도 번호가 필요한 것처럼 보였고,
      하단 바 '내 결과 받기'를 눌러도 숨은 폼으로는 움직이지 않았음 → 안내는 폼 안(구성 상자 뒤)에, 바는 맨 위 입력칸으로. */
