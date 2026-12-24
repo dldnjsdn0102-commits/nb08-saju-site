@@ -85,7 +85,7 @@ module.exports = {
     ],
     t: {
       kicker: 'Red Thread · Korean Saju', h1: 'Choose your reading',
-      lead: 'Every reading is built from your own birth chart and arrives by email, usually within about an hour. 7-day refund. For reflection and entertainment.',
+      lead: 'Every reading is built from your own birth chart and arrives by email, usually within about an hour. Full refund if it never arrives. For reflection and entertainment.',
       freeH: 'Try it free first', findH: 'Browse by topic', shelfH: 'All readings', bundleH: 'Save with a bundle',
       soon: 'Opening soon', soonNote: 'Being improved', go: 'Open', langH: 'Other languages'
     }
