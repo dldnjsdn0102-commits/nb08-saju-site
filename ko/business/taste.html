@@ -404,7 +404,7 @@ lunar-javascript/lunar.js:
       if ((db + 6) % 12 === q.b) { sc -= 1; why.push('clash'); } else if (HARM[db] === q.b) { sc += 1; why.push('harm'); }
       months.push({ m, q, sc, text: why.length ? why.map(k => C_WHY[k]).join(' ') : '일터에서 잔잔하고 안정적인 한 달이에요. 새로운 일을 벌이기보다는 이미 시작된 일들을 차분히 매듭짓기에 잘 어울려요.' }); }
     const n = off.length;
-    let offT = C_OFF[Math.min(n, 3)].replace('{pos}', off.map(c => c.pos).join(', ')).replace('{n}', NUM[n] || n);
+    let offT = C_OFF[Math.min(n, 3)].replace('{pos}', off.map(c => c.pos.replace(/^(연|월|일|시) (천간|지지)$/, (m, x, y) => x + (y === '천간' ? '간' : '지'))).join(', ')) /* 12/24 한국어점검: '사주의 일 지지에'(일=일터로 읽힘) → '일지에' */.replace('{n}', NUM[n] || n);
     if (n) offT += ' ' + C_KIND[proper && killing ? 2 : proper ? 0 : 1];
     let resT = C_RES[Math.min(res, 2)]; if (hurt && n) resT += ' ' + C_TENSION;
     return { dm, n, res, hurt, path, yt, months, best: best2(months), care: careOf(months),
@@ -1402,7 +1402,7 @@ CD.lead=X=>{const R=X.R,de=EL[Math.floor(R.dm/2)],re=EL[(Math.floor(R.dm/2)+4)%5
  return [`내 본래 오행인 ${ELN[de]}과 이를 돕는 ${ELN[re]} 기운이 사주 ${tot}자 중 ${own}자를 이루고 있어, 일간의 힘이 ${strong?'강한':'약한'} 편이에요. ${strong?'신강한 일간은 책임을 짊어지며 리드하는 편이에요. 확실한 주도권을 쥐는 자리가 잘 맞고, 일이 너무 작으면 쉬이 답답해지곤 하죠. 일찌감치 일을 나누지 않으면 모든 걸 혼자 짊어지게 될 수 있어요.':'신약한 일간은 든든한 조력자를 곁에 두고 이끌어가는 편이에요. 좋은 팀과 든든한 뒷받침이 있을 때 역량을 가장 잘 발휘하고, 홀로 버텨야 하는 자리에서는 쉽게 기운을 잃지요. 일자리를 고르듯 함께할 사람도 신중하게 골라보세요.'}`]};
 const CD_ROLE=['든든한 버팀목','사람을 잇는 연결자','활력을 주는 에너자이저','한 우물을 파는 전문가','안정을 다지는 조율자','성장을 이끄는 육성자','마무리를 짓는 해결사','완성도를 지키는 품질 리더','큰 그림을 그리는 전략가','길을 밝히는 조언자'];
 CD.role=X=>{const R=X.R,g=[0,0,0,0,0];CD_CH(X).forEach(c=>g[c.k>>1]++);const top=[0,1,2,3,4].sort((a,b)=>g[b]-g[a]||a-b)[0];const add=['팀을 하나로 모아주는','아이디어를 완성된 결과물로 빚어내는','실질적인 결실을 가져오는','기준을 단단히 지켜내는','일이 어떻게 돌아가야 하는지 길을 아는'][top];
- return [`팀 안에서 나의 일간은 ${CD_ROLE[R.dm]}의 역할을 부여하고, 가장 두드러진 ${CD_GRP[top]} 기운은 나를 ${add} 사람으로 만들어줘요. 팀에 나와 결이 비슷한 사람이 둘 있다면, 누가 이끌어갈지 미리 조율해두는 것이 좋아요.`]};
+ return [`팀 안에서 당신은 일간으로 보면 ${CD_ROLE[R.dm]}이고, 가장 두드러진 ${CD_GRP[top]} 기운까지 더하면 ${add} 사람이에요. 팀에 나와 결이 비슷한 사람이 둘 있다면, 누가 이끌어갈지 미리 조율해두는 것이 좋아요.`]};
 const CD_HE={0:5,5:0,1:6,6:1,2:7,7:2,3:8,8:3,4:9,9:4};
 CD.mstem=X=>{const R=X.R,ps=R.P[1].s,tie=[],same=[];X.C.months.forEach(o=>{if(CD_HE[ps]===o.q.s)tie.push(YD_FM[o.m-1]);else if(o.q.s===ps)same.push(YD_FM[o.m-1])});
  let t=`내 관록궁의 천간은 ${S[ps]}이에요.`;t+=tie.length?` ${CD_L(tie)}에는 월간이 이와 합을 이루어요. 제안이나 파트너십, 또는 직장에서의 새로운 계약이 찾아오기 쉬운 대표적인 흐름이랍니다.`:` 2027년에는 이와 합을 이루는 월간이 없으니, 새로운 계약은 저절로 찾아오기보다 내가 먼저 적극적으로 다가갈 때 열리는 편이에요.`;
