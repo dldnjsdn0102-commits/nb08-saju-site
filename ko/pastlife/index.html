@@ -112,7 +112,7 @@ const plCard=(nm,P)=>{const c=document.createElement('canvas');c.width=1080;c.he
  g=x.createLinearGradient(0,190,0,1010);g.addColorStop(0,'#f6ead0');g.addColorStop(1,'#e8d4ad');x.fillStyle=g;x.fillRect(140,180,800,840);
  const wrap=(t,X,Y,W,lh,max)=>{let line='',n=0;for(const ch of String(t)){const tt=line+ch;if(x.measureText(tt).width>W&&line){x.fillText(line,X,Y+n*lh);n++;line=ch;if(n>=max)return n}else line=tt}if(line){x.fillText(line,X,Y+n*lh);n++}return n};
  x.textAlign='left';x.fillStyle='#8a5a33';x.font='700 34px '+F;x.fillText('빛바랜 장부의 첫 장',200,280);
- x.fillStyle='#2e2118';x.font='800 60px '+F;x.fillText(nm+'님은 전생에',200,380);
+ x.fillStyle='#2e2118';const fitHead=(mk,nm,W,wt,sz,mn,F)=>{let t=mk(nm);for(let s=sz;s>=mn;s-=2){x.font=wt+' '+s+'px '+F;if(x.measureText(t).width<=W)return t}let k=[...String(nm)];while(k.length>1&&x.measureText(mk(k.join('')+'…')).width>W)k.pop();return mk(k.join('')+'…')};x.fillText(fitHead(n=>n+'님은 전생에',nm,680,'800',60,40,F),200,380);
  x.fillStyle='#b5452f';x.font='900 72px '+F;let n=wrap(P.title,200,475,680,86,2);x.fillStyle='#2e2118';x.font='800 60px '+F;x.fillText(P.was,200,475+n*86);
  x.fillStyle='#4a3a2e';x.font='400 38px '+F;wrap(P.scene,200,475+n*86+100,680,58,5);
  x.save();x.translate(840,900);x.rotate(-0.14);x.fillStyle='#c9543f';x.beginPath();x.roundRect(-70,-70,140,140,26);x.fill();x.fillStyle='#fbe9d8';x.font='900 72px '+F;x.textAlign='center';x.textBaseline='middle';x.fillText(P.ic||'前',0,4);x.restore();
