@@ -108,7 +108,7 @@ try{if(!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.pr
 const lcCard=(nm,J,good,slow)=>{const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d'),F="'Apple SD Gothic Neo','Noto Sans KR',Pretendard,sans-serif";
  let g=x.createLinearGradient(0,0,0,1350);g.addColorStop(0,'#3a2a63');g.addColorStop(1,'#141127');x.fillStyle=g;x.fillRect(0,0,1080,1350);
  x.fillStyle='#fffaf0';x.beginPath();x.roundRect(90,150,900,980,48);x.fill();g=x.createLinearGradient(90,0,990,0);g.addColorStop(0,'#e0567a');g.addColorStop(1,'#f39a5b');x.fillStyle=g;x.beginPath();x.roundRect(90,150,900,130,[48,48,0,0]);x.fill();
- x.textAlign='center';x.fillStyle='#fff';x.font='900 58px '+F;x.fillText(nm+'님의 2027년 1월',540,236);
+ x.textAlign='center';x.fillStyle='#fff';const fitHead=(mk,nm,W,wt,sz,mn,F)=>{let t=mk(nm);for(let s=sz;s>=mn;s-=2){x.font=wt+' '+s+'px '+F;if(x.measureText(t).width<=W)return t}let k=[...String(nm)];while(k.length>1&&x.measureText(mk(k.join('')+'…')).width>W)k.pop();return mk(k.join('')+'…')};x.fillText(fitHead(n=>n+'님의 2027년 1월',nm,840,'900',58,36,F),540,236);
  const W=['일','월','화','수','목','금','토'],cw=112,X0=148,Y0=360;x.font='700 34px '+F;W.forEach((w,i)=>{x.fillStyle=i===0?'#d9534f':'#7a6a92';x.fillText(w,X0+cw*i+cw/2-8,Y0)});
  const f0=new Date(Date.UTC(2027,0,1)).getUTCDay();for(let d=1;d<=31;d++){const k=f0+d-1,cx=X0+cw*(k%7)+cw/2-8,cy=Y0+80+Math.floor(k/7)*114;
   if(good[d]){x.fillStyle='#f1c873';x.beginPath();x.arc(cx,cy-12,46,0,7);x.fill()}else if(slow[d]){x.strokeStyle='#9cc3ff';x.setLineDash([8,6]);x.lineWidth=4;x.beginPath();x.arc(cx,cy-12,44,0,7);x.stroke();x.setLineDash([])}
