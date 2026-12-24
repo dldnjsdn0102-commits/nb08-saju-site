@@ -95,7 +95,7 @@ const lcCard=(nm,J,good,slow,S)=>{const c=document.createElement('canvas');c.wid
  const W=S.wd,cw=112,X0=148,Y0=360;x.font='700 34px '+F;W.forEach((w,i)=>{x.fillStyle=i===0?'#d9534f':'#7a6a92';x.fillText(w,X0+cw*i+cw/2-8,Y0)});
  const f0=new Date(Date.UTC(2027,0,1)).getUTCDay();for(let d=1;d<=31;d++){const k=f0+d-1,cx=X0+cw*(k%7)+cw/2-8,cy=Y0+80+Math.floor(k/7)*114;
   if(good[d]){x.fillStyle='#f1c873';x.beginPath();x.arc(cx,cy-12,46,0,7);x.fill()}else if(slow[d]){x.strokeStyle='#9cc3ff';x.setLineDash([8,6]);x.lineWidth=4;x.beginPath();x.arc(cx,cy-12,44,0,7);x.stroke();x.setLineDash([])}
-  x.fillStyle=good[d]?'#2b2340':'#5c5070';x.font=(good[d]?'900 ':'500 ')+'40px '+F;x.fillText(String(d),cx,cy)}
+  const hd=k%7===0||[1,11].indexOf(d)>=0;x.fillStyle=good[d]?(hd?'#b8322a':'#2b2340'):(hd?'#d9534f':'#5c5070');x.font=(good[d]?'900 ':'500 ')+'40px '+F;x.fillText(String(d),cx,cy)}
  x.fillStyle='#2b2340';x.font='700 36px '+F;x.fillText(String(J.theme).split(/ — | ― |: /)[0],540,1100);
  x.fillStyle='#ffe3a3';x.font='700 40px '+F;x.fillText(S.f1,540,1220);x.fillStyle='#c9bedb';x.font='400 34px '+F;x.fillText(S.f2,540,1280);return c};
 const saveCard=async(c,fname,msgEl,hint)=>{const blob=await new Promise(r=>c.toBlob(r,'image/png'));const file=new File([blob],fname,{type:'image/png'});
