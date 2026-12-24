@@ -100,7 +100,7 @@ const plCard=(nm,P,S)=>{const c=document.createElement('canvas');c.width=1080;c.
  x.textAlign='left';x.fillStyle='#8a5a33';x.font='700 34px '+F;x.fillText(S.k,200,280);
  x.fillStyle='#2e2118';x.font='800 60px '+F;x.font='800 '+(S.hs||60)+'px '+F;wrap(S.head(nm),200,380,680,72,1);
  x.fillStyle='#b5452f';x.font='900 72px '+F;let n=wrap(P.title,200,475,680,86,2);
- x.fillStyle='#4a3a2e';x.font='400 38px '+F;wrap(P.scene,200,475+n*86+100,680,58,5);
+ x.fillStyle='#4a3a2e';x.font='400 38px '+F;wrap(P.scene,200,475+n*86+60,680,58,5);
  x.save();x.translate(850,945);x.rotate(-0.14);x.fillStyle='#c9543f';x.beginPath();x.roundRect(-70,-70,140,140,26);x.fill();x.fillStyle='#fbe9d8';x.font='900 72px '+F;x.textAlign='center';x.textBaseline='middle';x.fillText(P.ic||'前',0,4);x.restore();
  x.textAlign='center';x.fillStyle='#f6dca0';x.font='700 40px '+F;x.fillText(S.f1,540,1170);x.fillStyle='#d9c7aa';x.font='400 34px '+F;x.fillText(S.f2,540,1230);
  return c};
