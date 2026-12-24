@@ -59,6 +59,7 @@ TODAY = [
     ('aria-pressed="true">Love</button><button type="button" data-t="money" aria-pressed="false">Money</button><button type="button" data-t="work" aria-pressed="false">Work &amp; exams</button><button type="button" data-t="helper" aria-pressed="false">Helpful people</button>',
      'aria-pressed="true">恋愛</button><button type="button" data-t="money" aria-pressed="false">金運</button><button type="button" data-t="work" aria-pressed="false">仕事・試験</button><button type="button" data-t="helper" aria-pressed="false">助けてくれる人</button>'),
     ('rel="noopener">Get my days</a>', 'rel="noopener">いい日を受け取る</a>'),
+    ('Made from your birth details and opened right away, so no refunds after it opens. If it never opens or isn\'t as described, we refund in full. <a href="/policy.html#refunds">Refund policy</a>', '生年月日から作ってすぐ開くデジタル商品のため、開いた後のお客様都合による返金はお受けできません。開けない場合や表示と異なる場合は全額返金します。<a href="/ja/tokushoho/">特定商取引法に基づく表記</a>'),
     ('<h2>Go deeper</h2>', '<h2>もっと深く</h2>'),
     ('<p class="sub">Full readings, written for your whole chart.</p>', '<p class="sub">命式全体から書く、本格リーディング（英語）。</p>'),
     ('<b>Your Future Partner</b><small>14 traits, when you may meet, an AI portrait</small>', '<b>未来の結婚相手</b><small>14の特徴・出会う時期・AIの似顔絵</small>'),
