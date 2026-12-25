@@ -28,7 +28,8 @@ module.exports = {
       { id: 'wealth', name: '재물운', q: '돈이 모이는 길은 어디에 있을까?', price: '9,900원', who: 'kkebi', tags: ['money'], href: '/ko/wealth/', try: ['무료 맛보기', '/ko/wealth/taste.html'] },
       { id: 'career', name: '직업운', q: '나한테 꼭 맞는 일은 뭘까?', price: '9,900원', who: 'seon', tags: ['work'], href: '/ko/career/', try: ['무료 맛보기', '/ko/career/taste.html'] },
       { id: 'business', name: '사업운', q: '내 사업, 지금 시작해도 될까?', price: '9,900원', who: 'kkebi', tags: ['money', 'work'], href: '/ko/business/', try: ['무료 맛보기', '/ko/business/taste.html'] },
-      { id: 'akyeon', name: '흑선의 인연 장부', q: '나를 돕는 사람, 피해야 할 사람은?', price: '7,900원', free: '첫 장 무료', who: 'heukseon', tags: ['love', 'two'], href: '/ko/akyeon/', try: ['첫 장 무료로 보기', '/ko/akyeon/'] }
+      { id: 'akyeon', name: '흑선의 인연 장부', q: '나를 돕는 사람, 피해야 할 사람은?', price: '7,900원', free: '첫 장 무료', who: 'heukseon', tags: ['love', 'two'], href: '/ko/akyeon/', try: ['첫 장 무료로 보기', '/ko/akyeon/'] },
+      { id: 'luckcal', name: '2027 나만의 행운 달력', q: '내 사주로 고른 2027년 좋은 날은?', price: '6,900원', free: '1월 무료 보기', tags: ['year', 'money'], href: '/ko/luckcal/', try: ['1월 무료 보기', '/ko/luckcal/'] }
     ],
     bundles: [
       { name: '전체 운세 묶음 (연애·궁합·재물·직업·사업·2027 신년)', was: '따로 사면 62,400원', price: '한 번에 29,900원', note: '상대 생일을 넣으면 궁합 장까지 들어가요. 묶음에만 있는 교차 풀이도 함께예요.', href: '/ko/everything/', id: 'everything', tags: 'love year money work', covers: ['love', 'wealth'], tq: '여섯 가지를 한 번에(궁합은 상대 생일을 넣으면), 따로 사는 값의 절반 이하' },
