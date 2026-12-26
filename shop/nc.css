@@ -47,6 +47,68 @@ html.nc .ht{box-shadow:inset -8px -10px 18px rgba(0,0,0,.2),inset 8px 8px 14px r
 html.nc a[style*="color:#f0c27a"]{color:#6b4500!important;border-color:#a57c1a!important}
 html.nc .in [style*="color:#f4ead8"]{color:#1a1a1a!important;border-color:#8a93a0!important}
 html.nc .taste{font-size:17px!important;letter-spacing:-.02em}
+html.nc .in [style*="color:#f4ead8"]{color:#1a1a1a!important;border-color:#8a93a0!important}
+html.nc .taste{font-size:17px!important;letter-spacing:-.02em}
 /* 무료 맛보기(예시 리포트): 위 띠와 잠긴 장의 안내만 밝게. 이야기 장면은 리포트 그림 그대로 */
 html.nct .rt-taste-bar{background:#ffd60a!important;color:#1a1a1a!important;border-color:#1a1a1a!important}html.nct .rt-taste-bar span{color:#1a1a1a!important}html.nct .rt-taste-bar a{background:#1a1a1a!important;color:#fff!important}
 html.nct .rt-lockbox{background:#fff;color:#1a1a1a;border-color:#d3d7dc}html.nct .rt-lockbox a{background:#1a1a1a;color:#fff}html.nct .rt-lockbox a.rt-rfl{background:none;color:#9c2018}html.nct .rt-lockbox .rt-rf{color:#565f6d!important}
+/* 사주 MBTI */
+html.nc .ghost{border-color:#1a1a1a;background:#fff;color:#1a1a1a;box-shadow:none}html.nc #edit.ghost,html.nc .share .ghost,html.nc .tile .ghost{border-color:#1f6f63;color:#17594f}
+html.nc .pv{background:#fffbea;border-color:#e6cf7a;box-shadow:none}html.nc .pv .ty{color:#b3261e}html.nc .pv .dm{color:#6b4500}html.nc .pv .ax{background:#fff}html.nc .lock li{background:#f1efe8;color:#414a57}
+html.nc .in [style*="color:#e3d8c6"]{color:#414a57!important}
+/* 흑선의 인연 장부 · 행운 달력: 글이 그림 위에 얹혀 있어 그림 아래 밝은 자리로 내린다 */
+html.nc{--red2:#b3261e!important;--gold2:#6b4500!important;--rose:#b3261e!important;--sky:#1a4fd6!important}
+html.nc .in>.hero{border-radius:16px;box-shadow:none;border:0;overflow:visible;background:none}
+html.nc .in>.hero>img{height:300px;border-radius:16px;border:1px solid #d3d7dc}html.nc .in>.hero>.v{display:none}html.nc .in>.hero>.t{position:static;padding:16px 0 0}html.nc .in>.hero h1{text-shadow:none}
+html.nc .in>.hero .cal{border-radius:16px;background:#efeafb}html.nc .in>.hero .pg{box-shadow:10px 16px 26px rgba(43,35,64,.25)}html.nc .in>.hero .o{border-color:#d39a1c;box-shadow:none}
+html.nc .quote p,html.nc .in>.quote:not(:has(img+p)){background:#f6f4ee;border-color:#e3e0d6;box-shadow:none}html.nc .box,html.nc .three div{box-shadow:none;border-color:#e3e0d6}
+html.nc .pc{background:#fff;box-shadow:none;border-color:#d3d7dc}html.nc .pc.red{background:#fdf0ee;border-color:#e0a49e}html.nc .pc.teal{background:#e9f5f2;border-color:#a9cfc8}html.nc .pc p{color:#414a57}html.nc .pc span{color:#6b4500}
+html.nc input,html.nc select{box-shadow:none}
+html.nc .grid span{background:#efede5}html.nc .grid span.e{background:none}html.nc .grid span.g{background:#ffd60a;color:#1a1a1a}html.nc .grid span.h,html.nc .grid i.h{color:#b3261e}html.nc .grid span.g.h{color:#8f140c}html.nc .grid span.s{background:#e3ecff}
+html.nc .in>[style*="linear-gradient(160deg,rgba(255,255,255"]{background:#f6f4ee!important;box-shadow:none!important}
+/* 전체 상품 보기 */
+html.nc .shp{--ink0:#fff;--moon:#1a1a1a;--moon2:#414a57;--mute:#565f6d;--cin:#b3261e;--cin2:#b3261e;--teal2:#17594f;--gold:#7a4f00;--line:#d3d7dc;background:#fff}
+html.nc .shp a{color:inherit}
+html.nc .sk-kick,html.nc .shp-kick{color:#fff}
+html.nc .sk-hero{display:block;min-height:0;border-bottom:0}html.nc .sk-hero-bg{position:static;display:block;height:190px;opacity:1}html.nc .sk-hero::after{display:none}html.nc .sk-hero-in{padding-top:20px}
+html.nc .shp a.sk-cta{background:#1a1a1a;color:#fff;box-shadow:none}html.nc .shp a.sk-cta2{background:#fff;border-color:#1a1a1a}
+html.nc .sk-trust li{background:#f6f4ee;border-color:#e3e0d6}
+html.nc .sk-pick,html.nc .shp-card{background:#f6f4ee;border-color:#e3e0d6;box-shadow:none}html.nc .shp-card::before{display:none}
+html.nc .sk-price,html.nc .shp-price{color:#1a1a1a}
+html.nc .shp a.sk-try{background:#ffd60a;border-color:#1a1a1a;color:#1a1a1a}
+html.nc .shp-chip{background:#fff;border-color:#8a93a0;box-shadow:none}html.nc .shp-chip[aria-pressed=true]{background:#1a1a1a;color:#fff}
+html.nc .sk-badge,html.nc .shp-tag{background:#d9efeb;border-color:#a9cfc8}html.nc .sk-badge.is-deal{background:#ffeeb3;border-color:#e6cf7a}html.nc .sk-badge.is-soon,html.nc .shp-soon{background:#e6e4dc}
+html.nc .sk-bundle,html.nc .shp-bundle{background:#fffbea!important;border-color:#e6cf7a!important;box-shadow:none}
+html.nc .sk-free,html.nc .shp-free{background:#e6f3f0;box-shadow:none;border:1px solid #a9cfc8;color:#17594f}html.nc .shp .sk-free b,html.nc .shp .shp-free b{color:#1a1a1a}html.nc .sk-free span,html.nc .shp-free span{color:#17594f}html.nc .shp-x1 a{color:#17594f}
+html.nc .shp-lang.is-on{background:#1a1a1a;color:#fff}
+html.nc .kfoot{border-color:#d3d7dc;color:#565f6d}html.nc .kfoot a{color:#414a57}
+
+/* 무료 맛보기(예시 리포트): 어두운 이야기책을 밝은 그림책으로. 그림은 테두리 있는 삽화로 두고 글은 모두 그림 밖 밝은 자리에 */
+html.nct{color-scheme:light;--bg:#fff!important;--ink:#1a1a1a!important;--dim:#565f6d!important;--red:#b3261e!important;--hanji:#fffbea!important;--line:#d3d7dc!important}
+html.nct body{background:#fff;color:#1a1a1a}
+html.nct .scr,html.nct .scr[class*="intro-"]{background:#fff!important}html.nct .scr::before,html.nct .thread,html.nct .fxl,html.nct .mist,html.nct .glow,html.nct svg.thr,html.nct .emb{display:none!important}
+html.nct .yeon.art,html.nct .yeon.art.hero{height:min(40vh,340px)!important;margin:16px 0 0!important;border-radius:16px;border:1px solid #d3d7dc;background:#e9e7e0}html.nct .talk .yeon.art.pic{height:min(30vh,260px)!important}
+html.nct .yeon.art::after{display:none}
+html.nct .slot{left:10px;right:auto;bottom:10px;background:rgba(255,255,255,.94);color:#1a1a1a;border:0;z-index:2}
+html.nct .opener{color:#414a57}html.nct .opener b{color:#1a1a1a}html.nct .opener span,html.nct .kick{color:#b3261e}
+html.nct .say{background:#f6f4ee;color:#1a1a1a;border:1px solid #d3d7dc;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}html.nct .say::after{display:none!important}html.nct .say::before{background:#1a1a1a;color:#fff;box-shadow:none}html.nct .say b{color:#b3261e}
+html.nct .typing{background:#f1efe8}html.nct .typing i{background:#565f6d}
+html.nct .choices button{background:#fff;color:#1a1a1a;border-color:#8a93a0;box-shadow:none}html.nct .choices button::before{color:#b3261e}
+html.nct .showme{background:#ffd60a;color:#1a1a1a;border:2px solid #1a1a1a;box-shadow:none}
+html.nct .doc{border-top-color:#d3d7dc}
+html.nct .card,html.nct .p,html.nct .finder,html.nct .r,html.nct .steps div,html.nct .tiers div{background:#f6f4ee!important;border-color:#e3e0d6!important;box-shadow:none!important}
+html.nct .t:not(.none),html.nct .big,html.nct .glyph{box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 2px 6px rgba(0,0,0,.18)!important}html.nct .t.none{background:#efede5}
+html.nct .t small,html.nct .big small{color:#111}html.nct .t.water,html.nct .big.water{background:linear-gradient(160deg,#2f62ab,#1f4f8f)}html.nct .t.water small,html.nct .big.water small{color:#fff}
+html.nct .col.me .t:first-of-type{outline:3px solid #1a1a1a;outline-offset:2px}
+html.nct .btn.solid,html.nct .go,html.nct .p.on .add,html.nct #glb{background:#1a1a1a!important;box-shadow:none!important}
+html.nct .btn:not(.solid),html.nct .add,html.nct .tabs button,html.nct .q button{background:#fff!important;color:#1a1a1a;border-color:#1a1a1a;box-shadow:none}
+html.nct .tabs button[aria-pressed=true],html.nct .q button[aria-pressed=true]{background:#ffd60a!important}
+html.nct .track{background:#e2dfd6;box-shadow:none}html.nct .track i,html.nct .bar i{box-shadow:none}
+html.nct nav,html.nct .bar{background:rgba(255,255,255,.97)!important;border-color:#d3d7dc!important;box-shadow:0 4px 16px rgba(0,0,0,.12)}html.nct .bar{background:none!important;border:0!important;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+html.nct .mo.neg em{color:#35568f}html.nct .mo.hot em{color:#b3261e}
+html.nct input,html.nct select{background:#fff;border-color:#8a93a0;box-shadow:none}
+html.nct #share{background:#fffbea;color:#1a1a1a;box-shadow:none;border:1px solid #e6cf7a;transform:none}
+html.nct #sheet{background:rgba(0,0,0,.45)}html.nct .sh{background:#fff;border-top-color:#1a1a1a}html.nct #shx{background:#f1efe8}
+html.nct .pick{background:#fff;color:#1a1a1a;border-color:#8a93a0}
+html.nct .rt-taste-bar{background:#ffd60a;color:#1a1a1a;border-color:#1a1a1a}html.nct .rt-taste-bar a{background:#1a1a1a;color:#fff}
+html.nct .rt-lockbox{background:#fffbea;color:#1a1a1a;border-color:#e6cf7a}html.nct .rt-lockbox a{background:#1a1a1a;color:#fff}html.nct .rt-lockbox a.rt-rfl{background:none;color:#9c2018}html.nct .rt-lockbox .rt-rf{color:#414a57!important}

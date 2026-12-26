@@ -6,9 +6,10 @@
 import os, re, sys
 R = sys.argv[1] if len(sys.argv) > 1 else '.'
 K = ['love', 'compat', 'career', 'wealth', 'year', 'business', 'everything']
-F = ['ko/index.html', 'ko/today/index.html', 'x/5-chemi/index.html'] + [f'ko/{k}/{p}.html' for k in K for p in ('index', 'taste')]
-# ref가 노코멘트 것이면 켜고 이 방문 동안 이어 간다. 밖에서 다른 ref로 새로 들어오면 끈다
-S = '''<script id="nc1">(function(){var o=false,r='';try{r=(new URLSearchParams(location.search).get('ref')||'').toLowerCase()}catch(e){}var n=/^(panjeong$|nc_|x5_chemi_nc$)/.test(r);o=n;try{var s=sessionStorage,h=document.referrer?new URL(document.referrer).hostname:'';if(n)s.setItem('nc1','1');else if(r&&h!==location.hostname)s.removeItem('nc1');o=n||s.getItem('nc1')==='1'}catch(e){}if(!o)return;document.documentElement.classList.add(/taste/.test(location.pathname)?'nct':'nc');document.write('<link rel="stylesheet" href="/shop/nc.css?v=1"><script src="/shop/nc.js?v=1" defer><\\/script>')})();</script>'''
+F = [f'ko/{k}/index.html' for k in ('mbti', 'akyeon', 'luckcal', 'paid', 'info', 'shop', 'my')] + ['ko/index.html', 'ko/today/index.html', 'x/5-chemi/index.html'] + [f'ko/{k}/{p}.html' for k in K for p in ('index', 'taste')]
+# ref가 노코멘트 것이면 켜고 이 방문 동안 이어 간다. 밖에서 다른 ref로 새로 들어오면 끈다.
+# 결제 앱에서 새 창으로 돌아올 수 있어 결제 확인 화면만 두 시간 동안 localStorage도 본다
+S = '''<script id="nc1">(function(){var o=false,r='';try{r=(new URLSearchParams(location.search).get('ref')||'').toLowerCase()}catch(e){}var n=/^(panjeong$|nc_|x5_chemi_nc$)/.test(r);o=n;try{var s=sessionStorage,h=document.referrer?new URL(document.referrer).hostname:'';if(n){s.setItem('nc1','1');localStorage.setItem('nc1t',Date.now())}else if(r&&h!==location.hostname){s.removeItem('nc1');localStorage.removeItem('nc1t')}o=n||s.getItem('nc1')==='1'||/^\\/ko\\/paid\\//.test(location.pathname)&&Date.now()-localStorage.getItem('nc1t')<72e5}catch(e){}if(!o)return;document.documentElement.classList.add(/taste/.test(location.pathname)?'nct':'nc');document.write('<link rel="stylesheet" href="/shop/nc.css?v=2"><script src="/shop/nc.js?v=2" defer><\\/script>')})();</script>'''
 for f in F:
     p = os.path.join(R, f)
     if not os.path.exists(p): print('없음', f); continue
