@@ -1,0 +1,52 @@
+/* 노코멘트에서 온 사람에게만 붙는 밝은 화면(대표 12/27). tools/patch_nc1.py가 넣은 머리 조각이 html.nc일 때만 이 파일을 부른다.
+   어두운 원래 화면은 이 파일을 아예 받지 않는다. 색만 바꾸고 문구·값·폼은 손대지 않는다. */
+html.nc{color-scheme:light;background:#fff;
+--bg:#fff!important;--ink:#1a1a1a!important;--mut:#565f6d!important;--red:#b3261e!important;--btn:#1a1a1a!important;--line:#d3d7dc!important;--card:#f6f4ee!important;--err:#b3261e!important;--pink:#b3261e!important;--gold:#7a4f00!important;
+--ink0:#fff!important;--ink1:#fff!important;--moon:#1a1a1a!important;--moon2:#414a57!important;--mute:#565f6d!important;--cin:#b3261e!important;--cin2:#b3261e!important;--teal:#1f6f63!important;--teal2:#17594f!important}
+html.nc body{background:#fff;color:#1a1a1a}
+/* 맨 위 노란 띠 */
+html.nc .ko-shopbar{background:#ffd60a!important;border-bottom:0!important;color:transparent!important;min-height:52px!important}
+html.nc .ko-shopbar span{color:transparent!important}
+html.nc .ncb{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:0 max(5vw,18px);background:#ffd60a;color:#1a1a1a;font:800 17px/1.3 'Apple SD Gothic Neo','Pretendard','Noto Sans KR',sans-serif}
+html.nc .ncb a{display:flex;align-items:center;min-height:52px;color:#1a1a1a;text-decoration:none}html.nc .ncb span{font-weight:600;text-align:right}
+html.nc a{color:#9c2018}html.nc .lead{color:#414a57}html.nc .fine,html.nc footer{color:#565f6d}
+html.nc footer a{color:#414a57}
+html.nc input,html.nc select{border-color:#8a93a0;background:#fff}html.nc ::placeholder{color:#667080;opacity:1}
+html.nc .buy{color:#fff}html.nc #pvb{color:#1a1a1a!important}
+html.nc .taste,html.nc .ncfree{display:flex;flex-direction:column;justify-content:center;min-height:60px;margin:0 0 18px!important;padding:12px 18px!important;border:2px solid #1a1a1a!important;border-radius:16px;background:#ffd60a;color:#1a1a1a!important;text-decoration:none;font-size:18px;font-weight:800}
+html.nc .taste span,html.nc .ncfree span{color:#3b3520!important;font-size:16px;font-weight:400}
+html.nc .bk-cover{box-shadow:none;border-color:#d3d7dc}
+html.nc .bk-trust li{background:#f6f4ee;border-color:#e3e0d6}html.nc .bk-trust b,html.nc .bk-start{color:#1a1a1a}html.nc .bk-trust span,html.nc .bk-start-sub{color:#565f6d}
+html.nc .bk-bar{background:rgba(255,255,255,.97);border-top-color:#d3d7dc}html.nc .bk-bar .p{color:#1a1a1a}html.nc .bk-bar a{background:#1a1a1a;color:#fff;box-shadow:none}
+/* 오늘의 운세 */
+html.nc .hero:has(.wrap){background:#fff}
+html.nc .brand{background:#b3261e;color:#fff}
+html.nc .pill li{background:#e6f3f0;border-color:#a9cfc8}
+html.nc form:has(.seg),html.nc .panel{background:#f6f4ee;box-shadow:none;border-color:#e3e0d6}
+html.nc .seg button,html.nc .picks button{background:#fff;border-color:#8a93a0}html.nc .seg button[aria-pressed=true],html.nc .picks button[aria-pressed=true]{background:#ffd60a;border-color:#1a1a1a}
+html.nc .btn{background:#1a1a1a;color:#fff;box-shadow:none}html.nc .btn[disabled]{background:#dfe2e6;color:#414a57}
+html.nc main .err,html.nc form .err{color:#b3261e}
+html.nc .fr,html.nc .cmp{background:#fffbea;border-color:#e6cf7a;box-shadow:none}
+html.nc .tile{background:#f6f4ee;border-color:#e3e0d6}
+html.nc .ring circle:first-child{stroke:#dcdad2}
+html.nc .ring circle+circle[stroke="#a59c8e"]{stroke:#8a8375}html.nc .ring circle+circle[stroke="#90d3ca"]{stroke:#2a8f82}html.nc .ring circle+circle[stroke="#e2b866"]{stroke:#d39a1c}
+html.nc .t-hi{background:#ffeeb3;color:#6b4500}html.nc .t-mid{background:#d9efeb;color:#17594f}html.nc .t-lo{background:#e6e4dc;color:#414a57}
+html.nc .veil em{background:#fff}html.nc .tiers span{background:#f1efe8}html.nc .tiers span.on{background:#ffeeb3}
+html.nc .shelf a{background:#f6f4ee}
+html.nc .pillar{background:#fffbea;border-color:#e6cf7a}
+html.nc .stage{background:#ffd60a}html.nc .gz div{background:#fff;border-color:#1a1a1a}html.nc .stage p,html.nc .gz small{color:#1a1a1a}
+html.nc .spx{background:#f6f4ee;border-color:#d3d7dc;color:#1a1a1a}html.nc .spx p{color:#414a57}html.nc .spx i{background:#1a1a1a;color:#fff}html.nc .spx .seat{background:#fbe4e1;color:#8f140c}
+/* 케미 점수 */
+html.nc .inv,html.nc .card,html.nc .offer,html.nc .about{background:#fffbea;border-color:#e6cf7a;box-shadow:none}
+html.nc .pp{background:#f6f4ee;border-color:#e3e0d6;box-shadow:none}
+html.nc .btn.gh{background:#fff;color:#1a1a1a;border:2px solid #1a1a1a;box-shadow:none}
+html.nc .card::after{display:none}html.nc .card{transform:none;animation:none}
+html.nc .card .ring{background:conic-gradient(#e0473b calc(var(--v)*1%),#e6e4dc 0);box-shadow:0 0 0 4px #ffd60a}html.nc .card .ring div{background:#fff;box-shadow:none}html.nc .card .ring b{color:#1a1a1a}
+html.nc .offer ul,html.nc .about p{color:#414a57}
+html.nc .ht{box-shadow:inset -8px -10px 18px rgba(0,0,0,.2),inset 8px 8px 14px rgba(255,255,255,.28)}
+html.nc a[style*="color:#f0c27a"]{color:#6b4500!important;border-color:#a57c1a!important}
+html.nc .in [style*="color:#f4ead8"]{color:#1a1a1a!important;border-color:#8a93a0!important}
+html.nc .taste{font-size:17px!important;letter-spacing:-.02em}
+/* 무료 맛보기(예시 리포트): 위 띠와 잠긴 장의 안내만 밝게. 이야기 장면은 리포트 그림 그대로 */
+html.nct .rt-taste-bar{background:#ffd60a!important;color:#1a1a1a!important;border-color:#1a1a1a!important}html.nct .rt-taste-bar span{color:#1a1a1a!important}html.nct .rt-taste-bar a{background:#1a1a1a!important;color:#fff!important}
+html.nct .rt-lockbox{background:#fff;color:#1a1a1a;border-color:#d3d7dc}html.nct .rt-lockbox a{background:#1a1a1a;color:#fff}html.nct .rt-lockbox a.rt-rfl{background:none;color:#9c2018}html.nct .rt-lockbox .rt-rf{color:#565f6d!important}
