@@ -10,7 +10,7 @@
 // up/rev: key(한 낱말) · core(지금 무슨 흐름인지) · tip(해 볼 한 가지)
 const MAJOR = [
   { n: 0, id: 'fool', ko: '바보', up: { key: '새 출발', core: '계산보다 마음이 먼저 움직이는 때예요. 아직 정해진 길이 없어서 오히려 가볍게 첫발을 뗄 수 있어요.', tip: '완벽한 계획을 기다리지 말고, 오늘 할 수 있는 가장 작은 시작 하나를 해 보세요.' },
-    rev: { key: '서두름', core: '설렘이 앞서 발밑을 덜 보고 있을 수 있어요. 시작은 좋지만 준비가 반 박자 늦은 흐름이에요.', tip: '출발 전에 꼭 챙길 것 세 가지만 적어 보세요.' } },
+    rev: { key: '서두름', core: '들뜬 마음이 앞서 발밑을 덜 보고 있을 수 있어요. 시작은 좋지만 준비가 반 박자 늦은 흐름이에요.', tip: '출발 전에 꼭 챙길 것 세 가지만 적어 보세요.' } },
   { n: 1, id: 'magician', ko: '마법사', up: { key: '해낼 힘', core: '필요한 재료는 이미 손에 있어요. 어떻게 꺼내 쓰느냐가 남은 문제예요.', tip: '가진 것 가운데 아직 안 써 본 것 하나를 이번 고민에 써 보세요.' },
     rev: { key: '흩어진 힘', core: '재주는 충분한데 여러 곳에 나뉘어 힘이 덜 모이는 흐름이에요. 말이 행동보다 앞서 있을 수도 있어요.', tip: '하고 싶은 일 중 하나만 남기고 나머지는 잠시 내려놓으세요.' } },
   { n: 2, id: 'priestess', ko: '여사제', up: { key: '조용한 직감', core: '겉으로 드러난 것보다 아직 말하지 않은 것이 더 중요한 때예요. 이미 마음 한편은 답을 알고 있어요.', tip: '하루만 결정을 미루고, 떠오르는 생각을 그대로 적어 보세요.' },
@@ -197,7 +197,9 @@ module.exports = {
     rrr: ['Rebuild the plan', 'All three cards are reversed. It isn’t a bad sign — it means the current way isn’t carrying your strength well. Pause once and rearrange things, and the same worry can look completely different.'],
   },
   BRIDGE: { blockUp: 'When a bright card lands in the Obstacle spot, read it this way: the snag is a strength you haven’t fully used yet, or one you’re leaning on too much.',
-    nextRev: 'A reversed card in the Next-step spot means: untie this knot first, and the way opens. The “one thing to try” below is that first knot.' },
+    nextRev: 'A reversed card in the Next-step spot means: untie this knot first, and the way opens. The “one thing to try” below is that first knot.',
+    nextHeavy: 'When a heavy card lands upright in the Next-step spot, read it as the thing to face first rather than step around. The “one thing to try” below is that first step.',
+    blockRevUp: 'When a card that brightens in reverse lands in the Obstacle spot, read it this way: something has just begun to change, and the snag is not trusting it yet and drifting back to the old way.' },
   BASE_LINE: 'The energy beneath your three cards. Sum up this whole question in one word, and this is the card.',
   ASK: {
     love: ['In this relationship, are you really looking for excitement or for comfort?', 'Not the other person — what is something you could change?'],
@@ -209,7 +211,7 @@ module.exports = {
   },
   ASK_BLOCK: k => `‘${k}’ — where does this idea from your obstacle card show up in your days lately?`,
   WEEK: {
-    love: ['Tell someone you like (or yourself) one thing you’re grateful for, out loud.', 'Write down three things you won’t compromise on in love.', 'Go on a date route you can enjoy on your own.', 'Look back on how your feelings shifted this week, in one line.'],
+    love: ['Tell someone you like (or yourself) one thing you’re grateful for, out loud.', 'Write down three things you won’t compromise on in love.', 'Take yourself on a solo date — one place you’d enjoy even on your own.', 'Look back on how your feelings shifted this week, in one line.'],
     reunion: ['Put away one keepsake from your time together, or tuck it in a box.', 'Write the reasons you broke up in two columns: your side and theirs.', 'Start one new thing that doesn’t involve them.', 'Look back on how your feelings shifted this week, in one line.'],
     work: ['Cross one thing off your list that doesn’t actually need doing.', 'Pick one person to ask for help, and ask briefly.', 'Write down three things you got done this week.', 'Decide in advance the single most important task for next week.'],
     money: ['Sort last week’s spending into three groups: needed, wanted, just because.', 'Check one subscription or auto-payment you no longer use.', 'Make one day a no-spend day.', 'Set next month’s money goal in one line.'],
@@ -217,8 +219,8 @@ module.exports = {
     self: ['Make 30 minutes for doing nothing at all.', 'Write three sentences praising yourself.', 'Finish one small thing you’ve been putting off.', 'Note the moment you felt most like yourself this week.'],
   },
   FROM: ['After the Now card’s “One thing to try”', 'After the Obstacle card’s “One thing to try”', 'After the Next-step card’s “One thing to try”', 'Look back'],
-  TOPIC_Q: ['love', 'getting-back-together', 'work', 'money', 'relationship', 'personal'],
-  SUMMARY: (tq, keys, ups, flow) => `Your three cards for a ${tq} question: ${keys.map(k => '‘' + k + '’').join(' → ')}. ${ups === 3 ? 'All three upright' : ups === 0 ? 'All three reversed' : ups + ' upright, ' + (3 - ups) + ' reversed'} — this spread is called ‘${flow}’.`,
+  TOPIC_Q: ['love', 'getting back together', 'work', 'money', 'your relationships', 'yourself'],
+  SUMMARY: (tq, keys, ups, flow) => `Your three cards for your question about ${tq}: ${keys.map(k => '‘' + k + '’').join(' → ')}. ${ups === 3 ? 'All three upright' : ups === 0 ? 'All three reversed' : ups + ' upright, ' + (3 - ups) + ' reversed'} — this spread is called ‘${flow}’.`,
   NOTE: 'This tarot reading is for fun. The cards are a mirror for how you feel now; they don’t decide your future. Make important decisions yourself, and with a professional when needed.',
 };
 
