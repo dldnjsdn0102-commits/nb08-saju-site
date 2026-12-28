@@ -135,7 +135,7 @@ ${HEAD}<link rel="stylesheet" href="/shop/shop-ko.css">
 .kfoot{max-width:1080px;margin:0 auto;padding:28px 18px 56px;border-top:1px solid rgba(242,232,213,.14);font-size:16px;line-height:1.8;color:#a59c8e}.kfoot a{display:inline-flex;align-items:center;min-height:44px;margin-right:14px;color:#cfc5b4}</style>
 </head><body>
 ${sectionKo()}
-<footer class="kfoot"><a href="/ko/info/">사업자 정보·환불 규정·개인정보 처리</a><br>결제 후 바로 만들어지는 디지털 콘텐츠라 결과를 보낸 뒤에는 청약철회가 제한돼요. 입력을 잘못했다면 무료로 다시 만들어 드려요.<br>참고와 재미를 위한 해석이에요. 의료·법률·금융 조언이 아니에요. 그림은 AI로 만든 캐릭터예요.<br>DELO(델로) · 대표 이원우 · 사업자등록번호 814-17-02064 · 통신판매업 제2026-성남분당A-0348호 · 경기도 성남시 분당구 매화로 51, 302-317 · 070-8065-7025 · deloshopdelo@gmail.com</footer>
+<footer class="kfoot"><a href="/ko/info/">사업자 정보·환불 규정·개인정보 처리</a><br>결제 후 바로 만들어지는 디지털 콘텐츠라 결과를 보낸 뒤에는 청약철회가 제한돼요. 입력을 잘못했다면 무료로 다시 만들어 드려요.<br>참고와 재미를 위한 해석이에요. 의료·법률·금융 조언이 아니에요. 그림은 AI로 만든 캐릭터예요.<br>DELO(델로) · 대표 이원우 · 사업자등록번호 814-17-02064 · 통신판매업 제2026-성남분당A-0348호 · 경기도 성남시 분당구 매화로 51, 302-317 · 070-8065-7025 · deloshopdelo@gmail.com · 결제대행 페이앱</footer>
 <script src="https://sajudelo.com/v.js" defer></script>
 </body></html>
 `;
