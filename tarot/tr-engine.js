@@ -192,7 +192,7 @@ module.exports = {
     uru: ['One stone in the road', 'The flow and the next step are upright; only the obstacle in the middle is reversed. The road is right — you just need to move one stone out of the way. Read the obstacle card most carefully.'],
     urr: ['Pace yourself', 'A good start, but the last two cards are reversed. Pushing on early momentum alone may wear you out. Acknowledge the obstacle first and break the next step into small pieces to keep the flow.'],
     ruu: ['Rising from the bottom', 'Only the Now card is reversed; the other two are upright. This is the most frustrating point, and from here the picture goes up. The obstacle and the next step are both within your reach.'],
-    rur: ['Catch your breath', 'Now and Next step are reversed, and only the obstacle is upright. What’s in the way is fairly clear, so face it first and the other two can turn upright again. It’s fine to decide a little later.'],
+    rur: ['Catch your breath', 'The Now and Next-step cards are reversed; only the Obstacle card is upright. What’s in the way is fairly clear, so face it first and the other two can turn upright again. It’s fine to decide a little later.'],
     rru: ['Light at the end', 'The first two cards are reversed, but the final next-step card is upright. It may look tangled now, but what to do is already on the table. Hold on to that one card and go.'],
     rrr: ['Rebuild the plan', 'All three cards are reversed. It isn’t a bad sign — it means the current way isn’t carrying your strength well. Pause once and rearrange things, and the same worry can look completely different.'],
   },
@@ -205,7 +205,7 @@ module.exports = {
     relation: ['What is the one thing you most want to hear in this relationship?', 'Keeping some distance or cutting ties — which do you need right now?'],
     self: ['When did you last really laugh?', 'Take away other people’s expectations — what do you truly want to do?'],
   },
-  ASK_BLOCK: k => `‘${k}’ — where does this word from your obstacle card show up in your days lately?`,
+  ASK_BLOCK: k => `‘${k}’ — where does this idea from your obstacle card show up in your days lately?`,
   WEEK: {
     love: ['Tell someone you like (or yourself) one thing you’re grateful for, out loud.', 'Write down three things you won’t compromise on in love.', 'Go on a date route you can enjoy on your own.', 'Look back on how your feelings shifted this week, in one line.'],
     reunion: ['Put away one keepsake from your time together, or tuck it in a box.', 'Write the reasons you broke up in two columns: your side and theirs.', 'Start one new thing that doesn’t involve them.', 'Look back on how your feelings shifted this week, in one line.'],
@@ -216,7 +216,7 @@ module.exports = {
   },
   FROM: ['Now card', 'Obstacle card', 'Next-step card', 'Look back'],
   TOPIC_Q: ['love', 'getting-back-together', 'work', 'money', 'relationship', 'personal'],
-  SUMMARY: (tq, keys, ups, flow) => `Your three cards for a ${tq} question: ${keys.map(k => '‘' + k + '’').join(' → ')}. ${ups} upright, ${3 - ups} reversed — this spread is called ‘${flow}’.`,
+  SUMMARY: (tq, keys, ups, flow) => `Your three cards for a ${tq} question: ${keys.map(k => '‘' + k + '’').join(' → ')}. ${ups === 3 ? 'All three upright' : ups === 0 ? 'All three reversed' : ups + ' upright, ' + (3 - ups) + ' reversed'} — this spread is called ‘${flow}’.`,
   NOTE: 'This tarot reading is for fun. The cards are a mirror for how you feel now; they don’t decide your future. Make important decisions yourself, and with a professional when needed.',
 };
 
