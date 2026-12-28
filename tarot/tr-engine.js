@@ -196,6 +196,8 @@ module.exports = {
     rru: ['Light at the end', 'The first two cards are reversed, but the final next-step card is upright. It may look tangled now, but what to do is already on the table. Hold on to that one card and go.'],
     rrr: ['Rebuild the plan', 'All three cards are reversed. It isn’t a bad sign — it means the current way isn’t carrying your strength well. Pause once and rearrange things, and the same worry can look completely different.'],
   },
+  BRIDGE: { blockUp: 'When a bright card lands in the Obstacle spot, read it this way: the snag is a strength you haven’t fully used yet, or one you’re leaning on too much.',
+    nextRev: 'A reversed card in the Next-step spot means: untie this knot first, and the way opens. The “one thing to try” below is that first knot.' },
   BASE_LINE: 'The energy beneath your three cards. Sum up this whole question in one word, and this is the card.',
   ASK: {
     love: ['In this relationship, are you really looking for excitement or for comfort?', 'Not the other person — what is something you could change?'],
