@@ -126,7 +126,7 @@ var GUESS=[[1,/(復縁|元彼|元カレ|元カノ|別れた|よりを戻)/],[2,/
 T.TOPIC.forEach(function(t,i){var b=document.createElement('button');b.type='button';b.textContent=t.name;b.setAttribute('aria-pressed',i===0?'true':'false');
  b.onclick=function(){picked=true;topic=i;[].forEach.call(chips.children,function(x,j){x.setAttribute('aria-pressed',j===i?'true':'false')})};chips.appendChild(b)});
 // 위기 낱말: 카드 대신 도움 연락처(글은 저장·전송하지 않음)
-var RISK=/(死にたい|自殺|消えたい|生きたくない|自傷|リスカ|終わりにしたい)/;
+var RISK=/(死にたい|死のう|自殺|消えたい|いなくなりたい|生きたくない|生きる意味がない|自傷|リスカ|終わりにしたい|飛び降り)/;
 var $=function(id){return document.getElementById(id)};
 function show(){
  var q=$('q').value||''; $('help').classList.remove('on');

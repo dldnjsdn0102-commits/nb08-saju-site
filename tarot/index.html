@@ -126,7 +126,7 @@ var GUESS=[[1,/(\bex\b|get back|back together|reunite|broke up|break-?up)/i],[2,
 T.TOPIC.forEach(function(t,i){var b=document.createElement('button');b.type='button';b.textContent=t.name;b.setAttribute('aria-pressed',i===0?'true':'false');
  b.onclick=function(){picked=true;topic=i;[].forEach.call(chips.children,function(x,j){x.setAttribute('aria-pressed',j===i?'true':'false')})};chips.appendChild(b)});
 // 위기 낱말: 카드 대신 도움 연락처(글은 저장·전송하지 않음)
-var RISK=/(kill myself|suicid|end my life|want to die|don'?t want to live|self[- ]?harm|hurt myself|end it all)/i;
+var RISK=/(kill myself|\bkms\b|suicid|unalive|end my life|want to die|wanna die|don'?t want to live|no reason to live|self[- ]?harm|hurt myself|cut myself|end it all|jump off)/i;
 var $=function(id){return document.getElementById(id)};
 function show(){
  var q=$('q').value||''; $('help').classList.remove('on');

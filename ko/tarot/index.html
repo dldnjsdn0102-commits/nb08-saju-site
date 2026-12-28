@@ -138,7 +138,7 @@ var GUESS=[[1,/(재회|헤어진|헤어지고|전\s?남친|전\s?여친|전\s?�
 T.TOPIC.forEach(function(t,i){var b=document.createElement('button');b.type='button';b.textContent=t.ko;b.setAttribute('aria-pressed',i===0?'true':'false');
  b.onclick=function(){picked=true;topic=i;three=null;if(!$('pf').hidden){$('pf').hidden=true;$('buy').hidden=false}[].forEach.call(chips.children,function(x,j){x.setAttribute('aria-pressed',j===i?'true':'false')})};chips.appendChild(b)});
 // 위기 낱말: 카드 대신 도움 연락처(글은 저장·전송하지 않음)
-var RISK=/(죽고\s*싶|자살|자해|목숨|끝내고\s*싶|사라지고\s*싶|살기\s*싫|살고\s*싶지\s*않)/;
+var RISK=/(죽고\s*싶|죽고\s*파|자살|자해|목숨|끝내고\s*싶|사라지고\s*싶|없어지고\s*싶|살기\s*싫|살고\s*싶지\s*않|그만\s*살고|뛰어내리|극단적\s*선택|죽어\s*버리고)/;
 var $=function(id){return document.getElementById(id)};
 function show(){
  var q=$('q').value||''; $('help').classList.remove('on');
