@@ -53,3 +53,5 @@ footer a{display:inline-flex;align-items:center;min-height:44px;margin-right:14p
 .tbl th:not(:first-child){white-space:normal}
 /* 12/23 한국어점검: 320px 폰에서 4~5칸 표가 화면 밖으로 밀려 페이지 전체가 가로로 흔들리던 것(7쪽) → 좁은 화면에선 표 안에서만 옆으로 넘기기 */
 @media (max-width:360px){.tbl{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.tbl th,.tbl td{padding:10px 6px}}
+/* 12/29 한국어점검: 표 첫 칸에 링크 하나만 있는 칸(띠별 신년운세 12띠·년주·월주·시주·세운) 누르는 자리 24px → 44px */
+td.nw>a:only-child{display:inline-flex;align-items:center;min-height:44px}
