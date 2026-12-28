@@ -134,7 +134,7 @@ var T=window.TAROT, topic=0, last=null;
 var chips=document.getElementById('chips');
 var picked=false;
 // 고민 갈래를 안 눌렀으면 적은 글의 낱말로 맞춰 줌(글은 저장·전송하지 않음, 낱말이 없으면 그대로)
-var GUESS=[[1,/(재회|헤어진|헤어지고|전\s?남친|전\s?여친|전\s?애인|다시\s?만나|돌아올)/],[2,/(이직|퇴사|회사|직장|취업|취직|면접|승진|합격|창업|사업|알바|이력서|업무)/],[3,/(돈|월급|연봉|투자|주식|코인|대출|빚|저축|부업|매출|용돈)/],[4,/(친구|가족|엄마|아빠|부모|동료|상사|팀장|시댁|처가|형제|자매|동생)/],[0,/(연락|썸|고백|좋아하|남친|여친|남자\s?친구|여자\s?친구|애인|데이트|소개팅|짝사랑|결혼|연애)/]];
+var GUESS=[[1,/(재회|헤어진|헤어지고|전\s?남친|전\s?여친|전\s?애인|다시\s?만나|돌아올)/],[2,/(이직|퇴사|회사|직장|취업|취직|면접|승진|합격|창업|사업|알바|이력서|업무)/],[3,/(돈|월급|연봉|투자|주식|코인|대출|빚|저축|부업|매출|용돈)/],[4,/(친구|가족|엄마|아빠|부모|동료|상사|팀장|시댁|처가|형제|자매|동생)/],[0,/(연락|썸|고백|좋아하|남친|여친|남자\s?친구|여자\s?친구|애인|데이트|소개팅|짝사랑|결혼|연애)/],[5,/(자존감|지쳐|지칠|지친|번아웃|나\s?자신|무기력|습관|공부|자신감)/]];
 T.TOPIC.forEach(function(t,i){var b=document.createElement('button');b.type='button';b.textContent=t.ko;b.setAttribute('aria-pressed',i===0?'true':'false');
  b.onclick=function(){picked=true;topic=i;three=null;if(!$('pf').hidden){$('pf').hidden=true;$('buy').hidden=false}[].forEach.call(chips.children,function(x,j){x.setAttribute('aria-pressed',j===i?'true':'false')})};chips.appendChild(b)});
 // 위기 낱말: 카드 대신 도움 연락처(글은 저장·전송하지 않음)

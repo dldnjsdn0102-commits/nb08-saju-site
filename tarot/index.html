@@ -122,7 +122,7 @@ var T=window.TAROT, topic=0, last=null;
 var chips=document.getElementById('chips');
 var picked=false;
 // 고민 갈래를 안 눌렀으면 적은 글의 낱말로 맞춰 줌(글은 저장·전송하지 않음, 낱말이 없으면 그대로)
-var GUESS=[[1,/(\bex\b|get back|back together|reunite|broke up|break-?up)/i],[2,/(\bjob|career|boss|interview|promotion|quit my|resign|business|startup|hired|office)/i],[3,/(money|salary|invest|stock|crypto|loan|debt|savings|income|\brent\b)/i],[4,/(friend|family|\bmom\b|\bdad\b|mother|father|parent|sister|brother|coworker|colleague)/i],[0,/(crush|\bdate\b|dating|boyfriend|girlfriend|partner|\blove\b|text (him|her)|marry|marriage|confess)/i]];
+var GUESS=[[1,/(\bex\b|get back|back together|reunite|broke up|break-?up)/i],[2,/(\bjob|career|boss|interview|promotion|quit my|resign|business|startup|hired|office)/i],[3,/(money|salary|invest|stock|crypto|loan|debt|savings|income|\brent\b)/i],[4,/(friend|family|\bmom\b|\bdad\b|mother|father|parent|sister|brother|coworker|colleague)/i],[0,/(crush|\bdate\b|dating|boyfriend|girlfriend|partner|\blove\b|text (him|her)|marry|marriage|confess)/i],[5,/(myself|burn(ing|ed|t)? ?out|confidence|self-esteem|motivat|habit|studying)/i]];
 T.TOPIC.forEach(function(t,i){var b=document.createElement('button');b.type='button';b.textContent=t.name;b.setAttribute('aria-pressed',i===0?'true':'false');
  b.onclick=function(){picked=true;topic=i;[].forEach.call(chips.children,function(x,j){x.setAttribute('aria-pressed',j===i?'true':'false')})};chips.appendChild(b)});
 // 위기 낱말: 카드 대신 도움 연락처(글은 저장·전송하지 않음)

@@ -122,7 +122,7 @@ var T=window.TAROT, topic=0, last=null;
 var chips=document.getElementById('chips');
 var picked=false;
 // 고민 갈래를 안 눌렀으면 적은 글의 낱말로 맞춰 줌(글은 저장·전송하지 않음, 낱말이 없으면 그대로)
-var GUESS=[[1,/(復縁|元彼|元カレ|元カノ|別れた|よりを戻)/],[2,/(転職|退職|仕事|会社|職場|就職|面接|昇進|起業|バイト|上司)/],[3,/(お金|給料|年収|投資|株|仮想通貨|借金|ローン|貯金|副業)/],[4,/(友達|友人|家族|母|父|親|兄|姉|弟|妹|同僚)/],[0,/(片思い|告白|彼氏|彼女|恋人|デート|結婚|好きな人|連絡|恋)/]];
+var GUESS=[[1,/(復縁|元彼|元カレ|元カノ|別れた|よりを戻)/],[2,/(転職|退職|仕事|会社|職場|就職|面接|昇進|起業|バイト|上司)/],[3,/(お金|給料|年収|投資|株|仮想通貨|借金|ローン|貯金|副業)/],[4,/(友達|友人|家族|母|父|親|兄|姉|弟|妹|同僚)/],[0,/(片思い|告白|彼氏|彼女|恋人|デート|結婚|好きな人|連絡|恋)/],[5,/(自分|自信|疲れ|やる気|習慣|勉強)/]];
 T.TOPIC.forEach(function(t,i){var b=document.createElement('button');b.type='button';b.textContent=t.name;b.setAttribute('aria-pressed',i===0?'true':'false');
  b.onclick=function(){picked=true;topic=i;[].forEach.call(chips.children,function(x,j){x.setAttribute('aria-pressed',j===i?'true':'false')})};chips.appendChild(b)});
 // 위기 낱말: 카드 대신 도움 연락처(글은 저장·전송하지 않음)
