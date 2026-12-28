@@ -216,7 +216,7 @@ module.exports = {
     relation: ['Send a short hello first.', 'Write what hurt you in one sentence, without blame.', 'Make one small plan you can laugh about together.', 'Note one good moment in your relationships this week.'],
     self: ['Make 30 minutes for doing nothing at all.', 'Write three sentences praising yourself.', 'Finish one small thing you’ve been putting off.', 'Note the moment you felt most like yourself this week.'],
   },
-  FROM: ['Now card', 'Obstacle card', 'Next-step card', 'Look back'],
+  FROM: ['After the Now card’s “One thing to try”', 'After the Obstacle card’s “One thing to try”', 'After the Next-step card’s “One thing to try”', 'Look back'],
   TOPIC_Q: ['love', 'getting-back-together', 'work', 'money', 'relationship', 'personal'],
   SUMMARY: (tq, keys, ups, flow) => `Your three cards for a ${tq} question: ${keys.map(k => '‘' + k + '’').join(' → ')}. ${ups === 3 ? 'All three upright' : ups === 0 ? 'All three reversed' : ups + ' upright, ' + (3 - ups) + ' reversed'} — this spread is called ‘${flow}’.`,
   NOTE: 'This tarot reading is for fun. The cards are a mirror for how you feel now; they don’t decide your future. Make important decisions yourself, and with a professional when needed.',
