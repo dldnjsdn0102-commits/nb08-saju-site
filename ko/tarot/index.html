@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>붉은실 타로 — 고민 하나, 카드 한 장 (무료)</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="지금 마음에 걸린 고민을 떠올리고 카드 한 장을 뒤집어 보세요. 메이저 22장, 우리 말 풀이, 재미로 보는 타로.">
+<link rel="canonical" href="https://sajudelo.com/ko/tarot/">
+<!-- 디자인: Google Stitch 시안(프로젝트 15224359978704574466, 12/28) → 직접 옮김. 카드 뒷면 그림 = Stitch 생성. 앞면 22장 = delo-gen 대기열(art/tarot). -->
+<style>
+:root{--bg:#0b0c1a;--card:#151834;--card2:#1b1f42;--ink:#f4f1ea;--mut:#a8acc7;--gold:#f1c873;--gold2:#ffe7bb;--red:#e63956;--line:rgba(241,200,115,.18)}
+*{box-sizing:border-box}
+body{margin:0;overflow-x:hidden;background:radial-gradient(110% 40% at 50% -4%,#2a1f4d 0,transparent 64%),linear-gradient(180deg,var(--bg),#13152e);color:var(--ink);font:17px/1.7 Pretendard,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere;min-height:100vh}
+.wrap{max-width:480px;margin:0 auto;padding:18px 20px 40px;position:relative}
+.thread{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.55;overflow:hidden}
+.wrap>*{position:relative;z-index:1}.wrap>.thread{position:absolute;z-index:0}
+.top{display:flex;justify-content:center;padding:6px 0 4px}.top a{color:var(--ink);text-decoration:none;font-weight:500;font-size:18px}
+.tag{display:block;width:max-content;margin:14px auto 8px;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);font-size:15px;color:var(--gold2)}
+.tag:before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 8px var(--red);margin-right:7px;vertical-align:2px}
+h1{font-weight:500;font-size:28px;line-height:1.35;text-align:center;margin:0 0 6px;letter-spacing:-.02em}
+.sub{text-align:center;color:var(--mut);margin:0 0 22px;font-size:17px}
+.lbl{font-size:16px;color:var(--gold);margin:0 0 8px;font-weight:500}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 18px}
+.chips button{min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:17px;cursor:pointer;box-shadow:0 8px 18px rgba(0,0,0,.35)}
+.chips button[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 0 16px rgba(241,200,115,.25)}
+.q{width:100%;min-height:52px;border-radius:12px;border:1px solid rgba(168,172,199,.28);background:#13152e;color:var(--ink);font:inherit;font-size:17px;padding:10px 14px;box-shadow:inset 0 2px 6px rgba(0,0,0,.35)}
+.q:focus{outline:2px solid var(--gold);outline-offset:1px}
+.hint{font-size:15px;color:var(--mut);margin:6px 0 0}
+.fan{position:relative;height:250px;margin:26px -20px 18px;perspective:900px;overflow:hidden}
+.fan img{position:absolute;left:50%;top:10px;width:128px;height:205px;margin-left:-64px;border-radius:12px;object-fit:cover;box-shadow:0 18px 34px rgba(0,0,0,.6);border:1px solid rgba(241,200,115,.35);transition:transform .35s ease}
+.fan img:nth-child(1){transform:translateX(-112px) rotate(-16deg) translateY(26px)}
+.fan img:nth-child(2){transform:translateX(-60px) rotate(-8deg) translateY(8px)}
+.fan img:nth-child(3){transform:translateY(-4px);border-color:var(--gold);box-shadow:0 0 22px rgba(241,200,115,.3),0 18px 34px rgba(0,0,0,.6);z-index:2}
+.fan img:nth-child(4){transform:translateX(60px) rotate(8deg) translateY(8px)}
+.fan img:nth-child(5){transform:translateX(112px) rotate(16deg) translateY(26px)}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;border:0;border-radius:12px;background:linear-gradient(180deg,#f6d590,var(--gold));color:#0b0c1a;font:inherit;font-weight:600;font-size:18px;cursor:pointer;box-shadow:0 12px 26px rgba(241,200,115,.3),inset 0 -3px 0 rgba(0,0,0,.12);text-decoration:none}
+.btn:focus-visible,.chips button:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.ghost{background:transparent;color:var(--gold);border:1px solid rgba(241,200,115,.5);box-shadow:none;margin-top:10px}
+.res{display:none;margin:26px 0 0;padding:20px;border-radius:20px;background:linear-gradient(165deg,var(--card2),var(--card));border:1px solid var(--line);box-shadow:0 22px 44px rgba(0,0,0,.55)}
+.res.on{display:block}
+.rhead{display:flex;gap:16px;align-items:center;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.flip{width:122px;height:196px;flex:none;perspective:900px}
+.flip .in{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.flip.done .in{transform:rotateY(180deg)}
+.flip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:12px;backface-visibility:hidden;border:1px solid var(--gold);box-shadow:0 14px 28px rgba(0,0,0,.6)}
+.flip .front{transform:rotateY(180deg)}
+.flip .front.rev{transform:rotateY(180deg) rotate(180deg)}
+.kick{font-size:15px;color:var(--gold);margin:0}
+.nm{font-size:23px;font-weight:500;margin:2px 0 8px;line-height:1.35}
+.key{display:inline-block;padding:3px 12px;border-radius:999px;border:1px solid rgba(241,200,115,.5);font-size:16px;color:var(--gold2)}
+.sec{margin:16px 0 0}.sec h2{font-size:17px;font-weight:500;color:var(--gold);margin:0 0 4px}.sec p{margin:0}
+.tip{margin-top:16px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.22)}
+.tip h2{font-size:17px;font-weight:500;color:var(--gold2);margin:0 0 4px}
+.up{margin:22px 0 0;padding:20px;border-radius:20px;background:var(--card);border:1px solid var(--line);box-shadow:0 18px 38px rgba(0,0,0,.5)}
+.up .kick{color:#ff9db0}
+.up h2{font-weight:500;font-size:21px;margin:4px 0 12px;line-height:1.4}
+.lock{list-style:none;margin:0 0 14px;padding:0}.lock li{padding:11px 0 11px 30px;border-bottom:1px solid rgba(241,200,115,.1);position:relative;font-size:16px}
+.lock li:before{content:'';position:absolute;left:2px;top:13px;width:20px;height:20px;background:var(--gold);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M240-80q-33 0-56.5-23.5T160-160v-400q0-33 23.5-56.5T240-640h40v-80q0-83 58.5-141.5T480-920q83 0 141.5 58.5T680-720v80h40q33 0 56.5 23.5T800-560v400q0 33-23.5 56.5T720-80H240Zm0-80h480v-400H240v400Zm240-120q33 0 56.5-23.5T560-360q0-33-23.5-56.5T480-440q-33 0-56.5 23.5T400-360q0 33 23.5 56.5T480-280ZM360-640h240v-80q0-50-35-85t-85-35q-50 0-85 35t-35 85v80Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M240-80q-33 0-56.5-23.5T160-160v-400q0-33 23.5-56.5T240-640h40v-80q0-83 58.5-141.5T480-920q83 0 141.5 58.5T680-720v80h40q33 0 56.5 23.5T800-560v400q0 33-23.5 56.5T720-80H240Zm0-80h480v-400H240v400Zm240-120q33 0 56.5-23.5T560-360q0-33-23.5-56.5T480-440q-33 0-56.5 23.5T400-360q0 33 23.5 56.5T480-280ZM360-640h240v-80q0-50-35-85t-85-35q-50 0-85 35t-35 85v80Z'/%3E%3C/svg%3E") center/contain no-repeat}
+/* 자물쇠 = Google Material Symbols 'lock'(Stitch 시안과 같은 아이콘, Apache-2.0) */
+.price{display:flex;justify-content:space-between;align-items:baseline;margin:4px 0 14px}.price b{font-size:25px;font-weight:600;color:var(--gold2)}
+.help{display:none;margin:20px 0 0;padding:18px;border-radius:16px;background:#1d1736;border:1px solid #ff9db0}
+.help.on{display:block}.help a{color:var(--gold2)}
+footer{margin-top:30px;border-top:1px solid var(--line);padding-top:14px;font-size:15px;color:var(--mut);line-height:1.7}footer a{color:var(--mut)}
+@media (prefers-reduced-motion:reduce){.flip .in,.fan img{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<svg class="thread" viewBox="0 0 390 1400" preserveAspectRatio="none" aria-hidden="true"><path d="M0 250 C 160 200, 390 330, 340 560 S 40 900, 300 1180 S 380 1380, 390 1400" fill="none" stroke="#e63956" stroke-width="1.4" style="filter:drop-shadow(0 0 4px #e63956)"/></svg>
+<div class="top"><a href="/ko/">붉은실</a></div>
+<span class="tag">붉은실 · 재미로 보는 타로</span>
+<h1>고민 하나, 카드 한 장</h1>
+<p class="sub">지금 마음에 걸린 고민을 떠올리고 카드를 뒤집어 보세요</p>
+
+<p class="lbl" id="tl">어떤 고민인가요?</p>
+<div class="chips" role="group" aria-labelledby="tl" id="chips"></div>
+
+<label class="lbl" for="q">고민 한 줄 (적지 않아도 돼요)</label>
+<input class="q" id="q" maxlength="60" autocomplete="off" placeholder="예) 먼저 연락해도 될까?">
+<p class="hint">적은 글은 이 화면에만 있고 어디에도 저장되지 않아요.</p>
+
+<div class="fan" aria-hidden="true"><img src="tr-back.jpg" alt=""><img src="tr-back.jpg" alt=""><img src="tr-back.jpg" alt=""><img src="tr-back.jpg" alt=""><img src="tr-back.jpg" alt=""></div>
+<button class="btn" id="go" type="button">카드 한 장 뒤집기</button>
+
+<div class="help" id="help" role="alert">
+<p style="margin:0 0 8px;font-weight:500">지금은 카드보다 사람이 먼저예요.</p>
+<p style="margin:0">많이 힘든 마음이 느껴져요. 혼자 견디지 말고 지금 이야기해 주세요.<br>자살예방상담전화 <a href="tel:109">109</a> (24시간) · 정신건강위기상담 <a href="tel:15770199">1577-0199</a><br>급한 위험이 있으면 <a href="tel:112">112</a>·<a href="tel:119">119</a>에 바로 연락하세요.</p>
+</div>
+
+<section class="res" id="res" aria-live="polite">
+ <div class="rhead">
+  <div class="flip" id="flip"><div class="in"><img src="tr-back.jpg" alt=""><img class="front" id="fimg" alt=""></div></div>
+  <div><p class="kick" id="kick">오늘의 카드</p><p class="nm" id="nm"></p><span class="key" id="key"></span></div>
+ </div>
+ <div class="sec"><h2>지금 흐름</h2><p id="core"></p></div>
+ <div class="tip"><h2>해 볼 한 가지</h2><p id="tip" style="margin:0"></p></div>
+ <button class="btn ghost" id="again" type="button">다른 고민으로 다시 뽑기</button>
+</section>
+
+<section class="up" id="up" style="display:none">
+ <p class="kick">세 장 풀이</p>
+ <h2>세 장으로 더 깊게 — 지금 · 걸림돌 · 다음 한 걸음</h2>
+ <ul class="lock">
+  <li>고른 고민에 맞춘 카드 세 장 자리별 풀이</li>
+  <li>세 장이 이어지는 흐름과 바탕 카드</li>
+  <li>나에게 던질 질문 3개</li>
+  <li>일주일 실천표 7일</li>
+ </ul>
+ <div class="price"><span style="color:var(--mut);font-size:16px">메일로 바로 받기</span><b>4,900원</b></div>
+ <a class="btn" id="buy" href="#" aria-disabled="true">세 장 풀이 받기 (곧 열려요)</a>
+</section>
+
+<footer>재미로 보는 타로예요. 건강·돈·법률 같은 중요한 결정은 꼭 스스로, 필요하면 전문가와 함께 정하세요. 카드는 매번 고르게 무작위로 뽑혀요(특정 카드가 더 나오게 하지 않아요). 카드 그림은 붉은실이 새로 만든 그림이에요.<br><a href="/ko/">붉은실 홈</a> · <a href="/ko/info/">사업자 정보·환불</a></footer>
+</div>
+<script src="tr-engine.js"></script>
+<script>
+(function(){
+var T=window.TAROT, topic=0, last=null;
+var chips=document.getElementById('chips');
+T.TOPIC.forEach(function(t,i){var b=document.createElement('button');b.type='button';b.textContent=t.ko;b.setAttribute('aria-pressed',i===0?'true':'false');
+ b.onclick=function(){topic=i;[].forEach.call(chips.children,function(x,j){x.setAttribute('aria-pressed',j===i?'true':'false')})};chips.appendChild(b)});
+// 위기 낱말: 카드 대신 도움 연락처(글은 저장·전송하지 않음)
+var RISK=/(죽고\s*싶|자살|자해|목숨|끝내고\s*싶|사라지고\s*싶|살기\s*싫|살고\s*싶지\s*않)/;
+var $=function(id){return document.getElementById(id)};
+function show(){
+ var q=$('q').value||''; $('help').classList.remove('on');
+ if(RISK.test(q)){ $('res').classList.remove('on'); $('up').style.display='none'; $('help').classList.add('on'); $('help').scrollIntoView({behavior:'smooth',block:'center'}); return; }
+ var code=T.encode(topic,T.draw(1,T.cryptoRnd)); last=code; var r=T.free(code), v=r.card;
+ $('kick').textContent=r.topic+' 고민 · 오늘의 카드';
+ $('nm').textContent=v.name+(v.alias&&v.alias!==v.name?'('+v.alias+')':'')+' · '+(v.rev?'거꾸로':'바로');
+ $('key').textContent=v.key; $('core').textContent=v.core; $('tip').textContent=v.tip;
+ var f=$('fimg'); f.className='front'+(v.rev?' rev':''); f.alt=v.name+' 카드 그림'+(v.rev?' (거꾸로)':'');
+ f.onerror=function(){f.onerror=null;f.src='tr-back.jpg'}; f.src='img/tr-'+v.id+'.jpg';
+ var fl=$('flip'); fl.classList.remove('done'); $('res').classList.add('on'); $('up').style.display='block';
+ $('res').scrollIntoView({behavior:'smooth',block:'start'});
+ setTimeout(function(){fl.classList.add('done')},350);
+}
+$('go').onclick=show; $('again').onclick=function(){window.scrollTo({top:0,behavior:'smooth'});$('q').value=''};
+$('buy').onclick=function(e){if(this.getAttribute('aria-disabled')==='true')e.preventDefault()};
+})();
+</script>
+</body>
+</html>
