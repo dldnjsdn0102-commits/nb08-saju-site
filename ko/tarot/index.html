@@ -61,6 +61,8 @@ h1{font-weight:500;font-size:28px;line-height:1.35;text-align:center;margin:0 0 
 .price{display:flex;justify-content:space-between;align-items:baseline;margin:4px 0 14px}.price b{font-size:25px;font-weight:600;color:var(--gold2)}
 .help{display:none;margin:20px 0 0;padding:18px;border-radius:16px;background:#1d1736;border:1px solid #ff9db0}
 .help.on{display:block}.help a{color:var(--gold2)}
+[hidden]{display:none!important}
+.err{color:#ff9db0;font-size:15px;margin:6px 0 0}.chk{display:flex;gap:10px;align-items:flex-start;margin:16px 0 0;font-size:15px;color:var(--mut);line-height:1.6}.chk input{width:22px;height:22px;flex:none;margin:2px 0 0;accent-color:var(--gold)}.chk a{color:var(--gold2)}
 footer{margin-top:30px;border-top:1px solid var(--line);padding-top:14px;font-size:15px;color:var(--mut);line-height:1.7}footer a{color:var(--mut)}
 @media (prefers-reduced-motion:reduce){.flip .in,.fan img{transition:none}}
 </style>
@@ -108,7 +110,19 @@ footer{margin-top:30px;border-top:1px solid var(--line);padding-top:14px;font-si
   <li>일주일 실천표 7일</li>
  </ul>
  <div class="price"><span style="color:var(--mut);font-size:16px">메일로 바로 받기</span><b>4,900원</b></div>
- <a class="btn" id="buy" href="#" aria-disabled="true">세 장 풀이 받기 (곧 열려요)</a>
+ <button class="btn" id="buy" type="button">세 장 풀이 받기</button>
+ <form id="pf" hidden novalidate>
+  <p class="hint" id="drawn" style="margin:16px 0 12px;color:var(--gold2)"></p>
+  <label class="lbl" for="pnm">부를 이름 (적지 않아도 돼요)</label>
+  <input class="q" id="pnm" maxlength="12" autocomplete="nickname" placeholder="예) 지우">
+  <label class="lbl" for="em" style="margin-top:14px;display:block">결과 받을 이메일</label>
+  <input class="q" id="em" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com"><p class="err" id="e-em" role="alert" hidden></p>
+  <label class="lbl" for="ph" style="margin-top:14px;display:block">결제 안내 받을 휴대폰 번호</label>
+  <input class="q" id="ph" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01012345678"><p class="err" id="e-ph" role="alert" hidden></p>
+  <label class="chk"><input type="checkbox" id="ag"><span>결제 후 바로 만들어지는 디지털 콘텐츠라 결과를 보낸 뒤에는 단순 변심 환불(청약철회)이 제한돼요. 결과가 오지 않았거나 안내와 다르면 전액 환불해 드려요. <a href="/ko/info/">환불 규정·개인정보 처리</a>에 동의합니다.</span></label><p class="err" id="e-ag" role="alert" hidden></p>
+  <button class="btn" id="pay" type="submit" style="margin-top:14px">4,900원 결제하고 메일로 받기</button>
+  <p class="hint" id="msg" role="status"></p>
+ </form>
 </section>
 
 <footer>재미로 보는 타로예요. 건강·돈·법률 같은 중요한 결정은 꼭 스스로, 필요하면 전문가와 함께 정하세요. 카드는 매번 고르게 무작위로 뽑혀요(특정 카드가 더 나오게 하지 않아요). 카드 그림은 붉은실이 새로 만든 그림이에요.<br><a href="/ko/">붉은실 홈</a> · <a href="/ko/info/">사업자 정보·환불</a></footer>
@@ -119,7 +133,7 @@ footer{margin-top:30px;border-top:1px solid var(--line);padding-top:14px;font-si
 var T=window.TAROT, topic=0, last=null;
 var chips=document.getElementById('chips');
 T.TOPIC.forEach(function(t,i){var b=document.createElement('button');b.type='button';b.textContent=t.ko;b.setAttribute('aria-pressed',i===0?'true':'false');
- b.onclick=function(){topic=i;[].forEach.call(chips.children,function(x,j){x.setAttribute('aria-pressed',j===i?'true':'false')})};chips.appendChild(b)});
+ b.onclick=function(){topic=i;three=null;if(!$('pf').hidden){$('pf').hidden=true;$('buy').hidden=false}[].forEach.call(chips.children,function(x,j){x.setAttribute('aria-pressed',j===i?'true':'false')})};chips.appendChild(b)});
 // 위기 낱말: 카드 대신 도움 연락처(글은 저장·전송하지 않음)
 var RISK=/(죽고\s*싶|자살|자해|목숨|끝내고\s*싶|사라지고\s*싶|살기\s*싫|살고\s*싶지\s*않)/;
 var $=function(id){return document.getElementById(id)};
@@ -137,7 +151,29 @@ function show(){
  setTimeout(function(){fl.classList.add('done')},350);
 }
 $('go').onclick=show; $('again').onclick=function(){window.scrollTo({top:0,behavior:'smooth'});$('q').value=''};
-$('buy').onclick=function(e){if(this.getAttribute('aria-disabled')==='true')e.preventDefault()};
+// PAY-BEGIN 세 장: '받기'를 누를 때 이 화면에서 무작위로 뽑아 주문 코드에 싣는다 → 결제 뒤에도 같은 카드로 푼다.
+// 주문 코드 = 't|<유형>|<카드3>|<부를 이름>' (생일·고민 문장 없음). plan tarot_ko — 연결은 고도화방(결제 연결 요청 카드).
+var W='https://maeumscore-pay.deloshopdelo.workers.dev', three=null;
+function er(id,t){var x=$(id);x.textContent=t||'';x.hidden=!t}
+$('buy').onclick=function(){
+ if(!three){three=T.encode(topic,T.draw(3,T.cryptoRnd));}
+ $('drawn').textContent=T.TOPIC[+three.split('|')[1]].ko+' 고민으로 카드 세 장을 뽑아 두었어요. 결제하면 이 세 장 그대로 메일에서 펼쳐져요.';
+ $('pf').hidden=false; this.hidden=true; $('pnm').focus();
+};
+$('pf').addEventListener('submit',function(ev){ev.preventDefault();['e-em','e-ph','e-ag'].forEach(function(i){er(i)});
+ var em=$('em').value.trim(),ph=$('ph').value.replace(/\D/g,''),bad=null;
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){er('e-em','결과 받을 이메일을 확인해 주세요.');bad=bad||'em'}
+ if(!/^01\d{8,9}$/.test(ph)){er('e-ph','휴대폰 번호를 확인해 주세요.');bad=bad||'ph'}
+ if(!$('ag').checked){er('e-ag','동의에 체크해 주세요.');bad=bad||'ag'}
+ if(bad){$(bad).focus();return}
+ var nm=($('pnm').value||'').replace(/[|~<>"\\]/g,'').trim().slice(0,12), code=three+'|'+nm;
+ $('pay').disabled=true;$('msg').textContent='결제창을 여는 중…';
+ fetch(W+'/pay/start',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({plan:'tarot_ko',phone:ph,email:em,code:code})})
+ .then(function(r){return r.json()}).then(function(j){
+  if(j.ok&&j.payurl){try{localStorage.setItem('tr_ko_o',j.order)}catch(e){}location.href=j.payurl;return}
+  $('msg').textContent=j.err==='email'?'이메일을 확인해 주세요.':j.err==='phone'?'휴대폰 번호를 확인해 주세요.':'결제창을 열지 못했어요. 잠시 뒤 다시 눌러 주세요.';$('pay').disabled=false})
+ .catch(function(){$('msg').textContent='연결이 불안정해요. 잠시 뒤 다시 눌러 주세요.';$('pay').disabled=false});
+}); // PAY-END
 })();
 </script>
 </body>
