@@ -123,7 +123,7 @@ function ensureAlt(h) {
 const addHead = h => h.includes('/shop/shop.css') ? h : h.replace('</head>', HEAD + '</head>');
 
 // 1) 한국어 /ko/shop/
-const ko = `<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+let ko = `<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>붉은실 사주 상점 — 연애·궁합·신년운세·미래 배우자 한눈에</title>
 <meta name="description" content="붉은실의 사주 풀이를 한곳에서. 미래 배우자·연애운·궁합·2027 신년운세·사주 MBTI. 오늘의 운세와 사주 MBTI 유형은 무료로 바로 해 볼 수 있어요.">
 <link rel="canonical" href="https://sajudelo.com/ko/shop/"><link rel="alternate" hreflang="ko" href="https://sajudelo.com/ko/shop/"><link rel="alternate" hreflang="en" href="https://sajudelo.com/"><link rel="alternate" hreflang="ja" href="https://sajudelo.com/ja/"><link rel="alternate" hreflang="x-default" href="https://sajudelo.com/">
@@ -139,7 +139,12 @@ ${sectionKo()}
 <script src="https://sajudelo.com/v.js" defer></script>
 </body></html>
 `;
-fs.writeFileSync(path.join(ROOT, 'ko/shop/index.html'), ko);
+// 12/28 고도화: 노코멘트 방이 따로 붙인 <script id="nc1">(밝은 화면)이 다시 빌드할 때 빠지지 않게 기존 파일에서 옮겨 둠
+{ const koP = path.join(ROOT, 'ko/shop/index.html');
+  const prev = fs.existsSync(koP) ? fs.readFileSync(koP, 'utf8') : '';
+  const m = prev.match(/<script id="nc1">[\s\S]*?<\/script>/);
+  if (m && !ko.includes('id="nc1"')) ko = ko.replace('</head>', () => m[0] + '</head>');
+  fs.writeFileSync(koP, ko); }
 
 // 2) 영어 루트: 기존 <section class="band" id="readings"> 를 매대로 (id="readings" 유지)
 const enP = path.join(ROOT, 'index.html');
