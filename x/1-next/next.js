@@ -51,9 +51,9 @@ function draw(out){
  if(box)return; // 여러 개 상자(묶음)는 안에 무엇이 있는지 몰라 추천하지 않음
  var p=pick(owned);if(!p)return;var s=C.sell[p];
  var d=document.createElement('div');d.id='x1n';d.style.cssText='margin:22px 0 6px;padding:18px 18px 16px;border-radius:18px;border:1px solid rgba(255,184,173,.28);background:linear-gradient(160deg,#2a1719 0,#17151a 58%);box-shadow:0 14px 30px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.07)';
- var h=document.createElement('p');h.style.cssText='margin:0 0 4px;color:#e0574a;font-weight:800;font-size:16px;letter-spacing:.04em';h.textContent=C.h;
+ var h=document.createElement('p');h.style.cssText='margin:0 0 4px;color:#e0574a;font-weight:600;font-size:16px;letter-spacing:.04em';h.textContent=C.h;
  var sm=document.createElement('p');sm.style.cssText='margin:0 0 12px;color:#cfc3b0;font-size:16px;line-height:1.6';sm.textContent=C.s;
- var nm=document.createElement('p');nm.style.cssText='margin:0 0 4px;font-size:20px;font-weight:800;line-height:1.4';nm.textContent=s[0]+(s[1]?' · '+s[1]:'');
+ var nm=document.createElement('p');nm.style.cssText='margin:0 0 4px;font-size:20px;font-weight:600;line-height:1.4';nm.textContent=s[0]+(s[1]?' · '+s[1]:'');
  var ds=document.createElement('p');ds.style.cssText='margin:0 0 14px;font-size:16px;line-height:1.65;color:#e3d8c6';ds.textContent=s[2];
  var a=document.createElement('a');a.href=C.url(p);a.textContent=C.btn;a.style.cssText='display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;background:linear-gradient(180deg,#d23b33,#a9281f);box-shadow:0 6px 16px rgba(192,50,43,.4),inset 0 1px 0 rgba(255,255,255,.22);color:#fff;font-weight:800;font-size:18px;text-decoration:none';
  a.addEventListener('click',function(){bc('cta/'+loc+'-'+p)});
