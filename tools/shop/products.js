@@ -29,6 +29,7 @@ module.exports = {
       { id: 'career', name: '직업운', q: '나한테 꼭 맞는 일은 뭘까?', price: '9,900원', who: 'seon', tags: ['work'], href: '/ko/career/', try: ['무료 맛보기', '/ko/career/taste.html'] },
       { id: 'business', name: '사업운', q: '내 사업, 지금 시작해도 될까?', price: '9,900원', who: 'kkebi', tags: ['money', 'work'], href: '/ko/business/', try: ['무료 맛보기', '/ko/business/taste.html'] },
       { id: 'akyeon', name: '흑선의 인연 장부', q: '나를 돕는 사람, 피해야 할 사람은?', price: '7,900원', free: '첫 장 무료', who: 'heukseon', tags: ['love', 'two'], href: '/ko/akyeon/', try: ['첫 장 무료로 보기', '/ko/akyeon/'] },
+      { id: 'pastlife', name: '전생 장부', q: '나는 전생에 무엇이었을까?', price: '4,900원', free: '무료로 보기', tags: [], href: '/ko/pastlife/', try: ['무료로 보기', '/ko/pastlife/'] },
       { id: 'luckcal', name: '2027 나만의 행운 달력', q: '내 사주로 고른 2027년 좋은 날은?', price: '6,900원', free: '1월 무료 보기', tags: ['year', 'money'], href: '/ko/luckcal/', try: ['1월 무료 보기', '/ko/luckcal/'] }
     ],
     bundles: [
