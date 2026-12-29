@@ -710,6 +710,8 @@ function read(inp){
   const mbE=bEl(P[1].b),dbE=bEl(P[2].b),tw=e=>(e===mbE?2:0)+(e===dbE?1:0);
   const order=EL.slice().sort((a,b)=>cnt[b]-cnt[a]||tw(b)-tw(a));
   const stars=[];P.forEach((p,i)=>{if(!p)return;if(i!==2&&rel(dm,p.s)===pr)stars.push(POS[i]+' stem');if(rel(dm,bMain[p.b])===pr)stars.push(POS[i]+' branch')});
+  // 12/29 고도화(점검 ⑧·⑪): 겉(천간·지지 정기)에 배우자 별이 없어도 지장간 중기·여기에 있으면 '숨어 있음' — 미래 배우자(spouse_timing status 'hidden')와 같은 판정. 문장 전용(점수·달 무변경).
+  const hid=stars.length?[]:[0,1,2,3].filter(i=>P[i]&&LD_HID[P[i].b].slice(1).some(g=>rel(dm,g)===pr));
   const peach=new Set([PEACH[db],PEACH[P[0].b]]);
   const pp=[];P.forEach((p,i)=>{if(p&&peach.has(p.b))pp.push(i)});
   const yS=3,yB=7,yt=tg(dm,yS);
@@ -720,7 +722,7 @@ function read(inp){
     else if(TRIO.some(t=>t.includes(db)&&t.includes(mp.b)&&db!==mp.b&&(t[1]===db||t[1]===mp.b))){sc+=1;why.push('trio')}
     if((db+6)%12===mp.b){sc-=2;why.push('clash')}
     months.push({m,mp,sc,why})}
-  return{inp,P,dm,db,pr,cnt,order,stars,peach:[...peach],pp,yt,yB,months};
+  return{inp,P,dm,db,pr,cnt,order,stars,hid,peach:[...peach],pp,yt,yB,months};
 }
 
 const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -2635,33 +2637,33 @@ function rtMonth(){try{const u=window.__RT_MONTH;if(typeof u!=='string'||!/^(htt
  return `<div class="rt-month" style="margin:22px 0 0;padding:18px 16px;border:1px solid rgba(242,232,213,.16);border-left:3px solid var(--red);border-radius:14px;background:rgba(27,27,31,.6)"><p style="font-size:19px;font-weight:700;margin:0 0 6px">Your monthly page</p><p style="font-size:17px;line-height:1.55;margin:0 0 12px">On the 1st of each month, a new one-page reading for that month is added next to this reading, worked out from your own chart: the month's pillar, which of your pillars it touches, and your easier and slower days.</p><a class="btn solid" style="display:inline-flex;align-items:center;justify-content:center;min-height:48px;text-decoration:none" href="${u.replace(/"/g,'&quot;')}">Open this month's page</a></div>`}catch(e){return ''}}
 function rtSolo(pid){try{if(window.__RT_ORDER&&!__RT_ORDER.inp2){const P=PRODUCTS[pid];if(P&&P.bundle&&P.bundle.includes('compat')){P.bundle=P.bundle.filter(b=>b!=='compat');if(Array.isArray(P.cross))P.cross=P.cross.filter(c=>c!=='x_heart');else if(P.cross==='x_heart')delete P.cross}}}catch(e){}}
 // NB08 A 68회차 fix20 — 'Save my summary': 리포트 마지막 장에서 핵심 1장(일간·원국 8글자·핵심 해석·2027 좋은 달·한 줄 메모)을 1080×1920 PNG로 저장. 폰은 공유 시트(사진 저장), 안 되면 내려받기 + 화면에 그림을 띄워 길게 눌러 저장.
-const SUM_CORE=['You grow steadily toward the light and like to stand for something.','You find a way around obstacles and connect people quietly.','You warm the room and are at your best when you can be seen.','You light up what is close to you, with focus and quiet care.','You hold steady, and people lean on you when things shake.','You nurture what is planted with you and make things grow.','You are direct and decisive, with clear standards.','You notice fine detail and value what is refined and true.','You think big and move fast, with a wide, curious mind.','You sense what others miss and adapt like water to any shape.'];
-const SUM_NOTE=['Bend a little, and you still stand tall.','Let one thing climb at a time.','Rest is part of shining.','Guard the flame, share the light.','Steady is a strength; still check the map.','Plant less, tend more.','Soften the delivery, not the standard.','Polish less, show more.','Pick one current and follow it.','Say what you sense, gently.'];
+const SUM_CORE=['빛을 향해 꾸준히 자라고, 무언가를 지키며 서 있기를 좋아해요.','막힌 길도 돌아갈 방법을 찾고, 조용히 사람과 사람을 이어 줘요.','곁을 환하게 데우고, 사람들 앞에 설 때 가장 빛나요.','가까운 것을 밝혀 주는 사람이에요. 집중력이 있고 조용히 챙겨요.','흔들릴 때도 버티는 사람이라, 주변이 당신에게 기대요.','곁에 심어진 것을 돌보고 키워 내는 힘이 있어요.','곧고 결단력 있으며, 기준이 분명해요.','섬세한 차이를 알아보고, 잘 다듬어진 것과 진짜를 아껴요.','크게 생각하고 빠르게 움직여요. 마음이 넓고 궁금한 게 많아요.','남들이 놓치는 것을 느끼고, 물처럼 어떤 모양에도 맞춰 가요.'];
+const SUM_NOTE=['조금 휘어도 당신은 여전히 곧게 서 있어요.','한 번에 하나씩만 타고 올라가요.','쉬는 것도 빛나는 일의 일부예요.','불씨는 지키고, 빛은 나눠요.','든든함은 힘이에요. 그래도 지도는 한 번씩 보세요.','덜 심고, 더 돌보세요.','기준은 그대로, 말투만 부드럽게.','덜 다듬고, 더 보여 주세요.','물길 하나를 골라 따라가세요.','느낀 것을 부드럽게 말해 보세요.'];
 const SUM_EC={wood:'#2f7d4f',fire:'#c9302c',earth:'#b8862b',metal:'#d9d6cf',water:'#3f7fd1'};
-const SUM_FM={Jan:'January',Feb:'February',Mar:'March',Apr:'April',May:'May',Jun:'June',Jul:'July',Aug:'August',Sep:'September',Oct:'October',Nov:'November',Dec:'December'};
+const SUM_FM={Jan:'1월',Feb:'2월',Mar:'3월',Apr:'4월',May:'5월',Jun:'6월',Jul:'7월',Aug:'8월',Sep:'9월',Oct:'10월',Nov:'11월',Dec:'12월',January:'1월',February:'2월',March:'3월',April:'4월',June:'6월',July:'7월',August:'8월',September:'9월',October:'10월',November:'11월',December:'12월'};
 function rtSumMonths(pid,X){const top3=ms=>ms.slice().sort((a,b)=>b.sc-a.sc||a.m-b.m).slice(0,3).map(o=>MN[o.m-1]);
- if(pid==='love')return['Best 2027 love months',X.Lb];
- if(pid==='wealth'||pid==='prosperity')return['Best 2027 money months',X.W.best];
- if(pid==='career'||pid==='workpays')return['Best 2027 work months',X.C.best];
- if(pid==='business')return['Best 2027 business months',X.Bz.best];
- if(pid==='compat'||pid==='heart')return['Easiest 2027 months together',X.K.best];
- if(pid==='complete'||pid==='everything')return['2027 power months (love, money and work)',X.XO.rows.slice().sort((a,b)=>b.sum-a.sum).slice(0,3).map(r=>r.m)];
- return['Best 2027 months overall',top3(X.Y.months)]}
-function rtSumJoin(a){a=a.map(m=>SUM_FM[m]||m);return a.length<3?a.join(' & '):a.slice(0,-1).join(', ')+' & '+a[a.length-1]}
+ if(pid==='love')return['2027년 연애운 좋은 달',X.Lb];
+ if(pid==='wealth'||pid==='prosperity')return['2027년 돈이 잘 도는 달',X.W.best];
+ if(pid==='career'||pid==='workpays')return['2027년 일이 잘 풀리는 달',X.C.best];
+ if(pid==='business')return['2027년 사업이 잘 풀리는 달',X.Bz.best];
+ if(pid==='compat'||pid==='heart')return['2027년 함께하기 편한 달',X.K.best];
+ if(pid==='complete'||pid==='everything')return['2027년 연애·돈·일 모두 좋은 달',X.XO.rows.slice().sort((a,b)=>b.sum-a.sum).slice(0,3).map(r=>r.m)];
+ return['2027년 가장 좋은 달',top3(X.Y.months)]}
+function rtSumJoin(a){return a.map(m=>SUM_FM[m]||m).join(' · ')}
 function rtSumWrap(c,t,x,y,w,lh){const ws=t.split(' ');let l='';for(const s of ws){const k=l?l+' '+s:s;if(c.measureText(k).width>w&&l){c.fillText(l,x,y);y+=lh;l=s}else l=k}if(l){c.fillText(l,x,y);y+=lh}return y}
 async function rtSumDraw(pid,X){
  try{await Promise.race([Promise.all(['700 80px Eczar','600 36px "Source Sans 3"','800 120px "Nanum Myeongjo"'].map(f=>document.fonts.load(f))),new Promise(r=>setTimeout(r,1500))])}catch(_){}
  const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
- const HEAD='Eczar,Georgia,serif',BODY='"Source Sans 3",system-ui,sans-serif',HAN='"Nanum Myeongjo","Noto Serif CJK KR","Noto Serif CJK SC","Songti SC",serif';
+ const HEAD='"Apple SD Gothic Neo","Pretendard","Noto Sans KR",system-ui,sans-serif',BODY='"Apple SD Gothic Neo","Pretendard","Noto Sans KR",system-ui,sans-serif',HAN='"Nanum Myeongjo","Noto Serif CJK KR","Noto Serif CJK SC","Songti SC",serif';
  const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0d1210');g.addColorStop(1,'#060807');c.fillStyle=g;c.fillRect(0,0,W,H);
  c.strokeStyle='#c41e2a';c.lineWidth=4;c.strokeRect(36,36,W-72,H-72);c.strokeStyle='rgba(196,30,42,.45)';c.lineWidth=1.5;c.strokeRect(52,52,W-104,H-104);
  c.strokeStyle='#c41e2a';c.lineWidth=5;c.beginPath();c.moveTo(52,300);c.bezierCurveTo(360,360,620,240,1028,312);c.stroke();
- c.textAlign='center';c.fillStyle='#c41e2a';c.font='600 34px '+BODY;c.fillText('RED THREAD  ·  KOREAN SAJU',W/2,130);
- const fit=(t,wt,px,fam,mw)=>{let z=px;do{c.font=`${wt} ${z}px ${fam}`;z-=2}while(c.measureText(t).width>mw&&z>18)};const nm=(X.inp.name||'Your').trim().slice(0,30);c.fillStyle='#ece4d4';fit(nm,700,88,HEAD,900);c.fillText(nm,W/2,232);
+ c.textAlign='center';c.fillStyle='#c41e2a';c.font='600 34px '+BODY;c.fillText('붉은실  ·  사주',W/2,130);
+ const fit=(t,wt,px,fam,mw)=>{let z=px;do{c.font=`${wt} ${z}px ${fam}`;z-=2}while(c.measureText(t).width>mw&&z>18)};const nm=(X.inp.name||'나의 사주').trim().slice(0,30);c.fillStyle='#ece4d4';fit(nm,500,88,HEAD,900);c.fillText(nm,W/2,232);
  const P=PRODUCTS[pid]||{t:'Saju'};const d=(X.inp.date||'').split('-');const MF=['January','February','March','April','May','June','July','August','September','October','November','December'];
- const born=d.length===3?`Born ${+d[2]} ${MF[+d[1]-1]} ${d[0]}${X.inp.time?', '+X.inp.time:', time unknown'}`:'';
- c.fillStyle='#a8ab9f';c.font='400 36px '+BODY;c.fillText(born,W/2,384);const sub=P.two||(P.bundle&&P.bundle.includes('compat'))?`${P.t} reading with ${((X.inp2||INP2||{}).name||'your partner').slice(0,30)}`:`${P.t} reading · one-page summary`;fit(sub,400,36,BODY,920);c.fillText(sub,W/2,434);
- const cols=[[3,'Hour'],[2,'Day'],[1,'Month'],[0,'Year']],bw=200,gap=28,x0=(W-(bw*4+gap*3))/2,y0=480;
+ const born=d.length===3?`${d[0]}년 ${+d[1]}월 ${+d[2]}일생 · ${X.inp.time?X.inp.time:'태어난 시각 모름'}`:'';
+ c.fillStyle='#a8ab9f';c.font='400 36px '+BODY;c.fillText(born,W/2,384);const sub=P.two||(P.bundle&&P.bundle.includes('compat'))?`${((X.inp2||INP2||{}).name||'상대').slice(0,30)}님과 함께 본 ${P.t}`:`${P.t} · 한 장 요약`;fit(sub,400,36,BODY,920);c.fillText(sub,W/2,434);
+ const cols=[[3,'시주'],[2,'일주'],[1,'월주'],[0,'연주']],bw=200,gap=28,x0=(W-(bw*4+gap*3))/2,y0=480;
  cols.forEach(([i,lab],k)=>{const x=x0+k*(bw+gap),p=X.P[i];c.fillStyle='rgba(232,223,207,.06)';c.fillRect(x,y0,bw,340);
   c.strokeStyle=i===2?'#c41e2a':'#25302c';c.lineWidth=i===2?5:2;c.strokeRect(x,y0,bw,340);
   c.fillStyle='#a8ab9f';c.font='600 30px '+BODY;c.fillText(lab,x+bw/2,y0+50);
@@ -2669,26 +2671,27 @@ async function rtSumDraw(pid,X){
   c.font='800 120px '+HAN;c.fillStyle=SUM_EC[sEl(p.s)];c.fillText(S[p.s],x+bw/2,y0+168);c.fillStyle=SUM_EC[bEl(p.b)];c.fillText(B[p.b],x+bw/2,y0+305)});
  const cnt={wood:0,fire:0,earth:0,metal:0,water:0};X.P.forEach(p=>{if(p){cnt[sEl(p.s)]++;cnt[bEl(p.b)]++}});const top=EL.slice().sort((a,b)=>cnt[b]-cnt[a])[0];
  const dm=X.dm,el=sEl(dm),yy=dm%2===0?'Yang':'Yin',cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
- c.fillStyle='#ece4d4';fit(`${S[dm]} ${SR[dm]} · ${DMN[dm]}`,700,60,HEAD,900);c.fillText(`${S[dm]} ${SR[dm]} · ${DMN[dm]}`,W/2,908);
- c.fillStyle='#a8ab9f';fit(`Your Day Master: ${yy} ${cap(el)} · strongest element: ${cap(top)}`,400,36,BODY,920);c.fillText(`Your Day Master: ${yy} ${cap(el)} · strongest element: ${cap(top)}`,W/2,960);
+ const dmt=`${S[dm]}(${'갑을병정무기경신임계'[dm]}) · ${JA_DMN[dm]}`,elt=`일간: ${dm%2===0?'양(陽)':'음(陰)'}의 ${JA_EL[EL.indexOf(el)]} · 가장 많은 기운: ${JA_EL[EL.indexOf(top)]}`;
+ c.fillStyle='#ece4d4';fit(dmt,700,60,HEAD,900);c.fillText(dmt,W/2,908);
+ c.fillStyle='#a8ab9f';fit(elt,400,36,BODY,920);c.fillText(elt,W/2,960);
  c.fillStyle='#ece4d4';c.font='400 42px '+BODY;let y=rtSumWrap(c,SUM_CORE[dm],W/2,1036,880,56);
  const [ml,ms]=rtSumMonths(pid,X);y=Math.max(y+30,1170);c.fillStyle='#c41e2a';c.font='600 34px '+BODY;c.fillText(ml.toUpperCase(),W/2,y);
  c.fillStyle='#ece4d4';c.font='700 66px '+HEAD;y=rtSumWrap(c,rtSumJoin(ms||[]),W/2,y+78,900,76);
  c.strokeStyle='#25302c';c.lineWidth=2;c.beginPath();c.moveTo(240,y+10);c.lineTo(840,y+10);c.stroke();
- c.fillStyle='#e8dfcf';c.font='italic 500 48px "Cormorant Garamond",Georgia,serif';y=rtSumWrap(c,'“'+SUM_NOTE[dm]+'”',W/2,y+72,860,58);
- const ey=Math.min(Math.max(y+24,1480),1520);c.fillStyle='#c41e2a';c.font='600 30px '+BODY;c.fillText('YOUR FIVE ELEMENTS',W/2,ey);
+ c.fillStyle='#e8dfcf';c.font='500 46px '+BODY;y=rtSumWrap(c,'“'+SUM_NOTE[dm]+'”',W/2,y+72,860,58);
+ const ey=Math.min(Math.max(y+24,1480),1520);c.fillStyle='#c41e2a';c.font='600 30px '+BODY;c.fillText('나의 오행',W/2,ey);
  EL.forEach((e,i)=>{const cx=W/2+(i-2)*170,cy=ey+90,r=24+Math.min(cnt[e],5)*8;c.beginPath();c.arc(cx,cy,r,0,Math.PI*2);c.fillStyle=cnt[e]?SUM_EC[e]:'rgba(232,223,207,.08)';c.fill();c.strokeStyle=SUM_EC[e];c.lineWidth=3;c.stroke();
-  c.fillStyle=cnt[e]&&e==='metal'?'#111':'#fff';c.font='700 34px '+BODY;c.fillText(String(cnt[e]),cx,cy+12);c.fillStyle='#a8ab9f';c.font='400 28px '+BODY;c.fillText(cap(e),cx,cy+104)});
- c.fillStyle='#a8ab9f';c.font='400 30px '+BODY;c.fillText('For reflection and entertainment, not prediction.',W/2,1780);c.fillStyle='#c41e2a';c.font='600 32px '+BODY;c.fillText('sajudelo.com',W/2,1832);
+  c.fillStyle=cnt[e]&&e==='metal'?'#111':'#fff';c.font='700 34px '+BODY;c.fillText(String(cnt[e]),cx,cy+12);c.fillStyle='#a8ab9f';c.font='400 28px '+BODY;c.fillText(JA_EL[i],cx,cy+104)});
+ c.fillStyle='#a8ab9f';c.font='400 30px '+BODY;c.fillText('예언이 아니라 나를 돌아보기 위한 풀이예요.',W/2,1780);c.fillStyle='#c41e2a';c.font='600 32px '+BODY;c.fillText('sajudelo.com',W/2,1832);
  return cv}
-async function rtSaveSummary(pid,X){const bt=document.getElementById('saveSum'),hint=document.getElementById('sumHint');let im=document.getElementById('sumImg');if(!im){im=document.createElement('img');im.id='sumImg';im.className='sumimg';im.alt='Your one-page summary';im.hidden=true;hint.after(im)}
- bt.disabled=true;bt.textContent='Making your summary…';
+async function rtSaveSummary(pid,X){const bt=document.getElementById('saveSum'),hint=document.getElementById('sumHint');let im=document.getElementById('sumImg');if(!im){im=document.createElement('img');im.id='sumImg';im.className='sumimg';im.alt='나의 한 장 요약';im.hidden=true;hint.after(im)}
+ bt.disabled=true;bt.textContent='요약을 만드는 중…';
  try{const cv=await rtSumDraw(pid,X),url=cv.toDataURL('image/png'),fn=`red-thread-summary-${(X.inp.name||'reading').replace(/[^A-Za-z0-9]+/g,'-').toLowerCase()}.png`;
-  im.src=url;im.hidden=false;hint.hidden=false;hint.textContent='On a phone, press and hold the picture to save it to your photos.';
+  im.src=url;im.hidden=false;hint.hidden=false;hint.textContent='휴대폰에서는 그림을 길게 눌러 사진에 저장해 주세요.';
   const blob=await new Promise(r=>cv.toBlob(r,'image/png'));let done=false;
-  try{const f=new File([blob],fn,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'My Red Thread summary'});done=true}}catch(_){}
+  try{const f=new File([blob],fn,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'나의 붉은실 요약'});done=true}}catch(_){}
   if(!done){try{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}catch(_){}}
-  bt.textContent='Save my summary again'}catch(e){hint.hidden=false;hint.textContent='Could not make the picture here. Try another browser, or take a screenshot of this page.';bt.textContent='Save my summary'}
+  bt.textContent='요약 다시 저장'}catch(e){hint.hidden=false;hint.textContent='여기서는 그림을 만들지 못했어요. 다른 브라우저로 열거나 이 화면을 캡처해 주세요.';bt.textContent='요약 저장'}
  bt.disabled=false}
 
 function build(pid){CUR=pid;rtSolo(pid);X=compute();try{JA_YFIX(X)}catch(e){console.error("JA_YFIX",e)}try{JA_LFIX(X)}catch(e){console.error("JA_LFIX",e)}try{JA_KFIX(X)}catch(e){console.error("JA_KFIX",e)}const P=PRODUCTS[pid],lead=P.char,chs=chaptersOf(pid);talks=[];
@@ -2806,9 +2809,9 @@ YD.decade=X=>{let L;try{L=ldYun(X.inp)}catch(e){return []}const d=L.find(o=>o.ye
  const end=d.year+10;if(end<=2029)t+=`이 대운은 ${end}년에 바뀌기 때문에, 2027년은 미처 끝내지 못한 일들을 정리하는 해예요.`;else if(d.year===2027)t+='앞으로 10년의 방향을 여기서 정하게 돼요.';else if(d.year>=2025)t+='이 대운은 아직 시작된 지 얼마 되지 않았으니, 2027년은 방향을 정하는 해예요.';return [t]};
 YD.quarters=X=>{const ms=X.Y.months,nm=['1~3월','4~6월','7~9월','10~12월'],K=[['L','연애'],['W','재물'],['C','일']],out=[];
  for(let q=0;q<4;q++){const g=ms.filter(o=>Math.floor((o.m-1)/3)===q);if(!g.length)continue;const ld=o=>{const t3=[['L',o.L],['W',o.W],['C',o.C]].sort((a,b)=>b[1]-a[1]);return t3[0][1]>0?t3[0][0]:''};const tot=K.map(([k,n])=>({n,k,v:g.reduce((a,o)=>a+(o[k]||0),0),c:g.filter(o=>ld(o)===k).length})).sort((a,b)=>b.v-a.v);const lw=tot[2];if(tot[0].v>0)tot.sort((a,b)=>b.c-a.c||b.v-a.v);/* 12/22: 조심할 실은 합계 가장 낮은 실 그대로(앞섬 재정렬과 별개) */ /* 12/22 고도화(일본어 ㉚ 이식): 합계로만 고르면 석 달 카드 어디에도 '앞서는 달'이 아닌 흐름이 맨 앞으로 나옴 */
-  const top=g.slice().sort((a,b)=>b.sc-a.sc||a.m-b.m)[0];out.push(`${nm[q]}: ${tot[0].v<=0?`앞서는 흐름 없이 조용한 시기예요. 그나마 나은 쪽은 ${tot[0].n} 쪽이에요`:`맨 앞에 서는 것은 ${tot[0].n}`}${lw.v<0&&lw!==tot[0]&&!lw.c/* 12/23 품질 ㊻: 그 분기 안에 이 흐름이 앞서는 달이 있으면 '조심' 문장 빼기 */?`. ${lw.n}은(는) 조금 조심하세요`:''}. 가장 밝은 달은 ${JA_FM[top.m-1]}(${S[top.q.s]}${B[top.q.b]}, 당신의 ${JA_GOD[WD_K(X.R.dm,top.q.s)]}의 달)이에요.`)}return out};
+  const top=g.slice().sort((a,b)=>b.sc-a.sc||a.m-b.m)[0];out.push(`${nm[q]}: ${tot[0].v<=0?(()=>{/* 12/29 품질 73: 석 달 합계는 모두 0 이하인데 그 안에 '○○가 앞서는 달' 카드가 있으면 '앞서는 흐름 없이·그나마 나은 쪽은 일'과 어긋남(30명 중 2명) → 그 달을 짚어 줌 */const lg=K.filter(([k])=>g.some(o=>ld(o)===k));return lg.length?`세 흐름 모두 크게 오르지는 않는 차분한 시기예요. 다만 ${lg.map(([k,n])=>`${g.filter(o=>ld(o)===k).map(o=>JA_FM[o.m-1]).join('·')}은 ${n}${n==='연애'?'가':'이'} 앞서는 달이니, 힘은 그 달에 모아 보세요`).join('. ')}`:`앞서는 흐름 없이 조용한 시기예요. 그나마 나은 쪽은 ${tot[0].n} 쪽이에요`})():`맨 앞에 서는 것은 ${tot[0].n}`}${lw.v<0&&lw!==tot[0]&&!lw.c/* 12/23 품질 ㊻: 그 분기 안에 이 흐름이 앞서는 달이 있으면 '조심' 문장 빼기 */?`. ${lw.n}은(는) 조금 조심하세요`:''}. 가장 밝은 달은 ${JA_FM[top.m-1]}(${S[top.q.s]}${B[top.q.b]}, 당신의 ${JA_GOD[WD_K(X.R.dm,top.q.s)]}의 달)이에요.`)}return out};
 YD.keys=X=>{const ms=X.Y.months;const pick=k=>ms.slice().sort((a,b)=>(b[k]||0)-(a[k]||0)||a.m-b.m)[0];const l=pick('L'),w=pick('W'),c=pick('C');
- return [`2027년, 달력에 표시해 두고 싶은 세 달: 연애는 ${JA_FM[l.m-1]}, 재물은 ${JA_FM[w.m-1]}, 일은 ${JA_FM[c.m-1]}이에요. ${l.m===w.m&&w.m===c.m?'한 달에 세 가지 흐름이 모두 모여요. 올해의 파워 달이에요.':l.m===w.m||w.m===c.m||l.m===c.m?'같은 달이 두 번 나오니, 그곳이 바로 당신의 파워 달이에요.':''}이것은 예언이 아니라, 스스로 돌아보며 참고할 흐름으로 읽어 주세요.`]};
+ return [`2027년, 달력에 표시해 두고 싶은 세 달: 연애는 ${JA_FM[l.m-1]}, 재물은 ${JA_FM[w.m-1]}, 일은 ${JA_FM[c.m-1]}이에요. ${l.m===w.m&&w.m===c.m?'한 달에 세 가지 흐름이 모두 모여요. 올해 힘이 가장 크게 몰리는 달이에요.':l.m===w.m||w.m===c.m||l.m===c.m?'같은 달이 두 번 나오니, 그 달에 힘이 가장 크게 몰려요.':''}이것은 예언이 아니라, 스스로 돌아보며 참고할 흐름으로 읽어 주세요.`]};
 
 // ───── NB08 日本語版 年運 p2 (A 97회차) — p_year_v02·v03 일본어판. ja_year_p1.js 뒤에 둠.
 // 12/23 품질 ㊻: 같은 천간 둘째 달 카드·조심할 달·5줄 요약 ①이 달 카드 한마디를 글자 그대로 되풀이(30명 중 18명) → 자리마다 다른 한마디
@@ -2861,7 +2864,7 @@ const JA_GODP=['자립심과 대등하게 함께하는 동료','경쟁과 나누
 const JA_FIRE=['나무는 불을 생(生)하므로, 2027년 이 기둥은 받기보다는 베푸는 편이에요. {a}은(는) 올해 나의 힘을 쏟는 곳이에요. 에너지 분배를 잘 생각해서, 무엇이든 다 떠맡지 않도록 해요.',
 '올해의 불과 같은 오행이므로, 2027년은 {a}의 목소리가 커져요. 잘 풀리던 일은 한층 더 힘을 얻고, 그렇지 않던 일은 그냥 넘어가기 어려워져요.',
 '불은 흙을 생(生)하므로, 올해는 이 기둥을 든든하게 받쳐줘요. 2027년 {a}은(는) 힘을 얻어 차곡차곡 쌓아가기 좋은 영역이에요.',
-'불은 쇠를 달구므로, 올해는 이 기둥에 부담과 압박을 주게 돼요. 2027년 {a}은(는) 시험을 치르는 자리이자, 12월에는 그 노력이 결실로 나타나는 곳이에요.',
+'불은 쇠를 달구므로, 올해는 이 기둥에 부담과 압박을 주게 돼요. 2027년 {a}은(는) 시험을 치르는 자리이자, 한 해를 버텨 내면 그 노력이 단단한 결실로 남는 곳이에요.',
 '물은 불을 제어하므로, 이 기둥이 한 해의 페이스를 쥐고 흔들리지 않게 해요. {a}에서는 2027년의 흐름에 휘둘리지 않고, 내가 직접 속도를 정할 수 있어요.'];
 // 12/19 품질: 丑(충)·戌(형·파)는 같은 흙이라도 '잘 어우러짐'이 아님
 const JA_EB={1:'그 아래에서는 미(未)가 나의 {b}와(과) 충(沖)을 이뤄요. 같은 흙끼리 반대 방향으로 당기는 자리라, {a}은(는) 한 번 흔들린 뒤에 자리를 잡아요.',10:'그 아래에서는 미(未)와 나의 {b}이(가) 형(刑)·파(破)로 부딪혀요. 같은 흙이라도 결이 달라서, {a}의 작은 마찰은 힘보다 인내로 풀어요.'};
@@ -2956,7 +2959,7 @@ YD.top3=X=>{const dm=X.R.dm,ms=X.Y.months,K=['L','W','C'],used={};let pk='',nl=0
 YD.strength=X=>{const R=X.R,dm=R.dm,c=R.cnt;const de=Math.floor(dm/2),sup=c[EL[de]]+c[EL[(de+4)%5]],tot=EL.reduce((a,e)=>a+c[e],0);
  const r1=YD_R(dm,1),r2=YD_R(dm,2),add=[r1,r2].filter(r=>r===0||r===4).length;const strong=sup*2>=tot;
  return [`신강·신약 체크: 당신의 ${tot}글자 중 ${sup}글자가 일간을 받쳐주고 있어, ${strong?'단단히 뿌리를 내린':'뿌리가 다소 얕은'} 상태로 한 해를 시작해요. ${add===2?'2027년의 두 오행은 모두 당신을 더욱 든든하게 받쳐줘요':add===1?'2027년의 두 오행 중 하나가 당신을 받쳐줘요':'2027년의 오행은 둘 다 당신을 직접 받쳐주지는 않아요'}. ${strong&&add?'좋은 기운이 너무 넘치는 것이 주의할 점이에요. 에너지는 남을 위하는 일과 밖으로 드러내는 성과에 쓰도록 해요.':strong?'딱 좋은 균형으로, 올 한 해는 당신이 쌓아둔 기운을 건강하게 펼쳐요.':add?'반가운 지원군이에요. 평소보다 더 많은 일을 맡아낼 든든한 뒷받침이 되어줘요.':'페이스를 지키며, 마음을 편안하게 가라앉혀 주는 사람이나 습관에 의지해 보세요.'}`]};
-YD.care=X=>{const dm=X.R.dm,ms=X.Y.months.filter(o=>o.sc<0).sort((a,b)=>a.sc-b.sc||a.m-b.m).slice(0,2);if(!ms.length)return ['2027년, 당신에게 흐름이 아래로 꺾이는 달은 하나도 없어요. 참 드문 일이에요. 그래도 분기마다 일주일은, 조용히 쉬어가는 시간을 가져보세요.'];
+YD.care=X=>{const dm=X.R.dm,ms=X.Y.months.filter(o=>o.sc<0).sort((a,b)=>a.sc-b.sc||a.m-b.m).slice(0,2);if(!ms.length){const mx=X.Y.mixed||[];return [mx.length?`2027년, 당신에게 흐름 전체가 아래로 꺾이는 달은 없어요. 다만 ${[...new Set(mx.map(o=>o.w))].map(w=>`${mx.filter(o=>o.w===w).map(o=>o.m).join('·')}은 ${w} 쪽이`).join(', ')} 잠시 물러서는 엇갈림 달이에요. 그 달에는 물러서는 쪽 약속을 가볍게 잡고, 분기마다 일주일은 조용히 쉬어 가는 시간을 가져 보세요.`:'2027년, 당신에게 흐름이 아래로 꺾이는 달은 하나도 없어요. 참 드문 일이에요. 그래도 분기마다 일주일은, 조용히 쉬어가는 시간을 가져보세요.']}
  return ms.map((o,j)=>`${JA_FM[o.m-1]}${j?'도':'은'} 정성스럽게 보내세요. ${S[o.q.s]}${B[o.q.b]}이(가) 당신의 ${JA_GOD[WD_K(dm,o.q.s)]}을(를) 가져오고, 일간은 십이운성 “${JA_STGH(ldStage(dm,o.q.b))}”에 서요. ${j&&WD_K(dm,ms[0].q.s)===WD_K(dm,o.q.s)?`${JA_FM[ms[0].m-1]}과 같은 별이 돌아오는 달이니, 앞의 당부를 한 번 더 떠올려 주세요.`:`${j?'이 달에도 일을 벌이기보다 이렇게 챙겨 보세요.':'크게 시작하기보다는 이렇게 보내 보세요.'} ${KQ_MTIP3[WD_K(dm,o.q.s)]}.`}`)};/* 12/22 고도화: 조심 달 둘째의 이끄는 문장이 같은 문장 지우기에 빠지던 것 */
 // 12/22 고도화(점검 ③): 辰·午·酉·亥 일지는 같은 지지 달이 자형(自刑) — '따뜻해지는 달'에서 빼고 따로 한 줄
 YD.seat=X=>{const R=X.R,db=R.db,ms=X.Y.months,SF=[4,6,9,11].includes(db),h=ms.filter(o=>HARM[db]===o.q.b||(o.q.b===db&&!SF)).map(o=>JA_FM[o.m-1]),c=ms.filter(o=>(db+6)%12===o.q.b).map(o=>JA_FM[o.m-1]),sf=SF?ms.filter(o=>o.q.b===db).map(o=>JA_FM[o.m-1]):[];
@@ -2993,8 +2996,8 @@ const JA_YFIX=X=>{const Y=X.Y;if(!Y||Y._ja)return;Y._ja=1;const P=X.R.P,cnt=[0,0
  Y.t={theme:JA_Y_THEME[Y.yt],goat:JA_Y_GOAT[Y.gr]+(JA_Y_ZOD[Y.zr]?' '+JA_Y_ZOD[Y.zr]:''),el:miss.length?JA_Y_EL.fill.replace('{miss}',miss.map(i=>JA_EL[i]).join('·')):(top===1||top===2)?JA_Y_EL.heavy.replace('{top}',JA_EL[top]):JA_Y_EL.plain};
  /* 12/23 품질 ㊻: 달 카드 '○ 쪽은 무리하지 않는 게 좋아요'가 한 리포트에 두세 번 → 둘째부터 다른 말 */const wk={},WKV=['무리하지 않는 게 좋아요','힘을 조금 빼 두는 게 좋아요','욕심을 줄여 두는 게 좋아요'];
  Y.months.forEach(o=>{const t3=[['love',o.L],['money',o.W],['work',o.C]].sort((a,b)=>b[1]-a[1]);o.text=t3[0][1]>0?`${JA_FM[o.m-1]}은(는) ${JA_FOCUS[t3[0][0]]}이(가) 앞서${t3[2][1]<0?`고, ${JA_FOCUS[t3[2][0]]} 쪽은 ${WKV[((wk[t3[2][0]]=(wk[t3[2][0]]||0)+1)-1)%3]}`:'는 달이에요'}.`:`${JA_FM[o.m-1]}은(는) 쉬어 가며 정돈하는 달이에요.${t3[2][1]<0?` ${JA_FOCUS[t3[2][0]]} 쪽은 특히 무리하지 마세요.`:''}`});
- const mk=ms=>ms.map(o=>JA_FM[o.m-1]);Y.best=mk(Y.months.slice().sort((a,b)=>b.sc-a.sc||a.m-b.m).slice(0,2));Y.care=mk(Y.months.filter(o=>o.sc<0))};
-const JA_bestLine=(b,c)=>`가장 강한 달: ${b.slice().sort((x,y)=>parseInt(x)-parseInt(y)).join('·')}. 조심스럽게 보낼 달: ${c.length?c.join('·'):'특별히 없어요'}.`;
+ const mk=ms=>ms.map(o=>JA_FM[o.m-1]);Y.best=mk(Y.months.slice().sort((a,b)=>b.sc-a.sc||a.m-b.m).slice(0,2));Y.care=mk(Y.months.filter(o=>o.sc<0));/* 12/29 품질 73: 조심할 달이 없어도 '엇갈림' 라벨 달(한 분야 앞서고 한 분야 물러섬)이 있으면 '하나도 없어요·참 드문 일'과 어긋남 → 엇갈림 달과 물러서는 분야를 따로 */Y.mixed=Y.months.filter(o=>o.sc>=0&&o.sc<1&&Math.max(o.L,o.W,o.C)>0&&Math.min(o.L,o.W,o.C)<0).map(o=>({m:JA_FM[o.m-1],w:JA_FOCUS[[['love',o.L],['money',o.W],['work',o.C]].sort((a,b)=>b[1]-a[1])[2][0]]}))};
+const JA_bestLine=(b,c,mx)=>`가장 강한 달: ${b.slice().sort((x,y)=>parseInt(x)-parseInt(y)).join('·')}. 조심스럽게 보낼 달: ${c.length?c.join('·'):mx&&mx.length?`따로 없지만, ${mx.map(o=>o.m).join('·')}은 분야끼리 엇갈리는 달이에요`:'특별히 없어요'}.`;
 const JA_GEN=v=>v>=3?'아주 좋음':v>=1?'좋음':v>=0?'무난함':v>=-1?'조심':'신중히';
 function JA_triHTML(ms){const bar=(v,c)=>`<i class="${c}" style="width:${Math.max(4,Math.min(100,(v+2)/6*100))}%"></i>`;
  return '<div class="tri-legend"><span class="lv">연애</span><span class="mn">재물</span><span class="wk">직업</span></div><div class="months">'+ms.map(o=>`<div class="mo tri"><div class="mh"><b>${JA_FM[o.m-1]}</b><span>${S[o.q.s]}${B[o.q.b]}</span><em>${o.sc>=0&&o.sc<1&&Math.max(o.L,o.W,o.C)>0&&Math.min(o.L,o.W,o.C)<0/* 12/24 품질 63: 한 분야는 앞서고 한 분야는 물러서는 달에 '穏やか/무난함' 라벨 모순 → 이름만(점수 그대로, 영어 'Mixed'와 같은 규칙) */?'엇갈림':JA_GEN(o.sc)}</em></div><div class="bars3">${bar(o.L,'lv')}${bar(o.W,'mn')}${bar(o.C,'wk')}</div><p>${esc(o.text)}</p></div>`).join('')+'</div>'}
@@ -3005,7 +3008,7 @@ const JA_CHAP={
   doc:X=>(()=>{try{return X.inp&&X.inp.name?JK_BORN(X.inp,X.inp.name,window.__RT_ORDER&&__RT_ORDER.inp2?1:0):''}catch(e){return ''}})()/* 품질 ㉛: 한국어판 원국 장에도 생년월일·시각(영어판 Born 줄과 같게) */+chartHTML(X.P)+'<p class="tg">오른쪽에서 왼쪽으로: 연·월·일·시. 글자를 탭할 수 있어요.</p><p class="dim">일주의 가장 위 글자가 “일간”이에요. 모든 풀이는 여기서부터 시작해요.</p>'},
  y_theme:{char:'yeon',scene:'yeon-year',kick:'2027년 · 제1장',title:'정미년, 당신에게',lines:X=>['2027년은 정미년(붉은 양의 해)예요.',`당신에게는 <b>${['사람','표현','얻고 쓰는 일','틀과 질서','도움과 배움'][X.Y.yt]}</b>의 해예요.`],doc:X=>`<span class="big fire">丁</span><span class="big earth">未</span>`+para(X.Y.t.theme)+YD.godline(X).map(para).join('')+YD.dm(X).map(para).join('')+YD.stage(X).map(para).join('')+card('2027년이 당신의 오행에 더해주는 것',X.Y.t.el)+YD.decade(X).map(para).join('')+YD.decyear(X).map(para).join('')+YD.animal(X).map(para).join('')+YD.balance(X).map(para).join('')+YD.strength(X).map(para).join('')+YD.people(X).map(para).join('')+YD.habits(X).map(para).join('')+YD.ask(X).map(para).join('')+YD.image(X).map(para).join('')},
  y_goat:{char:'yeon',scene:'yeon-seat',kick:'2027년 · 제2장',title:'가장 가까운 곳에서',lines:X=>['올해, 미가 당신의 집에 찾아와요.',`미(未)는 당신의 배우자 자리와 <b>${{same:'겹쳐요',harm:'육합을 이뤄요',trio:'삼합의 짝이 돼요',clash:'충이 돼요',hai:'해(害)의 관계가 돼요',neutral:'직접 얽히지 않아요',pen:'형(刑)·파(破)의 관계가 돼요'}[X.Y.gr]}</b>.`],doc:X=>para(X.Y.t.goat)+YD.branches(X).map(para).join('')+YD.stems(X).map(para).join('')+YD.pillars(X).map(para).join('')+YD.hidden(X).map(para).join('')+YD.pmonths(X).map(para).join('')+YD.steps(X).map(para).join('')+YD.seat(X).map(para).join('')+YD.dme(X).map(para).join('')},
- y_map:{char:'yeon',scene:'yeon-map',kick:'2027년 · 제3장',title:'당신의 2027년, 월별로',lines:X=>['12개월, 3가지 흐름: 연애·재물·일.',`가장 밝은 달은 <b>${X.Y.best.slice().sort((a,b)=>parseInt(a)-parseInt(b)).join('·')}</b>이에요.`],doc:X=>(YD.months(X),'')+para(JA_bestLine(X.Y.best,X.Y.care))+JA_triHTML(X.Y.months)+YD.quarters(X).map(para).join('')+YD.halves(X).map(para).join('')+YD.threads(X).map(para).join('')+YD.why(X).map(para).join('')+YD.mstage(X).map(para).join('')+YD.keys(X).map(para).join('')+YD.top3(X).map(para).join('')+YD.care(X).map(para).join('')+YD.spread(X).map(para).join('')+`<div class="card"><p class="dim" style="margin:0">2027년 플래너(월별)</p><ul style="margin:8px 0 0;padding-left:18px">${YD.planner(X).map(t=>`<li style="margin:6px 0">${esc(t)}</li>`).join('')}</ul></div>`+YD.next(X).map(para).join('')+YD.plan(X).map(para).join('')}};
+ y_map:{char:'yeon',scene:'yeon-map',kick:'2027년 · 제3장',title:'당신의 2027년, 월별로',lines:X=>['12개월, 3가지 흐름: 연애·재물·일.',`가장 밝은 달은 <b>${X.Y.best.slice().sort((a,b)=>parseInt(a)-parseInt(b)).join('·')}</b>이에요.`],doc:X=>(YD.months(X),'')+para(JA_bestLine(X.Y.best,X.Y.care,X.Y.mixed))+JA_triHTML(X.Y.months)+YD.quarters(X).map(para).join('')+YD.halves(X).map(para).join('')+YD.threads(X).map(para).join('')+YD.why(X).map(para).join('')+YD.mstage(X).map(para).join('')+YD.keys(X).map(para).join('')+YD.top3(X).map(para).join('')+YD.care(X).map(para).join('')+YD.spread(X).map(para).join('')+`<div class="card"><p class="dim" style="margin:0">2027년 플래너(월별)</p><ul style="margin:8px 0 0;padding-left:18px">${YD.planner(X).map(t=>`<li style="margin:6px 0">${esc(t)}</li>`).join('')}</ul></div>`+YD.next(X).map(para).join('')+YD.plan(X).map(para).join('')}};
 
 // ───── NB08 日本語版 p6 (A 97회차) — 画面の言葉(命式表·キャラクター·商品名). 配列は中身だけ入れ替え(const のまま). 
 POS.splice(0,4,'연주','월주','일주','시주');
@@ -3230,7 +3233,7 @@ const JA_WHYS={peach:'도화가 켜지는 달이에요.',star:'배우자 별이 
 function JA_mapHTML(ms){return '<div class="months">'+ms.map(o=>{const w=Math.max(6,Math.min(100,(o.sc+2)/7*100));const cls=o.sc<0?'neg':o.sc>=3?'hot':o.sc>0?'pos':'mid';
  return `<div class="mo ${cls}"><div class="mh"><b>${JA_FM[o.m-1]}</b><span>${S[o.q.s]}${B[o.q.b]}</span><em>${o.sc===0&&/[와과] 충(?:을|이|\()/.test(o.text||'')/* 품질 66: 직업운 '관록궁(월지)과 충을' 놓치던 것 *//* 12/24 품질 62: 충 드는 달에 '고요함' 라벨 모순(재물 30명 중 49칸) → 점수 그대로, 이름만 */?'술렁임':JA_LV(o.sc)}</em></div><div class="track"><i style="width:${w}%"></i></div><p>${esc(o.text)}</p></div>`}).join('')+'</div>'}
 const JA_STAR=s=>s.replace(/ stem$/,'의 천간').replace(/ branch$/,'의 지지');
-function JA_loveStarText(R){const n=R.stars.length,st=R.stars.map(JA_STAR);return (n===0?'당신의 사주에는 눈에 보이는 배우자의 별이 없어요. 사랑이 없다는 뜻이 아니라, 사랑이 “언제 오는지”에 따라 결정되는 타입이라는 뜻이에요. 별이 들어오는 달이 다른 사람보다 중요해요. 2027년의 그 달을 지도에 표시해 두었어요.'
+function JA_loveStarText(R){const n=R.stars.length,st=R.stars.map(JA_STAR);return (n===0&&R.hid&&R.hid.length?'사주 겉에는 배우자의 별이 드러나 있지 않지만, '+R.hid.map(i=>['연주','월주','일주','시주'][i]).join('·')+'의 지지 속(지장간)에 숨어 있어요. '+(R.hid.includes(2)?'그 자리가 바로 배우자 자리라서, 익숙한 사이에서 자라나는 인연이 되기 쉽고, ':'가까운 사이에서 천천히 깊어지기 쉽고, ')+'별이 겉으로 들어오는 달에 또렷해지기 쉬운 타입이에요. 2027년의 그 달을 지도에 표시해 두었어요.':n===0?'당신의 사주에는 눈에 보이는 배우자의 별이 없어요. 사랑이 없다는 뜻이 아니라, 사랑이 “언제 오는지”에 따라 결정되는 타입이라는 뜻이에요. 별이 들어오는 달이 다른 사람보다 중요해요. 2027년의 그 달을 지도에 표시해 두었어요.'
  :n===1?`배우자의 별은 하나, ${st[0]}에 있어요. 마음이 한결같은 편이에요. 수많은 선택지보다 의미 있는 한 사람을 원해요.`:n===2?`배우자의 별은 두 개예요(${st.join('·')}). 전혀 다른 타입에 끌려요. 분위기나 기세가 아니라 사람 됨됨이를 보고 선택하세요.`
  :`배우자의 별은 ${n}개예요(${st.join('·')}). 주목은 쉽게 받지만 결정을 내리는 건 어려워해요. 당신의 과제는 선택하는 것, 그리고 선택했다면 꾸준히 이어가는 것이에요.`)+(st.some(s=>s.includes('월주'))?' 월주에 있는 별은, 사랑이 일·학교·친구를 통해 찾아오기 쉽다는 것을 보여줘요.':'')}
 const JA_Y27=['2027년은 동료와 라이벌의 해예요. 친구를 통해 인연이 닿기도 하지만, 관심을 차지하기 위한 경쟁도 만만치 않아요.','2027년은 표현의 문이 열리는 해예요. 마음을 꺼내놓고, 표현하고, 설레는 시간. 매력은 한껏 피어나지만, 말씨에는 주의가 필요해요.','2027년은 쟁취하는 해예요. 선택받기를 기다리기보다, 원하는 것을 직접 찾으러 가는 한 해예요.','2027년은 약속의 해예요. 형태와 이름이 분명한 관계, 그리고 결단. 가벼웠던 사이는 진지해지거나 정리되거나 둘 중 하나예요.','2027년은 마음을 키워가는 해예요. 스릴보다는 편안함을 주는 사람을 찾게 되고, 지난 인연이 다시 돌아오기도 해요.'];
@@ -3299,7 +3302,7 @@ function JA_KFIX(X){const K=X.K;if(!K||K._ja)return;K._ja=1;
  else if(aF.length)fill=JA_KFILL.one.replace(/\{G\}/g,nA).replace(/\{L\}/g,nB).replace('{e}',JA_EL[aF[0]]);else if(bF.length)fill=JA_KFILL.one.replace(/\{G\}/g,nB).replace(/\{L\}/g,nA).replace('{e}',JA_EL[bF[0]]);else fill=JA_KFILL.none;
  K.level=JA_KLEVEL(K.score);
  K.t={level:`${nA}님과 ${nB}님은 “${K.level}”이에요. 이것은 사주끼리의 맞물림에 대한 이야기일 뿐, 관계가 잘 풀릴지 아닐지를 결정하는 것은 아니에요. 그 부분은 언제나, 두 사람만의 것이니까요.`,
-  core:f(JA_KDMX[K.dr]),seat:JA_KSEAT[K.sx||K.sr].replace("{x}",JA_BA[a[2].b]).replace("{y}",JA_BA[b[2].b]),
+  core:f(JA_KDMX[K.dr]),seat:JA_KSEAT[K.sx||K.sr].replace("{x}",JA_BA[a[2].b]).replace("{y}",JA_BA[b[2].b])+(!K.sx&&K.sr==='same'&&JK_SELF.includes(a[2].b)?' 다만 이 글자는 같은 글자끼리 만나면 스스로를 찌르는 자형(自刑)의 글자예요. 같은 일로 같은 말다툼을 되풀이하기 쉬우니, 두 번째 반복이 보이면 그때 멈추고 이야기해 보세요.':''),
   zod:JA_KZOD[K.zx||K.zr].replace('{x}',JA_BA[a[0].b]).replace('{y}',JA_BA[b[0].b]),fill};
  K.months.forEach(o=>{o.text=JA_KMON(o.sc,o.sa,o.sb,nA,nB)});
  const fm=m=>{const i=MN.indexOf(m);return i>=0?JA_FM[i]:m};K.best=(K.best||[]).slice().sort((x,y)=>MN.indexOf(x)-MN.indexOf(y)).map(fm);K.care=(K.care||[]).map(fm);try{JA_XHFIX(X)}catch(e){console.error('JA_XHFIX',e)}}
@@ -3490,6 +3493,8 @@ const JK_REL3={same:'와 겹쳐요',harm:'와 육합을 이뤄요',trio:'와 삼
 // 12/22 고도화(궁합 ⑧): 5장 달력·2027 문장 — 달 지지가 배우자 자리와 형(子卯·丑戌·戌未)·원진(寅酉·卯申·辰亥·巳戌)·파(子酉·丑辰·卯午)면 '닿지 않아요' 대신 관계 이름 + 한 줄(점수·라벨 무변경). 연애 달력(12/19)과 같은 기준. 근거: m.cafe.daum.net/2040/MsI/71626(원진), m.cafe.daum.net/2040/MgSK/8617(형·파·해), m.cafe.daum.net/nameoff/8G9l/79(육파).
 const JK_KX={pen:'역할이나 규칙을 두고 작은 고집이 부딪히기 쉬워요',wonjin:'사소한 말에 서운함이 남기 쉬워요',pa:'세워 둔 계획이 한 번쯤 어긋나기 쉬워요'};
 // 12/23 품질 ㊹: 형·원진·파 한 줄 뒤에 '조용한 달이에요'·'강하게 움직이는 것이 없는 달이에요'(잔잔한 달 문장)가 붙어 앞뒤가 어긋나던 것 → 점수 0인 달은 이 문장으로
+// 12/28 고도화 품질 순환(궁합 ③ 자형): 배우자 자리와 같은 글자가 辰·午·酉·亥이면 자형(自刑) — 달 카드는 '겹쳐요' 뒤 '차분한 달', 2장은 '같은 자리라 안심'만 있던 것 → 한 줄(점수·라벨·순위 무변경). 연애 달력(LD.mseat)·미래 배우자와 같은 기준. 근거: 자형은 辰辰·午午·酉酉·亥亥(m.cafe.daum.net/2040/MgSK/8617, 나무위키 '형(명리학)' 자형 항목).
+const JK_SELF=[4,6,9,11];function JK_sx(a,b,r1,r2,o){if(!JK_SELF.includes(o.q.b))return '';const s1=r1==='same',s2=r2==='same';if(!s1&&!s2)return '';return `이 글자는 자형(自刑)의 글자라서, 같은 글자끼리 만나는 달엔 ${s1&&s2?'두 사람 모두':(s1?a:b)+'님 쪽에서'} 예전 말다툼을 같은 모양으로 되풀이하기 쉬워요. `}
 const JK_MIDKX=['그 밖에는 크게 흔들리는 일 없이 지나가는 달이에요. 마음에 걸린 말은 그날 부드럽게 풀어 두세요.','이것만 빼면 평소 리듬대로 흘러가는 달이에요. 서운한 점은 쌓아 두지 말고 가볍게 꺼내 보세요.'];
 // 12/23 품질: 작은 관계(형·원진·파) 문장이 한 리포트 안에서 이름만 바꿔 되풀이 → 앞 달 횟수로 여는 말·문장을 돌려 씀(영어 q40·일본어와 같은 방식)
 const JK_KX3={pen:['역할이나 규칙을 두고 작은 고집이 부딪히기 쉬워요','누가 정할지를 두고 조용한 줄다리기가 생길 수 있어요','일하는 방식에 대한 고집이 조금 세게 나오기 쉬운 때예요'],wonjin:['사소한 말에 서운함이 남기 쉬워요','한마디가 생각보다 오래 마음에 남을 수 있어요','작은 일에 예민해지기 쉬운 때예요'],pa:['세워 둔 계획이 한 번쯤 어긋나기 쉬워요','약속이나 예약을 한 번 다시 잡게 될 수 있어요','작은 일정 변경이 끼어들기 쉬운 때예요'],mix:['작은 서운함이나 엇박자가 생기기 쉬워요','작은 엇갈림이 한 번쯤 있을 수 있어요','사소한 걸림돌이 생기기 쉬운 때예요']};
@@ -3516,7 +3521,7 @@ KD.own=X=>{const[a,b]=KD_N(X),ms=X.K.months,f=k=>ms.filter(o=>o[k]>0).map(o=>JA_
  if(L(f('sa'))===L(f('sb'))&&L(g('sa'))===L(g('sb')))return[`한 사람씩 봐도, 두 분의 배우자 자리는 같은 달에 움직여요. 살아나는 달은 ${L(f('sa'))}, 흔들리는 달은 ${L(g('sa'))}이에요. 올라갈 때도 흔들릴 때도 함께라서, 흔들리는 달에는 둘 중 한 사람이 일부러 한 발 물러서 주면 좋아요.`];
  return[`한 사람씩 보면, ${a}님의 배우자 자리가 살아나는 달은 ${L(f('sa'))}, 흔들리는 달은 ${L(g('sa'))}이에요. ${b}님은 살아나는 달이 ${L(f('sb'))}, 흔들리는 달이 ${L(g('sb'))}이에요. ${(x=>x.length?`${JK_L(x)}은 한 사람은 올라가고 한 사람은 흔들리는 달이에요. 그때는 올라가는 쪽이 두 사람 몫의 분위기를 받쳐 주면 좋아요.`:'2027년에는 한 사람이 올라갈 때 다른 사람이 흔들리는 달이 없어서, 누구 혼자 분위기를 떠안을 일은 없어요.')(ms.filter(o=>o.sa*o.sb<0).map(o=>JA_FM[o.m-1]))}`]};
 KD.mtext=(X,o)=>{const[a,b]=KD_N(X),k1=WD_K(X.P[2].s,o.q.s),k2=WD_K(X.P2[2].s,o.q.s),r1=KD_bx(X.P[2].b,o.q.b),r2=KD_bx(X.P2[2].b,o.q.b),br=B[o.q.b]+'('+BR[o.q.b]+')',st=S[o.q.s]+'('+SR[o.q.s]+')';
- const base=(r1==='neutral'&&r2==='neutral'?[`${br}은(는) ${a}님과 ${b}님의 자리 어느 쪽에도 닿지 않아요. `,`${br}은(는) 두 사람의 자리를 흔들지 않고 지나가요. `,`두 사람의 배우자 자리는 ${br}의 영향을 받지 않아요. `][o.m%3]:r1===r2?`${br}은(는) ${a}님과 ${b}님의 자리 모두${JK_REL3[r1]}. `:`${br}은(는) ${a}님의 자리${JK_REL2[r1]}, ${b}님의 자리${JK_REL3[r2]}. `)+(kx=>kx&&o.sc===0?kx+JK_MIDKX[o.m%JK_MIDKX.length]:kx+(!kx&&o.sc>=0&&o.sc<3&&(r1==='hai')!==(r2==='hai')?JK_HAI1[o.m%2].replace('{n}',r1==='hai'?a:b):'')+JK_pick(X,o.sc>=3?'hot':o.sc>0?'pos':o.sc<0?'neg':'mid',o.m,o.sa<0&&o.sb<0?'두 사람 모두':o.sa<0?a+'님이':b+'님이'))(JK_kxt(a,b,r1,r2,X,o));
+ const base=(r1==='neutral'&&r2==='neutral'?[`${br}은(는) ${a}님과 ${b}님의 자리 어느 쪽에도 닿지 않아요. `,`${br}은(는) 두 사람의 자리를 흔들지 않고 지나가요. `,`두 사람의 배우자 자리는 ${br}의 영향을 받지 않아요. `][o.m%3]:r1===r2?`${br}은(는) ${a}님과 ${b}님의 자리 모두${JK_REL3[r1]}. `:`${br}은(는) ${a}님의 자리${JK_REL2[r1]}, ${b}님의 자리${JK_REL3[r2]}. `)+(kx=>kx&&o.sc===0?kx+JK_MIDKX[o.m%JK_MIDKX.length]:kx+(!kx&&o.sc>=0&&o.sc<3&&(r1==='hai')!==(r2==='hai')?JK_HAI1[o.m%2].replace('{n}',r1==='hai'?a:b):'')+JK_pick(X,o.sc>=3?'hot':o.sc>0?'pos':o.sc<0?'neg':'mid',o.m,o.sa<0&&o.sb<0?'두 사람 모두':o.sa<0?a+'님이':b+'님이'))(JK_kxt(a,b,r1,r2,X,o)+JK_sx(a,b,r1,r2,o));
  return base+' '+(k1===k2?(o.m<=6?`천간 ${st}은(는) 두 사람에게 똑같이 “${JA_GOD[k1]}”(${JK_GM[k1]})예요. 두 사람이 같은 쪽으로 기우는 달이에요.`:`${st}은(는) 두 사람 모두에게 “${JA_GOD[k1]}” 기운이라서 ${JK_GM[k1]} 쪽으로 살짝 밀어 줘요.`):o.m<=6?`천간 ${st}은(는) ${a}님에게 “${JA_GOD[k1]}”(${JK_GM[k1]}), ${b}님에게 “${JA_GOD[k2]}”(${JK_GM[k2]})의 기운을 실어 와요.`:`${st}은(는) ${a}님에게 “${JA_GOD[k1]}” 기운이라서 ${JK_GM[k1]} 쪽으로, ${b}님에게는 “${JA_GOD[k2]}” 기운이라서 ${JK_GM[k2]} 쪽으로 살짝 밀어 줘요.`)};
 KD.duoHTML=X=>{const[a,b]=KD_N(X),bar=(v,c)=>`<i class="${c}" style="width:${Math.max(4,Math.min(100,(v+2)/4*100))}%"></i>`;
  return `<div class="tri-legend"><span class="lv">${esc(a)}</span><span class="wk">${esc(b)}</span></div><div class="months">`+X.K.months.map(o=>{const cls=o.sc<0?'neg':o.sc>=3?'hot':o.sc>0?'pos':'mid';return `<div class="mo ${cls}"><div class="mh"><b>${JA_FM[o.m-1]}</b><span>${S[o.q.s]}${B[o.q.b]}</span><em>${o.sc>=3?'빛남':o.sc>0?'따뜻함':o.sc<0?'예민함':'안정'}</em></div><div class="bars3">${bar(o.sa,'lv')}${bar(o.sb,'wk')}</div><p>${esc(KD.mtext(X,o))}</p></div>`}).join('')+'</div>'};
